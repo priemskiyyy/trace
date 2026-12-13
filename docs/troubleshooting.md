@@ -55,7 +55,7 @@ The error is a `TraceError` whose `code` says what to fix: `NOT_INITIALIZED` mea
 
 **The outcome is `dropped` with `provider-filtered`.** The provider itself declined it: an opted-out SDK, a filter hook, or the event was too old (Mixpanel's five days) or too large. `losses` says what did not fit. See [provider limitations](provider-limitations.md).
 
-**The outcome is `failed`.** The adapter threw, rejected, or answered `failed`, and `error` holds why. A `TraceError` with the code `DELIVERY_FAILED` means the SDK swallowed its own error; one with `INVALID_ANSWER` means the adapter answered with something its contract does not allow.
+**The outcome is `failed`.** The adapter threw, rejected, or answered `failed`, and `error` holds why. A `TraceError` with the code `DELIVERY_FAILED` means the adapter knows the call failed though nothing threw, such as an SDK that swallowed its own error or a user id the adapter refused so two users would not share one identity; one with `INVALID_ANSWER` means the adapter answered with something its contract does not allow.
 
 **The outcome is `submitted`.** Trace handed it over. Check what `evidence` proves (see [receipts and evidence](receipts.md#evidence)), then look in the provider's own tools: its sampling, its own filters and its ingestion are outside Trace.
 

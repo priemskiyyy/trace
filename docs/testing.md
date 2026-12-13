@@ -33,10 +33,11 @@ test("checkout is tracked with its cart", async () => {
 
   expect(mock.sessions[0]?.events[0]?.properties).toEqual({
     cartId: "cart_1",
-    apiToken: "[Redacted]",
   });
 });
 ```
+
+`apiToken` is a key `isSensitiveKey` names, so it is removed before any destination receives the event, and the receipt lists it as a `redacted` loss.
 
 Build your application's Trace from a function that takes the destinations, and tests can pass the mock while production passes the real adapters. Everything else, including your schema, your privacy options and your routing, is then the code under test.
 

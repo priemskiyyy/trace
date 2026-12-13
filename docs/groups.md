@@ -56,7 +56,7 @@ At runtime, a type the schema does not declare is refused as `group refused`. An
 
 ## What each provider receives
 
-Trace sends a `group` step for each membership that changed, and one with an `id` of `null` for each group left, awaited like every identity step before the events that follow. A provider that cannot carry a change reports it as the diagnostic `identity step unsupported`, and Trace never imitates it:
+Trace sends a `group` step for each membership that changed, and one with an `id` of `null` for each group left, awaited like every identity step before the events that follow. A provider that cannot carry a change reports it as the diagnostic `identity step unsupported`, and Trace never imitates it; a destination without a `group` method receives no group step at all:
 
 | Destination                                 | A membership                                                                                  | Leaving                                                         |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |

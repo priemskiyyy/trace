@@ -42,4 +42,4 @@ Each binding's own page ([React](react.md), [Vue](vue.md), [Solid](solid.md), [S
 
 ## The devtools on the server
 
-Every devtools wrapper ([diagnostics and devtools](devtools.md)) renders an empty host element on the server and subscribes to nothing, the same inertness as the provider, proven by a server-side test for each wrapper.
+No devtools wrapper ([diagnostics and devtools](devtools.md)) subscribes to anything on the server, the same inertness as the provider, proven by a server-side test for each wrapper: the React and Vue wrappers render an empty host element, the Solid wrapper renders nothing, and a Svelte attachment never runs.

@@ -119,7 +119,7 @@ if (outcome?.status === "submitted" && outcome.losses.length > 0) {
 
 - `submitted` outcomes and `dropped` ones with the reason `provider-filtered` carry losses.
 - Trace's own losses come first, then the adapter's, each in the order of the event: the name, the properties, the context, then the rest, such as the timestamp.
-- A loss of a trait or a group trait rides on every event that trait would have ridden on, until the trait is removed or the user changes.
+- A loss of a trait or a group trait rides on every event that trait would have ridden on, until a later update of that trait carries no loss, the trait is removed or the user changes.
 - Each part of the event, its properties, its context, the traits and each group type, lists at most `privacy.limits.breadth` losses, 50 by default, and one `truncated` loss at that part, such as `context`, stands for the rest. The adapter's own losses come on top.
 
 See [provider limitations](provider-limitations.md) for what each provider cannot carry.

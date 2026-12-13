@@ -35,10 +35,10 @@ The name is typed: a destination that was not configured is a compile error, and
 Anything you do through `native` goes straight to the provider. It bypasses:
 
 - **Redaction and sanitizing.** What you pass is sent as it is.
-- **Identity isolation.** A property registered on the SDK's own global state stays there across an account switch and can appear on the next user's data.
+- **Identity isolation.** A property registered on the SDK's own global state stays there until the SDK's own reset clears it, where it does (PostHog's and Mixpanel's do), and can otherwise appear on the next user's data.
 - **Routing and receipts.** Trace does not know the call happened, so it produces no outcome and no loss.
 
-Trace clears only what Trace wrote. What you set through `native` is yours to clear, for example at `reset`.
+Trace clears only what Trace wrote, though a provider's own reset, which Trace calls on a sign-out or a switch, may clear more. What you set through `native` is yours to clear, for example at `reset`.
 
 ## Watching a destination
 

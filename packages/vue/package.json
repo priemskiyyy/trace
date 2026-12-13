@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/vue-tracking"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -48,7 +49,8 @@
     "composables",
     "product-analytics",
     "typescript",
-    "trace"
+    "trace",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/trace/"
 }

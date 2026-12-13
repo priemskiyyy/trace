@@ -1,7 +1,7 @@
 {
   "name": "@priemskiyyy/trace-devtools",
   "version": "0.1.0",
-  "description": "Devtools for Trace: a framework-independent inspector for destinations, identity, consent and a timeline of events and diagnostics, with values hidden until asked and React, Vue, Solid and Svelte wrappers.",
+  "description": "Devtools for Trace: a framework-independent inspector for destinations, identity, consent and a timeline of events and diagnostics, with values hidden until asked, React, Vue, Solid and Svelte wrappers, and a TanStack Devtools plugin.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -98,10 +98,13 @@
     "@priemskiyyy/trace-react": "workspace:*",
     "@priemskiyyy/trace-solid": "workspace:*",
     "@priemskiyyy/trace-svelte": "workspace:*",
-    "@priemskiyyy/trace-vue": "workspace:*"
+    "@priemskiyyy/trace-vue": "workspace:*",
+    "@tanstack/devtools": "0.17.0",
+    "@tanstack/react-devtools": "0.10.15"
   },
   "keywords": [
     "devtools",
+    "tanstack-devtools",
     "inspector",
     "diagnostics",
     "product-analytics",

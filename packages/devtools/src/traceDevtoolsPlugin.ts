@@ -1,0 +1,30 @@
+import { TraceDevtoolsPanel } from "src/TraceDevtoolsPanel";
+import type { TraceDevtoolsPanelOptions } from "src/types/TraceDevtoolsPanelOptions";
+import type { TraceDevtoolsTheme } from "src/types/TraceDevtoolsTheme";
+
+/**
+ * A TanStack Devtools plugin that renders the inspector in its own pane and
+ * follows the shell's theme. Closing the pane unmounts the inspector.
+ *
+ * @example
+ * ```ts
+ * new TanStackDevtoolsCore({ plugins: [traceDevtoolsPlugin({ trace })] }).mount(document.body);
+ * ```
+ */
+export const traceDevtoolsPlugin = (options: TraceDevtoolsPanelOptions) => {
+  const panel = new TraceDevtoolsPanel(options);
+
+  return {
+    id: "trace",
+    name: "Trace",
+    render: (
+      element: HTMLElement,
+      { theme }: { theme: TraceDevtoolsTheme },
+    ) => {
+      panel.mount(element, { theme });
+    },
+    destroy: () => {
+      panel.unmount();
+    },
+  };
+};

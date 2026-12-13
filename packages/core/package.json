@@ -19,7 +19,15 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/declare-events",
+    "skills/trace-runtime",
+    "skills/identify-users",
+    "skills/gate-consent",
+    "skills/track-on-server",
+    "skills/test-tracking",
+    "skills/write-adapter",
+    "skills/migrate-to-trace"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -59,7 +67,8 @@
     "typescript",
     "trace",
     "react-native",
-    "expo"
+    "expo",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/trace/",
   "peerDependencies": {

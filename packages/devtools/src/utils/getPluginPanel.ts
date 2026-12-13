@@ -1,7 +1,5 @@
-import type { TraceDevtoolsPanel } from "src/TraceDevtoolsPanel";
+import type { PluginPanel } from "src/types/internal/PluginPanel";
 import type { TraceDevtoolsPanelOptions } from "src/types/TraceDevtoolsPanelOptions";
-
-type PluginPanel = Pick<TraceDevtoolsPanel, "mount" | "unmount">;
 
 // TanStack Devtools hosts create an inline plugin again on every render or configuration change, so each Trace keeps one panel and its rows.
 const panels = new WeakMap<object, PluginPanel>();

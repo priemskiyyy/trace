@@ -74,6 +74,46 @@ test("the plugin renders the inspector in a TanStack Devtools pane, restyles it 
   });
 });
 
+test("a plugin for another Trace replaces the inspector in the pane, and the old one stops recording", async () => {
+  const first = createTrace();
+  const second = createTrace();
+  const firstSpy = spyOnTrace(first.trace);
+
+  const shell = new TanStackDevtoolsCore({
+    config: { defaultOpen: true, theme: "dark" },
+    plugins: [
+      { ...traceDevtoolsPlugin({ trace: first.trace }), defaultOpen: true },
+    ],
+  });
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+
+  const { pane, host } = await waitForPluginPane("trace");
+  const next = traceDevtoolsPlugin({ trace: second.trace });
+  const render = vi.spyOn(next, "render");
+
+  shell.setConfig({ plugins: [{ ...next, defaultOpen: true }] });
+  await waitFor(() =>
+    expect(render).toHaveBeenCalledWith(pane, {
+      theme: "dark",
+      devtoolsOpen: true,
+    }),
+  );
+
+  expect(
+    Array.from(pane.querySelectorAll("div")).filter(
+      (element) => element.shadowRoot !== null,
+    ),
+  ).toHaveLength(1);
+  expect(host.isConnected).toBe(false);
+  expect(firstSpy.live).toEqual({
+    diagnostics: 0,
+    "diagnostics.events": 0,
+    events: 0,
+  });
+  shell.unmount();
+});
+
 test("a plugin created again for the same Trace keeps one inspector in the pane, with the rows it recorded", async () => {
   const { trace } = createTrace();
   const spy = spyOnTrace(trace);

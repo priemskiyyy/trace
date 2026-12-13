@@ -289,6 +289,34 @@ test("a plugin created again on every render keeps its panel and the rows it rec
   view.unmount();
 });
 
+test("a plugin for another Trace replaces the panel, and the old one stops recording", async () => {
+  const first = createTrace();
+  const second = createTrace();
+  const firstSpy = spyOnTrace(first.trace);
+
+  const shell = (trace: RegisteredTrace) =>
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true },
+      plugins: [{ ...traceDevtoolsPlugin({ trace }), defaultOpen: true }],
+    });
+
+  const view = render(shell(first.trace));
+  const { pane, host } = await waitForPluginPane("trace");
+
+  view.rerender(shell(second.trace));
+  await waitFor(() => {
+    expect(host.isConnected).toBe(false);
+    expect(
+      Array.from(pane.querySelectorAll("div")).filter(
+        (element) => element.shadowRoot !== null,
+      ),
+    ).toHaveLength(1);
+  });
+
+  expect(firstSpy.live).toEqual(NOTHING_LIVE);
+  view.unmount();
+});
+
 test("closing the plugin's tab unmounts the panel, and reopening it mounts the panel again with what it recorded", async () => {
   const { trace } = createTrace();
   const spy = spyOnTrace(trace);

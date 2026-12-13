@@ -2,6 +2,7 @@ import { TraceDevtoolsPanel } from "src/TraceDevtoolsPanel";
 import type { TraceDevtoolsPanelOptions } from "src/types/TraceDevtoolsPanelOptions";
 import type { TraceDevtoolsTheme } from "src/types/TraceDevtoolsTheme";
 import { getPluginPanel } from "src/utils/getPluginPanel";
+import { mountPluginPanel } from "src/utils/mountPluginPanel";
 
 /**
  * A TanStack Devtools plugin that renders the inspector in its own pane and
@@ -22,7 +23,7 @@ export const traceDevtoolsPlugin = (options: TraceDevtoolsPanelOptions) => {
       element: HTMLElement,
       { theme }: { theme: TraceDevtoolsTheme },
     ) => {
-      panel.mount(element, { theme });
+      mountPluginPanel(element, panel, theme);
     },
     destroy: () => {
       panel.unmount();

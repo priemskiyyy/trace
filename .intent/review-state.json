@@ -469,6 +469,18 @@
       "evidence": [
         "Changed: docs/api.md at 0e7c12f516d57ed2399c326c4e16dfb37f3ad9f9"
       ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "80c355cc0ef7caa38773d31de8468b65f9394d29b076f0f2e48020cb8fb5ce8c",
+      "snapshot": {
+        "CONTRIBUTING.md": "bb549750b6923b9c717710c20bebd5573a8b11437773db796ca61d960c57005a"
+      },
+      "head": "86aacd347c7661707fa398a2f8616d8be641748d",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
+      "evidence": [
+        "Changed: CONTRIBUTING.md at 86aacd347c7661707fa398a2f8616d8be641748d"
+      ]
     }
   }
 }

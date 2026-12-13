@@ -1,19 +1,44 @@
 import { TraceProvider } from "@priemskiyyy/trace-react";
 import type { RegisteredTrace } from "@priemskiyyy/trace-react";
-import { fireEvent, within } from "@testing-library/dom";
-import { cleanup, render } from "@testing-library/react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import type { TanStackDevtoolsReactPlugin } from "@tanstack/react-devtools";
+import { fireEvent, waitFor, within } from "@testing-library/dom";
+import { act, cleanup, render } from "@testing-library/react";
 import { StrictMode, createElement } from "react";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import { createTrace } from "src/createTrace.fixture";
-import { TraceDevtools } from "src/react";
+import { getDevtoolsHost } from "src/getDevtoolsHost.fixture";
+import {
+  TraceDevtools,
+  TraceDevtoolsPanel,
+  traceDevtoolsPlugin,
+} from "src/react";
+import { setShellTheme } from "src/setShellTheme.fixture";
 import { spyOnTrace } from "src/spyOnTrace.fixture";
+import type { TraceDevtoolsPanelProps } from "src/types/TraceDevtoolsPanelProps";
 import type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
+import { waitForPluginPane } from "src/waitForPluginPane.fixture";
+
+beforeEach(() => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+});
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   localStorage.clear();
 });
+
+const NOTHING_LIVE = { diagnostics: 0, "diagnostics.events": 0, events: 0 };
+const ALL_LIVE = { diagnostics: 1, "diagnostics.events": 1, events: 1 };
 
 const nextMacrotask = () => new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -136,4 +161,145 @@ test("without props the inspector starts closed and keeps more than one event", 
     ),
   ).toEqual(["destination ready", "trace started"]);
   view.unmount();
+});
+
+const panelTree = (trace: RegisteredTrace, props: TraceDevtoolsPanelProps) =>
+  createElement(
+    StrictMode,
+    null,
+    createElement(
+      TraceProvider,
+      { trace },
+      createElement(TraceDevtoolsPanel, props),
+    ),
+  );
+
+const types = (root: Element) =>
+  Array.from(root.querySelectorAll(".event-type"), (type) => type.textContent);
+
+test("Strict Mode mounts one panel, a new theme restyles it in place, and unmounting removes it and every listener", () => {
+  const { trace } = createTrace();
+  const spy = spyOnTrace(trace);
+  const view = render(panelTree(trace, { theme: "dark" }));
+  const { host, root } = getDevtoolsHost(view.container);
+
+  expect(
+    Array.from(view.container.querySelectorAll("div")).filter(
+      (element) => element.shadowRoot !== null,
+    ),
+  ).toEqual([host]);
+  expect(host.getAttribute("data-theme")).toBe("dark");
+  expect(root.getAttribute("aria-label")).toBe("Trace devtools");
+  expect(spy.live).toEqual(ALL_LIVE);
+
+  view.rerender(panelTree(trace, { theme: "light" }));
+
+  expect(getDevtoolsHost(view.container).host).toBe(host);
+  expect(host.getAttribute("data-theme")).toBe("light");
+
+  view.unmount();
+
+  expect(host.isConnected).toBe(false);
+  expect(spy.live).toEqual(NOTHING_LIVE);
+});
+
+test("the panel follows a replaced Trace and a new event limit", async () => {
+  const first = createTrace();
+  const second = createTrace();
+  const firstSpy = spyOnTrace(first.trace);
+  const secondSpy = spyOnTrace(second.trace);
+  const view = render(panelTree(first.trace, {}));
+
+  view.rerender(panelTree(second.trace, { maxEvents: 1 }));
+  second.trace.start();
+  await nextMacrotask();
+
+  expect(firstSpy.live).toEqual(NOTHING_LIVE);
+  expect(secondSpy.live).toEqual(ALL_LIVE);
+  expect(types(getDevtoolsHost(view.container).root)).toEqual([
+    "destination ready",
+  ]);
+  view.unmount();
+});
+
+test("the plugin renders the panel in a TanStack Devtools pane, follows the shell's theme in place, and unmounts with the shell", async () => {
+  const { trace } = createTrace();
+  const spy = spyOnTrace(trace);
+  const plugin: TanStackDevtoolsReactPlugin = traceDevtoolsPlugin({ trace });
+
+  const view = render(
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true, theme: "dark" },
+      plugins: [{ ...plugin, defaultOpen: true }],
+    }),
+  );
+
+  const { pane, host, root } = await waitForPluginPane("trace");
+
+  expect(plugin.id).toBe("trace");
+  expect(host.getAttribute("data-theme")).toBe("dark");
+
+  await act(async () => {
+    trace.start();
+    await nextMacrotask();
+  });
+
+  expect(types(root)).toEqual(["destination ready", "trace started"]);
+
+  await setShellTheme("light");
+  await waitFor(() => expect(host.getAttribute("data-theme")).toBe("light"));
+
+  expect(getDevtoolsHost(pane).host).toBe(host);
+
+  view.unmount();
+
+  expect(host.isConnected).toBe(false);
+  expect(spy.live).toEqual(NOTHING_LIVE);
+});
+
+test("closing the plugin's tab unmounts the panel, and reopening it mounts the panel again with what it recorded", async () => {
+  const { trace } = createTrace();
+  const spy = spyOnTrace(trace);
+
+  render(
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true },
+      plugins: [{ ...traceDevtoolsPlugin({ trace }), defaultOpen: true }],
+    }),
+  );
+
+  const { host } = await waitForPluginPane("trace");
+  const wrapper = host.parentElement;
+
+  await act(async () => {
+    trace.start();
+    await nextMacrotask();
+  });
+
+  const close = document.querySelector('button[aria-label="Close Trace"]');
+
+  if (!(close instanceof HTMLButtonElement)) {
+    throw new Error("Expected the Trace tab's close button");
+  }
+
+  await act(async () => close.click());
+
+  expect(wrapper?.contains(host)).toBe(false);
+  expect(spy.live).toEqual(NOTHING_LIVE);
+
+  const reopen = Array.from(document.querySelectorAll("button")).find(
+    (button) => button.textContent === "Trace",
+  );
+
+  if (reopen === undefined) {
+    throw new Error("Expected the button that reopens Trace");
+  }
+
+  await act(async () => reopen.click());
+
+  const reopened = await waitForPluginPane("trace");
+
+  expect(reopened.host).not.toBe(host);
+  expect(spy.live).toEqual(ALL_LIVE);
+  expect(types(reopened.root)).toEqual(["destination ready", "trace started"]);
 });

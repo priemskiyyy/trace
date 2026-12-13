@@ -12,7 +12,11 @@ test("every entry exports exactly its public runtime names", () => {
     "TraceDevtoolsPanel",
     "traceDevtoolsPlugin",
   ]);
-  expect(Object.keys(react)).toEqual(["TraceDevtools"]);
+  expect(Object.keys(react)).toEqual([
+    "TraceDevtools",
+    "TraceDevtoolsPanel",
+    "traceDevtoolsPlugin",
+  ]);
   expect(Object.keys(solid)).toEqual(["TraceDevtools"]);
   expect(Object.keys(svelte)).toEqual(["createDevtools"]);
   expect(Object.keys(vue)).toEqual(["TraceDevtools"]);

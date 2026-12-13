@@ -1,10 +1,11 @@
 import { TanStackDevtoolsCore } from "@tanstack/devtools";
 import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
-import { fireEvent, waitFor } from "@testing-library/dom";
+import { waitFor } from "@testing-library/dom";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import { createTrace } from "src/createTrace.fixture";
 import { getDevtoolsHost } from "src/getDevtoolsHost.fixture";
+import { setShellTheme } from "src/setShellTheme.fixture";
 import { spyOnTrace } from "src/spyOnTrace.fixture";
 import { traceDevtoolsPlugin } from "src/traceDevtoolsPlugin";
 import { waitForPluginPane } from "src/waitForPluginPane.fixture";
@@ -27,19 +28,6 @@ afterEach(() => {
 });
 
 const nextMacrotask = () => new Promise((resolve) => setTimeout(resolve, 0));
-
-const findThemeSelect = () => {
-  const select = Array.from(document.querySelectorAll("select")).find(
-    (candidate) =>
-      Array.from(candidate.options).some((option) => option.value === "light"),
-  );
-
-  if (select === undefined) {
-    throw new Error("Expected the shell's theme select");
-  }
-
-  return select;
-};
 
 test("the plugin renders the inspector in a TanStack Devtools pane, restyles it in place when the shell's theme changes, and unmounts it with the pane", async () => {
   const { trace } = createTrace();
@@ -71,17 +59,7 @@ test("the plugin renders the inspector in a TanStack Devtools pane, restyles it 
     ),
   ).toEqual(["destination ready", "trace started"]);
 
-  const settings = document.querySelector('button[aria-label="Settings"]');
-
-  if (!(settings instanceof HTMLButtonElement)) {
-    throw new Error("Expected the shell's Settings tab");
-  }
-
-  fireEvent.click(settings);
-  fireEvent.change(await waitFor(findThemeSelect), {
-    target: { value: "light" },
-  });
-
+  await setShellTheme("light");
   await waitFor(() => expect(host.getAttribute("data-theme")).toBe("light"));
 
   expect(getDevtoolsHost(pane).host).toBe(host);

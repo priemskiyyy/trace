@@ -1,0 +1,862 @@
+library:
+  name: trace-workspace
+  version: 0.1.0
+  repository: https://github.com/priemskiyyy/trace
+  description: "Typed, provider-independent product analytics: events declared once, one runtime with identity, consent and receipts, framework bindings, and adapters for analytics providers."
+  primary_framework: framework-agnostic
+domains:
+  - name: Declaring events
+    slug: event-definitions
+    description: The events registry, Standard Schema validation, and the types derived from it.
+  - name: Running a Trace
+    slug: runtime
+    description: The runtime lifecycle, tracking, receipts, subscriptions, routing, context, flushing and per-request server use.
+  - name: Users and consent
+    slug: identity-and-consent
+    description: Identity generations, traits, groups and the consent gates in front of destinations.
+  - name: Tracking in components
+    slug: framework-bindings
+    description: The React, Vue, Solid and Svelte bindings over one Trace.
+  - name: Sending to providers
+    slug: destinations
+    description: Adapters that map an event onto a provider SDK or a backend, existing or new.
+  - name: Testing tracking
+    slug: testing
+    description: Tests for code that tracks, over the mock adapter.
+  - name: Inspecting a Trace
+    slug: tooling
+    description: Seeing destinations, receipts and diagnostics during development.
+  - name: Adopting Trace
+    slug: adoption
+    description: Moving an application from direct provider SDK calls to Trace.
+skills:
+  - name: declare-events
+    slug: declare-events
+    domain: event-definitions
+    description: "Use when declaring the analytics events an application tracks with Trace (@priemskiyyy/trace): the events registry, event(), event<TProperties>() and event(schema) with Zod, Valibot or ArkType, what happens to an event its schema refuses, naming events, typing user traits and group traits with schema.traits and schema.groups, and deriving types with EventName, EventProperties and TrackedEventOf instead of casting. Not for tracking, routing or receipts (trace-runtime) or the GA4 name mapping (google-analytics-adapter)."
+    packages:
+      - "@priemskiyyy/trace"
+    tasks:
+      - Declare every event once in a typed registry
+      - Validate event properties with a Standard Schema
+      - Derive event names and tracked event types from the registry
+    covers: []
+    failure_modes:
+      - mistake: A schema that validates asynchronously
+        mechanism: '`track` is synchronous, so a schema that answers with a promise drops every one of its events as `invalid` with the issue "The schema validated asynchronously; event schemas must validate synchronously."'
+        source: src/utils/internal/schema/validateWithSchema.ts
+        priority: HIGH
+        status: active
+      - mistake: Building event names at runtime or casting them
+        mechanism: A cast moves the check to runtime, where a name the registry does not declare is dropped as `invalid` with the issue `Trace has no event named "..."`, and no destination receives it. Declare one event and put the part that varies in its properties.
+        source: docs/events.md#names-trace-does-not-know
+        priority: HIGH
+        status: active
+      - mistake: One object schema for `schema.traits`
+        mechanism: Each trait, and each group trait of a type, has its own validator, so one bad value costs only that trait.
+        source: src/types/TraceSchema.ts
+        priority: HIGH
+        status: active
+      - mistake: Dates, maps and class instances in properties
+        mechanism: A `Date` reaches every destination as its ISO string with a `coerced` loss, an invalid `Date`, `NaN`, a function or a symbol is removed as `invalid`, and a `Map`, a `Set` or a class instance is removed as `unsupported`. This also applies to a schema's output, such as `z.coerce.date()`. Declare the property as the string or number the provider stores, and convert it where you track.
+        source: docs/privacy.md#values-that-are-not-plain-data
+        priority: HIGH
+        status: active
+      - mistake: A type argument for data from outside
+        mechanism: "`event<{ value: number }>()` checks only that a plain object arrived. A value from an API response or a form that breaks the type still reaches every destination. Declare such events with a schema."
+        source: docs/events.md#three-ways-to-declare-an-event
+        priority: MEDIUM
+        status: active
+      - mistake: Renaming events per provider in code
+        mechanism: Branching on the destination to send `checkout_started` to one provider and `Checkout Started` to another splits the tracking plan. Declare one name; GA4 and Firebase are the only adapters that map names, through `ga4()`.
+        source: docs/events.md#names
+        priority: MEDIUM
+        status: active
+  - name: trace-runtime
+    slug: trace-runtime
+    domain: runtime
+    description: "Use when creating or driving the Trace analytics runtime (@priemskiyyy/trace): new Trace({ events, destinations, defaults, privacy, buffer, timeout }), start and retrying a destination whose start failed, track with to, context and timestamp, receipts and settled, observing trace.status, consent, a destination's status, a receipt and the trace.events stream through subscriptions instead of polling or copying values, defaults.to routing, context layers and scopes, destination(name).native, diagnostics, flush when a page hides, and dispose. Not for declaring events (declare-events), users and groups (identify-users), consent purposes (gate-consent) or per-request server tracking (track-on-server)."
+    packages:
+      - "@priemskiyyy/trace"
+    tasks:
+      - Create, start, flush and dispose the one Trace of an application
+      - Track events and read receipts
+      - Observe status, receipts and the events stream through subscriptions
+      - Route events and add context
+    covers: []
+    failure_modes:
+      - mistake: Polling or copying a value instead of subscribing
+        mechanism: 'A poll misses changes between ticks and runs forever; a copy taken at module load is stale from the first change. The same goes for `const { native } = trace.destination("backend")` at startup: `native` is read when the property is accessed, so the copy stays `null` if the destination was not ready yet.'
+        source: src/types/ObservableValue.ts, docs/native-access.md
+        priority: HIGH
+        status: active
+      - mistake: Expecting `subscribe` to pass the value or replay it
+        mechanism: "`status.subscribe((status) => ...)` does not compile, because an `ObservableValue` listener receives nothing: read `get()` inside it. No `subscribe` calls back with the current value, so code that only initializes in the listener stays empty until the first change. Read `get()`, then subscribe."
+        source: src/types/ObservableValue.ts
+        priority: HIGH
+        status: active
+      - mistake: Awaiting `settled` before the user can move on
+        mechanism: "`await receipt.settled` waits until every destination answered: `timeout` (5000 ms) bounds each provider call separately, so identity steps ahead of the event add to it, and an event waits up to `buffer.maxAge` (30 000 ms) for a destination that is not open yet. Do not hold navigation or a form on it. Track and move on; await `settled` only where the outcome changes what the user sees, such as an offline banner, or in a test."
+        source: docs/tracking.md, docs/receipts.md
+        priority: HIGH
+        status: active
+      - mistake: A Trace per component, render or call
+        mechanism: A `new Trace(...)` inside a component, a hook or a click handler is never started, so its events wait in a buffer and expire, and a started one opens its own sessions over the same SDK. Create one Trace at module scope or in the entry file, start it there, and hand it to the binding's provider.
+        source: docs/mental-model.md
+        priority: HIGH
+        status: active
+      - mistake: Two destinations over one SDK instance
+        mechanism: "`destinations: { a: posthog({ sdk: posthogJs }), b: posthog({ sdk: posthogJs }) }` sends every event to PostHog twice. Register one SDK instance under one destination name and route with `to` or `defaults.to`."
+        source: docs/troubleshooting.md#an-event-arrives-twice
+        priority: HIGH
+        status: active
+      - mistake: Tracking from inside a listener
+        mechanism: A `track` made synchronously from a `trace.events` listener, a diagnostics listener or an adapter's own call is dropped as `reentrant`. Forward on a later task, filter what you forward, and never forward the diagnostics of the events you track.
+        source: docs/tracking.md#where-to-track
+        priority: HIGH
+        status: active
+      - mistake: Retrying an `indeterminate` outcome
+        mechanism: "`indeterminate` (`timeout`, `disposed`, `ambiguous`) means the event may already have arrived. Tracking it again creates duplicates; Trace has no retry, and every destination receives `event.id` as its idempotency key."
+        source: docs/receipts.md#outcomes-per-destination
+        priority: MEDIUM
+        status: active
+      - mistake: Disposing on sign-out or unmount
+        mechanism: A disposed Trace never starts again, so disposing it on sign-out or when a root component unmounts silently ends tracking for the rest of the page. Sign out with `trace.user(null)` (identify-users).
+        source: docs/flush.md#dispose
+        priority: MEDIUM
+        status: active
+      - mistake: Reading `ready` as delivery
+        mechanism: A destination's `ready` means its session opened locally, not that the network or the provider accepted anything. Delivery evidence is on each `submitted` outcome.
+        source: docs/flush.md#start
+        priority: MEDIUM
+        status: active
+  - name: identify-users
+    slug: identify-users
+    domain: identity-and-consent
+    description: "Use when telling Trace (@priemskiyyy/trace) who is tracking: trace.user on sign-in, trace.user(null) on sign-out, switching accounts, trace.traits, trace.group for workspaces, teams or companies, identity generations, what happens to events waiting when the user changes, resetting a stateful provider SDK after a reload with nobody signed in, and the identity-failed and identity step unsupported diagnostics. Not for consent (gate-consent) or per-request server identity (track-on-server)."
+    packages:
+      - "@priemskiyyy/trace"
+    tasks:
+      - Sign users in and out and switch accounts
+      - Set traits and group memberships
+      - Reset a provider SDK after a reload with nobody signed in
+    covers: []
+    failure_modes:
+      - mistake: Calling the provider's identify or reset yourself
+        mechanism: Trace plans each provider's steps from what it last applied there, not by replaying your calls. A direct `identify` or `reset` changes the provider behind Trace's back, so a later plan can skip the reset or identify the provider needs, and events land under the wrong person. The startup reset above, made before `trace.start()`, is the one exception.
+        source: docs/users.md#what-each-provider-receives, docs/native-access.md#what-stops-applying
+        priority: HIGH
+        status: active
+      - mistake: A placeholder id for signed-out visitors
+        mechanism: '`trace.user({ id: currentUser?.id ?? "anonymous" })`. Every signed-out visitor becomes one user in every provider, and PostHog refuses such ids outright. Correct: `trace.user(null)` when nobody is signed in, and `trace.user({ id })` only with a real account id.'
+        source: docs/users.md, docs/adapters/posthog.md
+        priority: HIGH
+        status: active
+      - mistake: Account data in `trace.context()`
+        mechanism: "`trace.context({ userEmail: user.email, plan: user.plan })`. Context survives a change of user, so the next account's events carry the previous account's values. Correct: account data goes into `trace.user({ id, traits })` or `trace.traits(...)`, which a switch or sign-out clears; context is for the application, screen or flow."
+        source: docs/context-and-scopes.md#the-layers
+        priority: HIGH
+        status: active
+      - mistake: Skipping the startup reset on a shared device
+        mechanism: Without `posthogJs.reset()` (or the SDK's equivalent) before `trace.start()` when no session exists, a stateful SDK keeps the last signed-in user from its storage and files the next visitor's events under that person.
+        source: docs/users.md#after-a-reload
+        priority: HIGH
+        status: active
+      - mistake: Removing a redacted trait through Trace
+        mechanism: "`trace.traits({ email: null })` is withheld when `redact` names `email`, so the provider keeps whatever it already stored under that key. Clean such a key through the SDK, or never send it."
+        source: docs/privacy.md#redacting-by-key
+        priority: MEDIUM
+        status: active
+      - mistake: Expecting every provider to leave a group
+        mechanism: Segment and RudderStack have no call to leave a group and report the leave as `identity step unsupported`; Amplitude's leave overwrites the membership as best effort; Google Analytics, Firebase and Heap have no `group` method, so they receive no group step at all. Trace never imitates a step.
+        source: docs/groups.md#what-each-provider-receives
+        priority: MEDIUM
+        status: active
+  - name: gate-consent
+    slug: gate-consent
+    domain: identity-and-consent
+    description: "Use when gating analytics destinations behind cookie or tracking consent with Trace (@priemskiyyy/trace): the consent option mapping destinations to purposes, trace.consent.set, get and subscribe, restoring a stored decision before trace.start, building a consent banner, initializing provider SDKs opted out so they collect nothing before consent, what Trace drops and switches off while a purpose is not granted, and consent per request on a server. Not for consent banners in components specifically (the framework skills' useConsent) or Google consent mode."
+    packages:
+      - "@priemskiyyy/trace"
+    tasks:
+      - Gate destinations behind consent purposes
+      - Restore and change consent decisions
+      - Initialize provider SDKs opted out
+    covers: []
+    failure_modes:
+      - mistake: A gated SDK initialized opted in
+        mechanism: Trace's gate covers only the events it hands over. An SDK initialized opted in captures page views, autocapture and sessions before the visitor answers, whatever the `consent` option says.
+        source: docs/consent.md#the-providers-own-collection
+        priority: CRITICAL
+        status: active
+      - mistake: Not restoring the stored decision before `start`
+        mechanism: Without `trace.consent.set(stored)` before `trace.start()`, every gated destination opens closed on each page load, drops every event until the banner code runs, and is switched off and on again. Store the answer yourself (or let your consent platform do it) and set it first.
+        source: docs/consent.md#decisions
+        priority: HIGH
+        status: active
+      - mistake: Expecting events from before the grant to arrive
+        mechanism: Consent is not a buffer. An event tracked while a destination was closed is dropped for it at acceptance, and a revocation drops what was waiting. Track an event that must reach a gated destination after `consent.set` grants it.
+        source: docs/consent.md#what-a-gate-does
+        priority: HIGH
+        status: active
+      - mistake: Switching the SDK's opt-in yourself for a gated destination
+        mechanism: Calling `posthogJs.opt_in_capturing()` or `mixpanelBrowser.opt_out_tracking()` from the banner while the destination is in the `consent` option fights Trace's own switch, and the two drift apart on the next change. Set decisions with `trace.consent.set` only. A destination the option does not name never receives `collection`, so an SDK you gate yourself stays yours to switch.
+        source: docs/consent.md#the-providers-own-collection
+        priority: HIGH
+        status: active
+      - mistake: Treating `unknown` as allowed
+        mechanism: "`unknown` and `denied` both close a destination, and any decision other than `unknown`, `granted` or `denied` counts as `denied`. Show the banner while a purpose is `unknown`, and grant explicitly."
+        source: docs/consent.md#what-a-gate-does
+        priority: MEDIUM
+        status: active
+      - mistake: Copying decisions into a variable
+        mechanism: "`const analytics = trace.consent.get().analytics` at startup is stale after the first answer. Read `get()` at the moment of the decision, or subscribe."
+        source: src/types/TraceConsent.ts
+        priority: MEDIUM
+        status: active
+  - name: track-on-server
+    slug: track-on-server
+    domain: runtime
+    description: "Use when tracking analytics events from a Node server, an API route, a serverless or edge function, or a background job with Trace (@priemskiyyy/trace): one Trace per request or job over a shared SDK client, the server adapters trace-posthog-node, trace-amplitude-node, trace-segment-node and trace-mixpanel-node with anonymousId, the HTTP adapter on a server, flush and dispose before a handler returns, waitUntil, concurrent servers, consent per request, and what a Trace does during server rendering."
+    packages:
+      - "@priemskiyyy/trace"
+    tasks:
+      - Track from a server with one Trace per request or job
+      - Flush before a serverless handler returns
+    covers: []
+    failure_modes:
+      - mistake: One Trace shared by every request
+        mechanism: "A module-level Trace holds one current user: concurrent requests switch it under each other, a switch drops the events another request left waiting as `identity-changed`, and an event can carry the traits and groups of whoever was set last. A `trace.scope()` per request does not help either, because a scope holds no identity."
+        source: docs/servers.md, docs/context-and-scopes.md#scopes
+        priority: CRITICAL
+        status: active
+      - mistake: Returning before `flush`
+        mechanism: A handler that tracks and returns lets the runtime freeze or exit with events still in the SDK's queue or in flight. Await `trace.flush()`, or pass it to `waitUntil`, before the response, then `dispose()`.
+        source: docs/server-rendering.md#flush-before-the-runtime-freezes
+        priority: HIGH
+        status: active
+      - mistake: No `anonymousId` for signed-out traffic
+        mechanism: "Without it, every event of a signed-out visitor is `skipped: unidentified` for PostHog, Amplitude, Segment and Mixpanel. Pass the visitor id your application keeps, such as the cookie the browser SDK already set."
+        source: docs/servers.md#the-four-server-adapters
+        priority: HIGH
+        status: active
+      - mistake: Closing the shared client per request
+        mechanism: "`await client.shutdown()` inside a handler stops the client every later request shares. Dispose the request's Trace; close the client once at process exit."
+        source: docs/servers.md#shutting-the-client-down
+        priority: HIGH
+        status: active
+      - mistake: Flushing every request on a concurrent server
+        mechanism: Overlapping flushes on one shared client wait for and report each other's events, and Amplitude answers `timeout` for a skipped flush. Flush per request only where one request runs at a time.
+        source: docs/servers.md#flushing-and-concurrency
+        priority: MEDIUM
+        status: active
+      - mistake: Tracking during a render with the browser Trace
+        mechanism: Those events wait in a buffer that is never opened on the server and expire after 30 seconds. Track browser interactions on the client, and server-side facts with a per-request server Trace.
+        source: docs/server-rendering.md#whether-to-start-on-the-server
+        priority: MEDIUM
+        status: active
+  - name: test-tracking
+    slug: test-tracking
+    domain: testing
+    description: "Use when writing unit or component tests for code that tracks through Trace (@priemskiyyy/trace): createMockAdapter from @priemskiyyy/trace/mock with hold, identity, collection, flush, onOpen, onTrack and onIdentity, asserting on the frozen events, identity calls and collection switches a destination received, awaiting receipt.settled, driving a slow or failing provider, fake timers with now, disposing between tests, and rendering components under a TraceProvider over a mock-backed Trace. Not for testing an adapter you wrote (write-adapter)."
+    packages:
+      - "@priemskiyyy/trace"
+    tasks:
+      - Test code that tracks with the mock adapter
+      - Drive slow and failing providers in tests
+    covers: []
+    failure_modes:
+      - mistake: Mocking `track` or the provider SDK
+        mechanism: A spy on `track` passes for an event the schema refuses, a key `redact` removes or a route that sends it nowhere, and `vi.mock("posthog-js")` tests the adapter's mapping instead of your code.
+        source: docs/testing.md
+        priority: HIGH
+        status: active
+      - mistake: Asserting on the masked value of a redacted key
+        mechanism: '`expect(properties).toEqual({ cartId: "cart_1", apiToken: "[Redacted]" })` fails: Trace removes the key and reports a `redacted` loss. The devtools display a masked value only on screen.'
+        source: docs/privacy.md#redacting-by-key
+        priority: HIGH
+        status: active
+      - mistake: Asserting before the receipt settles
+        mechanism: A destination that opens later or an identity step that takes a turn leaves `mock.sessions[0]?.events` empty right after `track`, and a held track is recorded but leaves its receipt `pending`. Await `receipt.settled`, settling a held track first.
+        source: src/mock/createMockAdapter.ts
+        priority: HIGH
+        status: active
+      - mistake: Expecting a session before `start`
+        mechanism: "`mock.sessions` stays empty until `trace.start()`, and events tracked before it wait in the buffer. Start the Trace in the test, or in `beforeEach`."
+        source: docs/flush.md#start
+        priority: MEDIUM
+        status: active
+      - mistake: One Trace for the whole test file
+        mechanism: A Trace shared across tests carries the previous test's user, traits, consent and buffered events into the next one, and an undisposed Trace keeps its timers. Create one per test and dispose it in `afterEach`.
+        source: docs/testing.md#dispose-between-tests
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: destinations
+    description: "Use when writing a Trace (@priemskiyyy/trace) adapter for an analytics provider that has no package, or a custom destination: AnalyticsAdapter and AnalyticsSession, a cold factory taking the SDK as a structural sdk option, open throwing TraceError NOT_INITIALIZED or UNSUPPORTED, track answering TrackResult with evidence and losses instead of throwing, identify, traits, group, reset, collection, flush and dispose, context.now and context.currentGeneration, and the testAnalyticsAdapter conformance suite from @priemskiyyy/trace/testing. Not for sending events to your own endpoint (http-adapter)."
+    packages:
+      - "@priemskiyyy/trace"
+    tasks:
+      - Write an adapter for a provider Trace does not cover
+      - Verify an adapter with the conformance suite
+    covers: []
+    failure_modes:
+      - mistake: Throwing from `track` instead of answering
+        mechanism: A throw turns a provider decision into a failure on every receipt.
+        source: docs/writing-an-adapter.md#the-rules
+        priority: HIGH
+        status: active
+      - mistake: A `reset` that throws `UNSUPPORTED`
+        mechanism: A failed reset leaves the provider's identity unknown, so Trace skips that user's events as `identity-failed`, and the conformance suite fails the adapter outright.
+        source: src/types/AnalyticsSession.ts
+        priority: HIGH
+        status: active
+      - mistake: Importing or initializing the SDK in the adapter
+        mechanism: '`import posthog from "posthog-js"` and `posthog.init(...)` inside the factory make the adapter warm: it loads and configures the SDK at import, on the server too, and fights the application''s own setup. Take the initialized SDK as `sdk` and check it in `open`.'
+        source: docs/writing-an-adapter.md#the-rules
+        priority: HIGH
+        status: active
+      - mistake: Claiming evidence the SDK does not prove
+        mechanism: Answering `backend-acknowledged` because `capture` returned, or waiting on a flush to claim it, misreports every receipt. A call that returned is `sdk-call-returned`; only a backend's answer for this event is `backend-acknowledged`.
+        source: src/types/TrackEvidence.ts
+        priority: HIGH
+        status: active
+      - mistake: Session identity on a per-call provider
+        mechanism: Giving a server adapter `identify` and `reset` that store a "current user" mixes concurrent requests. Read the user from `event.identity` in `track`, and let `traits` and `group` name their own `user`.
+        source: docs/writing-an-adapter.md#the-rules
+        priority: MEDIUM
+        status: active
+      - mistake: Reading `Date.now()` in the adapter
+        mechanism: An age rule or a sent-at time on the wall clock disagrees with the event's own timestamp and ignores a test's clock. Use `context.now()`.
+        source: src/types/TrackContext.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Registering event data as provider globals
+        mechanism: A super property or global tag set from `track` leaks into the provider's own later events and outlives the user. Carry the data on the one call, or report it as a loss.
+        source: docs/writing-an-adapter.md#the-rules
+        priority: MEDIUM
+        status: active
+  - name: migrate-to-trace
+    slug: migrate-to-trace
+    domain: adoption
+    description: "Use when moving an application from direct analytics SDK calls (posthog.capture, amplitude.track, mixpanel.track, analytics.track, gtag event, identify, reset, register, opt_in) to Trace (@priemskiyyy/trace): inventorying calls, declaring the existing event names and properties, wrapping the same SDK instance in an adapter, replacing identify, reset, alias, register and group calls, moving opt-in and opt-out to consent, keeping feature flags and other unwrapped features on the SDK, screen views from the router, migrating one event at a time without double tracking, and restricting provider imports with ESLint."
+    packages:
+      - "@priemskiyyy/trace"
+    tasks:
+      - Replace direct provider SDK calls with Trace
+      - Keep provider SDK imports out of application code
+    covers: []
+    failure_modes:
+      - mistake: Tracking an event both ways
+        mechanism: The PostHog destination already sends every `checkout_started` to the same project, so a leftover direct call doubles the event in every chart.
+        source: docs/recipes.md#migrating-from-direct-provider-calls
+        priority: CRITICAL
+        status: active
+      - mistake: Leaving the SDK's identify and reset calls in place
+        mechanism: A direct `identify` or `reset` next to `trace.user` changes the provider behind Trace's back, so Trace's next plan can skip the reset or identify that provider needs. Replace them with `trace.user`, keeping only the startup reset before `trace.start()`.
+        source: docs/users.md#what-each-provider-receives
+        priority: HIGH
+        status: active
+      - mistake: Renaming events and properties during the migration
+        mechanism: "`checkout_started` becoming `Checkout Started`, or `cart_id` becoming `cart.id`, starts a new series in the provider and silently empties every existing chart and funnel. Declare the stored names first; rename later as its own change."
+        source: docs/events.md#names
+        priority: HIGH
+        status: active
+      - mistake: Leaving the banner's opt-in calls
+        mechanism: "`posthog.opt_in_capturing()` in the banner beside a `consent` option fights Trace's own collection switch. Replace it with `trace.consent.set(...)`, and start the SDK opted out."
+        source: docs/consent.md#the-providers-own-collection
+        priority: HIGH
+        status: active
+      - mistake: Keeping account data in super properties
+        mechanism: "`posthog.register({ plan })` or a Mixpanel super property bypasses Trace's validation, redaction and receipts and rides on every event the SDK sends, and it is cleared only when the SDK's own reset runs. Move account data to traits and app data to `trace.context()`."
+        source: docs/native-access.md#what-stops-applying
+        priority: MEDIUM
+        status: active
+      - mistake: Expecting Trace to capture page views or clicks
+        mechanism: Trace sends only what is tracked through it. Turning off the SDK's page view capture without a router listener loses page views; leaving both on doubles them when the listener tracks the same event.
+        source: docs/recipes.md#screen-views
+        priority: MEDIUM
+        status: active
+  - name: react-tracking
+    slug: react-tracking
+    domain: framework-bindings
+    description: "Use when tracking analytics events with Trace in React, Next.js or React Native (@priemskiyyy/trace-react): TraceProvider, the Register augmentation that types every hook, useTrace in event handlers, useTraceStatus, useDestinationStatus and useConsent instead of mirroring values into state, their onChange callback, a consent banner, server rendering and hydration reading idle and unknown, a client component for the provider in the App Router, screen views from the router, and flushing on AppState background. Not for creating, starting or configuring the Trace itself (trace-runtime)."
+    packages:
+      - "@priemskiyyy/trace-react"
+    tasks:
+      - Publish the Trace to React components and track in handlers
+      - Observe status and consent in React components
+      - Track screen views and flush in React Native
+    covers: []
+    failure_modes:
+      - mistake: Creating or disposing the Trace inside React
+        mechanism: Strict Mode runs the effect's cleanup once in development, and a disposed Trace never starts again, so tracking stops for the rest of the session; a remount or fast refresh builds a second Trace over the same SDKs.
+        source: docs/react.md#traceprovider
+        priority: HIGH
+        status: active
+      - mistake: Mirroring status or consent into state
+        mechanism: "`const [consent, setConsent] = useState(trace.consent.get())` with a `useEffect` that subscribes and calls `setConsent`. It tears between the first render and the subscription, misses a change made in between, and breaks hydration. Correct: `const consent = useConsent()`, and the `onChange` callback for side effects."
+        source: src/hooks/internal/useObservableValue.ts
+        priority: HIGH
+        status: active
+      - mistake: Tracking while rendering
+        mechanism: "`trace.track(...)` in a component body runs on every render, twice per render in Strict Mode, and again on every rerender; on the server it waits in a buffer that never opens. Track in event handlers and router listeners."
+        source: docs/tracking.md#where-to-track
+        priority: HIGH
+        status: active
+      - mistake: No `Register` augmentation
+        mechanism: 'Without `declare module "@priemskiyyy/trace-react" { interface Register { trace: typeof trace } }`, `TraceProvider` refuses the typed Trace and `useTrace().track` loses event names and properties. Declare it once, beside the Trace.'
+        source: src/types/Register.ts
+        priority: HIGH
+        status: active
+      - mistake: Deciding on the first render's status
+        mechanism: A component that redirects, hides a feature or reports an outage when `useDestinationStatus` reads `idle` or `useConsent` reads `unknown` misfires on every server render and hydration, where those are constants. Treat `idle` and `unknown` as "not known yet".
+        source: docs/server-rendering.md#bindings-on-the-server
+        priority: MEDIUM
+        status: active
+      - mistake: Passing the Trace from a server component
+        mechanism: '`<TraceProvider trace={trace}>` rendered from an App Router layout that is a server component fails, because a Trace is not serializable. Render the provider from a `"use client"` component that imports the Trace module.'
+        source: docs/server-rendering.md#bindings-on-the-server
+        priority: MEDIUM
+        status: active
+  - name: vue-tracking
+    slug: vue-tracking
+    domain: framework-bindings
+    description: "Use when tracking analytics events with Trace in Vue 3 or Nuxt (@priemskiyyy/trace-vue): TraceProvider, the Register augmentation that types every composable, useTrace returning a computed ref so calls are trace.value.track, useTraceStatus, useDestinationStatus with a string, ref or getter, useConsent and its onChange callback instead of copying values into refs, a consent banner, and why the composables read idle and unknown until the component mounts, on the server and in the client. Not for creating, starting or configuring the Trace itself (trace-runtime)."
+    packages:
+      - "@priemskiyyy/trace-vue"
+    tasks:
+      - Publish the Trace to vue components and track in handlers
+      - Observe status and consent in vue components
+    covers: []
+    failure_modes:
+      - mistake: Calling `track` on the ref
+        mechanism: "`useTrace()` returns a `ComputedRef`, not the Trace, and in a template it is unwrapped, so script code and template code differ."
+        source: src/composables/useTrace.ts
+        priority: HIGH
+        status: active
+      - mistake: Copying a value out of the ref in `setup`
+        mechanism: '`const { analytics } = useConsent().value` or `const isReady = useDestinationStatus("console").value.state === "ready"` in `setup`. `setup` runs before the mount, so the copy is always `unknown` or `idle` and never changes. Keep the ref and read `.value` where the decision is made, or use `computed`.'
+        source: src/composables/internal/useObservableValue.ts
+        priority: HIGH
+        status: active
+      - mistake: Creating or disposing the Trace in a component
+        mechanism: "`new Trace(...)` in `setup`, or `trace.dispose()` in `onUnmounted`, builds a Trace per mount or ends tracking when a root component remounts, and a disposed Trace never starts again. Create it in a module and start it from client code, as in Setup."
+        source: docs/vue.md#traceprovider
+        priority: HIGH
+        status: active
+      - mistake: No `Register` augmentation
+        mechanism: 'Without `declare module "@priemskiyyy/trace-vue" { interface Register { trace: typeof trace } }`, the provider refuses the typed Trace and `trace.value.track` loses event names and properties.'
+        source: src/types/Register.ts
+        priority: HIGH
+        status: active
+      - mistake: Passing a prop value instead of a getter
+        mechanism: '`useDestinationStatus(props.destination)` reads the name once in `setup`. Pass `() => props.destination` or `toRef(props, "destination")` so the composable follows it.'
+        source: src/composables/useDestinationStatus.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Tracking in `setup` or a render function
+        mechanism: "`setup` also runs during server rendering, where the browser Trace is never started, and a render function runs on every update. Track in event handlers and router hooks such as `router.afterEach`."
+        source: docs/tracking.md#where-to-track
+        priority: MEDIUM
+        status: active
+  - name: solid-tracking
+    slug: solid-tracking
+    domain: framework-bindings
+    description: "Use when tracking analytics events with Trace in Solid or SolidStart (@priemskiyyy/trace-solid): TraceProvider, the Register augmentation that types every primitive, useTrace returning an accessor so calls are trace().track, useTraceStatus, useDestinationStatus with a string or accessor, useConsent and its onChange callback, reading accessors inside JSX, createMemo or createEffect instead of once in the component body, a consent banner, and why the primitives read idle and unknown until the component mounts. Not for creating, starting or configuring the Trace itself (trace-runtime)."
+    packages:
+      - "@priemskiyyy/trace-solid"
+    tasks:
+      - Publish the Trace to solid components and track in handlers
+      - Observe status and consent in solid components
+    covers: []
+    failure_modes:
+      - mistake: Reading an accessor once in the component body
+        mechanism: A Solid component body runs once, before the mount, so the copy is `unknown` or `idle` forever. Keep the accessor and call it in JSX or a memo.
+        source: src/primitives/useConsent.ts
+        priority: HIGH
+        status: active
+      - mistake: Calling `track` on the accessor
+        mechanism: "`useTrace().track(...)` does not compile: `useTrace()` returns an accessor. Call `trace().track(...)` inside the handler."
+        source: src/primitives/useTrace.ts
+        priority: HIGH
+        status: active
+      - mistake: Creating or disposing the Trace in a component
+        mechanism: "`new Trace(...)` in a component, or `trace.dispose()` in `onCleanup`, builds a Trace per mount or ends tracking for good when a root remounts during a hot update. Create it in a module and start it from client code."
+        source: docs/solid.md#traceprovider
+        priority: HIGH
+        status: active
+      - mistake: No `Register` augmentation
+        mechanism: 'Without `declare module "@priemskiyyy/trace-solid" { interface Register { trace: typeof trace } }`, the provider refuses the typed Trace and `trace().track` loses event names and properties.'
+        source: src/types/Register.ts
+        priority: HIGH
+        status: active
+      - mistake: Passing `props.name` instead of an accessor
+        mechanism: "`useDestinationStatus(props.name)` reads the name once. Pass `() => props.name` so the primitive follows it."
+        source: src/primitives/useDestinationStatus.ts
+        priority: MEDIUM
+        status: active
+  - name: svelte-tracking
+    slug: svelte-tracking
+    domain: framework-bindings
+    description: "Use when tracking analytics events with Trace in Svelte 5 or SvelteKit (@priemskiyyy/trace-svelte): TraceProvider, the Register augmentation that types every utility, useTrace returning a readable value so calls are trace.current.track, useTraceStatus, useDestinationStatus with a string or getter, useConsent and its onChange callback, reading .current in markup, $derived or $effect instead of destructuring it, a consent banner, and why the utilities read idle and unknown until the component mounts. Not for creating, starting or configuring the Trace itself (trace-runtime)."
+    packages:
+      - "@priemskiyyy/trace-svelte"
+    tasks:
+      - Publish the Trace to svelte components and track in handlers
+      - Observe status and consent in svelte components
+    covers: []
+    failure_modes:
+      - mistake: Destructuring `current`
+        mechanism: Destructuring calls the getter once, while the component is created and before it mounts, so the copy is `unknown` or `idle` forever. Keep the object and read `consent.current` where it is used.
+        source: src/types/ReadableValue.ts
+        priority: HIGH
+        status: active
+      - mistake: Calling `track` on the readable value
+        mechanism: "`useTrace().track(...)` does not compile: the Trace is `trace.current`. Read it inside the handler, `trace.current.track(...)`."
+        source: src/utilities/useTrace.ts
+        priority: HIGH
+        status: active
+      - mistake: Creating or disposing the Trace in a component
+        mechanism: "`new Trace(...)` in a component, or `trace.dispose()` in an `$effect` cleanup or `onDestroy`, builds a Trace per mount or ends tracking for good when a root remounts, because a disposed Trace never starts again. Create it in a module and start it from client code."
+        source: docs/svelte.md#traceprovider
+        priority: HIGH
+        status: active
+      - mistake: No `Register` augmentation
+        mechanism: 'Without `declare module "@priemskiyyy/trace-svelte" { interface Register { trace: typeof trace } }`, the provider refuses the typed Trace and `trace.current.track` loses event names and properties.'
+        source: src/types/Register.ts
+        priority: HIGH
+        status: active
+      - mistake: Passing `props.name` instead of a getter
+        mechanism: "`useDestinationStatus(props.name)` reads the name once while the component is created. Pass `() => props.name` so the utility follows it."
+        source: src/utilities/useDestinationStatus.ts
+        priority: MEDIUM
+        status: active
+  - name: http-adapter
+    slug: http-adapter
+    domain: destinations
+    description: "Use when sending Trace (@priemskiyyy/trace) events to your own backend or collector with @priemskiyyy/trace-http: http({ request }) over fetch or your API client, awaiting the response and throwing on a non-2xx status, passing signal, event.id as the idempotency key, resolving with { id }, keepalive, batching inside request, what the endpoint must answer, events and accounts, and why the adapter has no retry, queue or flush. Not for writing an adapter for a third-party provider (write-adapter)."
+    packages:
+      - "@priemskiyyy/trace-http"
+    tasks:
+      - Send events to your own backend
+    covers: []
+    failure_modes:
+      - mistake: Resolving when the backend refused the event
+        mechanism: "`fetch` resolves for a `4xx` or `5xx`, so every refused event settles `submitted` with `backend-acknowledged`, the strongest evidence Trace reports."
+        source: docs/http-backend.md#what-request-must-do
+        priority: CRITICAL
+        status: active
+      - mistake: Not awaiting the request
+        mechanism: "`request: ({ event }) => { fetch(...) }` resolves before the backend answers, so `backend-acknowledged` proves nothing and a failure is never reported. Return or await the request."
+        source: src/http.ts
+        priority: HIGH
+        status: active
+      - mistake: Dropping `signal`
+        mechanism: Without `signal`, a request past the timeout or the Trace's disposal keeps running after its outcome settled `indeterminate`. Pass it to `fetch` or your client.
+        source: docs/http-backend.md#what-request-must-do
+        priority: HIGH
+        status: active
+      - mistake: No idempotency key
+        mechanism: Without `event.id` as the key, a retry by your client or a repeated delivery is recorded twice. Send it, and make the endpoint answer a repeat with its first result.
+        source: docs/http-backend.md#what-request-must-do
+        priority: HIGH
+        status: active
+      - mistake: Retrying until past the timeout
+        mechanism: A retry loop inside `request` that outlives `timeout` settles the event `indeterminate`, even if a later attempt succeeds. Bound retries well inside `timeout`, or retry outside Trace.
+        source: docs/http-backend.md#what-it-does-not-do
+        priority: MEDIUM
+        status: active
+  - name: posthog-adapter
+    slug: posthog-adapter
+    domain: destinations
+    description: "Use when sending Trace (@priemskiyyy/trace) events to PostHog in the browser with @priemskiyyy/trace-posthog: posthog({ sdk }) over the posthog-js instance the app initialized, initializing with opt_out_capturing_by_default for consent, NOT_INITIALIZED until init runs and retrying trace.start, cookieless_mode refused as UNSUPPORTED, $-prefixed, distinct_id and token properties omitted, $identify events skipped, placeholder and over-long user ids, reset reapplying consent, person_profiles never, no flush, one instance per destination, and feature flags through native. Not for posthog-node (track-on-server) or posthog-react-native."
+    packages:
+      - "@priemskiyyy/trace-posthog"
+    tasks:
+      - Send events to PostHog in the browser
+    covers: []
+    failure_modes:
+      - mistake: posthog-js initialized opted in under a consent gate
+        mechanism: Opted in, PostHog captures page views, autocapture and session replay before the visitor answers, and the gate covers only Trace's own events.
+        source: README.md#consent
+        priority: CRITICAL
+        status: active
+      - mistake: Calling `posthog.identify`, `reset` or `capture` directly
+        mechanism: A direct `identify` or `reset` moves PostHog's person behind Trace's back, so a later plan can skip the reset this provider needs; a direct `capture` of a migrated event doubles it. Use `trace.user`, `trace.user(null)` and `trace.track`; reset the SDK yourself only before `trace.start()` when nobody is signed in.
+        source: priemskiyyy/trace:docs/users.md#after-a-reload
+        priority: HIGH
+        status: active
+      - mistake: Sending `$`-prefixed properties through Trace
+        mechanism: 'In `trace.track("Plan Changed", { $set: { plan: "pro" } })`, the event reaches PostHog without `$set`: it is an `omitted` loss, as is every `$` name, `distinct_id` and `token`. Set person properties with `trace.traits`, and send other values under your own names.'
+        source: README.md#how-an-event-is-mapped
+        priority: HIGH
+        status: active
+      - mistake: Two destinations over one instance
+        mechanism: "`{ research: posthog({ sdk: posthogJs }), product: posthog({ sdk: posthogJs }) }` sends every event twice. PostHog is one instance per application: register it once and route with `to`."
+        source: README.md#behavior
+        priority: HIGH
+        status: active
+      - mistake: Turning on cookieless mode
+        mechanism: '`cookieless_mode: "always"` or `"on_reject"` fails the destination''s start with `UNSUPPORTED`, so every event waits and expires. Gate with Trace''s consent and keep cookies opted out instead.'
+        source: README.md#consent
+        priority: MEDIUM
+        status: active
+      - mistake: Expecting `trace.flush()` to send PostHog's batch
+        mechanism: "posthog-js has no flush: the destination answers `unsupported` and PostHog sends on its own schedule."
+        source: README.md#behavior
+        priority: MEDIUM
+        status: active
+  - name: amplitude-adapter
+    slug: amplitude-adapter
+    domain: destinations
+    description: "Use when sending Trace (@priemskiyyy/trace) events to Amplitude in the browser or React Native with @priemskiyyy/trace-amplitude: amplitude({ sdk, Identify, plugin }), awaiting init(...).promise with optOut, adding identityPlugin() once after init, one plugin per SDK, remove() or a second init taking the plugin out and events failing NOT_INITIALIZED, the React Native init signature, insert_id and time, traits through Identify, groups and best-effort leaving, flush reading upload results, and native for unwrapped features. Not for the Ampli wrapper (trace-ampli) or the Node SDK (track-on-server)."
+    packages:
+      - "@priemskiyyy/trace-amplitude"
+    tasks:
+      - Send events to Amplitude in the browser or React Native
+    covers: []
+    failure_modes:
+      - mistake: A plugin that was never added to the SDK
+        mechanism: "The types require a plugin but cannot see whether Amplitude set it up: one never added, or added to another SDK instance such as a `createInstance()`, leaves the destination failing `NOT_INITIALIZED`, or calls filed under whichever user Amplitude holds when it processes them."
+        source: README.md#create-a-trace
+        priority: CRITICAL
+        status: active
+      - mistake: Calling `init` again or `remove(plugin)` while Trace runs
+        mechanism: A second `init()` or a `remove()` takes the plugin out, and every later event fails with `NOT_INITIALIZED`. An anonymous call Amplitude already held is then filed under whichever user it holds, which can be the next one. Call `init` once and keep the plugin added.
+        source: README.md#create-a-trace
+        priority: HIGH
+        status: active
+      - mistake: Not awaiting `init`
+        mechanism: "`Amplitude.init(...)` without awaiting `.promise` lets `trace.start()` run before Amplitude knows its device, so the destination fails `NOT_INITIALIZED` and its events wait until another `trace.start()`. Await the promise, then add the plugin and start."
+        source: README.md#behavior
+        priority: HIGH
+        status: active
+      - mistake: Initializing opted in under a consent gate
+        mechanism: "Without `optOut: true`, Amplitude's autocapture, sessions and attribution run before the visitor answers."
+        source: README.md#consent
+        priority: HIGH
+        status: active
+      - mistake: The browser `init` signature on React Native
+        mechanism: "`Amplitude.init(key, { optOut: true })` on React Native passes the options as the user id. Use `Amplitude.init(key, undefined, { optOut: true })`."
+        source: README.md#create-a-trace
+        priority: MEDIUM
+        status: active
+      - mistake: Calling `setUserId`, `reset` or `identify` on the SDK
+        mechanism: These move Amplitude's user behind Trace's back. Use `trace.user` and `trace.traits`, and reset the SDK yourself only before `trace.start()` when nobody is signed in.
+        source: priemskiyyy/trace:docs/users.md#after-a-reload
+        priority: MEDIUM
+        status: active
+  - name: google-analytics-adapter
+    slug: google-analytics-adapter
+    domain: destinations
+    description: "Use when sending Trace (@priemskiyyy/trace) events to Google Analytics 4 on the web with @priemskiyyy/trace-google-analytics: googleAnalytics({ sdk: window.gtag, measurement: { id }, map: ga4(events, mappings) }), mapping every declared event to a GA4 event or null, satisfies Ga4Event and Ga4Item, items only on the 14 ecommerce events, flat parameters and context, reserved and invalid names dropped as provider-filtered, timestamp unsupported, the ga-disable switch for consent, user_id and user_properties through config update, a plain page config wiping the user, send_page_view, page views, and trace-firebase on Firebase pages. Not for Firebase or React Native."
+    packages:
+      - "@priemskiyyy/trace-google-analytics"
+    tasks:
+      - Send events to Google Analytics 4 through gtag with a typed mapping
+    covers: []
+    failure_modes:
+      - mistake: A plain `config` after a user was set
+        mechanism: '`gtag("config", "G-XXXXXXX", { page_path: location.pathname })` on every route change. A plain `config` replaces the measurement''s settings, so the user id and user properties Trace set are gone from every later event until the next change of user. Correct: track page views as events, mapped to `page_view`, and send `config` once from the snippet.'
+        source: README.md#behavior
+        priority: CRITICAL
+        status: active
+      - mistake: The opt-out switch set too late
+        mechanism: '`window["ga-disable-G-XXXXXXX"] = true` after the snippet''s first `gtag()` call, or not at all, lets gtag.js send the first page view and session before the visitor answers. Set it before any `gtag()` call when consent gates the destination.'
+        source: README.md#consent
+        priority: HIGH
+        status: active
+      - mistake: Answers without `satisfies Ga4Event`
+        mechanism: 'Without it, `{ name: "purchase", item: [...] }` compiles and GA4 receives a purchase with no items, because the adapter reads only `items`. End every answer with `satisfies Ga4Event`, and items built in a callback with `satisfies Ga4Item`.'
+        source: README.md#options
+        priority: HIGH
+        status: active
+      - mistake: Nested context or parameters
+        mechanism: 'gtag.js flattens a nested value to `[object Object]`, so the adapter leaves it out as `unsupported`: `trace.context({ app: { version: "2.4.0" } })` never reaches GA4. Use flat keys.'
+        source: README.md#how-an-event-is-mapped
+        priority: HIGH
+        status: active
+      - mistake: Page views counted twice
+        mechanism: The tag's `config` sends a `page_view` unless `send_page_view` is `false`; tracking page views through Trace as well doubles them.
+        source: README.md#behavior
+        priority: MEDIUM
+        status: active
+      - mistake: This adapter on a Firebase page
+        mechanism: The Firebase SDK replaces `window.gtag` with a wrapper that can let a user id set after an event reach gtag.js before that event. Use `@priemskiyyy/trace-firebase` there, and never register both over one measurement.
+        source: README.md#behavior
+        priority: MEDIUM
+        status: active
+  - name: trace-devtools
+    slug: trace-devtools
+    domain: tooling
+    description: "Use when adding the Trace (@priemskiyyy/trace) inspector to an application with @priemskiyyy/trace-devtools: the React, Vue and Solid TraceDevtools components and the Svelte createDevtools attachment inside the binding's TraceProvider, the TraceDevtools class for other setups, traceDevtoolsPlugin for TanStack Devtools, TraceDevtoolsPanel, initialIsOpen and maxEvents, keeping it out of production builds, reading the header, destinations and timeline to find a missing event, Show values with sensitive keys masked, and reading trace.diagnostics without the panel."
+    packages:
+      - "@priemskiyyy/trace-devtools"
+    tasks:
+      - Inspect destinations, receipts and diagnostics during development
+    covers: []
+    failure_modes:
+      - mistake: Shipping the inspector to production
+        mechanism: "`<TraceDevtools />` rendered unconditionally, or behind a runtime flag the bundler cannot remove. It puts the panel in front of users and the package in the bundle. Correct: `{import.meta.env.DEV ? <TraceDevtools /> : null}`, or the class mounted inside `if (import.meta.env.DEV)`."
+        source: docs/devtools.md
+        priority: HIGH
+        status: active
+      - mistake: A wrapper outside the provider
+        mechanism: "`<TraceDevtools />` rendered above `TraceProvider`, or in a tree without one, throws `TraceError` `INVALID_CONFIGURATION`, because it reads the Trace from the provider. Render it inside the provider, or use `traceDevtoolsPlugin({ trace })` or the class, which take the Trace."
+        source: src/react.tsx
+        priority: HIGH
+        status: active
+      - mistake: Reading `[Redacted]` as what destinations received
+        mechanism: "With **Show values** on, the inspector masks every key `isSensitiveKey` names as `[Redacted]` for display. Destinations receive whatever `privacy.redact` leaves: with the default predicate such a key is removed and reported as a `redacted` loss, but a custom `redact` may let it through while the inspector still masks it. Assert and reason from the outcome's losses."
+        source: docs/devtools.md#privacy
+        priority: HIGH
+        status: active
+      - mistake: Calling `createDevtools()` inside the attachment or a handler
+        mechanism: The Svelte `createDevtools()` reads the provider's context, which exists only while the component script runs. Call it at the top of the script and attach the result.
+        source: src/svelte.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Mounting the class twice
+        mechanism: A second `mount` throws `INVALID_CONFIGURATION`. Keep one instance, `unmount()` it, and `mount` again; use `setTrace` to inspect another Trace.
+        source: src/TraceDevtools.ts
+        priority: MEDIUM
+        status: active
+gaps:
+  - skill: ampli-adapter
+    question: Write the ampli adapter skill.
+    context: Planned in skill_tree.yaml (Amplitude Ampli tracking plans through @priemskiyyy/trace-ampli and fromAmpli); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: amplitude-node-adapter
+    question: Write the amplitude-node adapter skill.
+    context: Planned in skill_tree.yaml (Amplitude on a server through @priemskiyyy/trace-amplitude-node); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: posthog-node-adapter
+    question: Write the posthog-node adapter skill.
+    context: Planned in skill_tree.yaml (PostHog on a server through @priemskiyyy/trace-posthog-node); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: posthog-react-native-adapter
+    question: Write the posthog-react-native adapter skill.
+    context: Planned in skill_tree.yaml (PostHog in React Native through @priemskiyyy/trace-posthog-react-native); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: mixpanel-adapter
+    question: Write the mixpanel adapter skill.
+    context: Planned in skill_tree.yaml (Mixpanel in the browser through @priemskiyyy/trace-mixpanel); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: mixpanel-node-adapter
+    question: Write the mixpanel-node adapter skill.
+    context: Planned in skill_tree.yaml (Mixpanel on a server through @priemskiyyy/trace-mixpanel-node); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: mixpanel-react-native-adapter
+    question: Write the mixpanel-react-native adapter skill.
+    context: Planned in skill_tree.yaml (Mixpanel in React Native through @priemskiyyy/trace-mixpanel-react-native); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: segment-adapter
+    question: Write the segment adapter skill.
+    context: Planned in skill_tree.yaml (Segment analytics-next through @priemskiyyy/trace-segment); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: segment-node-adapter
+    question: Write the segment-node adapter skill.
+    context: Planned in skill_tree.yaml (Segment on a server through @priemskiyyy/trace-segment-node); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: segment-react-native-adapter
+    question: Write the segment-react-native adapter skill.
+    context: Planned in skill_tree.yaml (Segment in React Native through @priemskiyyy/trace-segment-react-native); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: rudderstack-adapter
+    question: Write the rudderstack adapter skill.
+    context: Planned in skill_tree.yaml (RudderStack in the browser through @priemskiyyy/trace-rudderstack); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: firebase-adapter
+    question: Write the firebase adapter skill.
+    context: Planned in skill_tree.yaml (Google Analytics through the Firebase web SDK with @priemskiyyy/trace-firebase); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: firebase-react-native-adapter
+    question: Write the firebase-react-native adapter skill.
+    context: Planned in skill_tree.yaml (React Native Firebase Analytics through @priemskiyyy/trace-firebase-react-native); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: heap-adapter
+    question: Write the heap adapter skill.
+    context: Planned in skill_tree.yaml (Heap through @priemskiyyy/trace-heap); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: plausible-adapter
+    question: Write the plausible adapter skill.
+    context: Planned in skill_tree.yaml (Plausible through @priemskiyyy/trace-plausible); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: umami-adapter
+    question: Write the umami adapter skill.
+    context: Planned in skill_tree.yaml (Umami through @priemskiyyy/trace-umami); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: fathom-adapter
+    question: Write the fathom adapter skill.
+    context: Planned in skill_tree.yaml (Fathom through @priemskiyyy/trace-fathom); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: vercel-adapter
+    question: Write the vercel adapter skill.
+    context: Planned in skill_tree.yaml (Vercel Web Analytics through @priemskiyyy/trace-vercel); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: console-adapter
+    question: Write the console adapter skill.
+    context: Planned in skill_tree.yaml (The development console destination through @priemskiyyy/trace-console); agents use the adapter README and docs/adapters until then.
+    status: open
+  - skill: vue-tracking
+    question: Check Vue and Svelte single-file component examples by machine.
+    context: The ts and tsx fences are type-checked; the vue and svelte fences in vue-tracking, svelte-tracking and trace-devtools are reviewed by hand only.
+    status: open
+tensions:
+  - name: One Trace per application, one per request
+    skills:
+      - trace-runtime
+      - track-on-server
+      - react-tracking
+    description: In the browser one long-lived Trace is created at module scope and never disposed; on a server the same module-level Trace mixes users across concurrent requests.
+    implication: An agent that carries the browser setup into server code shares one identity across requests; one that carries the server habit into the browser disposes a Trace that can never start again.
+  - name: No direct SDK identity calls, except the startup reset
+    skills:
+      - identify-users
+      - migrate-to-trace
+      - posthog-adapter
+      - amplitude-adapter
+    description: Trace owns identify and reset for every destination, yet a stateful browser SDK must be reset by the application before trace.start() when nobody is signed in.
+    implication: Removing every reset leaks the previous user on shared devices; keeping the sign-out reset beside trace.user(null) desynchronizes Trace's identity plan.
+  - name: Consent is a gate, not a buffer
+    skills:
+      - gate-consent
+      - react-tracking
+      - vue-tracking
+      - solid-tracking
+      - svelte-tracking
+    description: Events tracked while a destination is closed are dropped for it at acceptance, while the bindings read every purpose as unknown until a component mounts.
+    implication: An agent that tracks an onboarding event before the banner is answered, or decides from the first render's consent, loses the event or misreads a returning visitor as undecided.
+  - name: Who initializes the SDK
+    skills:
+      - trace-runtime
+      - posthog-adapter
+      - amplitude-adapter
+      - google-analytics-adapter
+      - write-adapter
+    description: Trace never initializes or closes a provider SDK, but each adapter's open fails with NOT_INITIALIZED until the application has.
+    implication: An agent that moves init into an adapter makes it warm, and one that initializes late without calling trace.start() again lets the waiting events expire.
+cross_references:
+  - from: declare-events
+    to: google-analytics-adapter
+    reason: GA4 is the one destination that renames events, through a ga4() map typed by the registry.
+  - from: trace-runtime
+    to: trace-devtools
+    reason: Statuses, receipts and diagnostics from the runtime are what the inspector shows.
+  - from: identify-users
+    to: track-on-server
+    reason: Server identity is per request, with anonymousId for signed-out traffic, instead of generations on one Trace.
+  - from: gate-consent
+    to: posthog-adapter
+    reason: Each adapter documents its own opted-out initialization and collection switch.
+  - from: write-adapter
+    to: test-tracking
+    reason: A new adapter is verified with the conformance suite, and application tests use the mock adapter.
+  - from: migrate-to-trace
+    to: identify-users
+    reason: Replacing direct identify and reset calls is where a migration most often goes wrong.
+  - from: test-tracking
+    to: trace-devtools
+    reason: Diagnostics read in tests are the same stream the inspector records.

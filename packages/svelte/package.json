@@ -22,7 +22,8 @@
     "!dist/**/*.fixture.*",
     "!dist/**/*.contracts.*",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/svelte-tracking"
   ],
   "types": "./dist/index.d.ts",
   "svelte": "./dist/index.js",
@@ -49,7 +50,8 @@
     "svelte",
     "product-analytics",
     "typescript",
-    "trace"
+    "trace",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/trace/"
 }

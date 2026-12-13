@@ -10,6 +10,7 @@ import type { TraceDevtoolsPanelProps } from "src/types/TraceDevtoolsPanelProps"
 import type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
 import type { TraceDevtoolsTheme } from "src/types/TraceDevtoolsTheme";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
+import { getPluginPanel } from "src/utils/getPluginPanel";
 
 export type { TraceDevtoolsPanelProps } from "src/types/TraceDevtoolsPanelProps";
 export type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
@@ -62,7 +63,7 @@ export const TraceDevtools = ({
 };
 
 type PanelHostProps = {
-  panel: DevtoolsPanel;
+  panel: Pick<DevtoolsPanel, "mount" | "unmount">;
   theme: TraceDevtoolsTheme | undefined;
 };
 
@@ -129,8 +130,7 @@ export const TraceDevtoolsPanel = ({
  * ```
  */
 export const traceDevtoolsPlugin = (options: TraceDevtoolsPanelOptions) => {
-  // One instance for the plugin's lifetime: the shell keeps a closed tab's portal, so only destroy() can unmount it.
-  const panel = new DevtoolsPanel(options);
+  const panel = getPluginPanel(options, DevtoolsPanel);
 
   return {
     id: "trace",

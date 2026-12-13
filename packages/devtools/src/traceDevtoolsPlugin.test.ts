@@ -73,3 +73,49 @@ test("the plugin renders the inspector in a TanStack Devtools pane, restyles it 
     events: 0,
   });
 });
+
+test("a plugin created again for the same Trace keeps one inspector in the pane, with the rows it recorded", async () => {
+  const { trace } = createTrace();
+  const spy = spyOnTrace(trace);
+
+  const shell = new TanStackDevtoolsCore({
+    config: { defaultOpen: true, theme: "dark" },
+    plugins: [{ ...traceDevtoolsPlugin({ trace }), defaultOpen: true }],
+  });
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+
+  const { pane, host, root } = await waitForPluginPane("trace");
+
+  trace.start();
+  await nextMacrotask();
+
+  const plugin = traceDevtoolsPlugin({ trace });
+  const render = vi.spyOn(plugin, "render");
+
+  shell.setConfig({ plugins: [{ ...plugin, defaultOpen: true }] });
+  await waitFor(() =>
+    expect(render).toHaveBeenCalledWith(pane, {
+      theme: "dark",
+      devtoolsOpen: true,
+    }),
+  );
+
+  expect(
+    Array.from(pane.querySelectorAll("div")).filter(
+      (element) => element.shadowRoot !== null,
+    ),
+  ).toEqual([host]);
+  expect(spy.live).toEqual({
+    diagnostics: 1,
+    "diagnostics.events": 1,
+    events: 1,
+  });
+  expect(
+    Array.from(
+      root.querySelectorAll(".event-type"),
+      (type) => type.textContent,
+    ),
+  ).toEqual(["destination ready", "trace started"]);
+  shell.unmount();
+});

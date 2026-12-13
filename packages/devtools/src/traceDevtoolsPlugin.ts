@@ -1,6 +1,7 @@
 import { TraceDevtoolsPanel } from "src/TraceDevtoolsPanel";
 import type { TraceDevtoolsPanelOptions } from "src/types/TraceDevtoolsPanelOptions";
 import type { TraceDevtoolsTheme } from "src/types/TraceDevtoolsTheme";
+import { getPluginPanel } from "src/utils/getPluginPanel";
 
 /**
  * A TanStack Devtools plugin that renders the inspector in its own pane and
@@ -12,7 +13,7 @@ import type { TraceDevtoolsTheme } from "src/types/TraceDevtoolsTheme";
  * ```
  */
 export const traceDevtoolsPlugin = (options: TraceDevtoolsPanelOptions) => {
-  const panel = new TraceDevtoolsPanel(options);
+  const panel = getPluginPanel(options, TraceDevtoolsPanel);
 
   return {
     id: "trace",

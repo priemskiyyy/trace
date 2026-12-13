@@ -61,12 +61,12 @@ In an application that already uses [TanStack Devtools](https://tanstack.com/dev
 import { traceDevtoolsPlugin } from "@priemskiyyy/trace-devtools/react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 
-const plugins = [traceDevtoolsPlugin({ trace })];
-
-export const Devtools = () => <TanStackDevtools plugins={plugins} />;
+export const Devtools = () => (
+  <TanStackDevtools plugins={[traceDevtoolsPlugin({ trace })]} />
+);
 ```
 
-The plugin takes the Trace itself, because the shell is usually rendered outside the `TraceProvider`. Create it once, outside a component, so a rerender keeps its rows. `traceDevtoolsPlugin` from the main entry does the same for `TanStackDevtoolsCore` in any framework. Closing the tab unmounts the inspector, and reopening it mounts the inspector again with the rows it kept.
+The plugin takes the Trace itself, because the shell is usually rendered outside the `TraceProvider`. `traceDevtoolsPlugin` from the main entry does the same for `TanStackDevtoolsCore` in any framework. Closing the tab unmounts the inspector, and reopening it mounts the inspector again with the rows it kept.
 
 `TraceDevtoolsPanel` mounts the same inspector into an element of your own, which it fills, with an optional `theme` of `"light"` or `"dark"` that otherwise follows the system. Mounting into the same element again only applies the new theme. The React entry has a `TraceDevtoolsPanel` component too, which reads the Trace from the provider.
 

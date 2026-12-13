@@ -257,6 +257,38 @@ test("the plugin renders the panel in a TanStack Devtools pane, follows the shel
   expect(spy.live).toEqual(NOTHING_LIVE);
 });
 
+test("a plugin created again on every render keeps its panel and the rows it recorded", async () => {
+  const { trace } = createTrace();
+  const spy = spyOnTrace(trace);
+
+  const shell = (title: string) =>
+    createElement(
+      "main",
+      { title },
+      createElement(TanStackDevtools, {
+        config: { defaultOpen: true },
+        plugins: [{ ...traceDevtoolsPlugin({ trace }), defaultOpen: true }],
+      }),
+    );
+
+  const view = render(shell("Inbox"));
+  const { host } = await waitForPluginPane("trace");
+
+  await act(async () => {
+    trace.start();
+    await nextMacrotask();
+  });
+  view.rerender(shell("Settings"));
+  await act(nextMacrotask);
+
+  const current = await waitForPluginPane("trace");
+
+  expect(current.host).toBe(host);
+  expect(spy.live).toEqual(ALL_LIVE);
+  expect(types(current.root)).toEqual(["destination ready", "trace started"]);
+  view.unmount();
+});
+
 test("closing the plugin's tab unmounts the panel, and reopening it mounts the panel again with what it recorded", async () => {
   const { trace } = createTrace();
   const spy = spyOnTrace(trace);

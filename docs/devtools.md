@@ -61,12 +61,12 @@ If the application already uses [TanStack Devtools](https://tanstack.com/devtool
 import { traceDevtoolsPlugin } from "@priemskiyyy/trace-devtools/react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 
-const plugins = [traceDevtoolsPlugin({ trace })];
-
-export const Devtools = () => <TanStackDevtools plugins={plugins} />;
+export const Devtools = () => (
+  <TanStackDevtools plugins={[traceDevtoolsPlugin({ trace })]} />
+);
 ```
 
-The shell is often rendered outside the `TraceProvider`, so the plugin takes the Trace itself, and `maxEvents` as the class does. Create it once, outside a component: each plugin keeps its own rows, and one created on every render would start over each time.
+The shell is often rendered outside the `TraceProvider`, so the plugin takes the Trace itself, and `maxEvents` as the class does.
 
 With any other framework, or none, pass the plugin from the main entry to `TanStackDevtoolsCore`:
 

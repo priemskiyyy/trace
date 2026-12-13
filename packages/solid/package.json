@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/solid-tracking"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -49,7 +50,8 @@
     "primitives",
     "product-analytics",
     "typescript",
-    "trace"
+    "trace",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/trace/"
 }

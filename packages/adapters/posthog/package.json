@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/posthog-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -54,7 +55,8 @@
     "browser",
     "typescript",
     "trace",
-    "adapter"
+    "adapter",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/trace/"
 }

@@ -618,7 +618,7 @@ const surfaces = {
   "@priemskiyyy/trace-react": ["TraceProvider", "useConsent", "useDestinationStatus", "useTrace", "useTraceStatus"],
   "@priemskiyyy/trace-vue": ["TraceProvider", "useConsent", "useDestinationStatus", "useTrace", "useTraceStatus"],
   "@priemskiyyy/trace-solid": ["TraceProvider", "useConsent", "useDestinationStatus", "useTrace", "useTraceStatus"],
-  "@priemskiyyy/trace-devtools": ["TraceDevtools"],
+  "@priemskiyyy/trace-devtools": ["TraceDevtools", "TraceDevtoolsPanel"],
   "@priemskiyyy/trace-devtools/react": ["TraceDevtools"],
   "@priemskiyyy/trace-devtools/vue": ["TraceDevtools"],
   "@priemskiyyy/trace-devtools/solid": ["TraceDevtools"],

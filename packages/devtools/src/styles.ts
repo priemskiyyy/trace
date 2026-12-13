@@ -1,5 +1,10 @@
 const Z_INDEX_DEVTOOLS = 99_999;
 
+const LIGHT_PALETTE = `
+  --bg: #ffffff; --raised: #f5f7fa; --hover: #eceff4; --border: #dde3ec; --text: #1a2230; --muted: #647084;
+  --accent: #6d28d9; --accent-text: #5b21b6; --ok: #15803d; --warn: #b45309; --error: #dc2626; --info: #0a84c7; --well: #f3f5f9; color-scheme: light;
+`;
+
 export const styles = `
 :host {
   --bg: #0e1218; --raised: #141a23; --hover: #1a212c; --border: #252d3a; --text: #e6ebf2; --muted: #8592a6;
@@ -8,11 +13,9 @@ export const styles = `
   color-scheme: dark; color: var(--text); font: var(--font); text-align: left;
 }
 @media (prefers-color-scheme: light) {
-  :host {
-    --bg: #ffffff; --raised: #f5f7fa; --hover: #eceff4; --border: #dde3ec; --text: #1a2230; --muted: #647084;
-    --accent: #6d28d9; --accent-text: #5b21b6; --ok: #15803d; --warn: #b45309; --error: #dc2626; --info: #0a84c7; --well: #f3f5f9; color-scheme: light;
-  }
+  :host(:not([data-theme="dark"])) {${LIGHT_PALETTE}}
 }
+:host([data-theme="light"]) {${LIGHT_PALETTE}}
 *, *::before, *::after { box-sizing: border-box; }
 button, input { font: inherit; color: inherit; letter-spacing: normal; }
 button { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; background: var(--raised); padding: 5px 11px; transition: background 120ms, border-color 120ms; }
@@ -123,4 +126,9 @@ details[open] .expand { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+`;
+
+export const embeddedStyles = `
+:host { display: block; height: 100%; }
+.embedded { container-type: inline-size; display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--bg); }
 `;

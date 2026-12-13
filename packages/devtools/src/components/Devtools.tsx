@@ -1,21 +1,17 @@
-import {
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-  untrack,
-} from "solid-js";
+import { createEffect, createMemo, createSignal, untrack } from "solid-js";
 import type { Accessor } from "solid-js";
 
 import { Launcher } from "src/components/Launcher";
 import { DevtoolsPanel } from "src/components/Panel/DevtoolsPanel";
 import { useObservableValue } from "src/hooks/useObservableValue";
+import { useRecording } from "src/hooks/useRecording";
 import { useStoredValue } from "src/hooks/useStoredValue";
 import { styles } from "src/styles";
 import type { DevtoolsAction } from "src/types/internal/DevtoolsAction";
 import type { ObservedTrace } from "src/types/internal/ObservedTrace";
 import type { PanelPosition } from "src/types/internal/PanelPosition";
 import { assertUnreachable } from "src/utils/assertUnreachable";
+import { PREFERENCES_KEY } from "src/utils/constants/preferences";
 import { devtoolsReducer } from "src/utils/devtoolsReducer";
 import type { EventLog } from "src/utils/EventLog";
 import { initialDevtoolsState } from "src/utils/initialDevtoolsState";
@@ -25,8 +21,6 @@ const DEFAULT_SIZE = { bottom: 420, right: 520 } satisfies Record<
   PanelPosition,
   number
 >;
-
-const PREFERENCES_KEY = "@priemskiyyy/trace-devtools";
 
 type DevtoolsProps = {
   trace: Accessor<ObservedTrace>;
@@ -128,19 +122,11 @@ export const Devtools = (props: DevtoolsProps) => {
     dispatch({ kind: "CLOSE", after: events()[0]?.id ?? 0 });
   };
 
-  createEffect(() => {
-    props.log.setLimit(props.maxEvents());
-  });
-
-  createEffect(() => {
-    if (isPaused()) {
-      return;
-    }
-
-    const trace = props.trace();
-
-    onCleanup(trace.diagnostics.events.subscribe(props.log.add));
-    onCleanup(trace.events.subscribe(props.log.accept));
+  useRecording({
+    trace: props.trace,
+    maxEvents: props.maxEvents,
+    log: props.log,
+    isPaused,
   });
 
   // Only the panel state is tracked here; reading the preferences would re-run this on its own write.

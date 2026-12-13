@@ -1,13 +1,11 @@
 import { TraceError } from "@priemskiyyy/trace";
-import { createComponent, createSignal } from "solid-js";
-import type { Accessor, Setter } from "solid-js";
+import { createComponent } from "solid-js";
 import { render } from "solid-js/web";
 
 import { Devtools } from "src/components/Devtools";
 import type { ObservedTrace } from "src/types/internal/ObservedTrace";
 import type { TraceDevtoolsOptions } from "src/types/TraceDevtoolsOptions";
-import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
-import { EventLog } from "src/utils/EventLog";
+import { createInspectorInputs } from "src/utils/createInspectorInputs";
 
 /**
  * A framework-independent inspector for one Trace, rendered in a shadow root
@@ -23,26 +21,12 @@ import { EventLog } from "src/utils/EventLog";
  * ```
  */
 export class TraceDevtools {
-  #trace: Accessor<ObservedTrace>;
-  #setTrace: Setter<ObservedTrace>;
-  #maxEvents: Accessor<number>;
-  #setMaxEvents: Setter<number>;
+  #inputs: ReturnType<typeof createInspectorInputs>;
   #initialIsOpen: boolean;
-  #log = new EventLog();
   #dispose: (() => void) | null = null;
 
-  constructor({
-    trace,
-    initialIsOpen = false,
-    maxEvents = DEFAULT_MAX_EVENTS,
-  }: TraceDevtoolsOptions) {
-    const [currentTrace, setTrace] = createSignal(trace);
-    const [currentMaxEvents, setMaxEvents] = createSignal(maxEvents);
-
-    this.#trace = currentTrace;
-    this.#setTrace = setTrace;
-    this.#maxEvents = currentMaxEvents;
-    this.#setMaxEvents = setMaxEvents;
+  constructor({ initialIsOpen = false, ...options }: TraceDevtoolsOptions) {
+    this.#inputs = createInspectorInputs(options);
     this.#initialIsOpen = initialIsOpen;
   }
 
@@ -69,10 +53,10 @@ export class TraceDevtools {
     this.#dispose = render(
       () =>
         createComponent(Devtools, {
-          trace: this.#trace,
-          maxEvents: this.#maxEvents,
+          trace: this.#inputs.trace,
+          maxEvents: this.#inputs.maxEvents,
           initialIsOpen: this.#initialIsOpen,
-          log: this.#log,
+          log: this.#inputs.log,
         }),
       root,
     );
@@ -106,7 +90,7 @@ export class TraceDevtools {
    * ```
    */
   setTrace = (trace: ObservedTrace) => {
-    this.#setTrace(() => trace);
+    this.#inputs.setTrace(() => trace);
   };
 
   /**
@@ -119,6 +103,6 @@ export class TraceDevtools {
    * ```
    */
   setMaxEvents = (maxEvents: number) => {
-    this.#setMaxEvents(maxEvents);
+    this.#inputs.setMaxEvents(maxEvents);
   };
 }

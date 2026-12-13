@@ -61,6 +61,18 @@ const entries = Object.fromEntries(
   ),
 );
 
+// The TanStack Devtools shells are dev dependencies of the devtools package, so
+// the plugin's examples compile against the versions its tests run.
+for (const name of ["@tanstack/devtools", "@tanstack/react-devtools"]) {
+  const directory = path.join("packages/devtools/node_modules", name);
+
+  const manifest = JSON.parse(
+    readFileSync(path.join(workspace, directory, "package.json"), "utf8"),
+  );
+
+  entries[name] = path.join(directory, manifest.types);
+}
+
 const listMarkdown = (directory) =>
   readdirSync(path.join(workspace, directory), { withFileTypes: true }).flatMap(
     (entry) => {

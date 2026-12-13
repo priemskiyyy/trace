@@ -53,6 +53,23 @@ devtools.mount(document.body.appendChild(document.createElement("div")));
 
 The element must be one that can host a shadow root, such as a `div`. Keep it out of production builds with a condition your bundler can remove, as above. The inspector is a development tool, and nothing in Trace depends on it.
 
+## TanStack Devtools
+
+In an application that already uses [TanStack Devtools](https://tanstack.com/devtools), add the inspector as a plugin. It renders in a TanStack pane, without the launcher, dock or resize handle, and follows the shell's theme:
+
+```tsx
+import { traceDevtoolsPlugin } from "@priemskiyyy/trace-devtools/react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+
+const plugins = [traceDevtoolsPlugin({ trace })];
+
+export const Devtools = () => <TanStackDevtools plugins={plugins} />;
+```
+
+The plugin takes the Trace itself, because the shell is usually rendered outside the `TraceProvider`. Create it once, outside a component, so a rerender keeps its rows. `traceDevtoolsPlugin` from the main entry does the same for `TanStackDevtoolsCore` in any framework. Closing the tab unmounts the inspector, and reopening it mounts the inspector again with the rows it kept.
+
+`TraceDevtoolsPanel` mounts the same inspector into an element of your own, which it fills, with an optional `theme` of `"light"` or `"dark"` that otherwise follows the system. Mounting into the same element again only applies the new theme. The React entry has a `TraceDevtoolsPanel` component too, which reads the Trace from the provider.
+
 ## Options
 
 | Option          | Default | Meaning                                                                       |
@@ -96,7 +113,7 @@ The launcher and every control are native buttons or inputs with a visible focus
 
 ## Tests
 
-The tests render into a real shadow root in jsdom and query it by role, over Trace's mock adapter. They count live listeners to prove that constructing the inspector subscribes to nothing and that pausing and unmounting release what it subscribed, render each wrapper through its own binding (React under Strict Mode), and assert that no value appears anywhere in the panel's markup, attributes included, until Show values is on, and that a secret the application chose not to redact appears nowhere, even with values shown. A second project renders every wrapper on a server, with no `window` and each framework's server build, and asserts the exact markup (an empty host element, or nothing for Solid) and that nothing is subscribed. Resizing is tested with the keyboard and with pointer events in jsdom, not in a browser.
+The tests render into a real shadow root in jsdom and query it by role, over Trace's mock adapter. They count live listeners to prove that constructing the inspector subscribes to nothing and that pausing and unmounting release what it subscribed, render each wrapper through its own binding (React under Strict Mode), and assert that no value appears anywhere in the panel's markup, attributes included, until Show values is on, and that a secret the application chose not to redact appears nowhere, even with values shown. A second project renders every wrapper on a server, with no `window` and each framework's server build, and asserts the exact markup (an empty host element, or nothing for Solid) and that nothing is subscribed. The TanStack Devtools plugins are tested inside the real shells, `TanStackDevtoolsCore` and `<TanStackDevtools>`, including a theme change from the shell's settings and, in React, closing and reopening the tab. Resizing is tested with the keyboard and with pointer events in jsdom, not in a browser.
 
 ## License
 

@@ -1,5 +1,5 @@
 ---
-description: "Mount the Trace devtools to see each destination's status and queues, and follow an event from acceptance to its outcome, with values hidden until you ask."
+description: "Mount the Trace devtools, or add them to TanStack Devtools as a plugin, to see each destination's status and queues, and follow an event from acceptance to its outcome, with values hidden until you ask."
 ---
 
 # Diagnostics and devtools
@@ -52,6 +52,36 @@ The element must be one that can host a shadow root, such as a `div`. Keep it ou
 | `maxEvents`     | `200`    | Rows kept in memory, clamped to 1 to 1000.                               |
 
 The class also has `unmount()`, `setTrace(trace)` and `setMaxEvents(count)`. Mounting twice throws `TraceError` `INVALID_CONFIGURATION`; unmounting twice does nothing. Recorded rows survive an unmount, so the timeline is there again when the inspector is remounted.
+
+## TanStack Devtools
+
+If the application already uses [TanStack Devtools](https://tanstack.com/devtools), add Trace as a plugin instead of mounting a second panel. The plugin renders the same inspector in a TanStack pane, without the launcher, dock or resize handle, and follows the shell's light or dark theme.
+
+```tsx
+import { traceDevtoolsPlugin } from "@priemskiyyy/trace-devtools/react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+
+const plugins = [traceDevtoolsPlugin({ trace })];
+
+export const Devtools = () => <TanStackDevtools plugins={plugins} />;
+```
+
+The shell is often rendered outside the `TraceProvider`, so the plugin takes the Trace itself, and `maxEvents` as the class does. Create it once, outside a component: each plugin keeps its own rows, and one created on every render would start over each time.
+
+With any other framework, or none, pass the plugin from the main entry to `TanStackDevtoolsCore`:
+
+```ts
+import { traceDevtoolsPlugin } from "@priemskiyyy/trace-devtools";
+import { TanStackDevtoolsCore } from "@tanstack/devtools";
+
+new TanStackDevtoolsCore({ plugins: [traceDevtoolsPlugin({ trace })] }).mount(
+  document.body.appendChild(document.createElement("div")),
+);
+```
+
+Spread the plugin and add `defaultOpen: true` to open the Trace tab first. Closing the tab unmounts the inspector and stops recording. Reopening it mounts the inspector again with the rows it kept.
+
+To place the inspector in a page of your own, mount `TraceDevtoolsPanel`. It fills its container and has no launcher, close button, dock or resize handle, and it records like `TraceDevtools`. `mount(element, { theme })` takes an optional `theme` of `"light"` or `"dark"` and follows the system without one. Mounting into the same element again only applies the new theme, and mounting into another element moves the inspector there. React gets a `TraceDevtoolsPanel` component that reads the Trace from the `TraceProvider` and takes `maxEvents` and `theme`.
 
 ## What you get
 

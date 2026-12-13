@@ -274,7 +274,12 @@ Every package also exports its `<Name>Like` structural type, what `native` is ty
 ## `@priemskiyyy/trace-devtools`
 
 ```ts
-import type { TraceDevtoolsOptions } from "@priemskiyyy/trace-devtools";
+import type {
+  TraceDevtoolsOptions,
+  TraceDevtoolsPanelOptions,
+  TraceDevtoolsTheme,
+} from "@priemskiyyy/trace-devtools";
+import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
 
 declare class TraceDevtools {
   constructor(options: TraceDevtoolsOptions);
@@ -283,8 +288,20 @@ declare class TraceDevtools {
   setTrace(trace: unknown): void;
   setMaxEvents(count: number): void;
 }
+
+declare class TraceDevtoolsPanel {
+  constructor(options: TraceDevtoolsPanelOptions);
+  mount(container: HTMLElement, options?: { theme?: TraceDevtoolsTheme }): void;
+  unmount(): void;
+  setTrace(trace: unknown): void;
+  setMaxEvents(count: number): void;
+}
+
+declare function traceDevtoolsPlugin(
+  options: TraceDevtoolsPanelOptions,
+): TanStackDevtoolsPlugin;
 ```
 
-`TraceDevtoolsOptions` is `{ trace; initialIsOpen?; maxEvents? }`. `@priemskiyyy/trace-devtools/react`, `/vue`, `/solid` and `/svelte` each export a `TraceDevtools` wrapper that reads the Trace from its provider. See [devtools](devtools.md).
+`TraceDevtoolsOptions` is `{ trace; initialIsOpen?; maxEvents? }`, `TraceDevtoolsPanelOptions` is `{ trace; maxEvents? }` and `TraceDevtoolsTheme` is `"light" | "dark"`. `@priemskiyyy/trace-devtools/react`, `/vue`, `/solid` and `/svelte` each export a `TraceDevtools` wrapper that reads the Trace from its provider. The React entry also exports a `TraceDevtoolsPanel` component, which takes `TraceDevtoolsPanelProps` (`{ maxEvents?; theme? }`), and a `traceDevtoolsPlugin` for `@tanstack/react-devtools` with the same options as the core one. See [devtools](devtools.md#tanstack-devtools).
 
 For how the lane, the identity planner and the diagnostics stream fit together, see [runtime architecture](internals/architecture.md).

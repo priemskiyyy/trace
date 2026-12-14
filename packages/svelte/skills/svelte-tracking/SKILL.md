@@ -138,9 +138,11 @@ Use it to render the Trace's status, one destination's status or a consent decis
     trace.current.consent.set({ analytics: "denied" });
     localStorage.setItem("consent.analytics", "denied");
   };
+
+  const isDecided = $derived(consent.current.analytics !== "unknown");
 </script>
 
-{#if consent.current.analytics === "unknown"}
+{#if !isDecided}
   <p>
     May we measure how the shop is used?
     <button type="button" onclick={handleAcceptClick}>Accept</button>

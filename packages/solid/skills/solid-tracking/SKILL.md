@@ -58,7 +58,9 @@ import { TraceProvider } from "@priemskiyyy/trace-solid";
 import type { JSX } from "solid-js";
 import { trace } from "src/trace";
 
-export const Root = (props: { children: JSX.Element }) => (
+type RootProps = { children: JSX.Element };
+
+export const Root = (props: RootProps) => (
   <TraceProvider trace={trace}>{props.children}</TraceProvider>
 );
 ```
@@ -73,9 +75,9 @@ The `Register` augmentation types every primitive with this Trace: its event nam
 /** @jsxImportSource solid-js */
 import { useTrace } from "@priemskiyyy/trace-solid";
 
-export const CheckoutButton = (props: {
-  cart: { id: string; total: number };
-}) => {
+type CheckoutButtonProps = { cart: { id: string; total: number } };
+
+export const CheckoutButton = (props: CheckoutButtonProps) => {
   const trace = useTrace();
 
   const handleCheckoutClick = () => {
@@ -131,7 +133,7 @@ export const ConsentBanner = () => {
 | `useDestinationStatus(name)` | `idle`, `ready`, `failed` with `error`, or `disposed` |
 | `useConsent()`               | the decision for each purpose                         |
 
-Each accessor returns the Trace's own objects and subscribes in `onMount`. On the server, and in the client until the component mounts, statuses read `idle` and every purpose `unknown`: Solid keeps server markup as it is while hydrating, so a different first value would stay on screen. Read accessors in JSX, `createMemo` or `createEffect`, where Solid tracks them.
+Each accessor returns the Trace's own objects and subscribes in `onMount`. On the server, and in the client until the component mounts, statuses read `idle` and every purpose `unknown`: Solid keeps server markup as it is while hydrating, so a different first value would stay on screen. Read accessors in JSX or a derived function, where Solid tracks them. React to a change in the primitive's callback, not in a `createEffect` that reads the accessor: that effect acts on the placeholder first, and once per mounted component.
 
 ### Derive values and follow a changing destination
 
@@ -139,11 +141,10 @@ Each accessor returns the Trace's own objects and subscribes in `onMount`. On th
 /** @jsxImportSource solid-js */
 import type { RegisteredDestinationName } from "@priemskiyyy/trace-solid";
 import { useDestinationStatus } from "@priemskiyyy/trace-solid";
-import { createMemo } from "solid-js";
 
-export const DestinationBadge = (props: {
-  name: RegisteredDestinationName;
-}) => {
+type DestinationBadgeProps = { name: RegisteredDestinationName };
+
+export const DestinationBadge = (props: DestinationBadgeProps) => {
   const status = useDestinationStatus(
     () => props.name,
     (next) => {
@@ -152,13 +153,19 @@ export const DestinationBadge = (props: {
       }
     },
   );
-  const isReady = createMemo(() => status().state === "ready");
+  const isReady = () => status().state === "ready";
 
   return <span>{isReady() ? "ready" : status().state}</span>;
 };
 ```
 
-The name may be a string or an accessor; an accessor is followed when it changes, and one that recomputes to the same destination keeps its listeners. A name the Trace was not built with is a type error, and throws `INVALID_CONFIGURATION` while the component is created. The optional callback of every primitive is told about every change after the component mounts, including one made before it, on its own listener, so a callback that throws cannot disturb rendering.
+The name may be a string or an accessor; an accessor is followed when it changes, and one that recomputes to the same destination keeps its listeners. A name the Trace was not built with is a type error, and throws `INVALID_CONFIGURATION` while the component is created. Every primitive has two forms, and one call can use both, as here:
+
+- `const status = useDestinationStatus(name)` returns an accessor of the value.
+- `useDestinationStatus(name, onChange)` calls `onChange` with each later value.
+- `const status = useDestinationStatus(name, onChange)` does both.
+
+The callback runs for each change after the component mounts, never for the value read when the component was created, so read the accessor for the current state. At the mount it catches up once if the value changed after the component was created; the placeholder never counts as a change. When a followed name switches to another destination, the listener moves without a catch-up call. It receives the value current when it runs, so it can skip an intermediate value but never the latest. It may return a promise; a throw or a rejection is reported as an uncaught error and never disturbs the accessor or other listeners. Use it for a reaction that belongs to this component; a reaction for the whole app subscribes once at the app entry (trace-runtime).
 
 ## Common Mistakes
 
@@ -190,7 +197,50 @@ export const ConsentState = () => {
 };
 ```
 
-A Solid component body runs once, before the mount, so the copy is `unknown` or `idle` forever. Keep the accessor and call it in JSX or a memo. Source: src/primitives/useConsent.ts.
+A Solid component body runs once, before the mount, so the copy is `unknown` or `idle` forever. Keep the accessor and call it in JSX or a derived function. Source: src/primitives/useConsent.ts.
+
+### HIGH: Watching the accessor with `createEffect`
+
+Wrong:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useDestinationStatus } from "@priemskiyyy/trace-solid";
+import { createEffect } from "solid-js";
+
+export const DestinationState = () => {
+  const status = useDestinationStatus("console");
+
+  createEffect(() => {
+    const current = status();
+
+    if (current.state === "failed") {
+      console.warn("The destination did not open", current.error);
+    }
+  });
+
+  return <span>{status().state}</span>;
+};
+```
+
+Correct:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useDestinationStatus } from "@priemskiyyy/trace-solid";
+
+export const DestinationState = () => {
+  const status = useDestinationStatus("console", (next) => {
+    if (next.state === "failed") {
+      console.warn("The destination did not open", next.error);
+    }
+  });
+
+  return <span>{status().state}</span>;
+};
+```
+
+The effect runs at the mount for a value that did not change, runs once per mounted component, and stops when that component unmounts. A reaction for the whole app subscribes once at the app entry instead, and identifying the user stays in the auth library's own listener. Source: src/primitives/internal/useObservableValue.ts.
 
 ### HIGH: Calling `track` on the accessor
 
@@ -211,5 +261,5 @@ Without `declare module "@priemskiyyy/trace-solid" { interface Register { trace:
 ## Completion
 
 - One Trace is created in a module, registered through `Register`, and started from client-only code.
-- Components track through `trace().track` in handlers, and read every primitive's accessor in JSX, a memo or an effect.
-- No component calls `new Trace` or `dispose`.
+- Components track through `trace().track` in handlers, read every primitive's accessor in JSX or a derived function, and react to changes in the primitive's callback.
+- No component watches an accessor with `createEffect`, or calls `new Trace` or `dispose`.

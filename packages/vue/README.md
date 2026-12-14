@@ -2,7 +2,7 @@
 
 Vue bindings for [Trace](../core): a provider, `useTrace`, and three composables that observe the Trace's status, one destination's status and consent. They are deliberately thin. Events are tracked with `trace.value.track`, and the bindings never start, dispose or track anything.
 
-Version 0.1.0 is an initial preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/trace/blob/main/docs/verification.md) before adopting an adapter.
+Version 0.1.1 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/trace/blob/main/docs/verification.md) before adopting an adapter.
 
 Works in Vue 3.5 or newer.
 

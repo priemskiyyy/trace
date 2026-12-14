@@ -1,6 +1,6 @@
 ---
 name: test-tracking
-description: "Use when writing unit or component tests for code that tracks through Trace (@priemskiyyy/trace): createMockAdapter from @priemskiyyy/trace/mock with hold, identity, collection, flush, onOpen, onTrack and onIdentity, asserting on the frozen events, identity calls and collection switches a destination received, awaiting receipt.settled, driving a slow or failing provider, fake timers with now, disposing between tests, and rendering components under a TraceProvider over a mock-backed Trace. Not for testing an adapter you wrote (write-adapter)."
+description: "Use when writing unit or component tests for code that tracks analytics events with `@priemskiyyy/trace`: checking which events, identity calls and consent switches reached a destination, testing redaction and consent rules, simulating a slow or failing provider, controlling time with fake timers, and rendering components under a TraceProvider, all over the mock adapter instead of mocking track. Not for testing an adapter you wrote (write-adapter)."
 metadata:
   purpose: "Teach how to test tracking code through a real Trace over the mock adapter, so validation, redaction, routing, consent and identity planning stay under test, instead of mocking track or a provider SDK."
   type: core
@@ -19,7 +19,16 @@ requires:
 
 # Testing tracking code
 
-Read trace-runtime first. `createMockAdapter` from `@priemskiyyy/trace/mock` is an adapter that records every call and answers as the test says. Put it behind a real Trace: each destination then receives the frozen event exactly as a real one would, after validation, redaction, routing, consent and identity planning, and your registry, privacy options and routing stay the code under test.
+Read trace-runtime first. `createMockAdapter` from `@priemskiyyy/trace/mock` is an adapter that records every call and answers as the test says. Put it behind a real Trace, so each destination receives the frozen event exactly as a real one would. The event arrives after validation, redaction, routing, consent and identity planning, so your registry, privacy options and routing stay the code under test.
+
+## Rules
+
+- Build the application's Trace over `createMockAdapter()` and assert on what `mock.sessions` received, never on calls to `track` (Setup).
+- Create one Trace per test, start it in the test, and dispose it with `onTestFinished` (Setup).
+- Await `receipt.settled` before asserting, and settle a held track first (Simulate a slow or failing provider).
+- Assert redaction as a missing key plus a `redacted` loss, never as a masked value (Assert on the event, identity calls and outcome).
+- Drive the buffer and the timeout with the Trace's `now` and fake timers, because the mock never times out (Simulate a slow or failing provider).
+- In a component test, assert after rendering, not on the first render (Test components under a provider).
 
 ## Setup
 
@@ -57,20 +66,13 @@ test("a search is tracked with its query", async () => {
 });
 ```
 
-Production builds the Trace with the real adapters; tests pass the mock. `onTestFinished` disposes the test's Trace even when an assertion fails. `createMockAdapter(options)` returns `{ adapter, sessions, tracks }`: each `open` pushes a session record, which is also the destination's `native`.
+Production builds the Trace with the real adapters, and tests pass the mock. `onTestFinished` disposes the test's Trace even when an assertion fails. `createMockAdapter(options)` returns `{ adapter, sessions, tracks }`. Each `open` pushes a session record, which is also the destination's `native`.
 
 ## Core Patterns
 
-### Assert on what the destination received
+### Assert on the event, identity calls and outcome
 
-| Record                          | Holds                                                                                                                     |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `mock.sessions[n].events`       | Every frozen event the session's `track` received, with `id`, `name`, `properties`, `context`, `identity` and `timestamp` |
-| `mock.sessions[n].identity`     | Every `identify`, `traits`, `group` and `reset`, in order, such as `{ kind: "identify", user: { id: "ada" } }`            |
-| `mock.sessions[n].collection`   | Each collection switch: `false` for off, `true` for on                                                                    |
-| `mock.sessions[n].flushes`      | Each `flush` call                                                                                                         |
-| `mock.sessions[n].disposeCount` | How many times the session's `dispose` ran                                                                                |
-| `mock.tracks`                   | Every `track` across sessions, in order, each with `settle` and `fail`                                                    |
+Use it to check what one destination received after validation and redaction.
 
 ```ts
 import { event, Trace } from "@priemskiyyy/trace";
@@ -111,9 +113,22 @@ test("a sensitive key is removed and reported", async () => {
 });
 ```
 
-A key the `redact` option names (by default any key `isSensitiveKey` matches, such as `apiToken`, `password` or `authorization`, but not `email`) is removed, never masked, and listed as a `redacted` loss on the outcome.
+- A key the `redact` option names is removed, never masked, and listed as a `redacted` loss on the outcome.
+- By default `redact` names every key that `isSensitiveKey` matches.
+- That covers keys such as `apiToken`, `password` and `authorization`. It does not cover `email`.
 
-### Drive a slow or failing provider
+| Record                          | Holds                                                                                                                |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `mock.sessions[n].events`       | Every frozen event the session's track received, each with its id, name, properties, context, identity and timestamp |
+| `mock.sessions[n].identity`     | Every identify, traits, group and reset call, in order, such as `{ kind: "identify", user: { id: "ada" } }`          |
+| `mock.sessions[n].collection`   | Each collection switch: false for off, true for on                                                                   |
+| `mock.sessions[n].flushes`      | Each flush call                                                                                                      |
+| `mock.sessions[n].disposeCount` | How many times the session's dispose ran                                                                             |
+| `mock.tracks`                   | Every track call across sessions, in order, each with settle and fail                                                |
+
+### Simulate a slow or failing provider
+
+Use it to test what your code does while a provider is slow, or after it fails.
 
 ```ts
 import { event, Trace } from "@priemskiyyy/trace";
@@ -143,20 +158,25 @@ test("a provider failure is an outcome, not an exception", async () => {
 });
 ```
 
-| Option       | Simulates                                                                                                     |
-| ------------ | ------------------------------------------------------------------------------------------------------------- |
-| `hold`       | Each `track` waits for `mock.tracks[n].settle(result)` or `.fail(error)`                                      |
-| `identity`   | `false` leaves `identify`, `traits`, `group` and `reset` out, like an HTTP destination                        |
-| `collection` | `false` leaves `collection` out                                                                               |
-| `flush`      | `false` leaves `flush` out; `"hold"` makes each flush wait for `mock.sessions[n].flushes[m].settle()`         |
-| `onOpen`     | Runs at every `open`; throw to fail the start                                                                 |
-| `onTrack`    | Runs at every `track`; throw, or answer a result such as `{ status: "dropped", reason: "provider-filtered" }` |
-| `onIdentity` | Runs at every identity call; what it throws or answers is the call's answer                                   |
-| `name`       | The adapter's name, `"mock"` by default                                                                       |
+- A provider failure becomes a `failed` outcome on the receipt, not an exception in the test.
+- The mock never guards itself after disposal.
+- The mock never times out on its own.
+- For the buffer and the timeout, pass `now` to the Trace and use the test runner's fake timers.
 
-The mock never guards itself after disposal and never times out on its own. For the buffer and the timeout, pass `now` to the Trace and use the test runner's fake timers.
+| Option       | Simulates                                                                                                                                          |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hold`       | Each track waits until the test calls `mock.tracks[n].settle(result)` or `mock.tracks[n].fail(error)`. A settle without a result answers submitted |
+| `identity`   | With false, the session has no identify, traits, group or reset, like an HTTP destination                                                          |
+| `collection` | With false, the session has no collection switch                                                                                                   |
+| `flush`      | With false, the session has no flush. With "hold", each flush waits for `mock.sessions[n].flushes[m].settle()`                                     |
+| `onOpen`     | Runs at every open. Throw to fail the start                                                                                                        |
+| `onTrack`    | Runs at every track. Throw, or answer a result such as `{ status: "dropped", reason: "provider-filtered" }`                                        |
+| `onIdentity` | Runs at every identity call. What it throws or answers is the call's answer                                                                        |
+| `name`       | The adapter's name, "mock" by default                                                                                                              |
 
-### Test consent and identity rules
+### Test that consent gates a destination
+
+Use it to check that a gated destination receives nothing until its purpose is granted.
 
 ```ts
 import { event, Trace } from "@priemskiyyy/trace";
@@ -188,9 +208,17 @@ test("nothing reaches a gated destination before consent", async () => {
 });
 ```
 
+- Before the grant, a track to the gated destination reads `dropped` with reason `consent`.
+- The session's collection record shows the provider's own switch: `[false]` at start, then `[false, true]` after the grant.
+
 ### Test components under a provider
 
-Render with the binding's `TraceProvider` over a mock-backed Trace. Nothing needs mocking at module level, because every binding takes the Trace as a prop. In Vue, Solid and Svelte the status composables read `idle`, and consent `unknown`, until the component mounts; React reads the current values at once, except during hydration. Assert after rendering, not on the first render. Hooks outside a provider throw `TraceError` `INVALID_CONFIGURATION`.
+Use it for a component that tracks or reads Trace values through a binding.
+
+- Render with the binding's `TraceProvider` over a mock-backed Trace. Nothing needs mocking at module level, because every binding takes the Trace as a prop.
+- In Vue, Solid and Svelte the status composables read the placeholder until the component mounts: `idle` for a status, and `unknown` for consent. React reads the current values at once, except during hydration.
+- Assert after rendering, not on the first render.
+- Hooks outside a provider throw `TraceError` with code `INVALID_CONFIGURATION`.
 
 ## Common Mistakes
 
@@ -211,15 +239,143 @@ test("tracks the search", () => {
 });
 ```
 
-Correct: build the Trace with `createMockAdapter()` as in Setup and assert on `mock.sessions[0]?.events`. A spy on `track` passes for an event the schema refuses, a key `redact` removes or a route that sends it nowhere, and `vi.mock("posthog-js")` tests the adapter's mapping instead of your code. Source: docs/testing.md.
+Correct:
+
+```ts
+import { createMockAdapter } from "@priemskiyyy/trace/mock";
+import { expect, onTestFinished, test } from "vitest";
+import { createTrace } from "src/createTrace";
+
+test("tracks the search", async () => {
+  const mock = createMockAdapter();
+  const trace = createTrace({ mock: mock.adapter });
+
+  onTestFinished(trace.dispose);
+  trace.start();
+
+  await trace.track("Search Performed", { query: "shoes" }).settled;
+
+  expect(mock.sessions[0]?.events[0]).toMatchObject({
+    name: "Search Performed",
+    properties: { query: "shoes" },
+  });
+});
+```
+
+A spy on `track` passes for an event the schema refuses, a key `redact` removes, or a route that sends it nowhere. Mocking the provider SDK with `vi.mock("posthog-js")` tests the adapter's mapping instead of your code. Source: docs/testing.md.
 
 ### HIGH: Asserting on the masked value of a redacted key
 
-`expect(properties).toEqual({ cartId: "cart_1", apiToken: "[Redacted]" })` fails: Trace removes the key and reports a `redacted` loss. The devtools display a masked value only on screen. Source: docs/privacy.md#redacting-by-key.
+Wrong:
+
+```ts
+import { event, Trace } from "@priemskiyyy/trace";
+import { createMockAdapter } from "@priemskiyyy/trace/mock";
+import { expect, onTestFinished, test } from "vitest";
+
+test.fails("the token arrives masked", async () => {
+  const mock = createMockAdapter();
+  const trace = new Trace({
+    events: {
+      "Checkout Started": event<{ cartId: string; apiToken: string }>(),
+    },
+    destinations: { mock: mock.adapter },
+  });
+
+  onTestFinished(trace.dispose);
+  trace.start();
+
+  await trace.track("Checkout Started", {
+    cartId: "cart_1",
+    apiToken: "secret",
+  }).settled;
+
+  expect(mock.sessions[0]?.events[0]?.properties).toEqual({
+    cartId: "cart_1",
+    apiToken: "[Redacted]",
+  });
+});
+```
+
+Correct:
+
+```ts
+import { event, Trace } from "@priemskiyyy/trace";
+import { createMockAdapter } from "@priemskiyyy/trace/mock";
+import { expect, onTestFinished, test } from "vitest";
+
+test("the token is removed and reported", async () => {
+  const mock = createMockAdapter();
+  const trace = new Trace({
+    events: {
+      "Checkout Started": event<{ cartId: string; apiToken: string }>(),
+    },
+    destinations: { mock: mock.adapter },
+  });
+
+  onTestFinished(trace.dispose);
+  trace.start();
+
+  const status = await trace.track("Checkout Started", {
+    cartId: "cart_1",
+    apiToken: "secret",
+  }).settled;
+
+  expect(mock.sessions[0]?.events[0]?.properties).toEqual({ cartId: "cart_1" });
+  expect(status).toMatchObject({
+    outcomes: {
+      mock: { losses: [{ path: "properties.apiToken", reason: "redacted" }] },
+    },
+  });
+});
+```
+
+The Wrong test fails, which `test.fails` marks here: Trace removes the key and reports a `redacted` loss. The devtools display a masked value only on screen. Source: docs/privacy.md#redacting-by-key.
 
 ### HIGH: Asserting before the receipt settles
 
-A destination that opens later or an identity step that takes a turn leaves `mock.sessions[0]?.events` empty right after `track`, and a held track is recorded but leaves its receipt `pending`. Await `receipt.settled`, settling a held track first. Source: src/mock/createMockAdapter.ts.
+Wrong:
+
+```ts
+import { createMockAdapter } from "@priemskiyyy/trace/mock";
+import { expect, onTestFinished, test } from "vitest";
+import { createTrace } from "src/createTrace";
+
+test("a signed-in search is tracked", () => {
+  const mock = createMockAdapter();
+  const trace = createTrace({ mock: mock.adapter });
+
+  onTestFinished(trace.dispose);
+  trace.start();
+  trace.user({ id: "ada" });
+  trace.track("Search Performed", { query: "shoes" });
+
+  expect(mock.sessions[0]?.events).toHaveLength(1);
+});
+```
+
+Correct:
+
+```ts
+import { createMockAdapter } from "@priemskiyyy/trace/mock";
+import { expect, onTestFinished, test } from "vitest";
+import { createTrace } from "src/createTrace";
+
+test("a signed-in search is tracked", async () => {
+  const mock = createMockAdapter();
+  const trace = createTrace({ mock: mock.adapter });
+
+  onTestFinished(trace.dispose);
+  trace.start();
+  trace.user({ id: "ada" });
+
+  await trace.track("Search Performed", { query: "shoes" }).settled;
+
+  expect(mock.sessions[0]?.events).toHaveLength(1);
+});
+```
+
+The Wrong test passes only while every step answers at once. An identity step that takes a turn, such as an identify that returns a promise, or a destination that opens later, leaves `mock.sessions[0]?.events` empty right after `track`. A held track is recorded, but its receipt stays `pending` until the test settles it. Source: src/mock/createMockAdapter.ts.
 
 ### MEDIUM: Expecting a session before `start`
 
@@ -227,10 +383,11 @@ A destination that opens later or an identity step that takes a turn leaves `moc
 
 ### MEDIUM: One Trace for the whole test file
 
-A Trace shared across tests carries the previous test's user, traits, consent and buffered events into the next one, and an undisposed Trace keeps its timers. Create one per test and dispose it with `onTestFinished`. Source: docs/testing.md#dispose-between-tests.
+A Trace shared across tests carries the previous test's user, traits, consent and buffered events into the next one. An undisposed Trace also keeps its timers. Create one per test and dispose it with `onTestFinished`. Source: docs/testing.md#dispose-between-tests.
 
 ## Completion
 
-- Tests build the application's Trace over `createMockAdapter()` and assert on what `mock.sessions` received, not on calls to `track`.
-- Each test awaits `receipt.settled` (or settles held tracks) before asserting, and disposes its Trace.
-- Redaction is asserted as a missing key plus a `redacted` loss.
+- Search the test files for `vi.spyOn(trace` and `vi.mock(` of a provider SDK. Each hit should be a test over `createMockAdapter()` that asserts on `mock.sessions`; rewrite any hit as in Setup.
+- Run the tests with vitest. A failure right after `track` means the test asserts before the receipt settles: await `receipt.settled`, and settle a held track first.
+- Check that every test calls `onTestFinished(trace.dispose)` before `trace.start()`. Add it where missing.
+- Check that each redaction test expects the key to be missing and a `redacted` loss on the outcome. Replace any `"[Redacted]"` expectation.

@@ -1,6 +1,6 @@
 ---
 name: write-adapter
-description: "Use when writing a Trace (@priemskiyyy/trace) adapter for an analytics provider that has no package, or a custom destination: AnalyticsAdapter and AnalyticsSession, a cold factory taking the SDK as a structural sdk option, open throwing TraceError NOT_INITIALIZED or UNSUPPORTED, track answering TrackResult with evidence and losses instead of throwing, identify, traits, group, reset, collection, flush and dispose, context.now and context.currentGeneration, and the testAnalyticsAdapter conformance suite from @priemskiyyy/trace/testing. Not for sending events to your own endpoint (http-adapter)."
+description: "Use when writing a Trace adapter with `@priemskiyyy/trace` for an analytics provider that has no package, or for a custom destination: wrapping the SDK the app initialized, answering what happened to each event instead of throwing, reporting evidence and losses, choosing which identity, consent and flush methods to implement, reading time and the signed-in account from the track context, and passing the conformance suite. Not for sending events to your own endpoint (http-adapter)."
 metadata:
   purpose: "Teach the adapter contract: an adapter maps one sanitized event onto one provider and owns no policy, answers what happened instead of throwing, claims only the evidence its SDK proves, implements only the methods its provider can honor, and passes the shared conformance suite."
   type: core
@@ -20,7 +20,18 @@ requires:
 
 # Writing an adapter
 
-Read trace-runtime first. An adapter maps one sanitized event onto one provider and nothing more. Validation, redaction, identity planning, consent, buffering and deadlines all happen before it is called, and the core never branches on an adapter's name. Before writing one, check for a package: Trace ships adapters for PostHog, Amplitude, Ampli, Mixpanel, Segment, RudderStack, Google Analytics, Firebase, Heap, Plausible, Umami, Fathom and Vercel, server and React Native variants, a console and a generic HTTP adapter.
+Read trace-runtime first. An adapter maps one sanitized event onto one provider and nothing more. Validation, redaction, identity planning, consent, buffering and deadlines all happen before Trace calls it, and the core never branches on an adapter's name.
+
+Before writing one, check for a package. Trace ships adapters for PostHog, Amplitude, Ampli, Mixpanel, Segment, RudderStack, Google Analytics, Firebase, Heap, Plausible, Umami, Fathom and Vercel. It also ships server and React Native variants, a console adapter and a generic HTTP adapter.
+
+## Rules
+
+- Keep the factory cold: take the SDK the app initialized as `sdk`, typed structurally, and never import or initialize the provider (Keep the factory cold and take the SDK).
+- Answer every event from `track` with a result, and never throw for a provider decision (Answer what happened instead of throwing).
+- Claim only the evidence the SDK proves, and list everything the provider could not carry as a loss (Map an event without losing anything quietly).
+- Implement only the session methods the provider can honor, and leave out a `reset` it cannot do (Implement identity methods only for what the provider does).
+- Read time from `context.now()`, and recheck the identity generation after any await (Read time and the account from the context).
+- Pass `testAnalyticsAdapter` over a fake SDK (Pass the conformance suite).
 
 ## Setup
 
@@ -109,45 +120,59 @@ export const pulse = ({
 });
 ```
 
-An adapter is a `name` and an `open` function. Trace calls `open` once at `trace.start()` and again only after it failed; the session it returns is the provider handle as `native`, `track`, and only the optional methods the provider can honor. Trace calls `dispose` once, when there is one, and nothing on a session after that. This session has no `group`, because Pulse has no groups, and no `flush`, because it exposes no queue.
+An adapter is a `name` and an `open` function. Trace calls `open` once at `trace.start()`, and again only after it failed. The session `open` returns holds the provider handle as `native`, a `track` method, and only the optional methods the provider can honor. Trace calls `dispose` once, when the session has one, and calls nothing on a session after that. This session has no `group`, because Pulse has no groups, and no `flush`, because Pulse exposes no queue.
 
 ## Core Patterns
 
 ### Keep the factory cold and take the SDK
 
-The factory reads nothing, opens nothing and sends nothing, so it may run at module scope on a server. Take the SDK the application initialized as `sdk`, typed structurally as `<Name>Like` with only what the adapter calls; never import the provider at runtime, and never initialize or close it. A typecheck-only `pulse.contracts.ts` that assigns the real SDK type to `PulseLike` makes an SDK upgrade that breaks the shape fail the build. `open` succeeds or throws `TraceError` before it changes anything: `NOT_INITIALIZED` when the SDK is not set up, `UNSUPPORTED` when it is configured in a way the adapter cannot honor. Meanwhile events wait in the buffer, and the next `trace.start()` tries again.
+Use it for every adapter factory, as `pulse` in Setup does.
 
-### Answer what happened; never throw from `track`
+- The factory reads nothing, opens nothing and sends nothing, so it may run at module scope on a server.
+- Take the SDK the app initialized as `sdk`, typed structurally as `<Name>Like` with only what the adapter calls. Never import the provider at runtime, and never initialize or close it.
+- A typecheck-only `pulse.contracts.ts` that assigns the real SDK type to `PulseLike` makes an SDK upgrade that breaks the shape fail the build.
+- `open` succeeds, or throws `TraceError` before it changes anything: `NOT_INITIALIZED` when the SDK is not set up, and `UNSUPPORTED` when it is configured in a way the adapter cannot honor. Meanwhile events wait in the buffer, and the next `trace.start()` tries again.
 
-| Answer          | When                                                                                                                                                                    |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `submitted`     | The SDK took it: state the evidence, list what could not be represented as `losses`, add the provider's `event: { id }` if it gives one                                 |
-| `dropped`       | `provider-filtered`: the SDK says its own filter or opt-out discarded it                                                                                                |
-| `skipped`       | `unsupported` (no notion of this event), `auth-subject-mismatch` (an awaited account check failed), `unidentified` (a server adapter has neither user nor anonymous id) |
-| `failed`        | The attempt failed; `error` is what the SDK threw, rejected with or answered, or `TraceError` `DELIVERY_FAILED` when the SDK swallowed its error                        |
-| `indeterminate` | `ambiguous`: you cannot tell whether it went out                                                                                                                        |
+### Answer what happened instead of throwing
 
-A thrown error is contained and becomes `failed`, but a returned result says more. An answer the contract does not allow, such as an unknown status, fails as `INVALID_ANSWER`. Evidence is the weakest the SDK proves: `sdk-call-returned` that the call returned, `sdk-callback-completed` that its callback said it finished, `backend-acknowledged` that a backend answered for this event. Never wait past the timeout for a stronger one.
+Use it for every answer `track` returns, as the `track` in Setup does.
+
+| Answer          | Reason                  | When                                                                                                                                                       |
+| --------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `submitted`     | None                    | The SDK took the event. State the evidence, list what the provider could not represent as losses, and add the provider's `event: { id }` when it gives one |
+| `dropped`       | `provider-filtered`     | The SDK says its own filter or opt-out discarded the event                                                                                                 |
+| `skipped`       | `unsupported`           | The provider has no notion of this event                                                                                                                   |
+| `skipped`       | `auth-subject-mismatch` | An awaited account check failed                                                                                                                            |
+| `skipped`       | `unidentified`          | A server adapter has neither a user nor an anonymous id                                                                                                    |
+| `failed`        | None, with `error`      | The attempt failed. The error is what the SDK threw, rejected with or answered, or `TraceError` `DELIVERY_FAILED` when the SDK swallowed its error         |
+| `indeterminate` | `ambiguous`             | You cannot tell whether the event went out                                                                                                                 |
+
+| Evidence                 | What the SDK proved               |
+| ------------------------ | --------------------------------- |
+| `sdk-call-returned`      | The call returned                 |
+| `sdk-callback-completed` | Its callback said it finished     |
+| `backend-acknowledged`   | A backend answered for this event |
+
+- A thrown error is contained and becomes `failed`, but a returned result says more.
+- An answer the contract does not allow, such as an unknown status, fails as `INVALID_ANSWER`.
+- Evidence is the weakest the SDK proves. Never wait past the timeout for a stronger one.
 
 ### Map an event without losing anything quietly
 
-- Pass `event.id` as the provider's dedup id and `event.timestamp` as its event time wherever it takes them; where it cannot keep the time, add `{ path: "timestamp", reason: "unsupported" }`.
-- Context goes under the properties, properties winning; a shadowed context key is an `omitted` loss.
-- Losses follow the event's shape: the name, then properties, then context, then the rest. The core adds its own sanitizer losses; list only the provider's.
-- Never write an event's data to provider globals such as super properties or a global tag from `track`.
-- Enforce every documented limit you can check locally, in the provider's own unit: report `truncated` where the provider cuts, and cut yourself only where a loss can name the path.
+Use it when you turn the frozen event into the provider's call, as `mergeContext` in Setup does.
+
+- Pass `event.id` as the provider's dedup id and `event.timestamp` as its event time wherever it takes them. Where it cannot keep the time, add `{ path: "timestamp", reason: "unsupported" }`.
+- Context goes under the properties, and properties win. A shadowed context key is an `omitted` loss.
+- Losses follow the event's shape: the name, then properties, then context, then the rest. The core adds its own sanitizer losses, so list only the provider's.
+- Enforce every documented limit you can check locally, in the provider's own unit. Report `truncated` where the provider cuts, and cut yourself only where a loss can name the path.
 
 ### Implement identity methods only for what the provider does
 
-| Provider kind                             | Session methods                                                                                                                  |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Browser or mobile SDK with a current user | `identify`, `traits`, `group`, `reset`, each switching the SDK's own state                                                       |
-| Server SDK, user named per call           | No `identify` or `reset`; `traits` and `group` update the profile of the `user` the update names; `track` reads `event.identity` |
-| No identity, such as a beacon             | None; `track` reads `event.identity` if it sends a user                                                                          |
-
-An identity method that cannot do one particular update throws `TraceError` `UNSUPPORTED`, which counts as done. A session whose SDK cannot reset at all omits `reset`, because a reset that throws leaves the applied state unknown, and the conformance suite fails a `reset` that throws `UNSUPPORTED`. When sending an identity the provider refuses would file events under someone else's history, throw `DELIVERY_FAILED` instead, so that user's events are skipped as `identity-failed`.
+Use it to decide which of identify, traits, group and reset the session offers. Read [identity methods](references/identity-methods.md) when the provider has users, profiles or groups: it maps each provider kind to its session methods and shows the `reset` mistake that fails the conformance suite.
 
 ### Read time and the account from the context
+
+Use it when `track` stamps a time or awaits anything that depends on the signed-in account.
 
 ```ts
 import type { AnalyticsAdapter } from "@priemskiyyy/trace";
@@ -183,13 +208,21 @@ export const ledger = ({
 });
 ```
 
-`context.now()` is the Trace's clock, the one the event was stamped with and the one a test injects. `context.signal` aborts when the Trace gives up on the call. After awaiting anything account-dependent, compare `context.currentGeneration()` with `event.identity.generation`.
+- `context.now()` is the Trace's clock: the one the event was stamped with, and the one a test injects.
+- `context.signal` aborts when the Trace gives up on the call.
+- After awaiting anything account-dependent, compare the current identity generation, `context.currentGeneration()`, with the event's `event.identity.generation`.
 
 ### Offer `collection` only for a reversible switch
 
-`collection(enabled)` turns the provider's own collection off and on as consent changes. Implement it only when the switch is reversible and destroys nothing; an opt-out that deletes a profile or cannot be turned back on is left out, and the README says why.
+Use it when the provider has its own opt-out, as the `collection` in Setup does.
+
+- `collection(enabled)` turns the provider's own collection off and on as consent changes.
+- Implement it only when the switch is reversible and destroys nothing.
+- Leave out an opt-out that deletes a profile or cannot be turned back on, and say why in the README.
 
 ### Pass the conformance suite
+
+Use it as the adapter's first test file.
 
 ```ts
 // src/pulse.test.ts
@@ -213,7 +246,17 @@ testAnalyticsAdapter({
 });
 ```
 
-`testAnalyticsAdapter` registers a vitest `describe` block over fixtures a real Trace builds: the adapter names itself and opens on demand, keeps its native handle, answers an event without throwing or changing it, answers `submitted` with one of the three evidence values, completes or refuses `identify`, `traits` and `group`, always completes a present `reset`, toggles `collection` both ways, answers `flush` with `flushed`, `timeout` or `failed`, completes `dispose`, and opens independent sessions. It cannot check coldness, your field mapping or the provider's real evidence: test those against a fake modeled on a named SDK version.
+- `testAnalyticsAdapter` from `@priemskiyyy/trace/testing` registers a vitest `describe` block over fixtures a real Trace builds. It checks that the adapter:
+  - names itself, opens on demand and keeps its native handle;
+  - answers an event without throwing or changing it;
+  - answers `submitted` with one of the three evidence values;
+  - completes or refuses identify, traits and group;
+  - always completes a present `reset`;
+  - toggles `collection` both ways;
+  - answers a flush with `flushed`, `timeout` or `failed`;
+  - completes `dispose`;
+  - opens independent sessions.
+- It cannot check coldness, your field mapping or the provider's real evidence. Test those against a fake modeled on a named SDK version.
 
 ## Common Mistakes
 
@@ -246,23 +289,195 @@ export const pulse = ({
 });
 ```
 
-Correct: answer `{ status: "dropped", reason: "provider-filtered" }` when the SDK's filter or opt-out discarded the event, and `failed` with `TraceError` `DELIVERY_FAILED` when it swallowed an error. A throw turns a provider decision into a failure on every receipt. Source: docs/writing-an-adapter.md#the-rules.
+Correct:
 
-### HIGH: A `reset` that throws `UNSUPPORTED`
+```ts
+import type { AnalyticsAdapter } from "@priemskiyyy/trace";
+import type { PulseLike } from "src/pulse";
 
-Wrong: `reset: () => { throw new TraceError({ code: "UNSUPPORTED", message: "..." }) }`. Correct: leave `reset` out. A failed reset leaves the provider's identity unknown, so Trace skips that user's events as `identity-failed`, and the conformance suite fails the adapter outright. Source: src/types/AnalyticsSession.ts.
+export const pulse = ({
+  sdk,
+}: {
+  sdk: PulseLike;
+}): AnalyticsAdapter<PulseLike> => ({
+  name: "pulse",
+  open: () => ({
+    native: sdk,
+    track: (event) => {
+      const options = { uuid: event.id, timestamp: event.timestamp };
+
+      if (!sdk.capture(event.name, event.properties, options)) {
+        return { status: "dropped", reason: "provider-filtered" };
+      }
+
+      return { status: "submitted", evidence: "sdk-call-returned" };
+    },
+  }),
+});
+```
+
+A throw turns a provider decision into a failure on every receipt. Answer `dropped` when the SDK's filter or opt-out discarded the event. Answer `failed` with `TraceError` `DELIVERY_FAILED` when the SDK swallowed an error. Source: docs/writing-an-adapter.md#the-rules.
 
 ### HIGH: Importing or initializing the SDK in the adapter
 
-`import posthog from "posthog-js"` and `posthog.init(...)` inside the factory make the adapter warm: it loads and configures the SDK at import, on the server too, and fights the application's own setup. Take the initialized SDK as `sdk` and check it in `open`. Source: docs/writing-an-adapter.md#the-rules.
+Wrong:
+
+```ts
+import type { AnalyticsAdapter, MappingLoss } from "@priemskiyyy/trace";
+import posthogJs from "posthog-js";
+
+export const posthog = ({
+  apiKey,
+}: {
+  apiKey: string;
+}): AnalyticsAdapter<typeof posthogJs> => {
+  posthogJs.init(apiKey);
+
+  return {
+    name: "posthog",
+    open: () => ({
+      native: posthogJs,
+      track: (event) => {
+        const losses: MappingLoss[] = Object.keys(event.context)
+          .filter((key) => key in event.properties)
+          .map((key) => ({ path: `context.${key}`, reason: "omitted" }));
+
+        const result = posthogJs.capture(
+          event.name,
+          { ...event.context, ...event.properties },
+          { uuid: event.id, timestamp: new Date(event.timestamp) },
+        );
+
+        if (result === undefined) {
+          return { status: "dropped", reason: "provider-filtered", losses };
+        }
+
+        return { status: "submitted", evidence: "sdk-call-returned", losses };
+      },
+    }),
+  };
+};
+```
+
+Correct:
+
+```ts
+import type { AnalyticsAdapter, MappingLoss } from "@priemskiyyy/trace";
+import { TraceError } from "@priemskiyyy/trace";
+
+type PostHogLike = {
+  __loaded: boolean;
+  capture: (
+    name: string,
+    properties: Record<string, unknown>,
+    options: { uuid: string; timestamp: Date },
+  ) => object | undefined;
+};
+
+export const posthog = ({
+  sdk,
+}: {
+  sdk: PostHogLike;
+}): AnalyticsAdapter<PostHogLike> => ({
+  name: "posthog",
+  open: () => {
+    if (!sdk.__loaded) {
+      throw new TraceError({
+        code: "NOT_INITIALIZED",
+        message:
+          "PostHog is not loaded. Call posthog.init before trace.start().",
+      });
+    }
+
+    return {
+      native: sdk,
+      track: (event) => {
+        const losses: MappingLoss[] = Object.keys(event.context)
+          .filter((key) => key in event.properties)
+          .map((key) => ({ path: `context.${key}`, reason: "omitted" }));
+
+        const result = sdk.capture(
+          event.name,
+          { ...event.context, ...event.properties },
+          { uuid: event.id, timestamp: new Date(event.timestamp) },
+        );
+
+        if (result === undefined) {
+          return { status: "dropped", reason: "provider-filtered", losses };
+        }
+
+        return { status: "submitted", evidence: "sdk-call-returned", losses };
+      },
+    };
+  },
+});
+```
+
+The Wrong factory is warm: it loads and configures the SDK at import, on the server too, and fights the app's own setup. Take the initialized SDK as `sdk` and check it in `open`. Source: docs/writing-an-adapter.md#the-rules.
 
 ### HIGH: Claiming evidence the SDK does not prove
 
-Answering `backend-acknowledged` because `capture` returned, or waiting on a flush to claim it, misreports every receipt. A call that returned is `sdk-call-returned`; only a backend's answer for this event is `backend-acknowledged`. Source: src/types/TrackEvidence.ts.
+Wrong:
 
-### MEDIUM: Session identity on a per-call provider
+```ts
+import type { AnalyticsAdapter, TrackedEvent } from "@priemskiyyy/trace";
 
-Giving a server adapter `identify` and `reset` that store a "current user" mixes concurrent requests. Read the user from `event.identity` in `track`, and let `traits` and `group` name their own `user`. Source: docs/writing-an-adapter.md#the-rules.
+type BeamLike = {
+  capture: (event: TrackedEvent) => void;
+  flush: () => Promise<void>;
+};
+
+export const beam = ({
+  sdk,
+}: {
+  sdk: BeamLike;
+}): AnalyticsAdapter<BeamLike> => ({
+  name: "beam",
+  open: () => ({
+    native: sdk,
+    track: async (event) => {
+      sdk.capture(event);
+      await sdk.flush();
+
+      return { status: "submitted", evidence: "backend-acknowledged" };
+    },
+  }),
+});
+```
+
+Correct:
+
+```ts
+import type { AnalyticsAdapter, TrackedEvent } from "@priemskiyyy/trace";
+
+type BeamLike = {
+  capture: (event: TrackedEvent) => void;
+  flush: () => Promise<void>;
+};
+
+export const beam = ({
+  sdk,
+}: {
+  sdk: BeamLike;
+}): AnalyticsAdapter<BeamLike> => ({
+  name: "beam",
+  open: () => ({
+    native: sdk,
+    track: (event) => {
+      sdk.capture(event);
+
+      return { status: "submitted", evidence: "sdk-call-returned" };
+    },
+    flush: async () => {
+      await sdk.flush();
+
+      return { status: "flushed" };
+    },
+  }),
+});
+```
+
+A returned call or a finished flush is not a backend's answer for this event, so `backend-acknowledged` misreports every receipt. A call that returned is `sdk-call-returned`. Source: src/types/TrackEvidence.ts.
 
 ### MEDIUM: Reading `Date.now()` in the adapter
 
@@ -270,11 +485,15 @@ An age rule or a sent-at time on the wall clock disagrees with the event's own t
 
 ### MEDIUM: Registering event data as provider globals
 
-A super property or global tag set from `track` leaks into the provider's own later events and outlives the user. Carry the data on the one call, or report it as a loss. Source: docs/writing-an-adapter.md#the-rules.
+Never write an event's data from `track` to provider globals, such as a super property or a global tag. It leaks into the provider's own later events and outlives the user. Carry the data on the one call, or report it as a loss. Source: docs/writing-an-adapter.md#the-rules.
 
 ## Completion
 
-- `testAnalyticsAdapter` passes for the adapter over a fake SDK.
-- Constructing the adapter at module scope touches no SDK and no global.
-- Every `submitted` answer names evidence the SDK proves and lists the losses for what it could not carry.
-- The session has no method its provider cannot honor, and no `reset` that can throw `UNSUPPORTED`.
+- Run the adapter's test file with vitest. `testAnalyticsAdapter` must pass over a fake SDK; when a case fails, fix the method it names instead of skipping the case.
+- Import the adapter module in a test without initializing the SDK. Constructing the adapter at module scope must touch no SDK and no global; move anything it touches into `open`.
+- Search the adapter for `evidence:`. Each `submitted` answer must name evidence the SDK proves and list the losses for what it could not carry; downgrade any stronger claim to `sdk-call-returned`.
+- Read the session object. It must have no method its provider cannot honor, and no `reset` that can throw `UNSUPPORTED`; delete any such method.
+
+## References
+
+- Read [identity methods](references/identity-methods.md) when the provider has users, profiles or groups, or when you decide whether the session offers `reset`.

@@ -2,6 +2,8 @@
 
 A receipt is `dropped` at once, or `pending` and then `settled` exactly once. `settled` never rejects: a provider failure is an outcome, not an exception.
 
+## Read one destination's outcome
+
 ```ts
 import { trace } from "src/trace";
 
@@ -39,30 +41,37 @@ export const logOutcome = async (query: string) => {
 
 ## One destination's outcome
 
-| Status          | Meaning                                              | Reasons                                                                                             |
-| --------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `submitted`     | The destination took it, as far as `evidence` goes   |                                                                                                     |
-| `dropped`       | Trace or the provider decided not to send it         | `consent`, `buffer-overflow`, `buffer-expired`, `identity-changed`, `disposed`, `provider-filtered` |
-| `skipped`       | This destination could not take this event           | `start-failed`, `identity-failed`, `auth-subject-mismatch`, `unidentified`, `unsupported`           |
-| `failed`        | The attempt failed; `error` holds why                |                                                                                                     |
-| `indeterminate` | It may or may not have arrived: do not retry blindly | `timeout`, `disposed`, `ambiguous`                                                                  |
+Each outcome has a status:
 
-| Reason                  | When                                                                                                   |
-| ----------------------- | ------------------------------------------------------------------------------------------------------ |
-| `consent`               | A purpose the destination needs was revoked before the hand-off                                        |
-| `buffer-overflow`       | The buffer was full, and this was its oldest event                                                     |
-| `buffer-expired`        | It waited longer than `buffer.maxAge` for the destination                                              |
-| `identity-changed`      | The user switched or signed out while it waited, so it is not sent under the next user                 |
-| `provider-filtered`     | The provider declined it, such as an opted-out SDK or a filter hook; its `losses` say what did not fit |
-| `start-failed`          | The destination's start failed, and the event outlived `buffer.maxAge` waiting for a retry             |
-| `identity-failed`       | An identity step it needed failed, and sending it could file it under the wrong user                   |
-| `auth-subject-mismatch` | The adapter waited for something account-dependent and the user changed meanwhile                      |
-| `unidentified`          | A server adapter had neither a user nor an anonymous id to send it under                               |
-| `unsupported`           | The provider has no notion of this event, such as one named like PostHog's own `$identify`             |
-| `timeout`               | The provider did not answer within `timeout`                                                           |
-| `ambiguous`             | The adapter cannot tell whether its provider took it                                                   |
+- `submitted`: the destination took it, as far as `evidence` goes.
+- `dropped`: Trace or the provider decided not to send it.
+- `skipped`: this destination could not take this event.
+- `failed`: the attempt failed, and `error` holds why.
+- `indeterminate`: it may or may not have arrived. Do not retry it blindly.
 
-A `failed` outcome's `error` is exactly what the adapter threw, rejected with or answered. `TraceError` `DELIVERY_FAILED` means the adapter knows the call failed though nothing threw, such as an SDK that swallowed its own error or a user id the adapter refused so two users would not share one identity; `INVALID_ANSWER` means the adapter answered something its contract does not allow.
+| Status → reason                       | When                                                                                                   |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `submitted`, no reason                | The destination took it                                                                                |
+| `dropped` for `consent`               | A purpose the destination needs was revoked before the hand-off                                        |
+| `dropped` for `buffer-overflow`       | The buffer was full, and this was its oldest event                                                     |
+| `dropped` for `buffer-expired`        | It waited longer than `buffer.maxAge` for the destination                                              |
+| `dropped` for `identity-changed`      | The user switched or signed out while it waited, so it is not sent under the next user                 |
+| `dropped` for `disposed`              | The Trace was disposed while the event was still buffered                                              |
+| `dropped` for `provider-filtered`     | The provider declined it, such as an opted-out SDK or a filter hook; its `losses` say what did not fit |
+| `skipped` for `start-failed`          | The destination's start failed, and the event outlived `buffer.maxAge` waiting for a retry             |
+| `skipped` for `identity-failed`       | An identity step it needed failed, and sending it could file it under the wrong user                   |
+| `skipped` for `auth-subject-mismatch` | The adapter waited for something account-dependent and the user changed meanwhile                      |
+| `skipped` for `unidentified`          | A server adapter had neither a user nor an anonymous id to send it under                               |
+| `skipped` for `unsupported`           | The provider has no notion of this event, such as one named like PostHog's own `$identify`             |
+| `failed`, no reason                   | The attempt failed; `error` holds why                                                                  |
+| `indeterminate` for `timeout`         | The provider did not answer within `timeout`                                                           |
+| `indeterminate` for `disposed`        | The Trace was disposed while the event was in flight, and its signal was aborted                       |
+| `indeterminate` for `ambiguous`       | The adapter cannot tell whether its provider took it                                                   |
+
+A `failed` outcome's `error` is exactly what the adapter threw, rejected with or answered. Two `TraceError` codes come from the adapter's own judgment:
+
+- `DELIVERY_FAILED`: the adapter knows the call failed though nothing threw. Examples are an SDK that swallowed its own error, or a user id the adapter refused so two users would not share one identity.
+- `INVALID_ANSWER`: the adapter answered something its contract does not allow.
 
 ## Evidence
 
@@ -72,11 +81,11 @@ A `failed` outcome's `error` is exactly what the adapter threw, rejected with or
 | `sdk-callback-completed` | The SDK's own callback said it finished, which it also says for an event the provider dropped              |
 | `backend-acknowledged`   | A backend answered for this event: the HTTP adapter once your `request` resolves, and Mixpanel on a server |
 
-`event` on a `submitted` outcome is the provider's reference, such as the uuid posthog-js answers or the id your backend returned, or `null`. It is not proof of delivery.
+The `event` of a `submitted` outcome is the provider's reference, or `null`. Examples are the uuid posthog-js answers or the id your backend returned. It is not proof of delivery.
 
 ## Losses
 
-`submitted` outcomes and `dropped: provider-filtered` ones carry `losses`, each `{ path, reason }`: Trace's own first, then the adapter's, in the order of the event (name, properties, context, then the rest, such as `timestamp`).
+A `submitted` outcome carries `losses`, and so does a `dropped: provider-filtered` one. Each loss is `{ path, reason }`. Trace's own losses come first, then the adapter's. Within each, they follow the order of the event: name, properties, context, then the rest, such as `timestamp`.
 
 | Reason        | Meaning                                                                                |
 | ------------- | -------------------------------------------------------------------------------------- |
@@ -87,4 +96,4 @@ A `failed` outcome's `error` is exactly what the adapter threw, rejected with or
 | `omitted`     | Left out because it would change the provider's own behavior, or a property shadows it |
 | `coerced`     | Converted to a type the provider takes, such as a `Date` to a string                   |
 
-A loss of a trait or a group trait rides on every event that trait would have ridden on, until a later update of that trait carries no loss, the trait is removed or the user changes. Each part of an event lists at most `privacy.limits.breadth` losses (50), and one `truncated` loss at that part stands for the rest.
+A loss of a trait or a group trait rides on every event that trait would have ridden on. It stops when a later update of that trait carries no loss, the trait is removed or the user changes. Each part of an event lists at most `privacy.limits.breadth` losses, 50 by default. One `truncated` loss at that part stands for the rest.

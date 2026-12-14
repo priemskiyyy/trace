@@ -1,6 +1,6 @@
 ---
 name: trace-runtime
-description: "Use when creating or driving the Trace analytics runtime (@priemskiyyy/trace): new Trace({ events, destinations, defaults, privacy, buffer, timeout }), start and retrying a destination whose start failed, track with to, context and timestamp, receipts and settled, observing trace.status, consent, a destination's status, a receipt and the trace.events stream through subscriptions instead of polling or copying values, defaults.to routing, context layers and scopes, destination(name).native, diagnostics, flush when a page hides, and dispose. Not for declaring events (declare-events), users and groups (identify-users), consent purposes (gate-consent) or per-request server tracking (track-on-server)."
+description: "Use when creating, starting or disposing an app's Trace with `@priemskiyyy/trace`, tracking from handlers, retrying a destination that failed to open, reading receipts, watching a status outside components without polling, routing events per destination, layering context, reaching the provider SDK, or flushing when the page hides. Not for declaring events (declare-events), users and groups (identify-users), consent purposes (gate-consent) or per-request server tracking (track-on-server)."
 metadata:
   purpose: "Teach the lifecycle of the one Trace an application owns: who creates, starts and disposes it, how events and receipts flow, how code outside components observes it through subscriptions instead of polling or copied values, and how routing, context and the native escape hatch behave."
   type: core
@@ -30,9 +30,18 @@ requires:
 
 Read declare-events first: the Trace is built from its registry.
 
-One `Trace` per browser or mobile application holds named destinations, one adapter each. `track` builds an event once, validates, sanitizes and freezes it, and hands the same object to every destination it is routed to; each destination has its own buffer, identity steps and deadline, so one slow or failing provider never affects another. The application creates, starts and disposes the Trace; components, routers, the devtools and your own observers only read it.
+## Rules
+
+- Create one Trace at module scope and call `start()` in the app entry. Never create one per component, render or call (see Setup).
+- Track from event handlers and router listeners, never while rendering. Ignore the receipt unless its outcome changes what the user sees (see Track in handlers and read the receipt only when it matters).
+- Outside components, read a status with `get()` and react to a change with `subscribe`. Never poll it or copy it (see Observe a status through a subscription).
+- When a destination failed to open, initialize its SDK and call `start()` again (see Start again after a destination failed to open).
+- Register each SDK instance under one destination, and choose destinations with `defaults.to` or a call's `to` (see [routing and context](references/routing-and-context.md)).
+- Flush when the page hides. Dispose only in tests, hot module replacement and per-request server code (see Dispose only when the owner goes away).
 
 ## Setup
+
+One Trace per browser or mobile application holds named destinations, one adapter each. `track` builds an event once: it validates, sanitizes and freezes it, then hands the same object to every destination it is routed to. Each destination has its own buffer, identity steps and deadline, so one slow or failing provider never affects another. The application creates, starts and disposes the Trace. Components, routers, the devtools and your own observers only read it.
 
 ```ts
 // src/trace.ts
@@ -83,27 +92,18 @@ import { trace } from "src/trace";
 trace.start();
 ```
 
-The application initializes each provider SDK and passes it in; Trace never initializes, configures or closes one, and no adapter imports its SDK. PostHog starts opted out here because consent gates it (gate-consent). Constructing opens nothing, starts no timer and registers no listener, so the module is safe to import at module scope, in a test and during a server render. `start()` opens every destination; an event tracked before then waits in its destination's buffer. Every option is read once, durations are milliseconds, and an option set to `undefined` keeps its default.
+- The application initializes each provider SDK and passes it in. Trace never initializes, configures or closes one, and no adapter imports its SDK. PostHog starts opted out here because consent gates it (gate-consent).
+- Constructing opens nothing, starts no timer and registers no listener. So the module is safe to import at module scope, in a test and during a server render.
+- `start()` in the app entry opens every destination. An event tracked before then waits in its destination's buffer.
+- The constructor throws `TraceError` `INVALID_CONFIGURATION` for options that cannot work, and the message names the option. Nothing else in the runtime throws into your code, except `destination(name)` for a name you never configured.
 
-| Option             | Default                                                              | Meaning                                                                                  |
-| ------------------ | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `events`           | required                                                             | The registry (declare-events)                                                            |
-| `destinations`     | required                                                             | Adapters by destination name; the names type `to`, `consent`, receipts and `destination` |
-| `schema`           | none                                                                 | Validators for traits and group traits (declare-events)                                  |
-| `defaults.to`      | every destination                                                    | A list of names, or a function of the finished event                                     |
-| `defaults.context` | none                                                                 | Context every event carries, across user changes                                         |
-| `consent`          | none                                                                 | The purposes each destination needs (gate-consent)                                       |
-| `privacy.redact`   | `isSensitiveKey`                                                     | `(key, path) => boolean`; a named key is removed wherever it appears                     |
-| `privacy.limits`   | `depth: 6`, `breadth: 50`, `stringLength: 2000`, `totalSize: 200000` | Bounds on properties, context, traits and group traits                                   |
-| `buffer`           | `capacity: 100`, `maxAge: 30000`                                     | Events each destination holds until it is ready                                          |
-| `timeout`          | 5000                                                                 | How long one provider call may take                                                      |
-| `now`              | `Date.now`                                                           | The clock, for tests                                                                     |
-
-The constructor throws `TraceError` `INVALID_CONFIGURATION` for options that cannot work, such as `consent` or `defaults.to` naming a destination you never configured; the message names the option. Nothing else in the runtime throws into your code except `destination(name)` for a name you never configured.
+Read [Trace options](references/options.md) when you set an option other than the registry, the destinations and consent, or need a default such as the buffer size or the timeout.
 
 ## Core Patterns
 
 ### Start again after a destination failed to open
+
+Use it when a provider SDK is initialized after `start()` already ran.
 
 ```ts
 import { event, Trace } from "@priemskiyyy/trace";
@@ -126,9 +126,14 @@ export const handlePostHogReady = () => {
 };
 ```
 
-`start()` never throws. A destination whose SDK is not initialized fails its start with `TraceError` `NOT_INITIALIZED`, or `UNSUPPORTED` when the SDK is configured in a way the adapter cannot honor, never because of the network. Calling `start()` again retries only the failed destinations, and the events that waited are delivered while they are still in the buffer: 100 events for up to 30 seconds by default, after which they are `dropped: buffer-expired`, or `skipped: start-failed` when the destination's start failed and it never opened. `start()` after `dispose()` does nothing.
+- `start()` never throws. A destination whose SDK is not initialized fails its start with `TraceError` `NOT_INITIALIZED`.
+- A start fails with `UNSUPPORTED` when the SDK is configured in a way the adapter cannot honor. It never fails because of the network.
+- Calling `start()` again retries only the failed destinations. The events that waited are delivered while they are still in the buffer: 100 events for up to 30 seconds by default.
+- After that, a waiting event settles `dropped: buffer-expired`, or `skipped: start-failed` when its destination's start failed and it never opened. `start()` after `dispose()` does nothing.
 
-### Track in handlers; read the receipt only when it matters
+### Track in handlers and read the receipt only when it matters
+
+Use it for every event: track from an event handler or a router listener, and read the receipt only when its outcome changes what the user sees.
 
 ```ts
 import { trace } from "src/trace";
@@ -149,19 +154,26 @@ export const handleSearchSubmit = async (
 };
 ```
 
-`track(name, properties, options)` is synchronous, never throws and answers a receipt at once: `id` (the event's id, the idempotency key every destination receives), `status` (an observable) and `settled` (a promise that never rejects). Most code ignores the receipt. The options are `to` (exactly these destinations, replacing `defaults.to`), `context` (the last context layer) and `timestamp` (epoch milliseconds, for an event tracked after the fact).
+| Option of `track` | Effect                                                  |
+| ----------------- | ------------------------------------------------------- |
+| `to`              | Exactly these destinations, replacing `defaults.to`     |
+| `context`         | The last context layer                                  |
+| `timestamp`       | Epoch milliseconds, for an event tracked after the fact |
 
 | Receipt state | Meaning                                                                                                           |
 | ------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `dropped`     | The event reached no destination; `reason` says why. Decided before `track` returns                               |
-| `pending`     | Handed to its destinations; `outcomes` holds `null` for each destination still working                            |
+| `dropped`     | The event reached no destination, and `reason` says why. Decided before `track` returns                           |
+| `pending`     | Handed to its destinations. `outcomes` holds `null` for each destination still working                            |
 | `settled`     | Every destination it was handed to has an outcome: `submitted`, `dropped`, `skipped`, `failed` or `indeterminate` |
 
-A destination that consent had closed when the event was accepted has no slot in `outcomes`. Read [receipts and outcomes](references/receipts.md) before branching on a reason, an evidence value or a loss.
+- `track(name, properties, options)` is synchronous and never throws. It answers a receipt at once, and most code ignores it.
+- The receipt's `id` is the event's id, the idempotency key every destination receives. Its `status` is an observable. Its `settled` is a promise that never rejects.
+- Never track while rendering: a render can run more than once, and each run would send the event again.
+- A destination that consent had closed when the event was accepted has no slot in `outcomes`. Read [receipts and outcomes](references/receipts.md) before branching on a reason, an evidence value or a loss.
 
-Track in event handlers and router listeners, never while rendering: a render can run more than once, and each run would send the event again.
+### Observe a status through a subscription
 
-### Observe through subscriptions, never by polling or copying
+Use it outside components. In components, the framework binding (react-tracking, vue-tracking, solid-tracking, svelte-tracking) subscribes for you through its hooks.
 
 ```ts
 import { trace } from "src/trace";
@@ -182,79 +194,24 @@ export const stopWatchingBackend =
   backend.status.subscribe(handleBackendStatus);
 ```
 
-| Observable                       | `subscribe(listener)` calls back with | Use it for                                           |
-| -------------------------------- | ------------------------------------- | ---------------------------------------------------- |
-| `trace.status`                   | nothing: read `get()`                 | `idle`, `started` or `disposed`                      |
-| `trace.consent`                  | nothing: read `get()`                 | the decision for each purpose                        |
-| `trace.destination(name).status` | nothing: read `get()`                 | `idle`, `ready`, `failed` (with `error`), `disposed` |
-| `receipt.status`                 | nothing: read `get()`                 | each outcome as it lands                             |
-| `trace.diagnostics`              | nothing: read `get()`                 | a frozen snapshot of counts and states               |
-| `trace.diagnostics.events`       | each diagnostic event                 | a timeline that carries no values                    |
-| `trace.events`                   | each accepted event, frozen           | forwarding events to your own observer               |
+| Observable                       | `subscribe(listener)` calls back with | Use it for                                         |
+| -------------------------------- | ------------------------------------- | -------------------------------------------------- |
+| `trace.status`                   | Nothing: read `get()`                 | `idle`, `started` or `disposed`                    |
+| `trace.consent`                  | Nothing: read `get()`                 | The decision for each purpose                      |
+| `trace.destination(name).status` | Nothing: read `get()`                 | `idle`, `ready`, `failed` with `error`, `disposed` |
+| `receipt.status`                 | Nothing: read `get()`                 | Each outcome as it lands                           |
+| `trace.diagnostics`              | Nothing: read `get()`                 | A frozen snapshot of counts and states             |
+| `trace.diagnostics.events`       | Each diagnostic event                 | A timeline that carries no values                  |
+| `trace.events`                   | Each accepted event, frozen           | Forwarding events to your own observer             |
 
-Every `subscribe` returns its unsubscribe function, never calls back at once and never replays, so read `get()` first when the current value matters. Statuses are interned objects that compare by identity. Subscribing opens nothing, starts no timer and tracks nothing, and after `dispose()` every listener is released and a new `subscribe` does nothing. A listener that throws is isolated from the others. In components, use the framework binding (react-tracking, vue-tracking, solid-tracking, svelte-tracking); its hooks subscribe for you.
-
-`trace.events` delivers every accepted event after acceptance and before any destination receives it, sanitized and with its identity, context and time; an event dropped at acceptance never reaches it.
-
-### Route events per destination
-
-```ts
-import { Trace } from "@priemskiyyy/trace";
-import { console } from "@priemskiyyy/trace-console";
-import { http } from "@priemskiyyy/trace-http";
-import { events } from "src/events";
-
-export const trace = new Trace({
-  events,
-  destinations: {
-    backend: http({ request: async () => {} }),
-    console: console(),
-  },
-  defaults: {
-    to: (event) => {
-      if (event.name === "Checkout Started" && event.properties.value >= 100) {
-        return ["backend", "console"];
-      }
-
-      return ["console"];
-    },
-  },
-});
-
-trace.track("App Opened", undefined, { to: ["backend"] });
-```
-
-Without `defaults.to`, an event goes to every destination. A function receives the finished, frozen event and answers names; an empty list drops the event as `not-routed`, which is how you filter one out. An event's own `to` replaces `defaults.to` and the function is not called for it. Routing fails closed: a function that throws or answers something other than a list, or a `to` that is not a list (other than `null`, which counts as absent), drops the event as `not-routed` and sends it nowhere else. A destination that consent closes is left out; when the whole route is closed the event is `dropped: consent`. There is no failover: an event one destination failed is not sent to another.
-
-### Add context in layers
-
-```ts
-import { trace } from "src/trace";
-
-trace.context({ screen: "cart", locale: null });
-
-const checkout = trace.scope({ context: { flow: "checkout" } });
-
-checkout.track(
-  "Checkout Started",
-  { cart: { id: "cart_1" }, value: 49.5, currency: "EUR" },
-  { context: { screen: "payment" } },
-);
-```
-
-Layers combine key by key, later ones winning: `defaults.context`, then `trace.context()`, then the scope, then the call's `context`. A `null` removes a key. The constructor's and `trace.context()`'s layers survive a change of user, because they describe the application. A scope is a `track` bound to one more layer: its context is copied and sanitized when it is created, it holds no identity, does not nest and needs no closing. Context is sanitized when it is set, so a `trace.context()` value that cannot be sanitized changes nothing and records the diagnostic `context refused`. Most adapters put context into the event's properties, under them, where a property of the same name wins.
-
-### Reach the SDK through `destination(name).native`
-
-```ts
-import { trace } from "src/trace";
-
-export const getBackendRequest = () => trace.destination("backend").native;
-```
-
-`native` is the SDK the adapter was given, typed as you passed it, `null` until the destination is ready and again once it fails or the Trace is disposed. Read it at the moment of use. Calls made on it bypass routing, consent, redaction and receipts, and what you set through it is yours to clear. `trace.destination(name)` for a name you never configured throws `TraceError` `INVALID_CONFIGURATION`; the types refuse it first.
+- Every `subscribe` returns its unsubscribe function. It never calls back at once and never replays, so read `get()` first when the current value matters.
+- Subscribing opens nothing, starts no timer and tracks nothing. After `dispose()`, every listener is released and a new `subscribe` does nothing.
+- Statuses are interned objects that compare by identity. A listener that throws is isolated from the others.
+- `trace.events` delivers every accepted event after acceptance and before any destination receives it, sanitized and with its identity, context and time. An event dropped at acceptance never reaches it.
 
 ### Flush when the page hides
+
+Use it when the page is being hidden, the last event a mobile browser reliably fires.
 
 ```ts
 import { trace } from "src/trace";
@@ -266,9 +223,22 @@ document.addEventListener("visibilitychange", () => {
 });
 ```
 
-`flush` waits for the work accepted before the call, including an identity update pending at the call, then asks each provider SDK to flush, all within `timeout` (2000 ms by default). It never rejects, cancels nothing and proves nothing about delivery. The result is `{ drained, destinations }`: each destination answers `flushed`, `timeout`, `failed`, `unsupported` (the provider has no flush, but Trace's own work drained) or `not-ready`, and `drained` is `false` only when one answered `timeout` or `not-ready`. In React Native, flush when `AppState` reports `background`.
+| Answer for a destination | Meaning                                                        |
+| ------------------------ | -------------------------------------------------------------- |
+| `flushed`                | The provider's own flush completed                             |
+| `timeout`                | Time ran out first                                             |
+| `failed`                 | The provider's flush threw, rejected or reported a failure     |
+| `unsupported`            | The provider has no flush, but Trace's own work for it drained |
+| `not-ready`              | The destination is not open, so there was nothing to flush     |
+
+- `flush` waits for the work accepted before the call, including an identity update pending at the call. Then it asks each provider SDK to flush, all within `timeout`, 2000 ms by default.
+- It never rejects, cancels nothing and proves nothing about delivery.
+- It resolves with `{ drained, destinations }`, one answer per destination. `drained` is false only when a destination answered `timeout` or `not-ready`.
+- In React Native, flush when `AppState` reports `background`.
 
 ### Dispose only when the owner goes away
+
+Use it only when whatever owns the Trace ends: a test, a hot module replacement or a server request.
 
 ```ts
 /// <reference types="vite/client" />
@@ -281,7 +251,10 @@ if (import.meta.hot) {
 }
 ```
 
-`dispose()` is synchronous and safe to call twice. Events still buffered settle `dropped: disposed`, events in flight settle `indeterminate: disposed` with their signal aborted, each session's `dispose` runs once, new events are dropped as `disposed` and every listener is released. The provider SDKs keep running: Trace never initializes or closes them. A disposed Trace cannot start again. An application that lives as long as the page never disposes; tests, hot module replacement (`import.meta.hot` here is Vite's, typed by the `vite/client` reference a Vite app already has) and per-request server code do.
+- `dispose()` is synchronous and safe to call twice. Events still buffered settle `dropped: disposed`. Events in flight settle `indeterminate: disposed`, with their signal aborted.
+- Each session's `dispose` runs once, new events are dropped as `disposed` and every listener is released. The provider SDKs keep running, because Trace never initializes or closes them.
+- A disposed Trace cannot start again. An application that lives as long as the page never disposes. Tests, hot module replacement and per-request server code do.
+- `import.meta.hot` here is Vite's, typed by the `vite/client` reference a Vite app already has.
 
 ## Common Mistakes
 
@@ -315,35 +288,191 @@ export const stopWatchingBackend = status.subscribe(() => {
 });
 ```
 
-A poll misses changes between ticks and runs forever; a copy taken at module load is stale from the first change, and a copy a listener keeps current only repeats what `get()` already answers. Read `get()` at the moment of use, and act on a change inside the listener. The same goes for `const { native } = trace.destination("backend")` at startup: `native` is read when the property is accessed, so the copy stays `null` if the destination was not ready yet. Source: src/types/ObservableValue.ts, docs/native-access.md.
+A poll misses changes between ticks and runs forever, and a copy taken at module load is stale from the first change. A copy a listener keeps current only repeats what `get()` already answers, so read `get()` at the moment of use and act on a change inside the listener. Source: src/types/ObservableValue.ts.
 
 ### HIGH: Expecting `subscribe` to pass the value or replay it
 
-`status.subscribe((status) => ...)` does not compile, because an `ObservableValue` listener receives nothing: read `get()` inside it. No `subscribe` calls back with the current value, so code that only initializes in the listener stays empty until the first change. Read `get()`, then subscribe. Source: src/types/ObservableValue.ts.
+Wrong:
+
+```ts
+import { trace } from "src/trace";
+
+const { status } = trace.destination("backend");
+
+export const watchBackend = (label: HTMLElement) =>
+  status.subscribe(() => {
+    label.textContent = status.get().state;
+  });
+```
+
+Correct:
+
+```ts
+import { trace } from "src/trace";
+
+const { status } = trace.destination("backend");
+
+export const watchBackend = (label: HTMLElement) => {
+  const showState = () => {
+    label.textContent = status.get().state;
+  };
+
+  showState();
+
+  return status.subscribe(showState);
+};
+```
+
+No `subscribe` calls back with the current value, so code that only initializes in the listener stays empty until the first change. A listener also receives nothing, so `status.subscribe((value) => console.log(value))` does not compile: read `get()`, then subscribe. Source: src/types/ObservableValue.ts.
 
 ### HIGH: Awaiting `settled` before the user can move on
 
-`await receipt.settled` waits until every destination answered: `timeout` (5000 ms) bounds each provider call separately, so identity steps ahead of the event add to it, and an event waits up to `buffer.maxAge` (30 000 ms) for a destination that is not open yet. Do not hold navigation or a form on it. Track and move on; await `settled` only where the outcome changes what the user sees, such as an offline banner, or in a test. Source: docs/tracking.md, docs/receipts.md.
+Wrong:
+
+```ts
+import { trace } from "src/trace";
+
+export const handleSearchSubmit = async (
+  query: string,
+  showResults: (query: string) => void,
+) => {
+  await trace.track("Search Performed", { query }).settled;
+  showResults(query);
+};
+```
+
+Correct:
+
+```ts
+import { trace } from "src/trace";
+
+export const handleSearchSubmit = (
+  query: string,
+  showResults: (query: string) => void,
+) => {
+  trace.track("Search Performed", { query });
+  showResults(query);
+};
+```
+
+`settled` waits until every destination answered. `timeout` (5000 ms) bounds each provider call separately, so identity steps ahead of the event add to it, and an event waits up to `buffer.maxAge` (30 000 ms) for a destination that is not open yet. Await `settled` only where the outcome changes what the user sees, such as an offline banner, or in a test. Source: docs/tracking.md, docs/receipts.md.
 
 ### HIGH: A Trace per component, render or call
 
-A `new Trace(...)` inside a component, a hook or a click handler is never started, so its events wait in a buffer and expire, and a started one opens its own sessions over the same SDK. Create one Trace at module scope or in the entry file, start it there, and hand it to the binding's provider. Source: docs/mental-model.md.
+Wrong:
+
+```ts
+import { Trace } from "@priemskiyyy/trace";
+import { console } from "@priemskiyyy/trace-console";
+import { events } from "src/events";
+
+export const handleSearchSubmit = (query: string) => {
+  const trace = new Trace({ events, destinations: { console: console() } });
+
+  trace.track("Search Performed", { query });
+};
+```
+
+Correct:
+
+```ts
+import { trace } from "src/trace";
+
+export const handleSearchSubmit = (query: string) => {
+  trace.track("Search Performed", { query });
+};
+```
+
+A Trace created inside a component, a hook or a click handler is never started, so its events wait in a buffer and expire, and a started one opens its own sessions over the same SDK. Create one Trace at module scope or in the app entry, start it there and hand it to the binding's provider. Source: docs/mental-model.md.
 
 ### HIGH: Two destinations over one SDK instance
 
-`destinations: { a: posthog({ sdk: posthogJs }), b: posthog({ sdk: posthogJs }) }` sends every event to PostHog twice. Register one SDK instance under one destination name and route with `to` or `defaults.to`. Source: docs/troubleshooting.md#an-event-arrives-twice.
+Wrong:
+
+```ts
+import { Trace } from "@priemskiyyy/trace";
+import { posthog } from "@priemskiyyy/trace-posthog";
+import posthogJs from "posthog-js";
+import { events } from "src/events";
+
+export const trace = new Trace({
+  events,
+  destinations: {
+    product: posthog({ sdk: posthogJs }),
+    research: posthog({ sdk: posthogJs }),
+  },
+});
+```
+
+Correct:
+
+```ts
+import { Trace } from "@priemskiyyy/trace";
+import { posthog } from "@priemskiyyy/trace-posthog";
+import posthogJs from "posthog-js";
+import { events } from "src/events";
+
+export const trace = new Trace({
+  events,
+  destinations: { research: posthog({ sdk: posthogJs }) },
+});
+```
+
+Every event reaches PostHog twice, once through each destination. Register one SDK instance under one destination name, and route with `to` or `defaults.to`. Source: docs/troubleshooting.md#an-event-arrives-twice.
 
 ### HIGH: Tracking from inside a listener
+
+Wrong:
+
+```ts
+import { event, Trace } from "@priemskiyyy/trace";
+import { console } from "@priemskiyyy/trace-console";
+
+const trace = new Trace({
+  events: { "Destination Failed": event() },
+  destinations: { console: console() },
+});
+
+export const stopForwardingFailures = trace.diagnostics.events.subscribe(
+  (diagnostic) => {
+    if (diagnostic.type === "destination failed") {
+      trace.track("Destination Failed");
+    }
+  },
+);
+```
+
+Correct:
+
+```ts
+import { event, Trace } from "@priemskiyyy/trace";
+import { console } from "@priemskiyyy/trace-console";
+
+const trace = new Trace({
+  events: { "Destination Failed": event() },
+  destinations: { console: console() },
+});
+
+export const stopForwardingFailures = trace.diagnostics.events.subscribe(
+  (diagnostic) => {
+    if (diagnostic.type === "destination failed") {
+      setTimeout(() => {
+        trace.track("Destination Failed");
+      }, 0);
+    }
+  },
+);
+```
 
 A `track` made synchronously from a `trace.events` listener, a diagnostics listener or an adapter's own call is dropped as `reentrant`. Forward on a later task, filter what you forward, and never forward the diagnostics of the events you track. Source: docs/tracking.md#where-to-track.
 
 ### MEDIUM: Retrying an `indeterminate` outcome
 
-`indeterminate` (`timeout`, `disposed`, `ambiguous`) means the event may already have arrived. Tracking it again creates duplicates; Trace has no retry, and every destination receives `event.id` as its idempotency key. Source: docs/receipts.md#outcomes-per-destination.
+An `indeterminate` outcome means the event may already have arrived. Its reason is one of `timeout`, `disposed` and `ambiguous`. Tracking it again creates duplicates. Trace has no retry, and every destination receives `event.id` as its idempotency key. Source: docs/receipts.md#outcomes-per-destination.
 
 ### MEDIUM: Disposing on sign-out or unmount
 
-A disposed Trace never starts again, so disposing it on sign-out or when a root component unmounts silently ends tracking for the rest of the page. Sign out with `trace.user(null)` (identify-users). Source: docs/flush.md#dispose.
+A disposed Trace never starts again. Disposing it on sign-out, or when a root component unmounts, silently ends tracking for the rest of the page. Sign out with `trace.user(null)` (identify-users). Source: docs/flush.md#dispose.
 
 ### MEDIUM: Reading `ready` as delivery
 
@@ -351,11 +480,16 @@ A destination's `ready` means its session opened locally, not that the network o
 
 ## Completion
 
-- `trace.status.get().state` is `started`, and every destination's `status.get().state` is `ready`; a `failed` one holds the `TraceError` its adapter threw.
-- A tracked event's receipt settles `submitted` for each destination it was routed to, or carries a reason you expected.
-- Every subscription made outside a component is released by its owner, and nothing polls a status.
-- `dispose()` appears only in tests, hot module replacement and per-request server code.
+- After the app entry runs, `trace.status.get().state` is `started`. If it is `idle`, call `trace.start()` in the app entry.
+- Every destination's `status.get().state` is `ready`. A `failed` one holds the `TraceError` its adapter threw: initialize its SDK, then call `start()` again.
+- A test event's `settled` resolves with a `submitted` outcome for each destination it was routed to, or with a reason you expected. For any other reason, read [receipts and outcomes](references/receipts.md) and fix its cause.
+- `grep -rn "new Trace(" src` finds one module outside every component. Move any other construction into it.
+- `grep -rn "setInterval" src` finds no poll of a status, and every subscription made outside a component is released by its owner. Replace a poll or a copy with the pattern in Observe a status through a subscription.
+- `grep -rn "dispose()" src` finds calls only in tests, hot module replacement and per-request server code. Remove any other call, and sign out with `trace.user(null)` instead.
 
 ## References
 
+- Read [routing and context](references/routing-and-context.md) when some destinations should not receive every event, or when many events should carry the same values, such as the screen or the flow.
+- Read [native provider access](references/native.md) when you call the provider SDK for what an adapter does not wrap, such as feature flags or reading a client id.
+- Read [Trace options](references/options.md) when you set an option other than the registry, the destinations and consent, or need a default.
 - Read [receipts and outcomes](references/receipts.md) before branching on a drop reason, an outcome reason, an evidence value or a loss.

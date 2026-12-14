@@ -38,6 +38,8 @@ export const trace = new Trace({
   consent: { console: ["analytics"] },
 });
 
+import type {} from "@priemskiyyy/trace-svelte";
+
 declare module "@priemskiyyy/trace-svelte" {
   interface Register {
     trace: typeof trace;
@@ -58,7 +60,9 @@ trace.start();
   import type { Snippet } from "svelte";
   import { trace } from "src/trace";
 
-  const { children }: { children: Snippet } = $props();
+  type AnalyticsProviderProps = { children: Snippet };
+
+  const { children }: AnalyticsProviderProps = $props();
 </script>
 
 <TraceProvider {trace}>
@@ -66,7 +70,7 @@ trace.start();
 </TraceProvider>
 ```
 
-The `Register` augmentation types every utility with this Trace: its event names and properties, destination names and purposes. Without it, the provider takes only an untyped Trace and refuses one that declares its events. Mounting the provider opens nothing and unmounting it disposes nothing. Start the Trace from code that runs only in the browser: the entry of a client-rendered app, or `hooks.client.ts` in SvelteKit.
+The `Register` augmentation types every utility with this Trace: its event names and properties, destination names and purposes. The type-only import loads the binding's declarations, so the augmentation has a module to merge into even where only `.svelte` files import the binding; it adds nothing at runtime. Without it, the provider takes only an untyped Trace and refuses one that declares its events. Mounting the provider opens nothing and unmounting it disposes nothing. Start the Trace from code that runs only in the browser: the entry of a client-rendered app, or `hooks.client.ts` in SvelteKit.
 
 ## Core Patterns
 
@@ -76,7 +80,9 @@ The `Register` augmentation types every utility with this Trace: its event names
 <script lang="ts">
   import { useTrace } from "@priemskiyyy/trace-svelte";
 
-  const props: { cart: { id: string; total: number } } = $props();
+  type CheckoutButtonProps = { cart: { id: string; total: number } };
+
+  const props: CheckoutButtonProps = $props();
   const trace = useTrace();
 
   const handleCheckoutClick = () => {
@@ -128,36 +134,39 @@ The `Register` augmentation types every utility with this Trace: its event names
 | `useDestinationStatus(name)` | `idle`, `ready`, `failed` with `error`, or `disposed` |
 | `useConsent()`               | the decision for each purpose                         |
 
-`current` is a getter over the Trace's own objects, read and never written. Each utility subscribes once its component mounts: on the server, and in the client until the mount, statuses read `idle` and every purpose `unknown`, so server markup and the hydrating render match. Read `current` in markup, `$derived` or `$effect`, where Svelte tracks it.
+`current` is a getter over the Trace's own objects, read and never written. Each utility subscribes once its component mounts: on the server, and in the client until the mount, statuses read `idle` and every purpose `unknown`, so server markup and the hydrating render match. Read `current` in markup or `$derived`, where Svelte tracks it. React to a change in the utility's callback, not in an `$effect` that reads `current`: that effect acts on the placeholder first, and once per mounted component.
 
 ### Derive values and follow a changing destination
-
-```ts
-import type { RegisteredDestinationName } from "@priemskiyyy/trace-svelte";
-import { useDestinationStatus } from "@priemskiyyy/trace-svelte";
-
-export const useDestinationWarning = (name: () => RegisteredDestinationName) =>
-  useDestinationStatus(name, (next) => {
-    if (next.state === "failed") {
-      console.warn("The destination did not open", next.error);
-    }
-  });
-```
 
 ```svelte
 <script lang="ts">
   import type { RegisteredDestinationName } from "@priemskiyyy/trace-svelte";
-  import { useDestinationWarning } from "src/useDestinationWarning";
+  import { useDestinationStatus } from "@priemskiyyy/trace-svelte";
 
-  const props: { name: RegisteredDestinationName } = $props();
-  const status = useDestinationWarning(() => props.name);
+  type DestinationBadgeProps = { name: RegisteredDestinationName };
+
+  const props: DestinationBadgeProps = $props();
+  const status = useDestinationStatus(
+    () => props.name,
+    (next) => {
+      if (next.state === "failed") {
+        console.warn("The destination did not open", next.error);
+      }
+    },
+  );
   const isReady = $derived(status.current.state === "ready");
 </script>
 
 <span>{isReady ? "ready" : status.current.state}</span>
 ```
 
-The name may be a string or a getter; a getter is followed when it changes, and one that recomputes to the same destination keeps its listeners. A name the Trace was not built with is a type error, and throws `INVALID_CONFIGURATION` while the component is created. The optional callback of every utility is told about every change after the component mounts, including one made before it, on its own listener, so a callback that throws cannot disturb rendering.
+The name may be a string or a getter; a getter is followed when it changes, and one that recomputes to the same destination keeps its listeners. A name the Trace was not built with is a type error, and throws `INVALID_CONFIGURATION` while the component is created. Every utility has two forms, and one call can use both, as here:
+
+- `const status = useDestinationStatus(name)` returns `{ current }`, which follows the value.
+- `useDestinationStatus(name, onChange)` calls `onChange` with each later value.
+- `const status = useDestinationStatus(name, onChange)` does both.
+
+The callback runs for each change after the component mounts, never for the value read when the component was created, so read `current` for the current state. At the mount it catches up once if the value changed after the component was created; the placeholder never counts as a change. When a followed name switches to another destination, the listener moves without a catch-up call. It receives the value current when it runs, so it can skip an intermediate value but never the latest. It may return a promise; a throw or a rejection is reported as an uncaught error and never disturbs `current` or other listeners. Use it for a reaction that belongs to this component; a reaction for the whole app subscribes once at the app entry (trace-runtime).
 
 ## Common Mistakes
 
@@ -189,6 +198,44 @@ Correct:
 
 Destructuring calls the getter once, while the component is created and before it mounts, so the copy is `unknown` or `idle` forever. Keep the object and read `consent.current` where it is used. Source: src/types/ReadableValue.ts.
 
+### HIGH: Watching `current` with `$effect`
+
+Wrong:
+
+```svelte
+<script lang="ts">
+  import { useDestinationStatus } from "@priemskiyyy/trace-svelte";
+
+  const status = useDestinationStatus("console");
+
+  $effect(() => {
+    if (status.current.state === "failed") {
+      console.warn("The destination did not open", status.current.error);
+    }
+  });
+</script>
+
+<span>{status.current.state}</span>
+```
+
+Correct:
+
+```svelte
+<script lang="ts">
+  import { useDestinationStatus } from "@priemskiyyy/trace-svelte";
+
+  const status = useDestinationStatus("console", (next) => {
+    if (next.state === "failed") {
+      console.warn("The destination did not open", next.error);
+    }
+  });
+</script>
+
+<span>{status.current.state}</span>
+```
+
+The effect runs at the mount for a value that did not change, misses a value replaced before it reruns, runs once per mounted component, and stops when that component unmounts. A reaction for the whole app subscribes once at the app entry instead, and identifying the user stays in the auth library's own listener. Source: src/utilities/internal/useObservableValue.svelte.ts.
+
 ### HIGH: Calling `track` on the readable value
 
 `useTrace().track(...)` does not compile: the Trace is `trace.current`. Read it inside the handler, `trace.current.track(...)`. Source: src/utilities/useTrace.ts.
@@ -208,5 +255,5 @@ Without `declare module "@priemskiyyy/trace-svelte" { interface Register { trace
 ## Completion
 
 - One Trace is created in a module, registered through `Register`, and started from client-only code.
-- Components track through `trace.current.track` in handlers and read every utility's `current` in markup, `$derived` or `$effect`.
-- No component destructures `current`, or calls `new Trace` or `dispose`.
+- Components track through `trace.current.track` in handlers, read every utility's `current` in markup or `$derived`, and react to changes in the utility's callback.
+- No component destructures `current`, watches it with `$effect`, or calls `new Trace` or `dispose`.

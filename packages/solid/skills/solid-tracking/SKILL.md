@@ -1,6 +1,6 @@
 ---
 name: solid-tracking
-description: "Use when tracking analytics events with Trace in Solid or SolidStart (@priemskiyyy/trace-solid): TraceProvider, the Register augmentation that types every primitive, useTrace returning an accessor so calls are trace().track, useTraceStatus, useDestinationStatus with a string or accessor, useConsent and its onChange callback, reading accessors inside JSX, createMemo or createEffect instead of once in the component body, a consent banner, and why the primitives read idle and unknown until the component mounts. Not for creating, starting or configuring the Trace itself (trace-runtime)."
+description: "Use when tracking analytics from Solid or SolidStart components with `@priemskiyyy/trace-solid`: providing the Trace to the component tree, tracking from event handlers, building a consent banner, showing the Trace's or a destination's status, reacting when one of them changes, following a destination name from props, and values that read idle or unknown until the component mounts. Not for creating, starting or configuring the Trace itself (trace-runtime)."
 metadata:
   purpose: "Teach the Solid binding: the Trace is created and started outside Solid, the provider only publishes it, components track through trace() in handlers, and the primitives are accessors that subscribe once mounted, read in tracked scopes rather than copied in a component body that runs once."
   type: framework
@@ -22,7 +22,16 @@ requires:
 
 # Trace in Solid
 
-This skill builds on `@priemskiyyy/trace#trace-runtime` and `@priemskiyyy/trace#gate-consent`; read them first. `@priemskiyyy/trace-solid` is a provider, `useTrace` and three primitives that observe the Trace's status, one destination's status and consent, for Solid 1.9 or newer. It never starts, disposes or tracks anything. The examples carry a `/** @jsxImportSource solid-js */` pragma so they stand alone; a project sets `"jsxImportSource": "solid-js"` in its tsconfig instead.
+Read `@priemskiyyy/trace#trace-runtime` and `@priemskiyyy/trace#gate-consent` first: this skill builds on them.
+
+## Rules
+
+- Create the Trace in a module, register it through `Register`, and start it from the app entry (Setup).
+- Track in event handlers through `trace().track` (Track from an event handler).
+- Read a primitive's accessor in JSX or a derived function, never copied once in the component body (Show status and consent from accessors).
+- React to a change with the change callback, never with a `createEffect` that reads the accessor (Read a value, or react to its changes).
+- Pass a destination name that can change as an accessor, `() => props.name` (Read a value, or react to its changes).
+- Never create, start or dispose the Trace inside a component (Common Mistakes).
 
 ## Setup
 
@@ -65,11 +74,18 @@ export const Root = (props: RootProps) => (
 );
 ```
 
-The `Register` augmentation types every primitive with this Trace: its event names and properties, destination names and purposes. Without it, the provider takes only an untyped Trace and refuses one that declares its events. Mounting the provider opens nothing and unmounting it disposes nothing. Start the Trace from code that runs only in the browser: the entry of a client-rendered app, or `entry-client.tsx` in SolidStart.
+`@priemskiyyy/trace-solid` is a provider, `useTrace` and three primitives, for Solid 1.9 or newer. The primitives observe the Trace's status, one destination's status and consent. The package never starts, disposes or tracks anything.
+
+- The `Register` augmentation types every primitive with this Trace: its event names and properties, its destination names and purposes. Without it, the provider takes only an untyped Trace and refuses one that declares its events.
+- Mounting the provider opens nothing, and unmounting it disposes nothing.
+- Start the Trace from the app entry, code that runs only in the browser: the entry of a client-rendered app, or `entry-client.tsx` in SolidStart.
+- The examples carry a `jsxImportSource` pragma so they stand alone. A project sets `"jsxImportSource": "solid-js"` in its tsconfig instead.
 
 ## Core Patterns
 
-### Track in handlers through `trace()`
+### Track from an event handler
+
+Use this whenever a user action is the event.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -92,9 +108,13 @@ export const CheckoutButton = (props: CheckoutButtonProps) => {
 };
 ```
 
-`useTrace()` returns an accessor of the nearest provider's Trace; call it while the component is created. It throws `TraceError` `INVALID_CONFIGURATION` outside a provider. No primitive tracks on mount.
+- `useTrace()` returns an accessor of the nearest provider's Trace. Call it while the component is created.
+- Outside a provider, `useTrace()` throws `TraceError` `INVALID_CONFIGURATION`.
+- No primitive tracks on mount.
 
-### Read status and consent as accessors
+### Show status and consent from accessors
+
+Use this to render the Trace's status, a destination's status or the consent decisions, such as in a consent banner.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -127,15 +147,27 @@ export const ConsentBanner = () => {
 };
 ```
 
-| Primitive                    | Accessor value                                        |
+| Primitive                    | Its accessor reads                                    |
 | ---------------------------- | ----------------------------------------------------- |
-| `useTraceStatus()`           | `{ state: "idle" \| "started" \| "disposed" }`        |
-| `useDestinationStatus(name)` | `idle`, `ready`, `failed` with `error`, or `disposed` |
+| `useTraceStatus()`           | `{ state }`, with the state idle, started or disposed |
+| `useDestinationStatus(name)` | idle, ready, failed with its error, or disposed       |
 | `useConsent()`               | the decision for each purpose                         |
 
-Each accessor returns the Trace's own objects and subscribes in `onMount`. On the server, and in the client until the component mounts, statuses read `idle` and every purpose `unknown`: Solid keeps server markup as it is while hydrating, so a different first value would stay on screen. Read accessors in JSX or a derived function, where Solid tracks them. React to a change in the primitive's callback, not in a `createEffect` that reads the accessor: that effect acts on the placeholder first, and once per mounted component.
+- Each accessor returns the Trace's own objects, and its primitive subscribes in `onMount`.
+- On the server, and in the client until the component mounts, every accessor reads the placeholder: statuses read `idle` and every purpose `unknown`. Solid keeps server markup as it is while hydrating, so a different first value would stay on screen.
+- Read accessors in JSX or a derived function, where Solid tracks them.
 
-### Derive values and follow a changing destination
+### Read a value, or react to its changes
+
+Use the read form to render a value and the react form to act when it changes; one call can use both, as here.
+
+| Form       | Call                                                  | What it gives                          |
+| ---------- | ----------------------------------------------------- | -------------------------------------- |
+| Read form  | `const status = useDestinationStatus(name)`           | an accessor of the value               |
+| React form | `useDestinationStatus(name, onChange)`                | calls `onChange` with each later value |
+| Both       | `const status = useDestinationStatus(name, onChange)` | the accessor and the calls             |
+
+`useTraceStatus` and `useConsent` have the same two forms, with the change callback as their only argument.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -159,13 +191,19 @@ export const DestinationBadge = (props: DestinationBadgeProps) => {
 };
 ```
 
-The name may be a string or an accessor; an accessor is followed when it changes, and one that recomputes to the same destination keeps its listeners. A name the Trace was not built with is a type error, and throws `INVALID_CONFIGURATION` while the component is created. Every primitive has two forms, and one call can use both, as here:
+| When                                              | What the change callback does                                                                       |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| The value changes after the component mounted     | runs with the value current when it runs, so it can skip an intermediate value but never the latest |
+| The component reads the value while it is created | never runs for that value: read the accessor for the current state                                  |
+| The value changed between creation and the mount  | runs once at the mount to catch up; the placeholder never counts as a change                        |
+| A followed name switches to another destination   | the listener moves to it without a catch-up call                                                    |
+| The callback returns a promise                    | allowed                                                                                             |
+| The callback throws or its promise rejects        | reported as an uncaught error, never disturbing the accessor or other listeners                     |
 
-- `const status = useDestinationStatus(name)` returns an accessor of the value.
-- `useDestinationStatus(name, onChange)` calls `onChange` with each later value.
-- `const status = useDestinationStatus(name, onChange)` does both.
-
-The callback runs for each change after the component mounts, never for the value read when the component was created, so read the accessor for the current state. At the mount it catches up once if the value changed after the component was created; the placeholder never counts as a change. When a followed name switches to another destination, the listener moves without a catch-up call. It receives the value current when it runs, so it can skip an intermediate value but never the latest. It may return a promise; a throw or a rejection is reported as an uncaught error and never disturbs the accessor or other listeners. Use it for a reaction that belongs to this component; a reaction for the whole app subscribes once at the app entry (trace-runtime).
+- The name may be a string or an accessor. An accessor is followed when it changes, and one that recomputes to the same destination keeps its listeners.
+- A name the Trace was not built with is a type error, and throws `INVALID_CONFIGURATION` while the component is created.
+- The change callback is for a reaction that belongs to this component. A reaction for the whole app subscribes once at the app entry (trace-runtime).
+- A `createEffect` that reads the accessor instead acts on the placeholder first, and once per mounted component.
 
 ## Common Mistakes
 
@@ -244,15 +282,125 @@ The effect runs at the mount for a value that did not change, runs once per moun
 
 ### HIGH: Calling `track` on the accessor
 
-`useTrace().track(...)` does not compile: `useTrace()` returns an accessor. Call `trace().track(...)` inside the handler. Source: src/primitives/useTrace.ts.
+Wrong:
+
+```tsx no-check
+/** @jsxImportSource solid-js */
+import { useTrace } from "@priemskiyyy/trace-solid";
+
+export const SearchButton = () => {
+  const trace = useTrace();
+
+  const handleSearchClick = () => {
+    trace.track("Search Performed", { query: "shoes" });
+  };
+
+  return <button onClick={handleSearchClick}>Search</button>;
+};
+```
+
+Correct:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useTrace } from "@priemskiyyy/trace-solid";
+
+export const SearchButton = () => {
+  const trace = useTrace();
+
+  const handleSearchClick = () => {
+    trace().track("Search Performed", { query: "shoes" });
+  };
+
+  return <button onClick={handleSearchClick}>Search</button>;
+};
+```
+
+`useTrace()` returns an accessor, so a `track` call on it does not compile. Call the accessor inside the handler, then `track`. Source: src/primitives/useTrace.ts.
 
 ### HIGH: Creating or disposing the Trace in a component
 
-`new Trace(...)` in a component, or `trace.dispose()` in `onCleanup`, builds a Trace per mount or ends tracking for good when a root remounts during a hot update. Create it in a module and start it from client code. Source: docs/solid.md#traceprovider.
+Wrong:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { Trace } from "@priemskiyyy/trace";
+import { console } from "@priemskiyyy/trace-console";
+import { TraceProvider } from "@priemskiyyy/trace-solid";
+import { onCleanup } from "solid-js";
+import type { JSX } from "solid-js";
+import { events } from "src/events";
+
+type RootProps = { children: JSX.Element };
+
+export const Root = (props: RootProps) => {
+  const trace = new Trace({
+    events,
+    destinations: { console: console() },
+    consent: { console: ["analytics"] },
+  });
+
+  trace.start();
+  onCleanup(trace.dispose);
+
+  return <TraceProvider trace={trace}>{props.children}</TraceProvider>;
+};
+```
+
+Correct:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { TraceProvider } from "@priemskiyyy/trace-solid";
+import type { JSX } from "solid-js";
+import { trace } from "src/trace";
+
+type RootProps = { children: JSX.Element };
+
+export const Root = (props: RootProps) => (
+  <TraceProvider trace={trace}>{props.children}</TraceProvider>
+);
+```
+
+A Trace created in a component is built again on every mount. Disposing it in `onCleanup` ends tracking for good when a root remounts during a hot update, so create it in a module and start it from the app entry, as in Setup. Source: docs/solid.md#traceprovider.
 
 ### HIGH: No `Register` augmentation
 
-Without `declare module "@priemskiyyy/trace-solid" { interface Register { trace: typeof trace } }`, the provider refuses the typed Trace and `trace().track` loses event names and properties. Source: src/types/Register.ts.
+Wrong:
+
+```ts
+import { Trace } from "@priemskiyyy/trace";
+import { console } from "@priemskiyyy/trace-console";
+import { events } from "src/events";
+
+export const trace = new Trace({
+  events,
+  destinations: { console: console() },
+  consent: { console: ["analytics"] },
+});
+```
+
+Correct:
+
+```ts
+import { Trace } from "@priemskiyyy/trace";
+import { console } from "@priemskiyyy/trace-console";
+import { events } from "src/events";
+
+export const trace = new Trace({
+  events,
+  destinations: { console: console() },
+  consent: { console: ["analytics"] },
+});
+
+declare module "@priemskiyyy/trace-solid" {
+  interface Register {
+    trace: typeof trace;
+  }
+}
+```
+
+Without the augmentation, the provider refuses the typed Trace. `trace().track` also loses the event names and properties. Source: src/types/Register.ts.
 
 ### MEDIUM: Passing `props.name` instead of an accessor
 
@@ -260,6 +408,7 @@ Without `declare module "@priemskiyyy/trace-solid" { interface Register { trace:
 
 ## Completion
 
-- One Trace is created in a module, registered through `Register`, and started from client-only code.
-- Components track through `trace().track` in handlers, read every primitive's accessor in JSX or a derived function, and react to changes in the primitive's callback.
-- No component watches an accessor with `createEffect`, or calls `new Trace` or `dispose`.
+- Run `tsc --noEmit`: every `trace().track` call is typed by the registry. If `TraceProvider` refuses the Trace, add the `Register` augmentation from Setup.
+- Run `grep -rnE "new Trace|dispose" src --include=*.tsx`: no component creates or disposes the Trace. If one does, move the Trace to a module and start it from the app entry.
+- Run `grep -rn createEffect src`: no effect reads a primitive's accessor. If one does, move the reaction into that primitive's change callback.
+- Load a page with a destination badge in the browser: it reads `idle` until the mount, then the destination's state, such as `ready`. If it stays `idle`, an accessor was copied in the component body; call it in JSX instead.

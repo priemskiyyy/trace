@@ -137,7 +137,9 @@ export const ConsentBanner = () => {
     localStorage.setItem("consent.analytics", "denied");
   };
 
-  if (consent.analytics !== "unknown") {
+  const isDecided = consent.analytics !== "unknown";
+
+  if (isDecided) {
     return null;
   }
 

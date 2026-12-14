@@ -63,7 +63,9 @@ import { TraceProvider } from "@priemskiyyy/trace-react";
 import type { ReactNode } from "react";
 import { trace } from "src/trace";
 
-export const AnalyticsProvider = ({ children }: { children: ReactNode }) => (
+type AnalyticsProviderProps = { children: ReactNode };
+
+export const AnalyticsProvider = ({ children }: AnalyticsProviderProps) => (
   <TraceProvider trace={trace}>{children}</TraceProvider>
 );
 ```
@@ -77,11 +79,9 @@ The `Register` augmentation types every hook with this Trace: its event names an
 ```tsx
 import { useTrace } from "@priemskiyyy/trace-react";
 
-export const CheckoutButton = ({
-  cart,
-}: {
-  cart: { id: string; total: number };
-}) => {
+type CheckoutButtonProps = { cart: { id: string; total: number } };
+
+export const CheckoutButton = ({ cart }: CheckoutButtonProps) => {
   const trace = useTrace();
 
   const handleCheckoutPress = () => {
@@ -139,16 +139,14 @@ export const ConsentBanner = () => {
 
 Each hook subscribes through `useSyncExternalStore` and rerenders with each change. Rendering one opens no destination and tracks nothing. On the server and during the hydrating render, statuses read `idle` and every purpose `unknown`, even when the client already started the Trace or restored consent, so server and client markup match; the real value arrives right after hydration. A destination name the Trace was not built with is a type error, and throws `INVALID_CONFIGURATION` while rendering.
 
-### React to changes with `onChange`
+### Read a value, or react to its changes
 
 ```tsx
 import { useDestinationStatus } from "@priemskiyyy/trace-react";
 
-export const BackendHealth = ({
-  report,
-}: {
-  report: (error: unknown) => void;
-}) => {
+type BackendHealthProps = { report: (error: unknown) => void };
+
+export const BackendHealth = ({ report }: BackendHealthProps) => {
   const status = useDestinationStatus("console", (next) => {
     if (next.state === "failed") {
       report(next.error);
@@ -159,30 +157,33 @@ export const BackendHealth = ({
 };
 ```
 
-Every hook takes an optional callback, told about every change after the render it follows, including one made before its listener attached. It runs on its own listener, so a callback that throws cannot disturb what React renders. Use it for side effects of a change, instead of a `useEffect` keyed on the hook's value.
+Every hook has two forms, and one call can use both, as here:
+
+- `const status = useDestinationStatus("console")` reads the value and rerenders with each change.
+- `useDestinationStatus("console", onChange)` calls `onChange` with each later value.
+- `const status = useDestinationStatus("console", onChange)` does both.
+
+The callback runs for each change after the render it follows, never for the value that render read, so read the returned value for the current state. When its listener attaches it catches up once if the value changed after the render read it; the hydrating render's placeholder never counts as a change. After a remount that keeps the component's state, such as Strict Mode's or a hidden `<Activity>` shown again, it catches up once from the value it last saw. It receives the value current when it runs, so it can skip an intermediate value but never the latest. It always sees the latest props, so it needs no `useCallback`, and a new function each render does not resubscribe. It may return a promise; a throw or a rejection is reported as an uncaught error and never disturbs rendering or other listeners. The hook rerenders the component either way.
+
+Use the callback for a reaction that belongs to this component. A reaction for the whole app subscribes once at the app entry instead (trace-runtime).
 
 ### Track screen views from the router
 
-```tsx
-"use client";
+```ts
+// src/instrumentation-client.ts
+import { trace } from "src/trace";
 
-import { useTrace } from "@priemskiyyy/trace-react";
-import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+trace.start();
+trace.track("Screen Viewed", { path: window.location.pathname });
 
-export const ScreenViews = () => {
-  const trace = useTrace();
-  const pathname = usePathname();
-
-  useEffect(() => {
-    trace.track("Screen Viewed", { path: pathname });
-  }, [trace, pathname]);
-
-  return null;
+export const onRouterTransitionStart = (url: string) => {
+  trace.track("Screen Viewed", {
+    path: new URL(url, window.location.href).pathname,
+  });
 };
 ```
 
-Trace has no navigation hook. Track from the router's own listener: an effect keyed on the path, as here with a `"Screen Viewed": event<{ path: string }>()` declaration, a React Router location listener, or a React Navigation `state` listener attached once where the navigation container is created. In development, Strict Mode runs a mount effect twice, so expect two events there.
+Trace has no navigation hook. Track from the router's own listener, once, outside React, here with a `"Screen Viewed": event<{ path: string }>()` declaration. In the Next.js App Router (15.3 or later) that is `onRouterTransitionStart` in `instrumentation-client.ts`, the file that starts the Trace there: it runs when a navigation starts, back and forward included, but not for the page that loaded, so track that one beside `trace.start()`. Elsewhere, attach the router's own listener the same way, such as a React Navigation `state` listener where the navigation container is created. An effect keyed on `usePathname()` instead tracks a commit late, twice on mount in Strict Mode, and not at all once its component unmounts.
 
 ### Flush when the app goes to the background
 
@@ -216,7 +217,9 @@ import { TraceProvider } from "@priemskiyyy/trace-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { events } from "src/events";
 
-export const AnalyticsProvider = ({ children }: { children: ReactNode }) => {
+type AnalyticsProviderProps = { children: ReactNode };
+
+export const AnalyticsProvider = ({ children }: AnalyticsProviderProps) => {
   const [trace] = useState(
     () => new Trace({ events, destinations: { console: console() } }),
   );
@@ -237,6 +240,49 @@ Correct: create the Trace in `src/trace.ts` and start it from the client entry, 
 
 Wrong: `const [consent, setConsent] = useState(trace.consent.get())` with a `useEffect` that subscribes and calls `setConsent`. It tears between the first render and the subscription, misses a change made in between, and breaks hydration. Correct: `const consent = useConsent()`, and the `onChange` callback for side effects. Source: src/hooks/internal/useObservableValue.ts.
 
+### HIGH: Watching the hook's value with `useEffect`
+
+Wrong:
+
+```tsx
+import { useDestinationStatus } from "@priemskiyyy/trace-react";
+import { useEffect } from "react";
+
+type BackendHealthProps = { report: (error: unknown) => void };
+
+export const BackendHealth = ({ report }: BackendHealthProps) => {
+  const status = useDestinationStatus("console");
+
+  useEffect(() => {
+    if (status.state === "failed") {
+      report(status.error);
+    }
+  }, [status, report]);
+
+  return <span>{status.state}</span>;
+};
+```
+
+Correct:
+
+```tsx
+import { useDestinationStatus } from "@priemskiyyy/trace-react";
+
+type BackendHealthProps = { report: (error: unknown) => void };
+
+export const BackendHealth = ({ report }: BackendHealthProps) => {
+  const status = useDestinationStatus("console", (next) => {
+    if (next.state === "failed") {
+      report(next.error);
+    }
+  });
+
+  return <span>{status.state}</span>;
+};
+```
+
+The effect acts a commit late, on mount as well as on a change, again whenever `report` changes identity, once per mounted copy, and never after its component unmounts; it also misses a value replaced before the commit. A reaction for the whole app does not belong in a component at all: store consent from `trace.consent.subscribe` at the app entry or in the banner's handlers, and call `trace.user` from the auth library's own listener there. An effect on an auth hook's session that reports a session still loading as `null` signs the user out, which resets their providers and drops their waiting events. Source: src/hooks/internal/useObservableValue.ts.
+
 ### HIGH: Tracking while rendering
 
 `trace.track(...)` in a component body runs on every render, twice per render in Strict Mode, and again on every rerender; on the server it waits in a buffer that never opens. Track in event handlers and router listeners. Source: docs/tracking.md#where-to-track.
@@ -256,5 +302,5 @@ A component that redirects, hides a feature or reports an outage when `useDestin
 ## Completion
 
 - One Trace is created in a module, registered through `Register`, and started from client-only code; the provider only publishes it.
-- No component calls `new Trace` or `dispose`, tracks during render, or copies a status or consent into state.
+- No component calls `new Trace` or `dispose`, tracks during render, copies a status or consent into state, or watches a hook's value with `useEffect`.
 - The consent banner reads `useConsent()` and writes with `trace.consent.set`.

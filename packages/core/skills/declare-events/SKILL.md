@@ -259,7 +259,9 @@ A cast moves the check to runtime, where a name the registry does not declare is
 
 Wrong:
 
-```ts no-check
+<!-- snippet: check -->
+
+```ts no-check expect-error=TS2322
 import { Trace } from "@priemskiyyy/trace";
 import { console } from "@priemskiyyy/trace-console";
 import { z } from "zod";

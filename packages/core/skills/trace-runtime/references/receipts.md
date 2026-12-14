@@ -4,8 +4,14 @@ A receipt is `dropped` at once, or `pending` and then `settled` exactly once. `s
 
 ## Read one destination's outcome
 
-```ts
+<!-- snippet: check -->
+
+```ts no-check
 import { trace } from "src/trace";
+
+const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
 
 export const logOutcome = async (query: string) => {
   const status = await trace.track("Search Performed", { query }).settled;
@@ -16,17 +22,55 @@ export const logOutcome = async (query: string) => {
     return;
   }
 
-  if (status.state !== "settled") {
+  if (status.state === "pending") {
     return;
   }
 
   const outcome = status.outcomes.backend;
 
-  if (outcome?.status === "submitted") {
-    console.log(outcome.evidence, outcome.event?.id, outcome.losses);
+  if (outcome === undefined) {
+    console.info("Not handed to backend");
+
+    return;
   }
+
+  if (outcome.status === "submitted") {
+    console.log(outcome.evidence, outcome.event?.id, outcome.losses);
+
+    return;
+  }
+
+  if (outcome.status === "dropped") {
+    console.warn("Not sent", outcome.reason);
+
+    return;
+  }
+
+  if (outcome.status === "skipped") {
+    console.warn("Skipped", outcome.reason);
+
+    return;
+  }
+
+  if (outcome.status === "failed") {
+    console.error("Failed", outcome.error);
+
+    return;
+  }
+
+  if (outcome.status === "indeterminate") {
+    console.warn("May have arrived, so never track it again", outcome.reason);
+
+    return;
+  }
+
+  assertNever(outcome);
 };
 ```
+
+- `settled` resolves only `dropped` or `settled`. The `pending` check narrows the type.
+- A destination has no slot when consent had closed it at acceptance, or when the event was not routed to it.
+- `assertNever` makes a status added later a type error instead of a silent fallthrough.
 
 ## Why a whole event is dropped
 

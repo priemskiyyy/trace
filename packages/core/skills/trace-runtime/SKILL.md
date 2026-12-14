@@ -480,8 +480,11 @@ A destination's `ready` means its session opened locally, not that the network o
 
 ## Completion
 
-- After the app entry runs, `trace.status.get().state` is `started`. If it is `idle`, call `trace.start()` in the app entry.
-- Every destination's `status.get().state` is `ready`. A `failed` one holds the `TraceError` its adapter threw: initialize its SDK, then call `start()` again.
+- After the app entry runs, `trace.status.get().state` is `started`. If it is `idle`, call `trace.start()` in the app entry. If it is `disposed`, find the `dispose()` call that ended it, as the last item says.
+- Every destination's `status.get().state` is `ready`. An `idle` or `disposed` one follows the Trace's own state, so fix that first. A `failed` one holds what its adapter's `open` threw, and `start()` retries it once you fix the cause:
+  - `TraceError` `NOT_INITIALIZED`: initialize its SDK first.
+  - `UNSUPPORTED`: change the SDK setting the error's message names.
+  - `INVALID_ANSWER` or any other error: the adapter is at fault, so fix it (write-adapter) or report it to its author.
 - A test event's `settled` resolves with a `submitted` outcome for each destination it was routed to, or with a reason you expected. For any other reason, read [receipts and outcomes](references/receipts.md) and fix its cause.
 - `grep -rn "new Trace(" src` finds one module outside every component. Move any other construction into it.
 - `grep -rn "setInterval" src` finds no poll of a status, and every subscription made outside a component is released by its owner. Replace a poll or a copy with the pattern in Observe a status through a subscription.

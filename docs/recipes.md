@@ -82,7 +82,7 @@ const stopListening = router.subscribe((location) => {
 });
 ```
 
-On the web, subscribe to your router (a Next.js `usePathname` effect, a React Router `useLocation` listener) outside any component's render. On React Native, see [React Native and Expo](react-native.md#screen-views).
+On the web, subscribe to your router once, outside React, such as `onRouterTransitionStart` in a Next.js `instrumentation-client.ts`, rather than in an effect keyed on the path. On React Native, see [React Native and Expo](react-native.md#screen-views).
 
 ## A consent banner
 

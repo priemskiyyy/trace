@@ -63,15 +63,18 @@ A stateful SDK such as posthog-js, Amplitude, Mixpanel or analytics-next keeps i
 ```ts
 import posthogJs from "posthog-js";
 
-const session = await restoreSession();
+const startAnalytics = (session: { user: { id: string } } | null) => {
+  if (session === null) {
+    posthogJs.reset();
+    trace.start();
+    return;
+  }
 
-if (session === null) {
-  posthogJs.reset();
-} else {
   trace.user(session.user);
-}
+  trace.start();
+};
 
-trace.start();
+startAnalytics(await restoreSession());
 ```
 
 Resetting before `start()` lets Trace apply consent after the reset, which matters for PostHog, whose reset returns consent to its configured default. A reset also starts a new anonymous id, so an application that can tell an ended session from a visitor who never signed in resets only for the first.

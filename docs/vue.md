@@ -81,11 +81,8 @@ const status = useTraceStatus(); // status.value.state: "idle" | "started" | "di
 
 ```ts
 import { useDestinationStatus } from "@priemskiyyy/trace-vue";
-import { watch } from "vue";
 
-const destination = useDestinationStatus("console");
-
-watch(destination, (status) => {
+const destination = useDestinationStatus("console", (status) => {
   if (status.state === "failed") {
     console.warn("The console destination did not open", status.error);
   }

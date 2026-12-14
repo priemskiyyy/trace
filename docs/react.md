@@ -143,7 +143,7 @@ Every hook observes only. Rendering one opens no destination and tracks nothing.
 
 ## Screen views
 
-There is no hook that tracks on navigation. Track a page or screen view from your router's own listener, such as a Next.js `usePathname` effect or a React Router `useLocation` subscription, calling `trace.track` from inside it, never from a component body. On React Native, see [React Native and Expo](react-native.md).
+There is no hook that tracks on navigation. Track a page or screen view from your router's own listener, attached once outside React, such as `onRouterTransitionStart` in a Next.js `instrumentation-client.ts`, calling `trace.track` from inside it, never from a component body or an effect keyed on the path. That hook does not run for the page that loaded, so track that one where the Trace starts. On React Native, see [React Native and Expo](react-native.md).
 
 ## Peers and entries
 

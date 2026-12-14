@@ -78,13 +78,8 @@ const status = useTraceStatus(); // status().state: "idle" | "started" | "dispos
 
 ```ts
 import { useDestinationStatus } from "@priemskiyyy/trace-solid";
-import { createEffect } from "solid-js";
 
-const destination = useDestinationStatus("console");
-
-createEffect(() => {
-  const status = destination();
-
+const destination = useDestinationStatus("console", (status) => {
   if (status.state === "failed") {
     console.warn("The console destination did not open", status.error);
   }

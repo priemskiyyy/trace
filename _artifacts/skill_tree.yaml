@@ -9,7 +9,7 @@ skills:
     domain: event-definitions
     package: packages/core
     path: skills/declare-events/SKILL.md
-    description: "Use when declaring the analytics events an application tracks with Trace (@priemskiyyy/trace): the events registry, event(), event<TProperties>() and event(schema) with Zod, Valibot or ArkType, what happens to an event its schema refuses, naming events, typing user traits and group traits with schema.traits and schema.groups, and deriving types with EventName, EventProperties and TrackedEventOf instead of casting. Not for tracking, routing or receipts (trace-runtime) or the GA4 name mapping (google-analytics-adapter)."
+    description: "Use when declaring the events an app tracks with `@priemskiyyy/trace`: typing each event's properties, validating data you do not control with Zod, Valibot or ArkType, typing user traits and group traits, naming events, and deriving event types instead of casting. Not for tracking, routing or receipts (trace-runtime) or mapping event names to GA4 (google-analytics-adapter)."
     sources:
       - src/utils/event.ts
       - src/types/EventName.ts
@@ -26,7 +26,7 @@ skills:
     domain: runtime
     package: packages/core
     path: skills/trace-runtime/SKILL.md
-    description: "Use when creating or driving the Trace analytics runtime (@priemskiyyy/trace): new Trace({ events, destinations, defaults, privacy, buffer, timeout }), start and retrying a destination whose start failed, track with to, context and timestamp, receipts and settled, observing trace.status, consent, a destination's status, a receipt and the trace.events stream through subscriptions instead of polling or copying values, defaults.to routing, context layers and scopes, destination(name).native, diagnostics, flush when a page hides, and dispose. Not for declaring events (declare-events), users and groups (identify-users), consent purposes (gate-consent) or per-request server tracking (track-on-server)."
+    description: "Use when creating, starting or disposing an app's Trace with `@priemskiyyy/trace`, tracking from handlers, retrying a destination that failed to open, reading receipts, watching a status outside components without polling, routing events per destination, layering context, reaching the provider SDK, or flushing when the page hides. Not for declaring events (declare-events), users and groups (identify-users), consent purposes (gate-consent) or per-request server tracking (track-on-server)."
     sources:
       - src/utils/Trace.ts
       - src/types/ObservableValue.ts
@@ -48,12 +48,15 @@ skills:
     purpose: "Teach the lifecycle of the one Trace an application owns: who creates, starts and disposes it, how events and receipts flow, how code outside components observes it through subscriptions instead of polling or copied values, and how routing, context and the native escape hatch behave."
     references:
       - references/receipts.md
+      - references/options.md
+      - references/routing-and-context.md
+      - references/native.md
   - name: identify-users
     slug: identify-users
     domain: identity-and-consent
     package: packages/core
     path: skills/identify-users/SKILL.md
-    description: "Use when telling Trace (@priemskiyyy/trace) who is tracking: trace.user on sign-in, trace.user(null) on sign-out, switching accounts, trace.traits, trace.group for workspaces, teams or companies, identity generations, what happens to events waiting when the user changes, resetting a stateful provider SDK after a reload with nobody signed in, and the identity-failed and identity step unsupported diagnostics. Not for consent (gate-consent) or per-request server identity (track-on-server)."
+    description: "Use when identifying users with `@priemskiyyy/trace`: telling analytics who signed in or out, switching accounts, setting or removing user traits, putting the user in a workspace, team or company group, resetting a provider SDK that still holds the last user after a reload, and reading identity failure diagnostics. Not for consent (gate-consent) or identity per server request (track-on-server)."
     sources:
       - src/utils/Trace.ts
       - src/utils/internal/identity/planIdentity.ts
@@ -70,7 +73,7 @@ skills:
     domain: identity-and-consent
     package: packages/core
     path: skills/gate-consent/SKILL.md
-    description: "Use when gating analytics destinations behind cookie or tracking consent with Trace (@priemskiyyy/trace): the consent option mapping destinations to purposes, trace.consent.set, get and subscribe, restoring a stored decision before trace.start, building a consent banner, initializing provider SDKs opted out so they collect nothing before consent, what Trace drops and switches off while a purpose is not granted, and consent per request on a server. Not for consent banners in components specifically (the framework skills' useConsent) or Google consent mode."
+    description: "Use when gating analytics behind cookie or tracking consent with `@priemskiyyy/trace`: deciding which consent purposes each destination needs, setting, reading and watching decisions, restoring a stored decision on startup, wiring a consent banner, initializing provider SDKs opted out so they collect nothing before consent, knowing what a closed destination drops, and gating each server request. Not for reading decisions in components with useConsent (react-tracking, vue-tracking, solid-tracking, svelte-tracking) or Google consent mode."
     sources:
       - src/utils/Trace.ts
       - src/types/TraceConsent.ts
@@ -85,7 +88,7 @@ skills:
     domain: runtime
     package: packages/core
     path: skills/track-on-server/SKILL.md
-    description: "Use when tracking analytics events from a Node server, an API route, a serverless or edge function, or a background job with Trace (@priemskiyyy/trace): one Trace per request or job over a shared SDK client, the server adapters trace-posthog-node, trace-amplitude-node, trace-segment-node and trace-mixpanel-node with anonymousId, the HTTP adapter on a server, flush and dispose before a handler returns, waitUntil, concurrent servers, consent per request, and what a Trace does during server rendering."
+    description: "Use when tracking analytics from a Node server, an API route, a serverless or edge function, or a background job with `@priemskiyyy/trace`: building one Trace per request over a shared SDK client, choosing the PostHog, Amplitude, Segment or Mixpanel server adapter, tracking signed-out visitors, flushing before a handler returns or through waitUntil, running a concurrent server, gating consent per request, and tracking during server rendering. Not for the browser or app Trace, or flushing when a page hides (trace-runtime)."
     sources:
       - src/utils/Trace.ts
       - priemskiyyy/trace:docs/servers.md
@@ -103,7 +106,7 @@ skills:
     domain: testing
     package: packages/core
     path: skills/test-tracking/SKILL.md
-    description: "Use when writing unit or component tests for code that tracks through Trace (@priemskiyyy/trace): createMockAdapter from @priemskiyyy/trace/mock with hold, identity, collection, flush, onOpen, onTrack and onIdentity, asserting on the frozen events, identity calls and collection switches a destination received, awaiting receipt.settled, driving a slow or failing provider, fake timers with now, disposing between tests, and rendering components under a TraceProvider over a mock-backed Trace. Not for testing an adapter you wrote (write-adapter)."
+    description: "Use when writing unit or component tests for code that tracks analytics events with `@priemskiyyy/trace`: checking which events, identity calls and consent switches reached a destination, testing redaction and consent rules, simulating a slow or failing provider, controlling time with fake timers, and rendering components under a TraceProvider, all over the mock adapter instead of mocking track. Not for testing an adapter you wrote (write-adapter)."
     sources:
       - src/mock/createMockAdapter.ts
       - src/mock/types/MockAdapterOptions.ts
@@ -119,7 +122,7 @@ skills:
     domain: destinations
     package: packages/core
     path: skills/write-adapter/SKILL.md
-    description: "Use when writing a Trace (@priemskiyyy/trace) adapter for an analytics provider that has no package, or a custom destination: AnalyticsAdapter and AnalyticsSession, a cold factory taking the SDK as a structural sdk option, open throwing TraceError NOT_INITIALIZED or UNSUPPORTED, track answering TrackResult with evidence and losses instead of throwing, identify, traits, group, reset, collection, flush and dispose, context.now and context.currentGeneration, and the testAnalyticsAdapter conformance suite from @priemskiyyy/trace/testing. Not for sending events to your own endpoint (http-adapter)."
+    description: "Use when writing a Trace adapter with `@priemskiyyy/trace` for an analytics provider that has no package, or for a custom destination: wrapping the SDK the app initialized, answering what happened to each event instead of throwing, reporting evidence and losses, choosing which identity, consent and flush methods to implement, reading time and the signed-in account from the track context, and passing the conformance suite. Not for sending events to your own endpoint (http-adapter)."
     sources:
       - src/types/AnalyticsAdapter.ts
       - src/types/AnalyticsSession.ts
@@ -131,12 +134,14 @@ skills:
     requires:
       - trace-runtime
     purpose: "Teach the adapter contract: an adapter maps one sanitized event onto one provider and owns no policy, answers what happened instead of throwing, claims only the evidence its SDK proves, implements only the methods its provider can honor, and passes the shared conformance suite."
+    references:
+      - references/identity-methods.md
   - name: migrate-to-trace
     slug: migrate-to-trace
     domain: adoption
     package: packages/core
     path: skills/migrate-to-trace/SKILL.md
-    description: "Use when moving an application from direct analytics SDK calls (posthog.capture, amplitude.track, mixpanel.track, analytics.track, gtag event, identify, reset, register, opt_in) to Trace (@priemskiyyy/trace): inventorying calls, declaring the existing event names and properties, wrapping the same SDK instance in an adapter, replacing identify, reset, alias, register and group calls, moving opt-in and opt-out to consent, keeping feature flags and other unwrapped features on the SDK, screen views from the router, migrating one event at a time without double tracking, and restricting provider imports with ESLint."
+    description: "Use when moving an app from direct analytics SDK calls, such as PostHog, Amplitude, Mixpanel, Segment or Google Analytics, to `@priemskiyyy/trace`: keeping the existing event names and dashboards, putting the same SDK instance behind a destination, replacing identify, reset, super property and opt-in calls, keeping feature flags on the SDK, tracking page views from the router, moving one event at a time without double counting, and blocking direct SDK imports with ESLint."
     sources:
       - priemskiyyy/trace:docs/recipes.md
       - priemskiyyy/trace:docs/native-access.md
@@ -154,7 +159,7 @@ skills:
     domain: framework-bindings
     package: packages/react
     path: skills/react-tracking/SKILL.md
-    description: "Use when tracking analytics events with Trace in React, Next.js or React Native (@priemskiyyy/trace-react): TraceProvider, the Register augmentation that types every hook, useTrace in event handlers, useTraceStatus, useDestinationStatus and useConsent instead of mirroring values into state, their onChange callback, a consent banner, server rendering and hydration reading idle and unknown, a client component for the provider in the App Router, screen views from the router, and flushing on AppState background. Not for creating, starting or configuring the Trace itself (trace-runtime)."
+    description: "Use when tracking events from React, Next.js or React Native components with `@priemskiyyy/trace-react`: giving components the Trace, typing the hooks, tracking in event handlers, building a consent banner, showing or reacting to a destination's status or consent, server rendering and hydration, screen views from the router, and flushing when the app goes to the background. Not for creating, starting or configuring the Trace itself (trace-runtime)."
     sources:
       - src/index.ts
       - src/context/TraceProvider.tsx
@@ -175,7 +180,7 @@ skills:
     domain: framework-bindings
     package: packages/vue
     path: skills/vue-tracking/SKILL.md
-    description: "Use when tracking analytics events with Trace in Vue 3 or Nuxt (@priemskiyyy/trace-vue): TraceProvider, the Register augmentation that types every composable, useTrace returning a computed ref so calls are trace.value.track, useTraceStatus, useDestinationStatus with a string, ref or getter, useConsent and its onChange callback instead of copying values into refs, a consent banner, and why the composables read idle and unknown until the component mounts, on the server and in the client. Not for creating, starting or configuring the Trace itself (trace-runtime)."
+    description: "Use when tracking analytics events from Vue 3 or Nuxt components with `@priemskiyyy/trace-vue`: publishing the Trace through the provider, typing it with the Register augmentation, calling `trace.value.track` from click handlers, building a consent banner, showing the Trace's or a destination's status, reacting to a status or consent change in a component, or finding out why a status reads idle or a purpose unknown on the server and before the mount. Not for creating, starting or configuring the Trace itself (trace-runtime)."
     sources:
       - src/index.ts
       - src/context/TraceProvider.ts
@@ -194,7 +199,7 @@ skills:
     domain: framework-bindings
     package: packages/solid
     path: skills/solid-tracking/SKILL.md
-    description: "Use when tracking analytics events with Trace in Solid or SolidStart (@priemskiyyy/trace-solid): TraceProvider, the Register augmentation that types every primitive, useTrace returning an accessor so calls are trace().track, useTraceStatus, useDestinationStatus with a string or accessor, useConsent and its onChange callback, reading accessors inside JSX, createMemo or createEffect instead of once in the component body, a consent banner, and why the primitives read idle and unknown until the component mounts. Not for creating, starting or configuring the Trace itself (trace-runtime)."
+    description: "Use when tracking analytics from Solid or SolidStart components with `@priemskiyyy/trace-solid`: providing the Trace to the component tree, tracking from event handlers, building a consent banner, showing the Trace's or a destination's status, reacting when one of them changes, following a destination name from props, and values that read idle or unknown until the component mounts. Not for creating, starting or configuring the Trace itself (trace-runtime)."
     sources:
       - src/index.ts
       - src/context/TraceProvider.ts
@@ -212,7 +217,7 @@ skills:
     domain: framework-bindings
     package: packages/svelte
     path: skills/svelte-tracking/SKILL.md
-    description: "Use when tracking analytics events with Trace in Svelte 5 or SvelteKit (@priemskiyyy/trace-svelte): TraceProvider, the Register augmentation that types every utility, useTrace returning a readable value so calls are trace.current.track, useTraceStatus, useDestinationStatus with a string or getter, useConsent and its onChange callback, reading .current in markup, $derived or $effect instead of destructuring it, a consent banner, and why the utilities read idle and unknown until the component mounts. Not for creating, starting or configuring the Trace itself (trace-runtime)."
+    description: "Use when tracking analytics events from Svelte 5 or SvelteKit components with `@priemskiyyy/trace-svelte`: publishing the Trace through the provider, typing it with the Register augmentation, calling `trace.current.track` from click handlers, building a consent banner, showing the Trace's or a destination's status in markup or `$derived`, reacting to a status or consent change in a component, or finding out why a status reads idle or a purpose unknown before the mount. Not for creating, starting or configuring the Trace itself (trace-runtime)."
     sources:
       - src/index.ts
       - src/types/ReadableValue.ts
@@ -230,7 +235,7 @@ skills:
     domain: destinations
     package: packages/adapters/http
     path: skills/http-adapter/SKILL.md
-    description: "Use when sending Trace (@priemskiyyy/trace) events to your own backend or collector with @priemskiyyy/trace-http: http({ request }) over fetch or your API client, awaiting the response and throwing on a non-2xx status, passing signal, event.id as the idempotency key, resolving with { id }, keepalive, batching inside request, what the endpoint must answer, events and accounts, and why the adapter has no retry, queue or flush. Not for writing an adapter for a third-party provider (write-adapter)."
+    description: "Use when sending Trace (@priemskiyyy/trace) events to your own backend or collector with `@priemskiyyy/trace-http`: writing the request function over fetch or your API client, failing it when the backend refuses an event, returning the backend's id, idempotency keys, timeouts and aborts, what the endpoint must answer, keeping events with the signed-in account, and adding retries or batching. Not for writing an adapter for a third-party provider (write-adapter)."
     sources:
       - src/http.ts
       - src/types/HttpAdapterOptions.ts
@@ -245,7 +250,7 @@ skills:
     domain: destinations
     package: packages/adapters/posthog
     path: skills/posthog-adapter/SKILL.md
-    description: "Use when sending Trace (@priemskiyyy/trace) events to PostHog in the browser with @priemskiyyy/trace-posthog: posthog({ sdk }) over the posthog-js instance the app initialized, initializing with opt_out_capturing_by_default for consent, NOT_INITIALIZED until init runs and retrying trace.start, cookieless_mode refused as UNSUPPORTED, $-prefixed, distinct_id and token properties omitted, $identify events skipped, placeholder and over-long user ids, reset reapplying consent, person_profiles never, no flush, one instance per destination, and feature flags through native. Not for posthog-node (track-on-server) or posthog-react-native."
+    description: "Use when sending events to PostHog from a browser app with `@priemskiyyy/trace-posthog`: wiring the posthog-js instance the app initialized, keeping PostHog from collecting before consent, identifying users and groups, finding out why a property or an event did not arrive, and reading feature flags. Not for PostHog on a server (track-on-server)."
     sources:
       - src/posthog.ts
       - README.md
@@ -261,7 +266,7 @@ skills:
     domain: destinations
     package: packages/adapters/amplitude
     path: skills/amplitude-adapter/SKILL.md
-    description: "Use when sending Trace (@priemskiyyy/trace) events to Amplitude in the browser or React Native with @priemskiyyy/trace-amplitude: amplitude({ sdk, Identify, plugin }), awaiting init(...).promise with optOut, adding identityPlugin() once after init, one plugin per SDK, remove() or a second init taking the plugin out and events failing NOT_INITIALIZED, the React Native init signature, insert_id and time, traits through Identify, groups and best-effort leaving, flush reading upload results, and native for unwrapped features. Not for the Ampli wrapper (trace-ampli) or the Node SDK (track-on-server)."
+    description: "Use when sending Trace (@priemskiyyy/trace) events to Amplitude in the browser or React Native with `@priemskiyyy/trace-amplitude`: initializing the SDK opted out, adding the identity plugin, a destination failing with NOT_INITIALIZED, identifying users and groups, turning Amplitude's collection on with consent, flushing to learn whether uploads succeeded, how events map to Amplitude fields and losses, and reaching the SDK for features Trace does not wrap. Not for the Ampli wrapper (trace-ampli) or the Node SDK (track-on-server)."
     sources:
       - src/amplitude.ts
       - src/identityPlugin.ts
@@ -277,7 +282,7 @@ skills:
     domain: destinations
     package: packages/adapters/google-analytics
     path: skills/google-analytics-adapter/SKILL.md
-    description: "Use when sending Trace (@priemskiyyy/trace) events to Google Analytics 4 on the web with @priemskiyyy/trace-google-analytics: googleAnalytics({ sdk: window.gtag, measurement: { id }, map: ga4(events, mappings) }), mapping every declared event to a GA4 event or null, satisfies Ga4Event and Ga4Item, items only on the 14 ecommerce events, flat parameters and context, reserved and invalid names dropped as provider-filtered, timestamp unsupported, the ga-disable switch for consent, user_id and user_properties through config update, a plain page config wiping the user, send_page_view, page views, and trace-firebase on Firebase pages. Not for Firebase or React Native."
+    description: "Use when sending Trace (@priemskiyyy/trace) events to Google Analytics 4 on the web with `@priemskiyyy/trace-google-analytics`: loading the Google tag opted out until consent, mapping each declared event to a GA4 event or keeping it out, ecommerce items, flat parameters and context, names and fields GA4 refuses, identifying users, and tracking page views without counting them twice. Not for pages where the Firebase SDK runs, or React Native (@priemskiyyy/trace-firebase, @priemskiyyy/trace-firebase-react-native)."
     sources:
       - src/googleAnalytics.ts
       - src/ga4.ts
@@ -295,7 +300,7 @@ skills:
     domain: tooling
     package: packages/devtools
     path: skills/trace-devtools/SKILL.md
-    description: "Use when adding the Trace (@priemskiyyy/trace) inspector to an application with @priemskiyyy/trace-devtools: the React, Vue and Solid TraceDevtools components and the Svelte createDevtools attachment inside the binding's TraceProvider, the TraceDevtools class for other setups, traceDevtoolsPlugin for TanStack Devtools, TraceDevtoolsPanel, initialIsOpen and maxEvents, keeping it out of production builds, reading the header, destinations and timeline to find a missing event, Show values with sensitive keys masked, and reading trace.diagnostics without the panel."
+    description: "Use when adding an in-page event inspector to an app in development with `@priemskiyyy/trace-devtools`: mounting it in React, Vue, Solid or Svelte, or without a framework, adding it to TanStack Devtools, keeping it out of production builds, finding out why an event did not reach a destination, and reading diagnostics in code. Not for asserting on events in tests (test-tracking)."
     sources:
       - src/TraceDevtools.ts
       - src/TraceDevtoolsPanel.ts

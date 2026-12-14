@@ -39,6 +39,8 @@ export const trace = new Trace({
   consent: { console: ["analytics"] },
 });
 
+import type {} from "@priemskiyyy/trace-vue";
+
 declare module "@priemskiyyy/trace-vue" {
   interface Register {
     trace: typeof trace;
@@ -66,24 +68,33 @@ import { trace } from "src/trace";
 </template>
 ```
 
-The `Register` augmentation types every composable with this Trace: its event names and properties, destination names and purposes. Without it, the provider takes only an untyped Trace and refuses one that declares its events. Mounting the provider opens nothing and unmounting it disposes nothing, so a remount or a hot update never closes the SDKs. Start the Trace from code that runs only in the browser: the entry of a client-rendered app, or a `.client` plugin in Nuxt.
+The `Register` augmentation types every composable with this Trace: its event names and properties, destination names and purposes. The type-only import loads the binding's declarations, so the augmentation has a module to merge into even where only `.vue` files import the binding; it adds nothing at runtime. Without it, the provider takes only an untyped Trace and refuses one that declares its events. Mounting the provider opens nothing and unmounting it disposes nothing, so a remount or a hot update never closes the SDKs. Start the Trace from code that runs only in the browser: the entry of a client-rendered app, or a `.client` plugin in Nuxt.
 
 ## Core Patterns
 
 ### Track in handlers through `trace.value`
 
-```ts
+```vue
+<script setup lang="ts">
 import { useTrace } from "@priemskiyyy/trace-vue";
 
+type CheckoutButtonProps = { cart: { id: string; total: number } };
+
+const props = defineProps<CheckoutButtonProps>();
 const trace = useTrace();
 
-export const handleCheckoutClick = (cart: { id: string; total: number }) => {
+const handleCheckoutClick = () => {
   trace.value.track("Checkout Started", {
-    cart: { id: cart.id },
-    value: cart.total,
+    cart: { id: props.cart.id },
+    value: props.cart.total,
     currency: "EUR",
   });
 };
+</script>
+
+<template>
+  <button type="button" @click="handleCheckoutClick">Check out</button>
+</template>
 ```
 
 `useTrace()` returns a computed ref of the nearest provider's Trace; call it in `setup`, like any injection. It throws `TraceError` `INVALID_CONFIGURATION` outside a provider. Tracking needs no composable of its own, and none tracks on mount.
@@ -127,19 +138,38 @@ Each returns a read-only computed ref over the Trace's own objects, auto-unwrapp
 
 ### Follow a changing destination and react to changes
 
-```ts
+```vue
+<script setup lang="ts">
 import type { RegisteredDestinationName } from "@priemskiyyy/trace-vue";
 import { useDestinationStatus } from "@priemskiyyy/trace-vue";
 
-export const useDestinationWarning = (name: () => RegisteredDestinationName) =>
-  useDestinationStatus(name, (next) => {
+type DestinationBadgeProps = { destination: RegisteredDestinationName };
+
+const props = defineProps<DestinationBadgeProps>();
+const status = useDestinationStatus(
+  () => props.destination,
+  (next) => {
     if (next.state === "failed") {
       console.warn("The destination did not open", next.error);
     }
-  });
+  },
+);
+</script>
+
+<template>
+  <span>{{ status.state }}</span>
+</template>
 ```
 
-A component calls it with a getter, `useDestinationWarning(() => props.destination)`. The name may be a string, a ref or a getter; a ref or getter is followed when it changes, while a plain `props.destination` is read once. A name the Trace was not built with is a type error, and throws `INVALID_CONFIGURATION` in `setup`. The optional callback of every composable is told about every change after the component mounts, including one made between `setup` and the mount, and it runs on its own listener, so a callback that throws cannot disturb rendering. A `watch` on the ref works too.
+Every composable has two forms, and one call can use both, as here:
+
+- `const status = useDestinationStatus(name)` returns a ref that follows the value.
+- `useDestinationStatus(name, onChange)` calls `onChange` with each later value.
+- `const status = useDestinationStatus(name, onChange)` does both.
+
+The callback runs for each change after the component mounts, never for the value `setup` read, so read the ref for the current state. At the mount it catches up once if the value changed after `setup` read it; the placeholder never counts as a change. When a followed name switches to another destination, the listener moves without a catch-up call. It receives the value current when it runs, so it can skip an intermediate value but never the latest. It may return a promise; a throw or a rejection is reported as an uncaught error and never disturbs the ref or other listeners. Use it for a reaction that belongs to this component; a reaction for the whole app subscribes once at the app entry (trace-runtime).
+
+The name may be a string, a ref or a getter; a ref or getter is followed when it changes, while a plain `props.destination` is read once. A name the Trace was not built with is a type error, and throws `INVALID_CONFIGURATION` in `setup`.
 
 ## Common Mistakes
 
@@ -150,6 +180,49 @@ Wrong: `const trace = useTrace(); trace.track("App Opened")`. Correct: `trace.va
 ### HIGH: Copying a value out of the ref in `setup`
 
 Wrong: `const { analytics } = useConsent().value` or `const isReady = useDestinationStatus("console").value.state === "ready"` in `setup`. `setup` runs before the mount, so the copy is always `unknown` or `idle` and never changes. Keep the ref and read `.value` where the decision is made, or use `computed`. Source: src/composables/internal/useObservableValue.ts.
+
+### HIGH: Watching the composable's ref with `watch`
+
+Wrong:
+
+```vue
+<script setup lang="ts">
+import { useDestinationStatus } from "@priemskiyyy/trace-vue";
+import { watch } from "vue";
+
+const status = useDestinationStatus("console");
+
+watch(status, (next) => {
+  if (next.state === "failed") {
+    console.warn("The destination did not open", next.error);
+  }
+});
+</script>
+
+<template>
+  <span>{{ status.state }}</span>
+</template>
+```
+
+Correct:
+
+```vue
+<script setup lang="ts">
+import { useDestinationStatus } from "@priemskiyyy/trace-vue";
+
+const status = useDestinationStatus("console", (next) => {
+  if (next.state === "failed") {
+    console.warn("The destination did not open", next.error);
+  }
+});
+</script>
+
+<template>
+  <span>{{ status.state }}</span>
+</template>
+```
+
+The watcher also fires for the jump from the placeholder at the mount, which is no change, misses a value replaced before it flushes, runs once per mounted component, and stops when that component unmounts. A reaction for the whole app subscribes once at the app entry instead, and identifying the user stays in the auth library's own listener. Source: src/composables/internal/useObservableValue.ts.
 
 ### HIGH: Creating or disposing the Trace in a component
 
@@ -171,4 +244,4 @@ Without `declare module "@priemskiyyy/trace-vue" { interface Register { trace: t
 
 - One Trace is created in a module, registered through `Register`, and started from client-only code.
 - Script code tracks through `trace.value.track`, from handlers only.
-- No component copies a status or consent out of its ref, and none calls `new Trace` or `dispose`.
+- No component copies a status or consent out of its ref, watches it with `watch`, or calls `new Trace` or `dispose`.

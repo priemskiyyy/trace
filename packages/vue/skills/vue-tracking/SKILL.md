@@ -125,9 +125,11 @@ Use it to render the Trace's status, one destination's status or a consent decis
 ```vue
 <script setup lang="ts">
 import { useConsent, useTrace } from "@priemskiyyy/trace-vue";
+import { computed } from "vue";
 
 const trace = useTrace();
 const consent = useConsent();
+const isDecided = computed(() => consent.value.analytics !== "unknown");
 
 const handleAcceptClick = () => {
   trace.value.consent.set({ analytics: "granted" });
@@ -141,7 +143,7 @@ const handleDeclineClick = () => {
 </script>
 
 <template>
-  <p v-if="consent.analytics === 'unknown'">
+  <p v-if="!isDecided">
     May we measure how the shop is used?
     <button type="button" @click="handleAcceptClick">Accept</button>
     <button type="button" @click="handleDeclineClick">Decline</button>
@@ -275,12 +277,12 @@ Wrong:
 <script setup lang="ts">
 import { useConsent, useDestinationStatus } from "@priemskiyyy/trace-vue";
 
-const { analytics } = useConsent().value;
+const isDecided = useConsent().value.analytics !== "unknown";
 const isReady = useDestinationStatus("console").value.state === "ready";
 </script>
 
 <template>
-  <p v-if="analytics === 'unknown'">May we measure how the shop is used?</p>
+  <p v-if="!isDecided">May we measure how the shop is used?</p>
   <span>{{ isReady ? "ready" : "not ready" }}</span>
 </template>
 ```
@@ -294,18 +296,17 @@ import { computed } from "vue";
 
 const consent = useConsent();
 const status = useDestinationStatus("console");
+const isDecided = computed(() => consent.value.analytics !== "unknown");
 const isReady = computed(() => status.value.state === "ready");
 </script>
 
 <template>
-  <p v-if="consent.analytics === 'unknown'">
-    May we measure how the shop is used?
-  </p>
+  <p v-if="!isDecided">May we measure how the shop is used?</p>
   <span>{{ isReady ? "ready" : "not ready" }}</span>
 </template>
 ```
 
-`setup` runs before the mount, so the copy is always `unknown` or `idle` and never changes. Keep the ref and read `.value` where the decision is made, or use `computed`. Source: src/composables/internal/useObservableValue.ts.
+`setup` runs before the mount, so each copy is read from `unknown` or `idle` and never changes. Keep the ref and read `.value` where the decision is made, or use `computed`. Source: src/composables/internal/useObservableValue.ts.
 
 ### HIGH: Watching the composable's ref with `watch`
 

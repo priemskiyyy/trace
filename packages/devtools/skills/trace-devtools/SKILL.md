@@ -34,7 +34,9 @@ import { TraceProvider } from "@priemskiyyy/trace-react";
 import type { ReactNode } from "react";
 import { trace } from "src/trace";
 
-export const Root = ({ children }: { children: ReactNode }) => (
+type RootProps = { children: ReactNode };
+
+export const Root = ({ children }: RootProps) => (
   <TraceProvider trace={trace}>
     {children}
     {import.meta.env.DEV ? <TraceDevtools /> : null}

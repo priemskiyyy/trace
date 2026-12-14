@@ -284,5 +284,5 @@ A second `mount` throws `INVALID_CONFIGURATION`. Keep one instance, `unmount()` 
 
 - In development, the launcher appears, inside the provider or through the plugin. If a wrapper throws `INVALID_CONFIGURATION`, move it inside `TraceProvider` or switch to the plugin (mistake "A wrapper outside the provider").
 - In a production build, no launcher appears. If it does, put the mount behind `import.meta.env.DEV` or another condition the bundler removes (mistake "Shipping the inspector to production").
-- The header reads `started`, each destination reads `ready`, and every tracked event shows an outcome per destination. If the header reads `idle`, call `trace.start()` at the app entry; if a destination reads `failed`, it did not open, so check its adapter's configuration.
+- The header reads `started`, each destination reads `ready`, and every tracked event shows an outcome per destination. If the header reads `idle`, call `trace.start()` at the app entry. If it reads `disposed`, find the `dispose()` call that ended it (trace-runtime). If a destination reads `failed`, it did not open, so check its adapter's configuration.
 - With the inspector removed, the app still tracks and its receipts settle the same way. If anything breaks, move that code off the inspector and onto `trace.diagnostics`.

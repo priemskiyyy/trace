@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React bindings for Trace: a provider, and hooks for the Trace, its status, a destination's status and consent that observe without starting or tracking anything.",
   "type": "module",
   "license": "MIT",

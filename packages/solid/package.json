@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-solid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Solid bindings for Trace: a provider, and primitives for the Trace, its status, a destination's status and consent that observe without starting or tracking anything.",
   "type": "module",
   "license": "MIT",

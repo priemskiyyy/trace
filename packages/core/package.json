@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed, provider-independent product analytics for TypeScript: events declared once, identity that stays right while providers start, consent that gates delivery, and receipts that say what happened.",
   "type": "module",
   "license": "MIT",

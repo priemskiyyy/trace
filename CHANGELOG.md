@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/trace 0.1.1 - 2026-12-14
+
+- Ships the `declare-events`, `trace-runtime`, `identify-users`, `gate-consent`, `track-on-server`, `test-tracking`, `write-adapter` and `migrate-to-trace` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.
+
 ## @priemskiyyy/trace 0.1.0 - 2026-10-30
 
 - First release. `Trace` declares events, sanitizes them, plans identity, gates them by consent, routes them and hands each one to the destinations it was routed to, then answers a receipt for what each destination did.
@@ -12,11 +16,19 @@
 - Trace's own errors are `TraceError`s with a `code`: `INVALID_CONFIGURATION`, `NOT_INITIALIZED`, `UNSUPPORTED`, `INVALID_ANSWER` or `DELIVERY_FAILED`. Only misconfiguration throws.
 - Passive, payload-free diagnostics: a snapshot and an event stream that cost nothing while nobody observes them.
 
+## @priemskiyyy/trace-react 0.1.1 - 2026-12-14
+
+- Ships the `react-tracking` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/trace-react 0.1.0 - 2026-10-30
 
 - First release. `TraceProvider`, `useTrace`, `useTraceStatus`, `useDestinationStatus` and `useConsent`.
 - The provider owns no lifetime: it never starts, disposes or tracks anything. The status hooks observe only, and read `idle` on the server, with every purpose `unknown`.
 - Requires `@priemskiyyy/trace` 0.1 and React 19.2.
+
+## @priemskiyyy/trace-vue 0.1.1 - 2026-12-14
+
+- Ships the `vue-tracking` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/trace-vue 0.1.0 - 2026-10-30
 
@@ -24,17 +36,33 @@
 - The provider owns no lifetime. The status composables observe only, and read `idle` on the server and until mounted, so hydration never mismatches.
 - Requires `@priemskiyyy/trace` 0.1 and Vue 3.5.
 
+## @priemskiyyy/trace-solid 0.1.1 - 2026-12-14
+
+- Ships the `solid-tracking` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/trace-solid 0.1.0 - 2026-10-30
 
 - First release. `TraceProvider`, `useTrace`, `useTraceStatus`, `useDestinationStatus` and `useConsent`, as Solid primitives.
 - The provider owns no lifetime. The status primitives observe only, and read `idle` on the server and until mounted.
 - Requires `@priemskiyyy/trace` 0.1 and Solid 1.9.
 
+## @priemskiyyy/trace-svelte 0.1.1 - 2026-12-14
+
+- Ships the `svelte-tracking` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/trace-svelte 0.1.0 - 2026-10-30
 
 - First release. `TraceProvider`, `useTrace`, `useTraceStatus`, `useDestinationStatus` and `useConsent`, over Svelte 5 runes. Ships Svelte sources for the application's compiler.
 - The provider owns no lifetime. The status utilities observe only, and read `idle` on the server and until mounted.
 - Requires `@priemskiyyy/trace` 0.1 and Svelte 5.7.
+
+## @priemskiyyy/trace-devtools 0.1.1 - 2026-12-14
+
+- Ships the `trace-devtools` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+- `traceDevtoolsPlugin({ trace, maxEvents })` is a TanStack Devtools plugin, with the id `trace` and the name `Trace`, that renders the inspector in its own pane without the launcher, dock or resize handle and follows the shell's theme. The main entry's plugin is for `TanStackDevtoolsCore` in any framework, and the one under `./react` for `@tanstack/react-devtools`. Closing the pane unmounts the inspector, and reopening it mounts the inspector again with the rows it kept.
+- `TraceDevtoolsPanel` mounts the inspector into an element of your own and fills it, with no launcher, close button, dock or resize handle. `mount(element, { theme })` takes `"light"`, `"dark"` or no theme to follow the system; mounting into the same element again only applies the theme, and another element moves the inspector there. It takes `trace` and `maxEvents`, has `unmount()`, `setTrace(trace)` and `setMaxEvents(count)`, and hides values until Show values is on, as the floating inspector does. The `TraceDevtoolsPanelOptions` and `TraceDevtoolsTheme` types are exported.
+- `./react` adds a `TraceDevtoolsPanel` component, typed by `TraceDevtoolsPanelProps`, that reads the Trace from its provider, takes `maxEvents` and `theme`, and renders an empty host element on the server.
+- A plugin created again for the same Trace, as TanStack Devtools does on every render or configuration change, reuses that Trace's panel and rows, so each inspected Trace has one panel. A plugin for another Trace rendered into the same pane replaces the inspector there instead of mounting a second one.
 
 ## @priemskiyyy/trace-devtools 0.1.0 - 2026-10-30
 
@@ -48,6 +76,10 @@
 - You pass in the `ampli` object your application loaded; the package imports no SDK.
 - Requires `@priemskiyyy/trace` 0.1.
 
+## @priemskiyyy/trace-amplitude 0.1.1 - 2026-12-14
+
+- Ships the `amplitude-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/trace-amplitude 0.1.0 - 2026-10-30
 
 - First release, for the browser and React Native, which share an API. Each event is one `track` call with its time and its id as `insert_id`, and a plugin added to the SDK files it under the user and device it was tracked with. Identity, groups, consent and flush use Amplitude's own calls.
@@ -57,6 +89,10 @@
 
 - First release, for `@amplitude/analytics-node`. A server builds one Trace per request or job over the shared SDK; each event is one `track` call for its user and the visitor's device, with its time and its id as `insert_id`, and traits and groups become `identify`, `setGroup` and `groupIdentify` calls for the same ids.
 - Requires `@priemskiyyy/trace` 0.1.
+
+## @priemskiyyy/trace-posthog 0.1.1 - 2026-12-14
+
+- Ships the `posthog-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/trace-posthog 0.1.0 - 2026-10-30
 
@@ -108,6 +144,10 @@
 - First release, for the `RudderAnalytics` browser SDK. Each event is one `track` call carrying its time as the original timestamp, and the user, their traits and one group type become RudderStack's own `identify` and `group` calls.
 - Requires `@priemskiyyy/trace` 0.1.
 
+## @priemskiyyy/trace-google-analytics 0.1.1 - 2026-12-14
+
+- Ships the `google-analytics-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/trace-google-analytics 0.1.0 - 2026-10-30
 
 - First release, for Google Analytics 4 through the `gtag` function and a measurement id. A map typed by your event registry turns each event into the GA4 event you choose, or keeps it from GA4, and every part the map produced that does not fit Google's rules is a loss on the receipt.
@@ -152,6 +192,10 @@
 
 - First release. `console()` prints each event through the console or an injected writer, exactly as sanitized and redacted as every other destination receives it.
 - Requires `@priemskiyyy/trace` 0.1.
+
+## @priemskiyyy/trace-http 0.1.1 - 2026-12-14
+
+- Ships the `http-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/trace-http 0.1.0 - 2026-10-30
 

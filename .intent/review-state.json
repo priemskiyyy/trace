@@ -609,6 +609,18 @@
       "evidence": [
         "Changed: vitest.config.ts at 7c4f4d0e45d78c987fff5d93b15a4ee6cff13c71"
       ]
+    },
+    "source:CHANGELOG.md": {
+      "fingerprint": "81fbfb40f666c100ddc944fe464dd0935ba40af5fe1d1e5d372627d5490f3b07",
+      "snapshot": {
+        "CHANGELOG.md": "d34738377591e6cd872b0e396f748cf18ab0559aa0b35e60a9f834d0c3fb41ce"
+      },
+      "head": "6815b710c4f2f0353f21535fa6ab5775c3c02d18",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
+      "evidence": [
+        "Changed: CHANGELOG.md at 6815b710c4f2f0353f21535fa6ab5775c3c02d18"
+      ]
     }
   }
 }

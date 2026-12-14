@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-posthog",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "PostHog destination for Trace in the browser: each event is one capture with its timestamp and uuid, over the posthog-js instance you inject.",
   "type": "module",
   "license": "MIT",

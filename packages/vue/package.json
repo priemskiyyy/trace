@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vue bindings for Trace: a provider, and composables for the Trace, its status, a destination's status and consent that observe without starting or tracking anything.",
   "type": "module",
   "license": "MIT",

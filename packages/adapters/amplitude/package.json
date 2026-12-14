@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-amplitude",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Amplitude destination for Trace in the browser and on React Native: each event is one track call with its time and insert id, over the Amplitude SDK you inject.",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-http",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "HTTP destination for Trace: each event is one request to your own backend, acknowledged or failed by its answer, over the request function you inject.",
   "type": "module",
   "license": "MIT",

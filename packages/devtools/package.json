@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-devtools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Devtools for Trace: a framework-independent inspector for destinations, identity, consent and a timeline of events and diagnostics, with values hidden until asked, React, Vue, Solid and Svelte wrappers, and a TanStack Devtools plugin.",
   "type": "module",
   "license": "MIT",

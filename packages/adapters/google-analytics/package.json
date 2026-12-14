@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-google-analytics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Google Analytics destination for Trace on the web: each event is the GA4 event your typed map builds, checked against Google's rules and sent to your measurement, over the gtag function you inject.",
   "type": "module",
   "license": "MIT",

@@ -322,5 +322,5 @@ These move Amplitude's user behind Trace's back. Use `trace.user` and `trace.tra
 ## Completion
 
 - After `trace.start()`, read `trace.destination("product").status.get()`: its state is `ready`. If it is `failed` with `NOT_INITIALIZED`, await the promise of `init` and start again. Also check that one `identityPlugin()` was added to the SDK you pass as `sdk`.
-- Hide the page after tracking an event: `trace.flush()` answers `flushed` for this destination once the uploads succeed. If it answers `failed`, read its error for the refused upload.
+- Hide the page after tracking an event: `trace.flush()` answers `flushed` for this destination once the uploads succeed. If it answers `failed`, read its error for the refused upload. If it answers `timeout`, the uploads had not finished in time, which proves nothing either way: flush again with a longer `timeout`. If it answers `not-ready`, the destination did not open, as the item above checks.
 - Run `grep -rnE "\.(init|remove|setUserId|reset|identify|setOptOut)\(" src`: only the one awaited `init` matches, and it passes `optOut: true` when consent gates the destination. Replace any other match with the Trace's own call, or delete it.

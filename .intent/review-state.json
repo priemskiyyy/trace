@@ -3,37 +3,37 @@
   "baseline": "e5e2012a496b5480599cdc7ee281bae5de13d651",
   "items": {
     "skill:packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": {
-      "fingerprint": "e25d9e9602c70d717f7b0c6e10c8a06789a5c8f6296776d5a7d1ceacd15aa9ae",
+      "fingerprint": "87064a9ef7231381df09ffa433a3f16517b27544cb22abc55c12bce2b0688de8",
       "snapshot": {
         "docs/adapters/amplitude.md": "08f3f5deec5bdac1164da88d7ca1e6509fb9ebdeca98f5b8f8a9fed9e9d74e23",
-        "packages/adapters/amplitude/README.md": "179179d3d2da9c15eaebfd8e07e98ecda8b73b537bbd8dc3a55df03790e373ec",
+        "packages/adapters/amplitude/README.md": "8732aebef49be0952e8b31083a382b0bf3a408de000bfb53fbc94646b1962db6",
         "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "fadbec1352d7cbaf89f2ef015a191570dd35b0ad574584150d8adc27ef92500f",
         "packages/adapters/amplitude/src/amplitude.ts": "458df3eca5cbd7142069a49342610e6d9370c95cfe9c7d127d5050e6452fe1bb",
         "packages/adapters/amplitude/src/identityPlugin.ts": "3fff3c2ce32621b095327c3e2b8eb0da069f2576f9e2ff376bac01f5f6d8a392"
       },
-      "head": "36e48e9f04ec13adf8cc29ec667a6ee0d54c05c4",
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
       "evidence": [
-        "Changed: packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md at 4fd3fcc48fd10679a4f19d1e488d77ba19482442"
+        "Changed: packages/adapters/amplitude/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
       ]
     },
     "skill:packages/adapters/google-analytics/skills/google-analytics-adapter/SKILL.md": {
-      "fingerprint": "7782804145b798c2049fca65da032f681b10ae10fe6f4f57f526e2670ac6c9a1",
+      "fingerprint": "23b4441ac2b6ea66616471b59523b7874422d3c5f756e9efdb27c38ba735a21c",
       "snapshot": {
         "docs/adapters/google-analytics.md": "37a1273e73ff3cf7a6d270b39d1208f9c429fdb9ae2841ba53e82ecf709b1c6f",
-        "packages/adapters/google-analytics/README.md": "e89189832354a9caec557f71788598e43ddca3596d32cadba7fd71afe4480c0d",
+        "packages/adapters/google-analytics/README.md": "02afb82c33865b04366e805dca09235405e874b294cd1275f8dd88229f2bcb86",
         "packages/adapters/google-analytics/skills/google-analytics-adapter/SKILL.md": "99b9e214797137c8c1aa0ee3ba85529c0fd3680d18aeb1bf50bf7a9c7a40e483",
         "packages/adapters/google-analytics/src/ga4.ts": "26f0595d142a5bffbfa7a6928e849d1435ab2f1b0c3d3151898e9338e5f7a4f7",
         "packages/adapters/google-analytics/src/googleAnalytics.ts": "72c40778adb6f5e14c617f0ee191a616132ec9c39de1950788bb677b050f051c",
         "packages/adapters/google-analytics/src/types/Ga4Event.ts": "8f7d7f3ba35ce35fe166bb3195d45553fac955d7d280bbcc8580dfd5a657fc60",
         "packages/adapters/google-analytics/src/types/Ga4Item.ts": "4813c3283b3a25f5bf69d41dc54c3f138547cc85c7ce549d892ae97a01b0fc35"
       },
-      "head": "36e48e9f04ec13adf8cc29ec667a6ee0d54c05c4",
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
       "evidence": [
-        "Changed: packages/adapters/google-analytics/skills/google-analytics-adapter/SKILL.md at 4fd3fcc48fd10679a4f19d1e488d77ba19482442"
+        "Changed: packages/adapters/google-analytics/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
       ]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
@@ -54,19 +54,19 @@
       ]
     },
     "skill:packages/adapters/posthog/skills/posthog-adapter/SKILL.md": {
-      "fingerprint": "cd4ee8f4533dc37517a1596d9775cb3c373847e82b088f4739819506b29c4df5",
+      "fingerprint": "b2ee46f98f6b241c78b4a987b2654d8c118d7601a3d390cd01f171bfbfa860c5",
       "snapshot": {
         "docs/adapters/posthog.md": "362a5ea0856932b8fe67dfe6b5fb72169562de3c96af41627c4bfc302b3d16da",
         "docs/consent.md": "d2638ba096c16b1e46c9cfaf148e5f29417b39557e15d41cbb8188611842c2d9",
-        "packages/adapters/posthog/README.md": "05261d381a3c737d46479eb806b921087ed541fedea1c7d4d4ef13bc69e68035",
+        "packages/adapters/posthog/README.md": "d0f3b763b77434abeacce101cab9d512b02500d1f3bd3fe750b3ab2249875842",
         "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "ba19ec70abfc33556c0f3ec1524fc699c491563c09ac287a4a5a486b94388903",
         "packages/adapters/posthog/src/posthog.ts": "1baeb71c9cb2c8784a3590cb7c255ae4b7f361b6a5159e4bba9f03bca66e69df"
       },
-      "head": "36e48e9f04ec13adf8cc29ec667a6ee0d54c05c4",
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
       "evidence": [
-        "Changed: packages/adapters/posthog/skills/posthog-adapter/SKILL.md at 4fd3fcc48fd10679a4f19d1e488d77ba19482442"
+        "Changed: packages/adapters/posthog/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
       ]
     },
     "skill:packages/core/skills/declare-events/SKILL.md": {
@@ -331,7 +331,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3afb48f2fb0df2105e19d976fea3ac78eb3b399a4edcfb18b73baf287c75f46d",
+      "fingerprint": "9053057ccb0b35df6d790fafbbaa6406f079c18b743d63c5340f69a83193b32b",
       "snapshot": {
         "_artifacts/domain_map.yaml": "aa6572e0c43016948a583b498d56564b847364162fe4d96cd11f9f0a8e98b880",
         "_artifacts/skill_spec.md": "7f0506234e162640a6141716cb7d72474bc4f1cea9765a57d9b48f3aaa5768a5",
@@ -366,12 +366,12 @@
         "docs/vue.md": "90e78c6960b60b816a6e2444284d5151adc2bc057b1e5b02b1ffb78f3e5e5a80",
         "docs/writing-an-adapter.md": "9758edc04f77cc65bf0c6ac5fa0a53797078e50635d0c310c69f7732941f3af4",
         "packages/adapters/amplitude-node/README.md": "f6e27dbb04fbee3807f9578ba81e87164d9828b7215df500bab0b2c8e4494871",
-        "packages/adapters/amplitude/README.md": "179179d3d2da9c15eaebfd8e07e98ecda8b73b537bbd8dc3a55df03790e373ec",
+        "packages/adapters/amplitude/README.md": "8732aebef49be0952e8b31083a382b0bf3a408de000bfb53fbc94646b1962db6",
         "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "fadbec1352d7cbaf89f2ef015a191570dd35b0ad574584150d8adc27ef92500f",
         "packages/adapters/amplitude/src/amplitude.ts": "458df3eca5cbd7142069a49342610e6d9370c95cfe9c7d127d5050e6452fe1bb",
         "packages/adapters/amplitude/src/identityPlugin.ts": "3fff3c2ce32621b095327c3e2b8eb0da069f2576f9e2ff376bac01f5f6d8a392",
         "packages/adapters/console/src/console.ts": "712e711f28e6c2a06348ab2ed93360b36e2c1d11636b66c72f1da2fdb3133345",
-        "packages/adapters/google-analytics/README.md": "e89189832354a9caec557f71788598e43ddca3596d32cadba7fd71afe4480c0d",
+        "packages/adapters/google-analytics/README.md": "02afb82c33865b04366e805dca09235405e874b294cd1275f8dd88229f2bcb86",
         "packages/adapters/google-analytics/skills/google-analytics-adapter/SKILL.md": "99b9e214797137c8c1aa0ee3ba85529c0fd3680d18aeb1bf50bf7a9c7a40e483",
         "packages/adapters/google-analytics/src/ga4.ts": "26f0595d142a5bffbfa7a6928e849d1435ab2f1b0c3d3151898e9338e5f7a4f7",
         "packages/adapters/google-analytics/src/googleAnalytics.ts": "72c40778adb6f5e14c617f0ee191a616132ec9c39de1950788bb677b050f051c",
@@ -384,7 +384,7 @@
         "packages/adapters/http/src/types/HttpRequest.ts": "00e5f078913dc6f34a8633b0a1b06d4f64bba2996b92ab94dbc9688b7a70def9",
         "packages/adapters/mixpanel-node/README.md": "72a860c3cc8b406f58e7f479e147873aada2941bda1b7e0a10ea7180bc9c464d",
         "packages/adapters/posthog-node/src/types/PostHogAdapterOptions.ts": "562b1a17d8d5d299d93dc228ce355886517c9b949479906ac6011596bbbc7afb",
-        "packages/adapters/posthog/README.md": "05261d381a3c737d46479eb806b921087ed541fedea1c7d4d4ef13bc69e68035",
+        "packages/adapters/posthog/README.md": "d0f3b763b77434abeacce101cab9d512b02500d1f3bd3fe750b3ab2249875842",
         "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "ba19ec70abfc33556c0f3ec1524fc699c491563c09ac287a4a5a486b94388903",
         "packages/adapters/posthog/src/posthog.ts": "1baeb71c9cb2c8784a3590cb7c255ae4b7f361b6a5159e4bba9f03bca66e69df",
         "packages/core/skills/declare-events/SKILL.md": "3637792fd3c208d5dd9c0580986621447613f06a8869dd8d7112b97a13ce92ac",
@@ -459,11 +459,11 @@
         "packages/vue/src/context/TraceProvider.ts": "5316cec97120f59dd8da66d3e5b41e640752fe6451f2a0d509af82f594e780b3",
         "packages/vue/src/index.ts": "70dc6c48ab22602afb3a13f2f27b45cb759847c20cda1c89cdd4690fdd24ad27"
       },
-      "head": "36e48e9f04ec13adf8cc29ec667a6ee0d54c05c4",
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
       "evidence": [
-        "Changed: packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md, packages/adapters/google-analytics/skills/google-analytics-adapter/SKILL.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/posthog/skills/posthog-adapter/SKILL.md, packages/core/skills/declare-events/SKILL.md, packages/core/skills/gate-consent/SKILL.md, packages/core/skills/identify-users/SKILL.md, packages/core/skills/migrate-to-trace/SKILL.md, packages/core/skills/test-tracking/SKILL.md, packages/core/skills/trace-runtime/SKILL.md, packages/core/skills/track-on-server/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/trace-devtools/SKILL.md, packages/react/skills/react-tracking/SKILL.md, packages/solid/skills/solid-tracking/SKILL.md, packages/svelte/skills/svelte-tracking/SKILL.md, packages/vue/skills/vue-tracking/SKILL.md at 4fd3fcc48fd10679a4f19d1e488d77ba19482442"
+        "Changed: packages/adapters/amplitude/README.md, packages/adapters/google-analytics/README.md, packages/adapters/posthog/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
       ]
     },
     "source:docs/api.md": {
@@ -632,6 +632,114 @@
       "reason": "Release tooling: the tag parser strips only a whole version. No skill covers releasing.",
       "evidence": [
         "Changed: scripts/verify-release.mjs at 8e68a16b00ffbd88b01f936038849db7a7240e3b"
+      ]
+    },
+    "source:SECURITY.md": {
+      "fingerprint": "6cfdfecbfc1fc1f6baeebd04d3bd82c003405ed63e7891d5708ee5d670697189",
+      "snapshot": {
+        "SECURITY.md": "dc0621ce7bd039ba1e82e9442be4b1ba1b51e14fac03f215c138cc1619f8ca16"
+      },
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
+      "evidence": [
+        "Changed: SECURITY.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
+      ]
+    },
+    "source:docs/index.md": {
+      "fingerprint": "cd2b2771489b5888503842248244a24a48d97c85c739880db5603b194e4fb474",
+      "snapshot": {
+        "docs/index.md": "441dc69670e5df1be0e1cef942bb7bc6b1658690e8bdcd91f8dd7165e5f84aa5"
+      },
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
+      "evidence": [
+        "Changed: docs/index.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
+      ]
+    },
+    "source:packages/adapters/http/README.md": {
+      "fingerprint": "e04c2b4c4986131333d4ee1623af00c17e41f9ec105b6aa230f3f90e402447b1",
+      "snapshot": {
+        "packages/adapters/http/README.md": "258482db250deaac9b675b96f823e4754e21d9e3437d36c6c1f48eb9d3ca5765"
+      },
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
+      "evidence": [
+        "Changed: packages/adapters/http/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
+      ]
+    },
+    "source:packages/core/README.md": {
+      "fingerprint": "e272dac965260d36442edf330349574cb9961afb7acdb4da41eb133e0b5a8cf5",
+      "snapshot": {
+        "packages/core/README.md": "93080c21fe0ccf80d3d9caf1ac8eb0466b9650e9250e86a36616994bc0ed0dc2"
+      },
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
+      "evidence": [
+        "Changed: packages/core/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
+      ]
+    },
+    "source:packages/devtools/README.md": {
+      "fingerprint": "3c3b757d282def9d3968c7b814ecaee761f1755ad5b26561f20beed0507fcc65",
+      "snapshot": {
+        "packages/devtools/README.md": "5ba12dc5c6ae050166efd84b9330d7057bac20586a7dcf86bb6a7ed0a0018d98"
+      },
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
+      "evidence": [
+        "Changed: packages/devtools/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
+      ]
+    },
+    "source:packages/react/README.md": {
+      "fingerprint": "1b57c960a76790ce29c6505ee1b0626bc33d2e46c65b114d6b3f4272f7334019",
+      "snapshot": {
+        "packages/react/README.md": "d4fb0d92e479d28d546c7e7a1bce1056843823d91e363fbc3f3ce0650639e178"
+      },
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
+      "evidence": [
+        "Changed: packages/react/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
+      ]
+    },
+    "source:packages/solid/README.md": {
+      "fingerprint": "5ec81c4562b4f21cb72ad57ec87727aa7ab51deea140c76290fe13a934b5e070",
+      "snapshot": {
+        "packages/solid/README.md": "0f524c69785ddd55f2088318f49da8d4ca7140e132b5542dfde2070c3db1c2da"
+      },
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
+      "evidence": [
+        "Changed: packages/solid/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
+      ]
+    },
+    "source:packages/svelte/README.md": {
+      "fingerprint": "c504e87cc3a95e6c9eb3498e364bfcd21db682356515ff241a5dd96ac3f59434",
+      "snapshot": {
+        "packages/svelte/README.md": "0254da5598ef9e916388af6f17b8813e033d8cc5923b3e707f651804d95c7417"
+      },
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
+      "evidence": [
+        "Changed: packages/svelte/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
+      ]
+    },
+    "source:packages/vue/README.md": {
+      "fingerprint": "a2eb89361979dc7de272da00adbbdc9579d968f680ef656a9cabf579f8aacf08",
+      "snapshot": {
+        "packages/vue/README.md": "1d29a1b1aecd15cf04ecd23895748dd4adae20276e4d485057df1b5a09473e93"
+      },
+      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
+      "evidence": [
+        "Changed: packages/vue/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
       ]
     }
   }

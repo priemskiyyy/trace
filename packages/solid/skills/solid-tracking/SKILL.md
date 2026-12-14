@@ -135,8 +135,10 @@ export const ConsentBanner = () => {
     localStorage.setItem("consent.analytics", "denied");
   };
 
+  const isDecided = () => consent().analytics !== "unknown";
+
   return (
-    <Show when={consent().analytics === "unknown"}>
+    <Show when={!isDecided()}>
       <p>
         May we measure how the shop is used?
         <button onClick={handleAcceptClick}>Accept</button>
@@ -284,7 +286,9 @@ The effect runs at the mount for a value that did not change, runs once per moun
 
 Wrong:
 
-```tsx no-check
+<!-- snippet: check -->
+
+```tsx no-check expect-error=TS2339
 /** @jsxImportSource solid-js */
 import { useTrace } from "@priemskiyyy/trace-solid";
 

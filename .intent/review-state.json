@@ -3,19 +3,19 @@
   "baseline": "0e7c12f516d57ed2399c326c4e16dfb37f3ad9f9",
   "items": {
     "skill:packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": {
-      "fingerprint": "366cee95b4a44182433b03c41abef041c3b05a5377f0ae0e36cb068403fa5ae4",
+      "fingerprint": "4608372fb16ccffe4456170d249bc24af13a7aa4efe161467576dc892f63550a",
       "snapshot": {
         "docs/adapters/amplitude.md": "08f3f5deec5bdac1164da88d7ca1e6509fb9ebdeca98f5b8f8a9fed9e9d74e23",
         "packages/adapters/amplitude/README.md": "179179d3d2da9c15eaebfd8e07e98ecda8b73b537bbd8dc3a55df03790e373ec",
-        "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "accf84543b866e6c0aa7cd8d68321052a272b7e0afb9978a73c66355661eb7bd",
+        "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "227931de3c5c12c4483c16c848a3dd218c3cf35b1ca38397b195c037373cdff0",
         "packages/adapters/amplitude/src/amplitude.ts": "458df3eca5cbd7142069a49342610e6d9370c95cfe9c7d127d5050e6452fe1bb",
         "packages/adapters/amplitude/src/identityPlugin.ts": "3fff3c2ce32621b095327c3e2b8eb0da069f2576f9e2ff376bac01f5f6d8a392"
       },
-      "head": "c4cec69dddf790347e5b7eb628190fbc515179b3",
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
       "outcome": "updated",
-      "reason": "Format rewrite: rules first, one example per pattern, Wrong and Correct blocks for high mistakes, conditional detail in references, every fact kept",
+      "reason": "Exhaustiveness pass: the completion check words the flush's timeout and not-ready answers",
       "evidence": [
-        "Changed: packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md at c4cec69dddf790347e5b7eb628190fbc515179b3"
+        "Changed: packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md at fb7d1cba3f09d23984b4a44df2d972407092e140"
       ]
     },
     "skill:packages/adapters/google-analytics/skills/google-analytics-adapter/SKILL.md": {
@@ -70,23 +70,23 @@
       ]
     },
     "skill:packages/core/skills/declare-events/SKILL.md": {
-      "fingerprint": "1c181494c1f5d494aa41ccf3e6475b1cec2ed6f490b82e92325969698fc4f8b7",
+      "fingerprint": "709b19589357342d7a3ede9b9ce05e331b1c715910b494f669d2ac6b4ebfa779",
       "snapshot": {
         "docs/configuration.md": "5f9d364d031c39760cef1004524eeec6ed5e37871454c1e249ef5f99c810529f",
         "docs/events.md": "704788f7078315c9e9bae1bb08bb51b088719e6e1bb33161451e6be11c1bafef",
         "docs/privacy.md": "f1b45ba47dc85d968728f2a36e8b2c919d0764d25c4e3cfd946db1d58c65e99c",
-        "packages/core/skills/declare-events/SKILL.md": "0ac5e8301f2f7246e43a9adb0bb56e50bf3b5753ab524123469251ddd044e460",
+        "packages/core/skills/declare-events/SKILL.md": "c161c82651d41f50c396ce99115484ffec59cc57924cb8ffe021719b7ae69c51",
         "packages/core/src/types/EventName.ts": "571c06876173741de3d154df26f1c04b56f3da564d7f6dbcfdaa52e6007c281d",
         "packages/core/src/types/TraceSchema.ts": "68ebb6f9af444c842dbb05d30c5373ea3e9e567c45d507b0c1f388145242449b",
         "packages/core/src/types/TrackedEventOf.ts": "1d540e054ac552b90488496f7b58b290ce2bfcc8a3094b8e1a6abd4afb6bdaa9",
         "packages/core/src/utils/event.ts": "0982e7531910ac69d1f420374d1efac001bc5c4b920a833defc70ae38adb3666",
         "packages/core/src/utils/internal/schema/validateWithSchema.ts": "9107abc72950e4aa4f5f795cf0398c89b20be756379d6f9b7af003d081c64ab9"
       },
-      "head": "c4cec69dddf790347e5b7eb628190fbc515179b3",
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
       "outcome": "updated",
-      "reason": "Format rewrite: rules first, one example per pattern, Wrong and Correct blocks for high mistakes, conditional detail in references, every fact kept",
+      "reason": "Checked examples: the traits Wrong block expects TS2322 against the built types",
       "evidence": [
-        "Changed: packages/core/skills/declare-events/SKILL.md at c4cec69dddf790347e5b7eb628190fbc515179b3"
+        "Changed: packages/core/skills/declare-events/SKILL.md at fb7d1cba3f09d23984b4a44df2d972407092e140"
       ]
     },
     "skill:packages/core/skills/gate-consent/SKILL.md": {
@@ -160,7 +160,7 @@
       ]
     },
     "skill:packages/core/skills/trace-runtime/SKILL.md": {
-      "fingerprint": "85995f9b2ffe05c7852ac7d8a1bd1ccdcf242bcfca038d5ce9faf4442e0ed7ca",
+      "fingerprint": "441a003b3888cdb2db892f39030c619f9bf65d0e690d78b24790d922e4b51f99",
       "snapshot": {
         "docs/configuration.md": "5f9d364d031c39760cef1004524eeec6ed5e37871454c1e249ef5f99c810529f",
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
@@ -171,10 +171,10 @@
         "docs/receipts.md": "8dc526374f01f0d2509b53c4bc376afeae342e42264c2d991ecff8b9aedef399",
         "docs/routing.md": "2d576c55e9981c42c7901f0670467b80db330d3bbbf45b1d427479ccc33e5542",
         "docs/tracking.md": "927e94f67a168f54b30c0472d1367d1c9d7f0d2e51faacaa28bac2009dbac4dd",
-        "packages/core/skills/trace-runtime/SKILL.md": "1bc457d5ff21b18d8ca7b7627c2c500dee1ec45a702a85856a56d0569babc97d",
+        "packages/core/skills/trace-runtime/SKILL.md": "11539bba0942eface6036cd3e02a7d0bfb3fc289227f04bfab2a1f02a63b7b9c",
         "packages/core/skills/trace-runtime/references/native.md": "b3ca017d885bc2e71682e62af2b3e92566d4f963710daaab490fc0bebf5260b9",
         "packages/core/skills/trace-runtime/references/options.md": "ca5e09c69e1fbdb1cdb95d763846d28394ae21745422b4e9ae14d15b44a62c72",
-        "packages/core/skills/trace-runtime/references/receipts.md": "dfcd2932a304dfd6368cac8a697a7a6d05a14bac950100816bfbc37effcb8b3e",
+        "packages/core/skills/trace-runtime/references/receipts.md": "251e33b0b1ba587c674e93b26376f608e803da964ac1835dab50fcd62618594a",
         "packages/core/skills/trace-runtime/references/routing-and-context.md": "825bc32f4085c2903386a419000a4b459a4aaa30928c151eaec6d2267b14b66a",
         "packages/core/src/types/DestinationOutcome.ts": "240a391706c5e5f91b2293a9a451fc1dd1e07328152c4d072afe549be844a718",
         "packages/core/src/types/ObservableValue.ts": "08e4d7f2e02774d50b1faaded69e4c72333b8016c334fb4e0db9c3fbf9748a56",
@@ -183,11 +183,11 @@
         "packages/core/src/types/TraceOptions.ts": "214dba807f85098d28f2cc279795e1d32408e4b061da5bf596032ad28e65e77c",
         "packages/core/src/utils/Trace.ts": "9853fe33600990d817b85e8557eaa2b87b3349fc752827ebe1ad2e3a55b2ef9f"
       },
-      "head": "c4cec69dddf790347e5b7eb628190fbc515179b3",
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
       "outcome": "updated",
-      "reason": "Format rewrite: rules first, one example per pattern, Wrong and Correct blocks for high mistakes, conditional detail in references, every fact kept",
+      "reason": "Exhaustiveness pass: the receipts reference handles every outcome status with a never check, and the completion checks cover every Trace and destination state and open error",
       "evidence": [
-        "Changed: packages/core/skills/trace-runtime/SKILL.md, packages/core/skills/trace-runtime/references/native.md, packages/core/skills/trace-runtime/references/options.md, packages/core/skills/trace-runtime/references/receipts.md, packages/core/skills/trace-runtime/references/routing-and-context.md at c4cec69dddf790347e5b7eb628190fbc515179b3"
+        "Changed: packages/core/skills/trace-runtime/SKILL.md, packages/core/skills/trace-runtime/references/receipts.md at fb7d1cba3f09d23984b4a44df2d972407092e140"
       ]
     },
     "skill:packages/core/skills/track-on-server/SKILL.md": {
@@ -230,11 +230,11 @@
       ]
     },
     "skill:packages/devtools/skills/trace-devtools/SKILL.md": {
-      "fingerprint": "9b03fedfd77b762995450748ae3dd1fd5e64041e372c2896ebdedb666bfc1feb",
+      "fingerprint": "5ca186c16535b20f4d8b366f84d1aa15e8070ecfd75e0a4582653f697f6d0133",
       "snapshot": {
         "docs/devtools.md": "08683d824e256396b5e9e97ce90eef2d26983d830a614a9e7dd2993620292671",
         "docs/troubleshooting.md": "720841333f1bbf90850096b28cf26e7478928c9cfdba9df7cb7aa58cb2b3050d",
-        "packages/devtools/skills/trace-devtools/SKILL.md": "209e7cf78573852768414a14499fe049960b6fa7e1a2b15e7b5070f331253dff",
+        "packages/devtools/skills/trace-devtools/SKILL.md": "49999d41cb6d90617e1e75891e6214ed99a1ebc67d4c51b1ae0975bd4aa6f3cd",
         "packages/devtools/src/TraceDevtools.ts": "5bd2b07051f6a969c7a8ac41c0daf2a8c619b482583ff2102ded84d4e180e594",
         "packages/devtools/src/TraceDevtoolsPanel.ts": "e71c653b3f556f2e8643abfe11ccb9acf7db1db2f2a3ecdc26534a206291ffe3",
         "packages/devtools/src/react.tsx": "dd73db2c2616144fa113932a6fee2e07002eab1c90cb78d6dc4c7376b1412744",
@@ -243,20 +243,20 @@
         "packages/devtools/src/traceDevtoolsPlugin.ts": "021d29d001c7c6df8297c7d8acf859551b72ac1dd96ff202dfbff10b956b25c6",
         "packages/devtools/src/vue.ts": "584d7d0798014f4dfe98b981d1b9751c0c0097fc14d6d24212775b67bb1aa6b3"
       },
-      "head": "a3f195003969c38ba67e33b238b40316c36b03ec",
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
       "outcome": "updated",
-      "reason": "The posthog README names the outcome's event.id, and the devtools TanStack example mounts only in development",
+      "reason": "Exhaustiveness pass: the completion check covers a disposed Trace",
       "evidence": [
-        "Changed: packages/devtools/skills/trace-devtools/SKILL.md at a3f195003969c38ba67e33b238b40316c36b03ec"
+        "Changed: packages/devtools/skills/trace-devtools/SKILL.md at fb7d1cba3f09d23984b4a44df2d972407092e140"
       ]
     },
     "skill:packages/react/skills/react-tracking/SKILL.md": {
-      "fingerprint": "12763dd5ea33148fddc5f497a44ef9e9f8e46fb2a3e052267538915f76a84eb3",
+      "fingerprint": "db0167c917a6c40b705d54845b314dff6503ac386a0ed04486ea9eda21953065",
       "snapshot": {
         "docs/react-native.md": "4ac1a98ec538d192599b79feb072d51a92794304a90585d6ce306720ddf6a686",
         "docs/react.md": "677df09e54be1426737c81943ab0ee6fb5ddab3209831eab0539ecac4b201a6b",
         "docs/server-rendering.md": "280daf96e5abc8c0853091004be84d5828c651b790a29f768ff78f91373f3ca9",
-        "packages/react/skills/react-tracking/SKILL.md": "4dab92dc39ccbc4cf4862cd23d3237e60ec9c5c15e425288a698d04fcaa86d44",
+        "packages/react/skills/react-tracking/SKILL.md": "ab54fc4333272eeb3bb81ee15fa3e1d391ca03889864875b35edb88ae3350d5d",
         "packages/react/src/context/TraceProvider.tsx": "e702c104db03bcc8de4883d871c26d538de56d421c7b00ffa8a14ab5b131cb4b",
         "packages/react/src/hooks/internal/useObservableValue.ts": "ffdf048788a0eadacbe6df7d4238d73cf758f33614a01e4190a39e907d361ad7",
         "packages/react/src/hooks/useConsent.ts": "4d36eff0fa65fa81a2abae5d063084ddc6448ed5304d43e5de4bd5e3eaf152fe",
@@ -265,57 +265,57 @@
         "packages/react/src/index.ts": "766596af7d38922a97619422e13e15f8828e7194df962dc9003b3a2ab6c49ef8",
         "packages/react/src/types/Register.ts": "6976a1c5a56aad02293e131212ef5f0cab24d5ca5a422dbfc338f41c0f087e5d"
       },
-      "head": "c4cec69dddf790347e5b7eb628190fbc515179b3",
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
       "outcome": "updated",
-      "reason": "Format rewrite: rules first, one example per pattern, Wrong and Correct blocks for high mistakes, conditional detail in references, every fact kept",
+      "reason": "Exhaustiveness pass: the consent banner names its yes or no check",
       "evidence": [
-        "Changed: packages/react/skills/react-tracking/SKILL.md at c4cec69dddf790347e5b7eb628190fbc515179b3"
+        "Changed: packages/react/skills/react-tracking/SKILL.md at fb7d1cba3f09d23984b4a44df2d972407092e140"
       ]
     },
     "skill:packages/solid/skills/solid-tracking/SKILL.md": {
-      "fingerprint": "fa18752b082ccaf1a15a94bf63523193f2532760af475f8c9e98c73893093083",
+      "fingerprint": "8ea269abb89abe99af02e1758e5e05bc891123e2b2c16291fbbe5a01fa32b4b1",
       "snapshot": {
         "docs/server-rendering.md": "280daf96e5abc8c0853091004be84d5828c651b790a29f768ff78f91373f3ca9",
         "docs/solid.md": "c24c240d731ca92b0cf9661f43d1913c1fd32832c788f68e3fbac938c7cbc9f4",
-        "packages/solid/skills/solid-tracking/SKILL.md": "352b7838523695e19675627f2c8ccce2a3dad1ef8ab1eb6ebc7b62eb55281998",
+        "packages/solid/skills/solid-tracking/SKILL.md": "9ab2cd29572bd8d05b6be1a3576ee001977995b458773db87df78d41708aef30",
         "packages/solid/src/context/TraceProvider.ts": "e1f2048d1ac13b108288fe2a4e00ef65ab2ae27cadbe58b79ef20f7b4063f3df",
         "packages/solid/src/index.ts": "8aab74218cb7b17686b4513bef937fc5f5db41dddb96a317baedda3c1820c234",
         "packages/solid/src/primitives/useConsent.ts": "88bff9e5304dda7d5d757dd03c645002f6e435a9e0b9cb5a17dc635861007962",
         "packages/solid/src/primitives/useDestinationStatus.ts": "9ffdce049effe1cf432306310268da60e520e865e433f48135d2f47d6358efa2",
         "packages/solid/src/primitives/useTrace.ts": "8ead46c87c0d0e7787d278e42b794d91e1cf0149260a111e20c286c641b7f39c"
       },
-      "head": "c4cec69dddf790347e5b7eb628190fbc515179b3",
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
       "outcome": "updated",
-      "reason": "Format rewrite: rules first, one example per pattern, Wrong and Correct blocks for high mistakes, conditional detail in references, every fact kept",
+      "reason": "Exhaustiveness pass: the consent banner names its yes or no check; the accessor Wrong block expects TS2339 against the built types",
       "evidence": [
-        "Changed: packages/solid/skills/solid-tracking/SKILL.md at c4cec69dddf790347e5b7eb628190fbc515179b3"
+        "Changed: packages/solid/skills/solid-tracking/SKILL.md at fb7d1cba3f09d23984b4a44df2d972407092e140"
       ]
     },
     "skill:packages/svelte/skills/svelte-tracking/SKILL.md": {
-      "fingerprint": "d2588e86747f6d4d8e4d4ef7e5dd7720e78662eb7f1f91f9b11c528dc5dd5470",
+      "fingerprint": "2ac3b8fd8cff82784ec2aef3c21373aa329a682ad2b76cc7678577b537108bff",
       "snapshot": {
         "docs/server-rendering.md": "280daf96e5abc8c0853091004be84d5828c651b790a29f768ff78f91373f3ca9",
         "docs/svelte.md": "7d4754470fd1862af2170708cda8cc206f909a691a9b09a90e97a08bf011d7fb",
-        "packages/svelte/skills/svelte-tracking/SKILL.md": "c31f4b30f772fdb8af41485826adb93d50f7bf7f99bce7a15902692da6a17377",
+        "packages/svelte/skills/svelte-tracking/SKILL.md": "1d024373d6278b741a3939cf1c9f078d8b9dd81c4d37a63f26876afc2fa0f8fd",
         "packages/svelte/src/index.ts": "086ed4708c752a216fcd6fc15a8b4df27e560e648682f4f09ae7297fbadaf2c2",
         "packages/svelte/src/types/ReadableValue.ts": "c19ca1b04189c70dfb0d3e79486437629cffc547fa0c4af3f8d72c1173c14bdf",
         "packages/svelte/src/utilities/useConsent.ts": "1daadb0ad28e89dc874ac8242d0726b7dede333a65cf8927156bad726336bf96",
         "packages/svelte/src/utilities/useDestinationStatus.ts": "b1ac10ba7d26194c2fe517e4edb29252ff150db073cc8cd5bf1a93df2883ff2b",
         "packages/svelte/src/utilities/useTrace.ts": "310d10ee3fd6f948bdeb8ddac99af4af0280d1e7b55121c4734895673d8e449d"
       },
-      "head": "c4cec69dddf790347e5b7eb628190fbc515179b3",
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
       "outcome": "updated",
-      "reason": "Format rewrite: rules first, one example per pattern, Wrong and Correct blocks for high mistakes, conditional detail in references, every fact kept",
+      "reason": "Exhaustiveness pass: the consent banner names its yes or no check",
       "evidence": [
-        "Changed: packages/svelte/skills/svelte-tracking/SKILL.md at c4cec69dddf790347e5b7eb628190fbc515179b3"
+        "Changed: packages/svelte/skills/svelte-tracking/SKILL.md at fb7d1cba3f09d23984b4a44df2d972407092e140"
       ]
     },
     "skill:packages/vue/skills/vue-tracking/SKILL.md": {
-      "fingerprint": "d41cdb8eb2f4b52a2ad1b2b50c1d5027e0b9b880634df7838a9009466587153a",
+      "fingerprint": "bb9fa498a1ae3a5327ed39a5235f2ef663c12ca4dc959e175ac1a6b51a9ce24d",
       "snapshot": {
         "docs/server-rendering.md": "280daf96e5abc8c0853091004be84d5828c651b790a29f768ff78f91373f3ca9",
         "docs/vue.md": "90e78c6960b60b816a6e2444284d5151adc2bc057b1e5b02b1ffb78f3e5e5a80",
-        "packages/vue/skills/vue-tracking/SKILL.md": "4c6f03b8fa7c1aa4d0a36d7349f52a50cf0602125893436f8fa464ab6c27aa30",
+        "packages/vue/skills/vue-tracking/SKILL.md": "454419caf5ff0566138113ea54cb9bffc19c7740e33a6ee253dc7d8b268655c8",
         "packages/vue/src/composables/internal/useObservableValue.ts": "944d4767fe06125ae3e8a67153a8eaf01c666113b8ee9d828a7f82da0017e460",
         "packages/vue/src/composables/useConsent.ts": "fae7e1d6b68e8377557c9163e65013a1a56f06301f8679d850962b06f96aa3b0",
         "packages/vue/src/composables/useDestinationStatus.ts": "58165a56a5e9da8c9f281ba9f85e3db0d8c260e6a0ec65af42bf9c7b0355a601",
@@ -323,15 +323,15 @@
         "packages/vue/src/context/TraceProvider.ts": "5316cec97120f59dd8da66d3e5b41e640752fe6451f2a0d509af82f594e780b3",
         "packages/vue/src/index.ts": "70dc6c48ab22602afb3a13f2f27b45cb759847c20cda1c89cdd4690fdd24ad27"
       },
-      "head": "c4cec69dddf790347e5b7eb628190fbc515179b3",
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
       "outcome": "updated",
-      "reason": "Format rewrite: rules first, one example per pattern, Wrong and Correct blocks for high mistakes, conditional detail in references, every fact kept",
+      "reason": "Exhaustiveness pass: the consent banner and the copy mistake name their yes or no check",
       "evidence": [
-        "Changed: packages/vue/skills/vue-tracking/SKILL.md at c4cec69dddf790347e5b7eb628190fbc515179b3"
+        "Changed: packages/vue/skills/vue-tracking/SKILL.md at fb7d1cba3f09d23984b4a44df2d972407092e140"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7bfa5565445e90f2cd2526d129ab5d383fa8241789f52b06e37586390de9e1a3",
+      "fingerprint": "85ac2d8f99c52bf832ed8c97eed7b478846fb5eec1b22466a190b58bee983695",
       "snapshot": {
         "_artifacts/domain_map.yaml": "aa6572e0c43016948a583b498d56564b847364162fe4d96cd11f9f0a8e98b880",
         "_artifacts/skill_spec.md": "7f0506234e162640a6141716cb7d72474bc4f1cea9765a57d9b48f3aaa5768a5",
@@ -367,7 +367,7 @@
         "docs/writing-an-adapter.md": "9758edc04f77cc65bf0c6ac5fa0a53797078e50635d0c310c69f7732941f3af4",
         "packages/adapters/amplitude-node/README.md": "f6e27dbb04fbee3807f9578ba81e87164d9828b7215df500bab0b2c8e4494871",
         "packages/adapters/amplitude/README.md": "179179d3d2da9c15eaebfd8e07e98ecda8b73b537bbd8dc3a55df03790e373ec",
-        "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "accf84543b866e6c0aa7cd8d68321052a272b7e0afb9978a73c66355661eb7bd",
+        "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "227931de3c5c12c4483c16c848a3dd218c3cf35b1ca38397b195c037373cdff0",
         "packages/adapters/amplitude/src/amplitude.ts": "458df3eca5cbd7142069a49342610e6d9370c95cfe9c7d127d5050e6452fe1bb",
         "packages/adapters/amplitude/src/identityPlugin.ts": "3fff3c2ce32621b095327c3e2b8eb0da069f2576f9e2ff376bac01f5f6d8a392",
         "packages/adapters/console/src/console.ts": "712e711f28e6c2a06348ab2ed93360b36e2c1d11636b66c72f1da2fdb3133345",
@@ -387,15 +387,15 @@
         "packages/adapters/posthog/README.md": "05261d381a3c737d46479eb806b921087ed541fedea1c7d4d4ef13bc69e68035",
         "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "0d59b86895c8896193b83b6dbe5596955be78cd3c9c6bcea8c288148537cda0b",
         "packages/adapters/posthog/src/posthog.ts": "1baeb71c9cb2c8784a3590cb7c255ae4b7f361b6a5159e4bba9f03bca66e69df",
-        "packages/core/skills/declare-events/SKILL.md": "0ac5e8301f2f7246e43a9adb0bb56e50bf3b5753ab524123469251ddd044e460",
+        "packages/core/skills/declare-events/SKILL.md": "c161c82651d41f50c396ce99115484ffec59cc57924cb8ffe021719b7ae69c51",
         "packages/core/skills/gate-consent/SKILL.md": "1b192152d30b233cff9cccd72e70d3f8f8d2ccd333394c9d23922351bf012970",
         "packages/core/skills/identify-users/SKILL.md": "f4760b4ea6bde056ea21bea5e204cc74f77e082dc376a7c6c4ce3035e05426e5",
         "packages/core/skills/migrate-to-trace/SKILL.md": "4c910e506e710fc97bb978f709988cf66bdb4496b012de84dbcdaf1ec6efa6f4",
         "packages/core/skills/test-tracking/SKILL.md": "9e82715abb63096889062a9098f638683a1ef40ee4472cf6775d61f3fdad6420",
-        "packages/core/skills/trace-runtime/SKILL.md": "1bc457d5ff21b18d8ca7b7627c2c500dee1ec45a702a85856a56d0569babc97d",
+        "packages/core/skills/trace-runtime/SKILL.md": "11539bba0942eface6036cd3e02a7d0bfb3fc289227f04bfab2a1f02a63b7b9c",
         "packages/core/skills/trace-runtime/references/native.md": "b3ca017d885bc2e71682e62af2b3e92566d4f963710daaab490fc0bebf5260b9",
         "packages/core/skills/trace-runtime/references/options.md": "ca5e09c69e1fbdb1cdb95d763846d28394ae21745422b4e9ae14d15b44a62c72",
-        "packages/core/skills/trace-runtime/references/receipts.md": "dfcd2932a304dfd6368cac8a697a7a6d05a14bac950100816bfbc37effcb8b3e",
+        "packages/core/skills/trace-runtime/references/receipts.md": "251e33b0b1ba587c674e93b26376f608e803da964ac1835dab50fcd62618594a",
         "packages/core/skills/trace-runtime/references/routing-and-context.md": "825bc32f4085c2903386a419000a4b459a4aaa30928c151eaec6d2267b14b66a",
         "packages/core/skills/track-on-server/SKILL.md": "d19b1c6a2877e8ba9de9d752880b160851fd4878923ac49ba15e1a4ec60b0c0b",
         "packages/core/skills/write-adapter/SKILL.md": "b3dabf203ad128d152bbbca3dfabe99a77d64745bfaa9ad1056c6ec5e54e9fd3",
@@ -423,7 +423,7 @@
         "packages/core/src/utils/internal/consent/ConsentState.ts": "de75c4d8a6a6120341a27843f1e420fa20a8fa06d05cc9d68c0480b2eb40d6c4",
         "packages/core/src/utils/internal/identity/planIdentity.ts": "66440b45f8ae4091658983197d43e9179395f9f9e0776f8569ee4385d29450ff",
         "packages/core/src/utils/internal/schema/validateWithSchema.ts": "9107abc72950e4aa4f5f795cf0398c89b20be756379d6f9b7af003d081c64ab9",
-        "packages/devtools/skills/trace-devtools/SKILL.md": "209e7cf78573852768414a14499fe049960b6fa7e1a2b15e7b5070f331253dff",
+        "packages/devtools/skills/trace-devtools/SKILL.md": "49999d41cb6d90617e1e75891e6214ed99a1ebc67d4c51b1ae0975bd4aa6f3cd",
         "packages/devtools/src/TraceDevtools.ts": "5bd2b07051f6a969c7a8ac41c0daf2a8c619b482583ff2102ded84d4e180e594",
         "packages/devtools/src/TraceDevtoolsPanel.ts": "e71c653b3f556f2e8643abfe11ccb9acf7db1db2f2a3ecdc26534a206291ffe3",
         "packages/devtools/src/react.tsx": "dd73db2c2616144fa113932a6fee2e07002eab1c90cb78d6dc4c7376b1412744",
@@ -431,7 +431,7 @@
         "packages/devtools/src/svelte.ts": "1faedb4917e71394047d96a4ff32aea8734003ae2d051022ccaf2f6e0f63a329",
         "packages/devtools/src/traceDevtoolsPlugin.ts": "021d29d001c7c6df8297c7d8acf859551b72ac1dd96ff202dfbff10b956b25c6",
         "packages/devtools/src/vue.ts": "584d7d0798014f4dfe98b981d1b9751c0c0097fc14d6d24212775b67bb1aa6b3",
-        "packages/react/skills/react-tracking/SKILL.md": "4dab92dc39ccbc4cf4862cd23d3237e60ec9c5c15e425288a698d04fcaa86d44",
+        "packages/react/skills/react-tracking/SKILL.md": "ab54fc4333272eeb3bb81ee15fa3e1d391ca03889864875b35edb88ae3350d5d",
         "packages/react/src/context/TraceProvider.tsx": "e702c104db03bcc8de4883d871c26d538de56d421c7b00ffa8a14ab5b131cb4b",
         "packages/react/src/hooks/internal/useObservableValue.ts": "ffdf048788a0eadacbe6df7d4238d73cf758f33614a01e4190a39e907d361ad7",
         "packages/react/src/hooks/useConsent.ts": "4d36eff0fa65fa81a2abae5d063084ddc6448ed5304d43e5de4bd5e3eaf152fe",
@@ -439,19 +439,19 @@
         "packages/react/src/hooks/useTrace.ts": "f24a3198d9e1eed56971500b1e2932f2a4924d3f849237f5b51e75879f1bb4c7",
         "packages/react/src/index.ts": "766596af7d38922a97619422e13e15f8828e7194df962dc9003b3a2ab6c49ef8",
         "packages/react/src/types/Register.ts": "6976a1c5a56aad02293e131212ef5f0cab24d5ca5a422dbfc338f41c0f087e5d",
-        "packages/solid/skills/solid-tracking/SKILL.md": "352b7838523695e19675627f2c8ccce2a3dad1ef8ab1eb6ebc7b62eb55281998",
+        "packages/solid/skills/solid-tracking/SKILL.md": "9ab2cd29572bd8d05b6be1a3576ee001977995b458773db87df78d41708aef30",
         "packages/solid/src/context/TraceProvider.ts": "e1f2048d1ac13b108288fe2a4e00ef65ab2ae27cadbe58b79ef20f7b4063f3df",
         "packages/solid/src/index.ts": "8aab74218cb7b17686b4513bef937fc5f5db41dddb96a317baedda3c1820c234",
         "packages/solid/src/primitives/useConsent.ts": "88bff9e5304dda7d5d757dd03c645002f6e435a9e0b9cb5a17dc635861007962",
         "packages/solid/src/primitives/useDestinationStatus.ts": "9ffdce049effe1cf432306310268da60e520e865e433f48135d2f47d6358efa2",
         "packages/solid/src/primitives/useTrace.ts": "8ead46c87c0d0e7787d278e42b794d91e1cf0149260a111e20c286c641b7f39c",
-        "packages/svelte/skills/svelte-tracking/SKILL.md": "c31f4b30f772fdb8af41485826adb93d50f7bf7f99bce7a15902692da6a17377",
+        "packages/svelte/skills/svelte-tracking/SKILL.md": "1d024373d6278b741a3939cf1c9f078d8b9dd81c4d37a63f26876afc2fa0f8fd",
         "packages/svelte/src/index.ts": "086ed4708c752a216fcd6fc15a8b4df27e560e648682f4f09ae7297fbadaf2c2",
         "packages/svelte/src/types/ReadableValue.ts": "c19ca1b04189c70dfb0d3e79486437629cffc547fa0c4af3f8d72c1173c14bdf",
         "packages/svelte/src/utilities/useConsent.ts": "1daadb0ad28e89dc874ac8242d0726b7dede333a65cf8927156bad726336bf96",
         "packages/svelte/src/utilities/useDestinationStatus.ts": "b1ac10ba7d26194c2fe517e4edb29252ff150db073cc8cd5bf1a93df2883ff2b",
         "packages/svelte/src/utilities/useTrace.ts": "310d10ee3fd6f948bdeb8ddac99af4af0280d1e7b55121c4734895673d8e449d",
-        "packages/vue/skills/vue-tracking/SKILL.md": "4c6f03b8fa7c1aa4d0a36d7349f52a50cf0602125893436f8fa464ab6c27aa30",
+        "packages/vue/skills/vue-tracking/SKILL.md": "454419caf5ff0566138113ea54cb9bffc19c7740e33a6ee253dc7d8b268655c8",
         "packages/vue/src/composables/internal/useObservableValue.ts": "944d4767fe06125ae3e8a67153a8eaf01c666113b8ee9d828a7f82da0017e460",
         "packages/vue/src/composables/useConsent.ts": "fae7e1d6b68e8377557c9163e65013a1a56f06301f8679d850962b06f96aa3b0",
         "packages/vue/src/composables/useDestinationStatus.ts": "58165a56a5e9da8c9f281ba9f85e3db0d8c260e6a0ec65af42bf9c7b0355a601",
@@ -459,11 +459,11 @@
         "packages/vue/src/context/TraceProvider.ts": "5316cec97120f59dd8da66d3e5b41e640752fe6451f2a0d509af82f594e780b3",
         "packages/vue/src/index.ts": "70dc6c48ab22602afb3a13f2f27b45cb759847c20cda1c89cdd4690fdd24ad27"
       },
-      "head": "a3f195003969c38ba67e33b238b40316c36b03ec",
-      "outcome": "updated",
-      "reason": "The posthog README names the outcome's event.id, and the devtools TanStack example mounts only in development",
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
+      "outcome": "no-change",
+      "reason": "The planning records still describe these skills; only examples and completion checks changed",
       "evidence": [
-        "Changed: packages/adapters/posthog/README.md, packages/devtools/skills/trace-devtools/SKILL.md at a3f195003969c38ba67e33b238b40316c36b03ec"
+        "Changed: packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md, packages/core/skills/declare-events/SKILL.md, packages/core/skills/trace-runtime/SKILL.md, packages/core/skills/trace-runtime/references/receipts.md, packages/devtools/skills/trace-devtools/SKILL.md, packages/react/skills/react-tracking/SKILL.md, packages/solid/skills/solid-tracking/SKILL.md, packages/svelte/skills/svelte-tracking/SKILL.md, packages/vue/skills/vue-tracking/SKILL.md at fb7d1cba3f09d23984b4a44df2d972407092e140"
       ]
     },
     "source:docs/api.md": {
@@ -479,15 +479,123 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "80c355cc0ef7caa38773d31de8468b65f9394d29b076f0f2e48020cb8fb5ce8c",
+      "fingerprint": "82360e28ac0aa573b042479ad150f3a8923d4114dd30aeee60d727319d87b8ea",
       "snapshot": {
-        "CONTRIBUTING.md": "bb549750b6923b9c717710c20bebd5573a8b11437773db796ca61d960c57005a"
+        "CONTRIBUTING.md": "6e08f0149d95056de012a8ee0f664472018abe12348387f837bd508b80d3b443"
       },
-      "head": "86aacd347c7661707fa398a2f8616d8be641748d",
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
       "outcome": "no-change",
-      "reason": "Contributor guide and check script only; no skill teaches them",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 86aacd347c7661707fa398a2f8616d8be641748d"
+        "Changed: CONTRIBUTING.md at fb7d1cba3f09d23984b4a44df2d972407092e140"
+      ]
+    },
+    "source:.github/workflows/docs.test.yml": {
+      "fingerprint": "c4f70785a9d0b6ca916f5212ab0c1c0562c48585024e4b8bab64c77bcf733ee8",
+      "snapshot": {
+        ".github/workflows/docs.test.yml": "2505139a46f6d3c22d737457a1d22462114105ad0e3f6d46cdd2f7ff4fe49482"
+      },
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: .github/workflows/docs.test.yml at fb7d1cba3f09d23984b4a44df2d972407092e140"
+      ]
+    },
+    "source:scripts/snippets/google-analytics-adapter/src/events.d.ts": {
+      "fingerprint": "ac3feea3f90f1971f694bdc06e604e3fb8e22348e5e9de59cbfc478118acd825",
+      "snapshot": {
+        "scripts/snippets/google-analytics-adapter/src/events.d.ts": "1c4d9a9d994fee557fc8733f3ef339ad6d1351eeea1f28fb392aab20bab2cb12"
+      },
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/snippets/google-analytics-adapter/src/events.d.ts at fb7d1cba3f09d23984b4a44df2d972407092e140"
+      ]
+    },
+    "source:scripts/snippets/src/analytics.d.ts": {
+      "fingerprint": "427662811dc4c798ab9708c237fc861d66cbabb3358e4daf2eb719874213b00e",
+      "snapshot": {
+        "scripts/snippets/src/analytics.d.ts": "1078c700d7b18ced86704de3584a5f749f4888dd2815a6927f242ad162a28dfa"
+      },
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/snippets/src/analytics.d.ts at fb7d1cba3f09d23984b4a44df2d972407092e140"
+      ]
+    },
+    "source:scripts/snippets/src/createTrace.d.ts": {
+      "fingerprint": "a79553f98b29cb26a1e4521278188aefa40b2d0fe7ecf9b409c35b89ca64fbe4",
+      "snapshot": {
+        "scripts/snippets/src/createTrace.d.ts": "499705f6d1b43b51ad9551d7b623c206a5a5ed24bc32425c4293d7abe1a49e45"
+      },
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/snippets/src/createTrace.d.ts at fb7d1cba3f09d23984b4a44df2d972407092e140"
+      ]
+    },
+    "source:scripts/snippets/src/events.d.ts": {
+      "fingerprint": "8efc0c103123269f173e3e4358b59dcd4744fd38ed7083368a2cbd83390ca927",
+      "snapshot": {
+        "scripts/snippets/src/events.d.ts": "b8832cedc5bd4a014350a8e57b4f42790b40391076e53f3115eb7b9f8afc0c61"
+      },
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/snippets/src/events.d.ts at fb7d1cba3f09d23984b4a44df2d972407092e140"
+      ]
+    },
+    "source:scripts/snippets/src/pulse.d.ts": {
+      "fingerprint": "be3ba016f9ee2551d02969eece017baa3e866344109794fbcddf8abe86deb217",
+      "snapshot": {
+        "scripts/snippets/src/pulse.d.ts": "c9a95d94cc42d6e3d9664b01c6bff2938934484f76b67195345ce20554e3b1c2"
+      },
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/snippets/src/pulse.d.ts at fb7d1cba3f09d23984b4a44df2d972407092e140"
+      ]
+    },
+    "source:scripts/snippets/src/session.d.ts": {
+      "fingerprint": "8725c30a7536e4bda3e809459413a1495cf675430b570ce6c23673bf25ba7230",
+      "snapshot": {
+        "scripts/snippets/src/session.d.ts": "894411fe5de83b8294a687d1ee04ceabd182fd30ba0120443a0321937281bb91"
+      },
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/snippets/src/session.d.ts at fb7d1cba3f09d23984b4a44df2d972407092e140"
+      ]
+    },
+    "source:scripts/snippets/src/trace.d.ts": {
+      "fingerprint": "818e59ffa8ade98f5aa50ab1d8a1929a6b388c456744e4d682c8b3d7cdf589b2",
+      "snapshot": {
+        "scripts/snippets/src/trace.d.ts": "62a1b429f60bf3e9344f6ac30b2a30250baab2b94d9448a8c9f1135202068cfd"
+      },
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/snippets/src/trace.d.ts at fb7d1cba3f09d23984b4a44df2d972407092e140"
+      ]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "b1d53a0872344019f55bd12095622c507607bb434b28d5da6658b5a809969671",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "7450ef1b6a977f5d51a5eeb18375d68fa39aa0fc29056335cd38913551b9c6c2"
+      },
+      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
+      "outcome": "no-change",
+      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "evidence": [
+        "Changed: scripts/verify-snippets.mjs at fb7d1cba3f09d23984b4a44df2d972407092e140"
       ]
     }
   }

@@ -1,5 +1,5 @@
-import { spawnSync } from "node:child_process";
 import {
+  cpSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -9,15 +9,31 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
-// Compiles every `ts` and `tsx` fence in the documentation against the built
-// packages, so an example cannot drift from the API it shows. A fence that is
-// deliberately not a whole statement is marked `<!-- snippet: fragment -->` on
-// the line before it and is skipped.
+// Compiles every `ts` and `tsx` fence in the documentation and the skills
+// against the built packages, so an example cannot drift from the API it
+// shows. `intent maintainer validate` cannot do this for the skills: it
+// compiles each package's `src` without the `src/*` paths, so every export it
+// sees is `any`.
+//
+// - The fence properties are Intent's: `no-check` skips a fence, and
+//   `expect-error` or `expect-error=TS2339` requires it to fail with those
+//   codes. A fence Intent misjudges because of that `any` keeps `no-check` and
+//   is marked `<!-- snippet: check -->` on the line before, which checks it
+//   here. A documentation fence that is not a whole statement is marked
+//   `<!-- snippet: fragment -->` and skipped.
+// - The documentation compiles as one program, with the names it uses without
+//   declaring them in `snippets.ambient.d.ts` and `snippets.modules.d.ts`.
+// - Each skill page compiles as a program of its own, because a skill is one
+//   application: a fence whose first line is `// src/trace.ts` is that module
+//   for the page's other fences, the first time the page names it. The modules
+//   a page imports without writing them are declared in `scripts/snippets/src/`,
+//   or in `scripts/snippets/<skill>/src/` where one skill needs its own.
 
 const workspace = fileURLToPath(new URL("..", import.meta.url));
 const output = path.join(workspace, ".artifacts", "snippets");
-const FRAGMENT = "<!-- snippet: fragment -->";
+const BINDINGS = ["react", "vue", "solid", "svelte"];
 
 // Every published entry, read from each package's own `exports`, so a new
 // package is checked without being listed here.
@@ -52,7 +68,7 @@ const entries = Object.fromEntries(
             return [
               [
                 entryName(manifest.name, subpath),
-                path.join(group, directory, target.types),
+                [path.join(workspace, group, directory, target.types)],
               ],
             ];
           },
@@ -64,13 +80,17 @@ const entries = Object.fromEntries(
 // The TanStack Devtools shells are dev dependencies of the devtools package, so
 // the plugin's examples compile against the versions its tests run.
 for (const name of ["@tanstack/devtools", "@tanstack/react-devtools"]) {
-  const directory = path.join("packages/devtools/node_modules", name);
-
-  const manifest = JSON.parse(
-    readFileSync(path.join(workspace, directory, "package.json"), "utf8"),
+  const directory = path.join(
+    workspace,
+    "packages/devtools/node_modules",
+    name,
   );
 
-  entries[name] = path.join(directory, manifest.types);
+  const manifest = JSON.parse(
+    readFileSync(path.join(directory, "package.json"), "utf8"),
+  );
+
+  entries[name] = [path.join(directory, manifest.types)];
 }
 
 const listMarkdown = (directory) =>
@@ -88,17 +108,21 @@ const listMarkdown = (directory) =>
     },
   );
 
+const getSkill = (file) => file.match(/\/skills\/([^/]+)\//)?.[1] ?? null;
+
 const files = [
   "README.md",
   ...listMarkdown("docs"),
-  ...listMarkdown("packages").filter((file) => file.endsWith("README.md")),
+  ...listMarkdown("packages").filter(
+    (file) => file.endsWith("README.md") || getSkill(file) !== null,
+  ),
   ...(existsSync(path.join(workspace, "examples"))
     ? listMarkdown("examples")
     : []),
 ];
 
 const snippets = [];
-let fragments = 0;
+let skipped = 0;
 
 for (const file of files) {
   const lines = readFileSync(path.join(workspace, file), "utf8").split("\n");
@@ -106,29 +130,43 @@ for (const file of files) {
 
   for (const [index, line] of lines.entries()) {
     if (open === null) {
-      const fence = line.match(/^```(tsx?)\b/);
+      const fence = line.match(/^```(tsx?)(?:\s+(.*))?$/);
 
       if (fence === null) {
         continue;
       }
 
-      const before = lines
+      const properties = (fence[2] ?? "").split(/\s+/);
+
+      const marker = lines
         .slice(0, index)
-        .findLast((text) => text.trim() !== "");
+        .findLast((text) => text.trim() !== "")
+        ?.trim();
+
+      const expectError = properties
+        .map((property) =>
+          property.match(/^expect-error(?:="?(TS\d+(?:,TS\d+)*)"?)?$/),
+        )
+        .find((match) => match !== null);
 
       open = {
         file,
         line: index + 1,
         extension: fence[1],
-        fragment: before?.trim() === FRAGMENT,
+        skipped:
+          marker === "<!-- snippet: fragment -->" ||
+          (properties.includes("no-check") &&
+            marker !== "<!-- snippet: check -->"),
+        expectedErrors:
+          expectError === undefined ? null : (expectError[1]?.split(",") ?? []),
         body: [],
       };
       continue;
     }
 
     if (line.startsWith("```")) {
-      if (open.fragment) {
-        fragments += 1;
+      if (open.skipped) {
+        skipped += 1;
       } else {
         snippets.push(open);
       }
@@ -141,109 +179,234 @@ for (const file of files) {
   }
 }
 
-rmSync(output, { recursive: true, force: true });
-mkdirSync(output, { recursive: true });
+const readScript = (name) =>
+  readFileSync(path.join(workspace, "scripts", name), "utf8");
 
-for (const snippet of snippets) {
-  const slug = snippet.file.replace(/[^a-zA-Z0-9]+/g, "_");
-  const name = `${slug}__L${snippet.line}.${snippet.extension}`;
-
-  writeFileSync(
-    path.join(output, name),
-    `// ${snippet.file}:${snippet.line}\n${snippet.body.join("\n")}\nexport {};\n`,
-  );
-}
-
-// Names an example may use without declaring them: the application's own
-// objects, and the provider SDKs, which are peers a reader installs.
-for (const name of ["ambient", "modules"]) {
-  writeFileSync(
-    path.join(output, `${name}.d.ts`),
-    readFileSync(
-      path.join(workspace, "scripts", `snippets.${name}.d.ts`),
-      "utf8",
+// ESLint allows the interface that declaration merging needs only in a
+// binding's own Register.ts, so these registrations are generated. An
+// augmentation finds only a module the program imports, hence the imports.
+const register = (bindings, trace) =>
+  [
+    ...bindings.map(
+      (binding) => `import type {} from "@priemskiyyy/trace-${binding}";\n`,
     ),
-  );
-}
-
-// A binding's own Register.ts is the only place ESLint allows the interface
-// declaration merging needs, so the generated ambient file carries this one.
-writeFileSync(
-  path.join(output, "ambient.d.ts"),
-  `
-declare module "@priemskiyyy/trace-react" {
+    ...bindings.map(
+      (binding) => `
+declare module "@priemskiyyy/trace-${binding}" {
   interface Register {
-    trace: typeof trace;
+    trace: ${trace};
   }
 }
 `,
-  { flag: "a" },
-);
+    ),
+  ].join("");
 
-writeFileSync(
-  path.join(output, "tsconfig.json"),
-  `${JSON.stringify(
-    {
-      compilerOptions: {
-        target: "ES2022",
-        lib: ["ES2022", "DOM", "DOM.Iterable"],
-        module: "ESNext",
-        moduleResolution: "Bundler",
-        jsx: "react-jsx",
-        strict: true,
-        noUncheckedIndexedAccess: true,
-        exactOptionalPropertyTypes: true,
-        skipLibCheck: true,
-        noEmit: true,
-        // Google Analytics and Umami snippets read the globals these declare.
-        types: ["node", "vite/client", "gtag.js", "umami-browser"],
-        baseUrl: workspace,
-        paths: Object.fromEntries(
-          Object.entries(entries).map(([name, file]) => [name, [file]]),
-        ),
-      },
-      include: ["*.ts", "*.tsx"],
-    },
-    null,
-    2,
-  )}\n`,
-);
-
-const result = spawnSync(
-  "pnpm",
-  ["exec", "tsc", "-p", output, "--pretty", "false"],
+const programs = [
   {
-    cwd: workspace,
-    encoding: "utf8",
+    directory: path.join(output, "docs"),
+    members: snippets.filter((snippet) => getSkill(snippet.file) === null),
+    declarations: {
+      "ambient.d.ts": `${readScript("snippets.ambient.d.ts")}${register(["react"], "typeof trace")}`,
+      "modules.d.ts": readScript("snippets.modules.d.ts"),
+    },
+    skill: null,
   },
-);
+  ...Object.entries(
+    Object.groupBy(
+      snippets.filter((snippet) => getSkill(snippet.file) !== null),
+      (snippet) => snippet.file,
+    ),
+  ).map(([file, members]) => ({
+    directory: path.join(output, file.replace(/[^a-zA-Z0-9]+/g, "_")),
+    members,
+    declarations: {
+      "modules.d.ts": readScript("snippets.modules.d.ts"),
+      ...(members.some((snippet) =>
+        snippet.body.some((line) => line.trim() === "interface Register {"),
+      )
+        ? {}
+        : {
+            "register.ts": register(
+              BINDINGS,
+              'typeof import("src/trace").trace',
+            ),
+          }),
+    },
+    skill: getSkill(file),
+  })),
+];
 
-if (result.status !== 0) {
-  // `docs_routing_md__L12.ts(3,7)` becomes `docs/routing.md:14`.
-  const located = `${result.stdout}${result.stderr}`.replace(
-    /^\.artifacts\/snippets\/(.+?)__L(\d+)\.tsx?\((\d+),\d+\)/gm,
-    (match, slug, start, offset) => {
-      const snippet = snippets.find(
-        (candidate) =>
-          candidate.file.replace(/[^a-zA-Z0-9]+/g, "_") === slug &&
-          String(candidate.line) === start,
-      );
+const baseOptions = ts.convertCompilerOptionsFromJson(
+  {
+    target: "ES2022",
+    lib: ["ES2022", "DOM", "DOM.Iterable"],
+    module: "ESNext",
+    moduleResolution: "Bundler",
+    jsx: "react-jsx",
+    strict: true,
+    noUncheckedIndexedAccess: true,
+    exactOptionalPropertyTypes: true,
+    skipLibCheck: true,
+    noEmit: true,
+  },
+  workspace,
+).options;
 
-      if (snippet === undefined) {
-        return match;
-      }
+// Google Analytics and Umami snippets in the documentation read the globals
+// these declare. A skill names the types it needs with a reference.
+const docsTypes = ["node", "vite/client", "gtag.js", "umami-browser"];
 
-      return `${snippet.file}:${Number(start) + Number(offset) - 1}`;
+const cache = new Map();
+const failures = [];
+let checked = 0;
+
+rmSync(output, { recursive: true, force: true });
+
+for (const program of programs) {
+  mkdirSync(program.directory, { recursive: true });
+
+  // The page's own modules are written last, over the skill's and the shared ones.
+  const fixtures = program.skill === null ? [] : ["", program.skill];
+
+  for (const fixture of fixtures) {
+    const source = path.join(workspace, "scripts/snippets", fixture, "src");
+
+    if (existsSync(source)) {
+      cpSync(source, path.join(program.directory, "src"), { recursive: true });
+    }
+  }
+
+  const written = new Set();
+
+  for (const snippet of program.members) {
+    const named = snippet.body[0]?.match(/^\/\/ (src\/[\w/.-]+\.tsx?)$/)?.[1];
+
+    const isModule =
+      program.skill !== null && named !== undefined && !written.has(named);
+
+    const slug = snippet.file.replace(/[^a-zA-Z0-9]+/g, "_");
+
+    snippet.path = path.join(
+      program.directory,
+      isModule ? named : `${slug}__L${snippet.line}.${snippet.extension}`,
+    );
+
+    if (isModule) {
+      written.add(named);
+    }
+
+    mkdirSync(path.dirname(snippet.path), { recursive: true });
+    writeFileSync(
+      snippet.path,
+      `// ${snippet.file}:${snippet.line}\n${snippet.body.join("\n")}\nexport {};\n`,
+    );
+  }
+
+  const declarations = Object.entries(program.declarations).map(
+    ([name, text]) => {
+      writeFileSync(path.join(program.directory, name), text);
+
+      return path.join(program.directory, name);
     },
   );
 
-  process.stderr.write(located);
+  const options = {
+    ...baseOptions,
+    types: program.skill === null ? docsTypes : [],
+    paths: {
+      ...entries,
+      ...(program.skill === null
+        ? {}
+        : { "src/*": [path.join(program.directory, "src/*")] }),
+    },
+  };
+
+  const host = ts.createCompilerHost(options);
+  const getSourceFile = host.getSourceFile.bind(host);
+
+  // The packages' declarations parse once for every program.
+  host.getSourceFile = (fileName, ...rest) => {
+    if (fileName.startsWith(output)) {
+      return getSourceFile(fileName, ...rest);
+    }
+
+    if (!cache.has(fileName)) {
+      cache.set(fileName, getSourceFile(fileName, ...rest));
+    }
+
+    return cache.get(fileName);
+  };
+
+  const diagnostics = ts.getPreEmitDiagnostics(
+    ts.createProgram({
+      rootNames: [
+        ...program.members.map((snippet) => snippet.path),
+        ...declarations,
+      ],
+      options,
+      host,
+    }),
+  );
+
+  for (const diagnostic of diagnostics) {
+    const message = `TS${diagnostic.code} ${ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n")}`;
+
+    const snippet = program.members.find(
+      (candidate) => candidate.path === diagnostic.file?.fileName,
+    );
+
+    if (snippet === undefined) {
+      const where = diagnostic.file?.fileName ?? "tsc";
+
+      failures.push(`${path.relative(workspace, where)}: ${message}`);
+      continue;
+    }
+
+    if (snippet.expectedErrors !== null) {
+      continue;
+    }
+
+    const { line } = diagnostic.file.getLineAndCharacterOfPosition(
+      diagnostic.start ?? 0,
+    );
+
+    // Line 0 of the generated file is the `// file:line` header.
+    failures.push(`${snippet.file}:${snippet.line + line}: ${message}`);
+  }
+
+  for (const snippet of program.members) {
+    checked += 1;
+
+    if (snippet.expectedErrors === null) {
+      continue;
+    }
+
+    const reported = new Set(
+      diagnostics
+        .filter((diagnostic) => diagnostic.file?.fileName === snippet.path)
+        .map((diagnostic) => `TS${diagnostic.code}`),
+    );
+
+    const isExpected =
+      reported.size > 0 &&
+      snippet.expectedErrors.every((code) => reported.has(code));
+
+    if (!isExpected) {
+      failures.push(
+        `${snippet.file}:${snippet.line}: expected ${snippet.expectedErrors.join(", ") || "an error"}, but got ${[...reported].join(", ") || "none"}`,
+      );
+    }
+  }
+}
+
+if (failures.length > 0) {
+  process.stderr.write(`${failures.join("\n")}\n`);
   process.stderr.write(
-    `\nSome of the ${snippets.length} snippets do not compile.\n`,
+    `\nSome of the ${checked} snippets do not compile as marked.\n`,
   );
   process.exit(1);
 }
 
 process.stdout.write(
-  `${snippets.length} snippets compile across ${files.length} files. ${fragments} fragments skipped.\n`,
+  `${checked} snippets compile as marked across ${files.length} files. ${skipped} skipped.\n`,
 );

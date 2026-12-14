@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Svelte binding: the Trace is created and started outside Svelte, the provider only publishes it, components track through trace.current in handlers, and the utilities are readable values whose current getter subscribes once mounted, read where Svelte tracks it rather than copied."
   type: framework
   library: "@priemskiyyy/trace-svelte"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: svelte
 sources:
   - src/index.ts

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the lifecycle of the one Trace an application owns: who creates, starts and disposes it, how events and receipts flow, how code outside components observes it through subscriptions instead of polling or copied values, and how routing, context and the native escape hatch behave."
   type: core
   library: "@priemskiyyy/trace"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Trace.ts
   - src/types/ObservableValue.ts

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to declare every event once in a typed registry, so names and properties are checked at compile time, untrusted data is validated by a synchronous Standard Schema, and every other type is derived from the registry instead of being cast or written twice."
   type: core
   library: "@priemskiyyy/trace"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/event.ts
   - src/types/EventName.ts

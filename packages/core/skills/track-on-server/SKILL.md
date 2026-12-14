@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the server lifecycle: the application owns one SDK client per process, every request or job builds, starts, flushes and disposes its own Trace so two users never share one, and signed-out traffic carries the visitor id the application already keeps."
   type: core
   library: "@priemskiyyy/trace"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Trace.ts
   - priemskiyyy/trace:docs/servers.md

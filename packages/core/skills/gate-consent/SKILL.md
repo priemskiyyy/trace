@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how Trace gates each destination behind purposes: decisions start unknown and fail closed, events for a closed destination are dropped rather than held, provider SDKs are initialized opted out so Trace can switch their own collection, and decisions are stored and restored by the application."
   type: core
   library: "@priemskiyyy/trace"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Trace.ts
   - src/types/TraceConsent.ts

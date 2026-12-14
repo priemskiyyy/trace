@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to test tracking code through a real Trace over the mock adapter, so validation, redaction, routing, consent and identity planning stay under test, instead of mocking track or a provider SDK."
   type: core
   library: "@priemskiyyy/trace"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/mock/createMockAdapter.ts
   - src/mock/types/MockAdapterOptions.ts

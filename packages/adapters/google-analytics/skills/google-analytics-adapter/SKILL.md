@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the GA4 destination: the page loads gtag.js opted out, a ga4() map typed by the registry turns each event into a GA4 event or keeps it out, Google's rules are enforced and reported as losses rather than silently broken, and identity and consent go to this one measurement only."
   type: core
   library: "@priemskiyyy/trace-google-analytics"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/googleAnalytics.ts
   - src/ga4.ts

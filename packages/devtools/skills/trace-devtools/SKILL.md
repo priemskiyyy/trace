@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to mount the read-only inspector in development only, where it reads the Trace from the binding's provider or takes it directly, and how to use its header, destinations and timeline, or trace.diagnostics, to explain what happened to an event instead of guessing."
   type: core
   library: "@priemskiyyy/trace-devtools"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/TraceDevtools.ts
   - src/TraceDevtoolsPanel.ts

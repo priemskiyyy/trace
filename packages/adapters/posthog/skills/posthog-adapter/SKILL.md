@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the browser PostHog destination: the app owns posthog-js and starts it opted out, Trace moves identity, person properties, groups and consent through PostHog's own calls, PostHog's reserved names are reported as losses rather than sent, and features Trace does not wrap stay on the SDK through native."
   type: core
   library: "@priemskiyyy/trace-posthog"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/posthog.ts
   - README.md

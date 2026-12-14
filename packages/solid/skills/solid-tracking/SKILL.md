@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Solid binding: the Trace is created and started outside Solid, the provider only publishes it, components track through trace() in handlers, and the primitives are accessors that subscribe once mounted, read in tracked scopes rather than copied in a component body that runs once."
   type: framework
   library: "@priemskiyyy/trace-solid"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: solid
 sources:
   - src/index.ts

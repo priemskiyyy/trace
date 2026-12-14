@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the React binding: the Trace is created, started and disposed outside React, the provider only publishes it, components track in handlers, and the hooks are the subscriptions, so no component copies status or consent into its own state."
   type: framework
   library: "@priemskiyyy/trace-react"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: react
 sources:
   - src/index.ts

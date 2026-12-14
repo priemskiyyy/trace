@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Amplitude destination: the app initializes Amplitude opted out, adds one identity plugin after init so each call is filed under the user and device it was tracked with, passes the SDK, its Identify class and the plugin, and never re-inits or removes the plugin while Trace is running."
   type: core
   library: "@priemskiyyy/trace-amplitude"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/amplitude.ts
   - src/identityPlugin.ts

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the HTTP adapter's contract: request resolves only once the backend accepted the event and throws otherwise, because its answer is the backend-acknowledged evidence on every receipt; it passes signal and the event id, and leaves retries and batching to the application's client."
   type: core
   library: "@priemskiyyy/trace-http"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/http.ts
   - src/types/HttpAdapterOptions.ts

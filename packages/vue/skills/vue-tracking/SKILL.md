@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Vue binding: the Trace is created and started outside Vue, the provider only publishes it, components track through trace.value in handlers, and the composables are read-only refs that subscribe once mounted, so no component copies status or consent into its own state."
   type: framework
   library: "@priemskiyyy/trace-vue"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: vue
 sources:
   - src/index.ts

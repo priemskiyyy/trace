@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the adapter contract: an adapter maps one sanitized event onto one provider and owns no policy, answers what happened instead of throwing, claims only the evidence its SDK proves, implements only the methods its provider can honor, and passes the shared conformance suite."
   type: core
   library: "@priemskiyyy/trace"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/types/AnalyticsAdapter.ts
   - src/types/AnalyticsSession.ts

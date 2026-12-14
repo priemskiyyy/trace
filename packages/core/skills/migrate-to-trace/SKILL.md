@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach a migration that keeps dashboards continuous and identity correct: the same SDK instance moves behind a destination, every provider call has one Trace equivalent, nothing is tracked twice, and the provider SDK ends up imported only by the module that builds the Trace."
   type: lifecycle
   library: "@priemskiyyy/trace"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - priemskiyyy/trace:docs/recipes.md
   - priemskiyyy/trace:docs/native-access.md

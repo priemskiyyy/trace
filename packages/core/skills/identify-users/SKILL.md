@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how Trace keeps each account's events and identity apart: the user, traits and groups are set once through Trace, which plans the provider's identify, reset, traits and group calls itself, so application code never calls a provider's identity methods directly."
   type: core
   library: "@priemskiyyy/trace"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Trace.ts
   - src/utils/internal/identity/planIdentity.ts

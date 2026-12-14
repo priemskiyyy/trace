@@ -597,6 +597,18 @@
       "evidence": [
         "Changed: scripts/verify-snippets.mjs at fb7d1cba3f09d23984b4a44df2d972407092e140"
       ]
+    },
+    "source:vitest.config.ts": {
+      "fingerprint": "76c525c90b1def7403b48b661458601c465d3187986d4e8aa1b0b73a9c198f42",
+      "snapshot": {
+        "vitest.config.ts": "1d62af7717732efcd4902c46618ca221c5469becf983955e8788ff94b2fd3849"
+      },
+      "head": "7c4f4d0e45d78c987fff5d93b15a4ee6cff13c71",
+      "outcome": "no-change",
+      "reason": "Test configuration only: the devtools project inlines the TanStack shell so it renders with the deduplicated React",
+      "evidence": [
+        "Changed: vitest.config.ts at 7c4f4d0e45d78c987fff5d93b15a4ee6cff13c71"
+      ]
     }
   }
 }

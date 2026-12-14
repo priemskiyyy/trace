@@ -306,14 +306,16 @@ import { trace } from "src/trace";
 
 const { status } = trace.destination("backend");
 
-let backendState = status.get().state;
+export const isBackendReady = () => status.get().state === "ready";
 
 export const stopWatchingBackend = status.subscribe(() => {
-  backendState = status.get().state;
+  if (status.get().state === "failed") {
+    console.warn("The backend destination did not open");
+  }
 });
 ```
 
-A poll misses changes between ticks and runs forever; a copy taken at module load is stale from the first change. The same goes for `const { native } = trace.destination("backend")` at startup: `native` is read when the property is accessed, so the copy stays `null` if the destination was not ready yet. Source: src/types/ObservableValue.ts, docs/native-access.md.
+A poll misses changes between ticks and runs forever; a copy taken at module load is stale from the first change, and a copy a listener keeps current only repeats what `get()` already answers. Read `get()` at the moment of use, and act on a change inside the listener. The same goes for `const { native } = trace.destination("backend")` at startup: `native` is read when the property is accessed, so the copy stays `null` if the destination was not ready yet. Source: src/types/ObservableValue.ts, docs/native-access.md.
 
 ### HIGH: Expecting `subscribe` to pass the value or replay it
 

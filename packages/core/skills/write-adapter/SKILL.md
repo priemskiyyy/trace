@@ -97,11 +97,12 @@ export const pulse = ({
         sdk.reset();
       },
       collection: (enabled) => {
-        if (enabled) {
-          sdk.optIn();
-        } else {
+        if (!enabled) {
           sdk.optOut();
+          return;
         }
+
+        sdk.optIn();
       },
     };
   },

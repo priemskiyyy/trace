@@ -40,7 +40,7 @@ export const handleSignedOut = () => {
 };
 ```
 
-None of these calls returns anything or throws. A user `id` must be a string that is neither empty nor only white space; any other id is refused with the diagnostic `user refused`, and nothing changes.
+None of these calls returns anything or throws. A user `id` must be a string that is neither empty nor only white space; any other id is refused with the diagnostic `user refused`, and nothing changes. Call them where the session changes: in the sign-in and sign-out handlers, or in your auth library's own listener, subscribed once at the app entry. A component effect that watches a session value acts a render late, once per mounted copy, and on whatever the first render read: a session still loading as `null` signs the user out.
 
 ## Core Patterns
 
@@ -96,10 +96,11 @@ import { trace } from "src/trace";
 export const startAnalytics = (session: { user: { id: string } } | null) => {
   if (session === null) {
     posthogJs.reset();
-  } else {
-    trace.user(session.user);
+    trace.start();
+    return;
   }
 
+  trace.user(session.user);
   trace.start();
 };
 ```

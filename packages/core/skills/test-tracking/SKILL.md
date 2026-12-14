@@ -36,20 +36,14 @@ export const createTrace = (destinations: Record<string, AnalyticsAdapter>) =>
 ```ts
 // src/createTrace.test.ts
 import { createMockAdapter } from "@priemskiyyy/trace/mock";
-import { afterEach, expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { createTrace } from "src/createTrace";
-
-let dispose = () => {};
-
-afterEach(() => {
-  dispose();
-});
 
 test("a search is tracked with its query", async () => {
   const mock = createMockAdapter();
   const trace = createTrace({ mock: mock.adapter });
 
-  dispose = trace.dispose;
+  onTestFinished(trace.dispose);
   trace.start();
 
   const receipt = trace.track("Search Performed", { query: "shoes" });
@@ -63,7 +57,7 @@ test("a search is tracked with its query", async () => {
 });
 ```
 
-Production builds the Trace with the real adapters; tests pass the mock. `createMockAdapter(options)` returns `{ adapter, sessions, tracks }`: each `open` pushes a session record, which is also the destination's `native`.
+Production builds the Trace with the real adapters; tests pass the mock. `onTestFinished` disposes the test's Trace even when an assertion fails. `createMockAdapter(options)` returns `{ adapter, sessions, tracks }`: each `open` pushes a session record, which is also the destination's `native`.
 
 ## Core Patterns
 
@@ -81,7 +75,7 @@ Production builds the Trace with the real adapters; tests pass the mock. `create
 ```ts
 import { event, Trace } from "@priemskiyyy/trace";
 import { createMockAdapter } from "@priemskiyyy/trace/mock";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 
 test("a sensitive key is removed and reported", async () => {
   const mock = createMockAdapter();
@@ -92,6 +86,7 @@ test("a sensitive key is removed and reported", async () => {
     destinations: { mock: mock.adapter },
   });
 
+  onTestFinished(trace.dispose);
   trace.start();
   trace.user({ id: "ada" });
 
@@ -113,8 +108,6 @@ test("a sensitive key is removed and reported", async () => {
       },
     },
   });
-
-  trace.dispose();
 });
 ```
 
@@ -125,7 +118,7 @@ A key the `redact` option names (by default any key `isSensitiveKey` matches, su
 ```ts
 import { event, Trace } from "@priemskiyyy/trace";
 import { createMockAdapter } from "@priemskiyyy/trace/mock";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 
 test("a provider failure is an outcome, not an exception", async () => {
   const mock = createMockAdapter({ hold: true });
@@ -134,6 +127,7 @@ test("a provider failure is an outcome, not an exception", async () => {
     destinations: { mock: mock.adapter },
   });
 
+  onTestFinished(trace.dispose);
   trace.start();
 
   const receipt = trace.track("App Opened");
@@ -146,8 +140,6 @@ test("a provider failure is an outcome, not an exception", async () => {
     state: "settled",
     outcomes: { mock: { status: "failed" } },
   });
-
-  trace.dispose();
 });
 ```
 
@@ -169,7 +161,7 @@ The mock never guards itself after disposal and never times out on its own. For 
 ```ts
 import { event, Trace } from "@priemskiyyy/trace";
 import { createMockAdapter } from "@priemskiyyy/trace/mock";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 
 test("nothing reaches a gated destination before consent", async () => {
   const mock = createMockAdapter();
@@ -179,6 +171,7 @@ test("nothing reaches a gated destination before consent", async () => {
     consent: { research: ["analytics"] },
   });
 
+  onTestFinished(trace.dispose);
   trace.start();
 
   expect(trace.track("App Opened").status.get()).toMatchObject({
@@ -192,8 +185,6 @@ test("nothing reaches a gated destination before consent", async () => {
 
   expect(mock.sessions[0]?.events).toHaveLength(1);
   expect(mock.sessions[0]?.collection).toEqual([false, true]);
-
-  trace.dispose();
 });
 ```
 
@@ -236,7 +227,7 @@ A destination that opens later or an identity step that takes a turn leaves `moc
 
 ### MEDIUM: One Trace for the whole test file
 
-A Trace shared across tests carries the previous test's user, traits, consent and buffered events into the next one, and an undisposed Trace keeps its timers. Create one per test and dispose it in `afterEach`. Source: docs/testing.md#dispose-between-tests.
+A Trace shared across tests carries the previous test's user, traits, consent and buffered events into the next one, and an undisposed Trace keeps its timers. Create one per test and dispose it with `onTestFinished`. Source: docs/testing.md#dispose-between-tests.
 
 ## Completion
 

@@ -104,7 +104,7 @@ export const handleFetch = async (
   context: { waitUntil: (work: Promise<unknown>) => void },
 ) => {
   const trace = createRequestTrace(
-    request.headers.get("x-visitor-id") ?? "unknown-visitor",
+    request.headers.get("x-visitor-id") ?? crypto.randomUUID(),
   );
 
   trace.track("App Opened");
@@ -119,7 +119,7 @@ export const handleFetch = async (
 };
 ```
 
-A serverless or edge function may be frozen once the response is sent. `flush` waits for the hand-offs accepted before the call, finishes an identity update pending at the call, then asks the SDK to flush, within the timeout (2000 ms by default). Unlike Trace's other timers, a pending flush keeps a Node process alive, because its caller waits for it.
+A serverless or edge function may be frozen once the response is sent. `flush` waits for the hand-offs accepted before the call, finishes an identity update pending at the call, then asks the SDK to flush, within the timeout (2000 ms by default). Unlike Trace's other timers, a pending flush keeps a Node process alive, because its caller waits for it. A request without a visitor id gets a fresh one, never a shared placeholder that would merge every such visitor into one.
 
 ### Flush once at shutdown on a concurrent server
 

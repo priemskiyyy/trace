@@ -94,10 +94,11 @@ import { trace } from "src/trace";
 export const startAnalytics = (session: { user: { id: string } } | null) => {
   if (session === null) {
     posthogJs.reset();
-  } else {
-    trace.user(session.user);
+    trace.start();
+    return;
   }
 
+  trace.user(session.user);
   trace.start();
 };
 ```

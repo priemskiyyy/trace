@@ -130,10 +130,10 @@ import { trace } from "src/trace";
 
 type AppEvents = typeof events;
 
-export const trackedOnLanding: EventName<AppEvents>[] = [
+export const trackedOnLanding = [
   "App Opened",
   "Search Performed",
-];
+] satisfies EventName<AppEvents>[];
 
 export const handleTrackedEvent = (event: TrackedEventOf<AppEvents>) => {
   if (event.name === "Checkout Started") {

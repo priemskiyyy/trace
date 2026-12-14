@@ -72,6 +72,9 @@ The event travels whole, so the only `losses` on the receipt are what Trace's ow
 
 ```ts
 import { http } from "@priemskiyyy/trace-http";
+import { z } from "zod";
+
+const acknowledgement = z.object({ id: z.string() });
 
 export const backend = http({
   request: async ({ event, signal }) => {
@@ -89,21 +92,18 @@ export const backend = http({
       throw new Error(`The events endpoint answered ${response.status}.`);
     }
 
-    const body: unknown = await response.json();
+    const answer = acknowledgement.safeParse(await response.json());
 
-    if (
-      typeof body === "object" &&
-      body !== null &&
-      "id" in body &&
-      typeof body.id === "string"
-    ) {
-      return { id: body.id };
+    if (!answer.success) {
+      return;
     }
+
+    return { id: answer.data.id };
   },
 });
 ```
 
-Resolve with `{ id }` only when the backend answered with a string id, and with nothing otherwise.
+The answer comes from outside, so parse it with a schema: resolve with `{ id }` only when the backend answered with a string id, and with nothing otherwise.
 
 ### Build the endpoint to match
 

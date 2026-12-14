@@ -98,13 +98,15 @@ if (import.meta.env.DEV) {
 Use the plugin when the app already renders TanStack Devtools.
 
 ```tsx
+/// <reference types="vite/client" />
 import { traceDevtoolsPlugin } from "@priemskiyyy/trace-devtools/react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { trace } from "src/trace";
 
-export const Devtools = () => (
-  <TanStackDevtools plugins={[traceDevtoolsPlugin({ trace })]} />
-);
+export const Devtools = () =>
+  import.meta.env.DEV ? (
+    <TanStackDevtools plugins={[traceDevtoolsPlugin({ trace })]} />
+  ) : null;
 ```
 
 - The plugin renders the same inspector in a TanStack pane, following its theme, without the launcher, dock or resize handle.

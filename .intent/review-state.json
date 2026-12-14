@@ -54,19 +54,19 @@
       ]
     },
     "skill:packages/adapters/posthog/skills/posthog-adapter/SKILL.md": {
-      "fingerprint": "24229dd10226c02b9d5f547243277c1babb58254eb6be9daa35037db6e317ceb",
+      "fingerprint": "4316304377602efccd96368c6f0a538ea0c110b303541fed66f40058cceb1f30",
       "snapshot": {
         "docs/adapters/posthog.md": "362a5ea0856932b8fe67dfe6b5fb72169562de3c96af41627c4bfc302b3d16da",
         "docs/consent.md": "d2638ba096c16b1e46c9cfaf148e5f29417b39557e15d41cbb8188611842c2d9",
-        "packages/adapters/posthog/README.md": "ad456bacc000ad457fde0061b44f2bab5c465c046c198a6396d9f95cb94d2952",
+        "packages/adapters/posthog/README.md": "05261d381a3c737d46479eb806b921087ed541fedea1c7d4d4ef13bc69e68035",
         "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "0d59b86895c8896193b83b6dbe5596955be78cd3c9c6bcea8c288148537cda0b",
         "packages/adapters/posthog/src/posthog.ts": "1baeb71c9cb2c8784a3590cb7c255ae4b7f361b6a5159e4bba9f03bca66e69df"
       },
-      "head": "c4cec69dddf790347e5b7eb628190fbc515179b3",
+      "head": "a3f195003969c38ba67e33b238b40316c36b03ec",
       "outcome": "updated",
-      "reason": "Format rewrite: rules first, one example per pattern, Wrong and Correct blocks for high mistakes, conditional detail in references, every fact kept",
+      "reason": "The posthog README names the outcome's event.id, and the devtools TanStack example mounts only in development",
       "evidence": [
-        "Changed: packages/adapters/posthog/skills/posthog-adapter/SKILL.md at c4cec69dddf790347e5b7eb628190fbc515179b3"
+        "Changed: packages/adapters/posthog/README.md at a3f195003969c38ba67e33b238b40316c36b03ec"
       ]
     },
     "skill:packages/core/skills/declare-events/SKILL.md": {
@@ -230,11 +230,11 @@
       ]
     },
     "skill:packages/devtools/skills/trace-devtools/SKILL.md": {
-      "fingerprint": "31b84a99cd5c99cac9ff811885f4b316ed367757f575661ee55c6823a21f3909",
+      "fingerprint": "9b03fedfd77b762995450748ae3dd1fd5e64041e372c2896ebdedb666bfc1feb",
       "snapshot": {
         "docs/devtools.md": "08683d824e256396b5e9e97ce90eef2d26983d830a614a9e7dd2993620292671",
         "docs/troubleshooting.md": "720841333f1bbf90850096b28cf26e7478928c9cfdba9df7cb7aa58cb2b3050d",
-        "packages/devtools/skills/trace-devtools/SKILL.md": "2ab65820dec4c326de3b4df3bbf65cba7167d6106448d22c24d0c92ef972e423",
+        "packages/devtools/skills/trace-devtools/SKILL.md": "209e7cf78573852768414a14499fe049960b6fa7e1a2b15e7b5070f331253dff",
         "packages/devtools/src/TraceDevtools.ts": "5bd2b07051f6a969c7a8ac41c0daf2a8c619b482583ff2102ded84d4e180e594",
         "packages/devtools/src/TraceDevtoolsPanel.ts": "e71c653b3f556f2e8643abfe11ccb9acf7db1db2f2a3ecdc26534a206291ffe3",
         "packages/devtools/src/react.tsx": "dd73db2c2616144fa113932a6fee2e07002eab1c90cb78d6dc4c7376b1412744",
@@ -243,11 +243,11 @@
         "packages/devtools/src/traceDevtoolsPlugin.ts": "021d29d001c7c6df8297c7d8acf859551b72ac1dd96ff202dfbff10b956b25c6",
         "packages/devtools/src/vue.ts": "584d7d0798014f4dfe98b981d1b9751c0c0097fc14d6d24212775b67bb1aa6b3"
       },
-      "head": "c4cec69dddf790347e5b7eb628190fbc515179b3",
+      "head": "a3f195003969c38ba67e33b238b40316c36b03ec",
       "outcome": "updated",
-      "reason": "Format rewrite: rules first, one example per pattern, Wrong and Correct blocks for high mistakes, conditional detail in references, every fact kept",
+      "reason": "The posthog README names the outcome's event.id, and the devtools TanStack example mounts only in development",
       "evidence": [
-        "Changed: packages/devtools/skills/trace-devtools/SKILL.md at c4cec69dddf790347e5b7eb628190fbc515179b3"
+        "Changed: packages/devtools/skills/trace-devtools/SKILL.md at a3f195003969c38ba67e33b238b40316c36b03ec"
       ]
     },
     "skill:packages/react/skills/react-tracking/SKILL.md": {
@@ -331,7 +331,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "14073b7f74b63c325c88e86d8fdb760d48e801f2cd0960121ca865d28b14297e",
+      "fingerprint": "7bfa5565445e90f2cd2526d129ab5d383fa8241789f52b06e37586390de9e1a3",
       "snapshot": {
         "_artifacts/domain_map.yaml": "aa6572e0c43016948a583b498d56564b847364162fe4d96cd11f9f0a8e98b880",
         "_artifacts/skill_spec.md": "7f0506234e162640a6141716cb7d72474bc4f1cea9765a57d9b48f3aaa5768a5",
@@ -384,7 +384,7 @@
         "packages/adapters/http/src/types/HttpRequest.ts": "00e5f078913dc6f34a8633b0a1b06d4f64bba2996b92ab94dbc9688b7a70def9",
         "packages/adapters/mixpanel-node/README.md": "72a860c3cc8b406f58e7f479e147873aada2941bda1b7e0a10ea7180bc9c464d",
         "packages/adapters/posthog-node/src/types/PostHogAdapterOptions.ts": "562b1a17d8d5d299d93dc228ce355886517c9b949479906ac6011596bbbc7afb",
-        "packages/adapters/posthog/README.md": "ad456bacc000ad457fde0061b44f2bab5c465c046c198a6396d9f95cb94d2952",
+        "packages/adapters/posthog/README.md": "05261d381a3c737d46479eb806b921087ed541fedea1c7d4d4ef13bc69e68035",
         "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "0d59b86895c8896193b83b6dbe5596955be78cd3c9c6bcea8c288148537cda0b",
         "packages/adapters/posthog/src/posthog.ts": "1baeb71c9cb2c8784a3590cb7c255ae4b7f361b6a5159e4bba9f03bca66e69df",
         "packages/core/skills/declare-events/SKILL.md": "0ac5e8301f2f7246e43a9adb0bb56e50bf3b5753ab524123469251ddd044e460",
@@ -423,7 +423,7 @@
         "packages/core/src/utils/internal/consent/ConsentState.ts": "de75c4d8a6a6120341a27843f1e420fa20a8fa06d05cc9d68c0480b2eb40d6c4",
         "packages/core/src/utils/internal/identity/planIdentity.ts": "66440b45f8ae4091658983197d43e9179395f9f9e0776f8569ee4385d29450ff",
         "packages/core/src/utils/internal/schema/validateWithSchema.ts": "9107abc72950e4aa4f5f795cf0398c89b20be756379d6f9b7af003d081c64ab9",
-        "packages/devtools/skills/trace-devtools/SKILL.md": "2ab65820dec4c326de3b4df3bbf65cba7167d6106448d22c24d0c92ef972e423",
+        "packages/devtools/skills/trace-devtools/SKILL.md": "209e7cf78573852768414a14499fe049960b6fa7e1a2b15e7b5070f331253dff",
         "packages/devtools/src/TraceDevtools.ts": "5bd2b07051f6a969c7a8ac41c0daf2a8c619b482583ff2102ded84d4e180e594",
         "packages/devtools/src/TraceDevtoolsPanel.ts": "e71c653b3f556f2e8643abfe11ccb9acf7db1db2f2a3ecdc26534a206291ffe3",
         "packages/devtools/src/react.tsx": "dd73db2c2616144fa113932a6fee2e07002eab1c90cb78d6dc4c7376b1412744",
@@ -459,11 +459,11 @@
         "packages/vue/src/context/TraceProvider.ts": "5316cec97120f59dd8da66d3e5b41e640752fe6451f2a0d509af82f594e780b3",
         "packages/vue/src/index.ts": "70dc6c48ab22602afb3a13f2f27b45cb759847c20cda1c89cdd4690fdd24ad27"
       },
-      "head": "c4cec69dddf790347e5b7eb628190fbc515179b3",
+      "head": "a3f195003969c38ba67e33b238b40316c36b03ec",
       "outcome": "updated",
-      "reason": "Format rewrite: rules first, one example per pattern, Wrong and Correct blocks for high mistakes, conditional detail in references, every fact kept",
+      "reason": "The posthog README names the outcome's event.id, and the devtools TanStack example mounts only in development",
       "evidence": [
-        "Changed: packages/core/skills/declare-events/SKILL.md at c4cec69dddf790347e5b7eb628190fbc515179b3"
+        "Changed: packages/adapters/posthog/README.md, packages/devtools/skills/trace-devtools/SKILL.md at a3f195003969c38ba67e33b238b40316c36b03ec"
       ]
     },
     "source:docs/api.md": {

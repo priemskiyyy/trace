@@ -237,3 +237,20 @@ test("the devtools open over the same runtime and list every destination", async
 
   expect(errors).toEqual([]);
 });
+
+test("TanStack Devtools show the same runtime through the Trace plugin", async ({
+  page,
+}) => {
+  const errors = await open(page, 1280);
+
+  await page.getByRole("button", { name: "Accept" }).click();
+  await page.getByRole("button", { name: "Open TanStack Devtools" }).click();
+
+  const plugin = page.getByRole("region", { name: "Trace devtools" });
+
+  await expect(
+    plugin.getByRole("button", { name: "All destinations 6" }),
+  ).toBeVisible();
+  await expect(plugin).toContainText("analytics granted");
+  expect(errors).toEqual([]);
+});

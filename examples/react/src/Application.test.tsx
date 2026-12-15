@@ -19,10 +19,23 @@ class IntersectionObserverStub {
   disconnect() {}
 }
 
+class ResizeObserverStub {
+  observe() {}
+
+  unobserve() {}
+
+  disconnect() {}
+}
+
+// The TanStack shell finds its style sheet as window._goober, through the named access to an element id that browsers have and jsdom lacks; without it every rule adds a sheet of its own and role queries crawl.
+const shellStyles = document.createElement("style");
+
 const runtimes: BoutiqueRuntime[] = [];
 
 beforeEach(() => {
   vi.stubGlobal("IntersectionObserver", IntersectionObserverStub);
+  vi.stubGlobal("ResizeObserver", ResizeObserverStub);
+  vi.stubGlobal("_goober", shellStyles);
 });
 
 afterEach(() => {

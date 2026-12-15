@@ -25,6 +25,7 @@ import { NetworkPanel } from "src/components/Lab/NetworkPanel";
 import { LatestReceiptPanel } from "src/components/Receipt/LatestReceiptPanel";
 import { ReceiptsPanel } from "src/components/Receipts/ReceiptsPanel";
 import { Section } from "src/components/Section/Section";
+import { TanStackDevtoolsShell } from "src/components/TanStackDevtoolsShell/TanStackDevtoolsShell";
 import { TimelinePanel } from "src/components/Timeline/TimelinePanel";
 
 type ApplicationProps = {
@@ -141,6 +142,7 @@ export const Application: React.FunctionComponent<ApplicationProps> = ({
       </main>
       <Footer />
       <TraceDevtools />
+      <TanStackDevtoolsShell />
     </TraceProvider>
   );
 };

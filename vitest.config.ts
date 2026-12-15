@@ -179,15 +179,22 @@ const examples: Record<string, TestProjectConfiguration[]> = {
         alias: {
           src: fileURLToPath(new URL("./examples/react/src", import.meta.url)),
         },
+        // The TanStack shell's server build cannot mount, so it resolves to its browser build, as in the page.
+        conditions: ["browser"],
         dedupe: ["react", "react-dom"],
       },
       test: {
         name: "example-react",
         include: ["examples/react/src/**/*.test.{ts,tsx}"],
         environment: "jsdom",
-        // Node would load the icons with their own React; through Vite they share
-        // the deduplicated one, as CI's React version swap needs.
-        server: { deps: { inline: ["@phosphor-icons/react"] } },
+        // Node would load the icons and the TanStack shell with their own React;
+        // through Vite they share the deduplicated one, as CI's React version
+        // swap needs.
+        server: {
+          deps: {
+            inline: ["@phosphor-icons/react", "@tanstack/react-devtools"],
+          },
+        },
       },
     },
   ],

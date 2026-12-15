@@ -281,6 +281,9 @@ importers:
       '@priemskiyyy/trace-segment':
         specifier: workspace:*
         version: link:../../packages/adapters/segment
+      '@tanstack/react-devtools':
+        specifier: 0.10.15
+        version: 0.10.15(@types/react-dom@19.2.7(@types/react@19.2.17))(@types/react@19.2.17)(csstype@3.2.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1

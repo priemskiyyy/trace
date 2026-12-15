@@ -599,15 +599,15 @@
       ]
     },
     "source:vitest.config.ts": {
-      "fingerprint": "76c525c90b1def7403b48b661458601c465d3187986d4e8aa1b0b73a9c198f42",
+      "fingerprint": "31bef5bed9fcfabc77d8ae7ba3ade4404d1869d376c503103f05e925a867695a",
       "snapshot": {
-        "vitest.config.ts": "1d62af7717732efcd4902c46618ca221c5469becf983955e8788ff94b2fd3849"
+        "vitest.config.ts": "b5c2fb63b9589e739d61d30ce28e72b05df1a074ff2997f23da756052e511ac1"
       },
-      "head": "e3fd2598f83a52a01171de75c918259227932b1d",
+      "head": "4c4a9d090681cb752f460570043c41f492c05e65",
       "outcome": "no-change",
-      "reason": "Test configuration only: the devtools project inlines the TanStack shell so it renders with the deduplicated React",
+      "reason": "Only the React example and its tests changed: the demo now also mounts TanStack Devtools with the Trace plugin, and the examples page says so. No skill describes the example app.",
       "evidence": [
-        "Changed: vitest.config.ts at 7c4f4d0e45d78c987fff5d93b15a4ee6cff13c71"
+        "Changed: vitest.config.ts at 4c4a9d090681cb752f460570043c41f492c05e65"
       ]
     },
     "source:CHANGELOG.md": {
@@ -740,6 +740,66 @@
       "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
       "evidence": [
         "Changed: packages/vue/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
+      ]
+    },
+    "source:docs/examples.md": {
+      "fingerprint": "254e09acba1773afcbc6f7d635b2fbfe8453b3736b1107fcce7af263eb34da76",
+      "snapshot": {
+        "docs/examples.md": "b5725179608cb2444762cdcc9ff8de23277d8cdc99d3b4863b22afe063c78506"
+      },
+      "head": "4c4a9d090681cb752f460570043c41f492c05e65",
+      "outcome": "no-change",
+      "reason": "Only the React example and its tests changed: the demo now also mounts TanStack Devtools with the Trace plugin, and the examples page says so. No skill describes the example app.",
+      "evidence": [
+        "Changed: docs/examples.md at 4c4a9d090681cb752f460570043c41f492c05e65"
+      ]
+    },
+    "source:examples/boutique.spec.ts": {
+      "fingerprint": "7152108c53fa2933666de869a06024b381c4200f3d477af89273429727790fb3",
+      "snapshot": {
+        "examples/boutique.spec.ts": "0967fe66bc79eb801b7b5db8fb54c608077dd62cef971d0af79202af42bc86ba"
+      },
+      "head": "4c4a9d090681cb752f460570043c41f492c05e65",
+      "outcome": "no-change",
+      "reason": "Only the React example and its tests changed: the demo now also mounts TanStack Devtools with the Trace plugin, and the examples page says so. No skill describes the example app.",
+      "evidence": [
+        "Changed: examples/boutique.spec.ts at 4c4a9d090681cb752f460570043c41f492c05e65"
+      ]
+    },
+    "source:examples/react/src/Application.test.tsx": {
+      "fingerprint": "b51097227f9bdd0951c8515280ae1cb51bab9c86c38c9ff46a2af636a87de763",
+      "snapshot": {
+        "examples/react/src/Application.test.tsx": "dba16a34dd80d213cb2d695189e81d211eb3a61fe89350a0a3049f445612f0fa"
+      },
+      "head": "4c4a9d090681cb752f460570043c41f492c05e65",
+      "outcome": "no-change",
+      "reason": "Only the React example and its tests changed: the demo now also mounts TanStack Devtools with the Trace plugin, and the examples page says so. No skill describes the example app.",
+      "evidence": [
+        "Changed: examples/react/src/Application.test.tsx at 4c4a9d090681cb752f460570043c41f492c05e65"
+      ]
+    },
+    "source:examples/react/src/Application.tsx": {
+      "fingerprint": "440a213d290900a724319d044fdcc446581eed4108470ea2b9d8ce9a7849c708",
+      "snapshot": {
+        "examples/react/src/Application.tsx": "9bed33ac5bae9dd5987f42e8bcd6a348d3035125f52d6fd8631bf8c52c6b1893"
+      },
+      "head": "4c4a9d090681cb752f460570043c41f492c05e65",
+      "outcome": "no-change",
+      "reason": "Only the React example and its tests changed: the demo now also mounts TanStack Devtools with the Trace plugin, and the examples page says so. No skill describes the example app.",
+      "evidence": [
+        "Changed: examples/react/src/Application.tsx at 4c4a9d090681cb752f460570043c41f492c05e65"
+      ]
+    },
+    "source:examples/react/src/components/TanStackDevtoolsShell/TanStackDevtoolsShell.tsx": {
+      "fingerprint": "85e5c17d021c6faf6ee9935bfa14cd82dfec021079c2681c371d6803dd70884e",
+      "snapshot": {
+        "examples/react/src/components/TanStackDevtoolsShell/TanStackDevtoolsShell.tsx": "3120f43b134be3665aa5a5ff43a7ae24c27771751f47406a8f7a7a35d72a8132"
+      },
+      "head": "4c4a9d090681cb752f460570043c41f492c05e65",
+      "outcome": "no-change",
+      "reason": "Only the React example and its tests changed: the demo now also mounts TanStack Devtools with the Trace plugin, and the examples page says so. No skill describes the example app.",
+      "evidence": [
+        "Changed: examples/react/src/components/TanStackDevtoolsShell/TanStackDevtoolsShell.tsx at 4c4a9d090681cb752f460570043c41f492c05e65"
       ]
     }
   }

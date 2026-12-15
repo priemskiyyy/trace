@@ -22,7 +22,7 @@ pnpm build
 pnpm dev
 ```
 
-`pnpm dev` starts the React tour. The examples use the built packages, so build them first. <a :href="withBase('/demo/')" target="_blank" rel="noreferrer">The live demo</a> is the same React example, running entirely in the page.
+`pnpm dev` starts the React tour. The examples use the built packages, so build them first. <a :href="withBase('/demo/')" target="_blank" rel="noreferrer">The live demo</a> is the same React example, running entirely in the page. It includes the [Trace inspector](devtools.md) on its own, and the same inspector as a TanStack Devtools plugin.
 
 ## Six applications
 

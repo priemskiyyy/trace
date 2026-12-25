@@ -801,6 +801,18 @@
       "evidence": [
         "Changed: examples/react/src/components/TanStackDevtoolsShell/TanStackDevtoolsShell.tsx at 4c4a9d090681cb752f460570043c41f492c05e65"
       ]
+    },
+    "source:pnpm-workspace.yaml": {
+      "fingerprint": "c38d5d382a927f7870ccb564a81f4c8f686ea819516f12e265cba1e569e80dda",
+      "snapshot": {
+        "pnpm-workspace.yaml": "f3182fc6848b058912329e23ebc2568c55c085a95c7378adf3ddcb2e0eb0d77c"
+      },
+      "head": "e06240ef1c40c1c8a5f08826e6c7aa28c5892b73",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: pnpm-workspace.yaml at e06240ef1c40c1c8a5f08826e6c7aa28c5892b73"
+      ]
     }
   }
 }

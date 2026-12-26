@@ -479,15 +479,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "d90829c1248f6beb5d334d5adbd45af2ed1a2adf87d78d36ff932714fe65cb9c",
+      "fingerprint": "a3f85a7d019e374c42f3109616a4b5819161397e23dfe1f025fef3315c7fc823",
       "snapshot": {
-        "CONTRIBUTING.md": "cee79f1df801f8026d5d49aaf6ccb78a13fa7dc8d49e07acf777746d4e8f9c81"
+        "CONTRIBUTING.md": "7a1d0bc45e8107c57c395af2d29a35d4d4a98a251afb979d93fcec61badd97a0"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: CONTRIBUTING.md at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
@@ -815,15 +815,15 @@
       ]
     },
     "source:.github/workflows/packages.test.yml": {
-      "fingerprint": "51b369049615bfa5ae1a31908d10ae26555050bc611dd3e0a4faac99e398381a",
+      "fingerprint": "d2beb22445941007f04c05c26a9c5557582511181b2a9477735c0c0b0fa4126d",
       "snapshot": {
-        ".github/workflows/packages.test.yml": "72c04209d9f36146995c9c66ed6a9b1300f82b54b261aa159f9471027c75d79a"
+        ".github/workflows/packages.test.yml": "52eb776ff7115a07f0f33e3376c03a94f274e755f1847bcd884faa1a3d85f19f"
       },
-      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
       "outcome": "no-change",
-      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
       "evidence": [
-        "Changed: .github/workflows/packages.test.yml at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+        "Changed: .github/workflows/packages.test.yml at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
       ]
     },
     "source:docs/tsconfig.json": {
@@ -1679,15 +1679,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "fa5d0ac603704c648b56e5f7f63304e48c500ca20d11d441b87cd2ddb086342d",
+      "fingerprint": "f14af4798e86b8bd4419272c34d86e49ab9d23892b1b566739d181f9d4780c7a",
       "snapshot": {
-        "scripts/mutants.mjs": "bc0c57d1fd967cb6e5971f24b7c4c555765cd2ce4721eca3209259b2a839ca75"
+        "scripts/mutants.mjs": "894fdeacb8a6f8ebf9c3ae2f0504275283b9d740b6452124168c9693cadb91dd"
       },
-      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
       "outcome": "no-change",
-      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+        "Changed: scripts/mutants.mjs at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1703,15 +1703,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "128bf457e80ac5189265c7e15c8876019c6dec64a05f979b7afd6dabfea3ab66",
+      "fingerprint": "2a1538bc379b75a37b3e9da44b7be1fec27eb62cf5e35ca7ce0cd5056acb095e",
       "snapshot": {
-        "scripts/mutate.mjs": "b64f104b75e1a144065275ce1f30bacbe3c661d244ec5b507bdec6fe82af1eb9"
+        "scripts/mutate.mjs": "044e590fefb7a65f45bcd9409d7922841216ca26d4bf94a76b5ef2508ca94bec"
       },
-      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
       "outcome": "no-change",
-      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
       "evidence": [
-        "Changed: scripts/mutate.mjs at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+        "Changed: scripts/mutate.mjs at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
       ]
     },
     "source:scripts/packages.mjs": {
@@ -8504,6 +8504,150 @@
       "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
         "Changed: packages/adapters/segment-react-native/src/utils/getCallSize.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:.github/workflows/nightly.yml": {
+      "fingerprint": "993976b679314394dd8a143a2d14b06b5df9a38e26531187c4d6357f8778fb12",
+      "snapshot": {
+        ".github/workflows/nightly.yml": "66274d1a06219c9f8b974925fd4962be6ca19fbb505778b29d8a3598dff54747"
+      },
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "outcome": "no-change",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "evidence": [
+        "Changed: .github/workflows/nightly.yml at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+      ]
+    },
+    "source:.gitignore": {
+      "fingerprint": "5b05a1fdc9bb194630aafafce082ffeb0cce74f03259dd032ea58efc3424ebf8",
+      "snapshot": {
+        ".gitignore": "8318648681fc8297e6716c762a9bea56355f8cb53a0f6ae8323e2f54b08dcd95"
+      },
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "outcome": "no-change",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "evidence": [
+        "Changed: .gitignore at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+      ]
+    },
+    "source:packages/core/src/laws/ManualTime.fixture.ts": {
+      "fingerprint": "292224ad4f784a45c94caeb2840658bc5c8918cf4dd6a066e031df780ecbb6ec",
+      "snapshot": {
+        "packages/core/src/laws/ManualTime.fixture.ts": "28e6fac82ce891dc98d856539077f94ec489acbf4528cb0bcd9157f8bc8cbc4d"
+      },
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "outcome": "no-change",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "evidence": [
+        "Changed: packages/core/src/laws/ManualTime.fixture.ts at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+      ]
+    },
+    "source:packages/core/src/laws/World.fixture.ts": {
+      "fingerprint": "d5ae4dcfff2e3c64e548e09b009909cca88b0e84e49a8f426e4d8b6c7a55c334",
+      "snapshot": {
+        "packages/core/src/laws/World.fixture.ts": "5e7cc3404c964e629edea5d5cacf1cf51455623648eb261a39960d79dddc21a3"
+      },
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "outcome": "no-change",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "evidence": [
+        "Changed: packages/core/src/laws/World.fixture.ts at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+      ]
+    },
+    "source:packages/core/src/laws/delivery.oracle.property.test.ts": {
+      "fingerprint": "9eba465c6567eff776f9b561293bf3855b0ca9b7d9b756cdb19b632ad73bfbf1",
+      "snapshot": {
+        "packages/core/src/laws/delivery.oracle.property.test.ts": "4834394d7695ec313e2662b0d44ef0ec9879c0a2bdac1ce05070f39215927cca"
+      },
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "outcome": "no-change",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "evidence": [
+        "Changed: packages/core/src/laws/delivery.oracle.property.test.ts at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+      ]
+    },
+    "source:packages/core/src/laws/foldStory.fixture.ts": {
+      "fingerprint": "b26cbce70fbdbea9827ffb75ab6b02fa49d5bbad29c0c97bd698988941bf74da",
+      "snapshot": {
+        "packages/core/src/laws/foldStory.fixture.ts": "a5e7abc01bccb75f36b323dc142e0013f99c03c29717a8e7d6dc0a18ee753f00"
+      },
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "outcome": "no-change",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "evidence": [
+        "Changed: packages/core/src/laws/foldStory.fixture.ts at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+      ]
+    },
+    "source:packages/core/src/laws/identity.test.ts": {
+      "fingerprint": "87f4ccb1578732114672303bb0e3b0ff448128506660541d09a5f33c0fec0ded",
+      "snapshot": {
+        "packages/core/src/laws/identity.test.ts": "4a896a704d180215c3e338c930e0919005785162bb385bf50a8e0f03419bff54"
+      },
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "outcome": "no-change",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "evidence": [
+        "Changed: packages/core/src/laws/identity.test.ts at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+      ]
+    },
+    "source:packages/core/src/laws/orders.test.ts": {
+      "fingerprint": "0d94cc343b45d6b32e0aeafe157d8051e161ced53d0f5713dd07047562b28358",
+      "snapshot": {
+        "packages/core/src/laws/orders.test.ts": "a0b2bcec0e6e871d85a0a45c4c2fb4abd93406214e48670d34ad9c60226fcceb"
+      },
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "outcome": "no-change",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.test.ts at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+      ]
+    },
+    "source:packages/core/src/laws/races.tear.ts": {
+      "fingerprint": "4be6889bd2905f172b941fdfc5c41d942fc6394e495551f78774e3a1129b442c",
+      "snapshot": {
+        "packages/core/src/laws/races.tear.ts": "af19e000f292dc8d9075bd57a730cf36cf563c9aed34e1fdaaaa33afd670b497"
+      },
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "outcome": "no-change",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "evidence": [
+        "Changed: packages/core/src/laws/races.tear.ts at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+      ]
+    },
+    "source:packages/core/src/laws/secrets.oracle.property.test.ts": {
+      "fingerprint": "f157064f8955fd5828a22888ab1ce611b5fc4a1fd45f46105c9a13eda5f90da5",
+      "snapshot": {
+        "packages/core/src/laws/secrets.oracle.property.test.ts": "5184bfa50812cf3808f3dc363c78a94dd047aa01aa0c43df478a6ae8999f9490"
+      },
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "outcome": "no-change",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "evidence": [
+        "Changed: packages/core/src/laws/secrets.oracle.property.test.ts at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+      ]
+    },
+    "source:scripts/attack.mjs": {
+      "fingerprint": "ce3deeeb3ccd335caf077eb1e27f56971e217d656801c5448be8596f75d8f7da",
+      "snapshot": {
+        "scripts/attack.mjs": "649fb5ee98e17e285808336d8e7a1271e272eb85d3793727a19af74aa5d004d7"
+      },
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "outcome": "no-change",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "evidence": [
+        "Changed: scripts/attack.mjs at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+      ]
+    },
+    "source:scripts/tear.mjs": {
+      "fingerprint": "49468b863a07501adf07da140f54fe8d61c63653f7e24c358f09b157be7734f7",
+      "snapshot": {
+        "scripts/tear.mjs": "437fe3ab033e5fc8120c1a4ee51c85c2b672a04a25d86d5991bb1d7aab90f553"
+      },
+      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "outcome": "no-change",
+      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "evidence": [
+        "Changed: scripts/tear.mjs at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
       ]
     }
   }

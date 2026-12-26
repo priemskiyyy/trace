@@ -104,6 +104,10 @@ Its `package.json` has no `dependencies`: the core is a peer at `>=0.1.0 <0.2` p
 
 A new test is watched failing once before it is trusted. When the implementation came first, break it on purpose and confirm the test goes red. A bare `toHaveBeenCalled()` is not an assertion; assert the calls with their arguments. A `@ts-expect-error <reason>` suppresses only the next line, so on a multi-line literal it sits on the line where the error is reported; TS2578 is a failing negative case, and a negative case counts only when the whole file compiles to exit 0. Assert the property, never a bound on it, and never through a call that returns `any` (`Reflect.apply`, `JSON.parse`): call directly with `@ts-expect-error <reason>`. A fake that does not implement the behavior under test makes that test vacuous.
 
+`packages/core/src/laws` holds what must be true whatever happens, written from the docs and not from the code: every short order of start, events, people and consent, with something done inside of every callback (`orders.test.ts`, deeper with `TRACE_DEPTH`), every short way from one identity to another (`identity.test.ts`), long random stories and secrets (`*.oracle.property.test.ts`), and answers that come late, wrongly or never (`races.tear.ts`, with Bun). When a law fails, play the shortest story by hand and read the documentation first: the model can be wrong too. A change of a promise changes `foldStory.fixture.ts` in the same commit.
+
+`pnpm attack` runs all of it at length, and then the planted mistakes. It is what CI runs each night, and `pnpm attack races` runs only that part.
+
 `pnpm test:mutation` plants the mistakes of `scripts/mutants.mjs`, one at a time, and expects a red test for each. A mistake exists only in what Vitest loads, so no source file changes, not even when the run is stopped. `pnpm test:mutation consent` runs only those that say so or that are in a file with that name. Each `find` fits exactly one place, so a rename has to update it.
 
 ## Documentation

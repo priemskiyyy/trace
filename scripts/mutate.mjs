@@ -57,7 +57,11 @@ const getProject = (file) => {
   return group === "adapters" ? adapter : `${group}*`;
 };
 
-const run = (project, number) =>
+// The laws play every short story, which takes seconds. Most mistakes are noticed without them.
+const WITHOUT_LAWS = ["--exclude", "**/laws/**"];
+const LAWS = ["laws/orders", "laws/identity"];
+
+const run = (project, number, chosen = []) =>
   new Promise((resolve) => {
     const report = path.join(
       reports,
@@ -79,6 +83,10 @@ const run = (project, number) =>
         // What a random story notices today, it can miss tomorrow. A mistake counts only when a fixed test sees it.
         "--exclude",
         "**/*.oracle.property.test.ts",
+        // One red test has noticed it.
+        "--bail",
+        "1",
+        ...chosen,
         "--maxWorkers",
         "1",
         "--no-isolate",
@@ -115,9 +123,25 @@ const count = waiting.length;
 
 const projects = [...new Set(waiting.map(([, { file }]) => getProject(file)))];
 
-const baselines = await Promise.all(
-  projects.map((project) => run(project, undefined)),
-);
+// All at once they starve each other, and a test with a short limit turns red without any mistake.
+const runAll = async (items, task) => {
+  const queue = [...items.entries()];
+  const answers = [];
+
+  const drain = async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) {
+      const [index, item] = next;
+
+      answers[index] = await task(item);
+    }
+  };
+
+  await Promise.all(Array.from({ length: availableParallelism() }, drain));
+
+  return answers;
+};
+
+const baselines = await runAll(projects, (project) => run(project, undefined));
 
 const red = projects.filter((_, index) => {
   const { code, failures } = baselines[index];
@@ -136,28 +160,31 @@ console.log(`Baseline green. Planting ${count} mistakes.\n`);
 
 const survivors = [];
 
-const work = async () => {
-  for (let next = waiting.shift(); next; next = waiting.shift()) {
-    const [number, { file, describes }] = next;
-    const { hangs, failures } = await run(getProject(file), `${number}`);
+await runAll(waiting, async ([number, { file, describes }]) => {
+  const project = getProject(file);
+  const quick = await run(project, `${number}`, WITHOUT_LAWS);
 
-    if (hangs) {
-      console.log(`caught   ${describes} (the tests hang)`);
-      continue;
-    }
+  const { hangs, failures } =
+    project === "core*" && !quick.hangs && quick.failures === 0
+      ? await run(project, `${number}`, LAWS)
+      : quick;
 
-    // A run also fails when the mistake does not compile, and then no test has noticed it.
-    if (failures > 0) {
-      console.log(`caught   ${describes} (${failures} tests went red)`);
-      continue;
-    }
+  if (hangs) {
+    console.log(`caught   ${describes} (the tests hang)`);
 
-    survivors.push(describes);
-    console.log(`SURVIVED ${describes}`);
+    return;
   }
-};
 
-await Promise.all(Array.from({ length: availableParallelism() }, work));
+  // A run also fails when the mistake does not compile, and then no test has noticed it.
+  if (failures > 0) {
+    console.log(`caught   ${describes}`);
+
+    return;
+  }
+
+  survivors.push(describes);
+  console.log(`SURVIVED ${describes}`);
+});
 
 console.log(`\n${count - survivors.length} of ${count} mutants caught.`);
 

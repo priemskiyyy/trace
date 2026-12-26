@@ -6,6 +6,7 @@ import { applyCollection } from "src/utils/applyCollection";
 import { applyGroup } from "src/utils/applyGroup";
 import { applyIdentify } from "src/utils/applyIdentify";
 import { IDENTITY_EVENTS } from "src/utils/constants/events";
+import { createFlush } from "src/utils/createFlush";
 import { getPostHogProperties } from "src/utils/getPostHogProperties";
 import { isOptedOut } from "src/utils/isOptedOut";
 
@@ -42,6 +43,8 @@ export const posthog = <TSdk extends PostHogLike>({
     }
 
     let collection: boolean | null = null;
+
+    const flush = createFlush(sdk);
 
     // posthog-react-native loads its storage after it is created, so every call waits for it, in the order Trace makes them.
     return {
@@ -105,9 +108,8 @@ export const posthog = <TSdk extends PostHogLike>({
       },
       flush: async () => {
         await sdk.ready();
-        await sdk.flush();
 
-        return { status: "flushed" };
+        return flush();
       },
     };
   },

@@ -2,7 +2,7 @@ import { event, Trace } from "@priemskiyyy/trace";
 import { posthog } from "src/posthog";
 import { createRealPostHog } from "src/realPostHog.fixture";
 import type { PostHogLike } from "src/types/PostHogLike";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 const events = { "Checkout Started": event<{ value: number }>() };
 
@@ -54,3 +54,67 @@ test.each([
     ).toBe(isCaptured);
   },
 );
+
+test("a flush answers failed when PostHog refuses what was queued, though the client itself had begun that upload", async () => {
+  let refuse = () => {};
+
+  const { sdk, batches, changeAppState } = createRealPostHog({
+    answer: () =>
+      new Promise((resolve) => {
+        refuse = () => resolve(401);
+      }),
+  });
+
+  const trace = createTrace(sdk);
+
+  trace.start();
+  await trace.track("Checkout Started", { value: 1 }).settled;
+
+  // iOS says inactive before background, and the client uploads at each.
+  changeAppState("inactive");
+  await vi.waitFor(() => expect(batches).toHaveLength(1));
+
+  const flushing = trace.flush({ timeout: 1_500 });
+
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  refuse();
+
+  await expect(flushing).resolves.toMatchObject({
+    destinations: {
+      research: { status: "failed", error: { code: "DELIVERY_FAILED" } },
+    },
+  });
+  expect(batches).toHaveLength(1);
+
+  // Nothing is left of it, so the next flush has nothing to fail for.
+  await expect(trace.flush()).resolves.toMatchObject({
+    destinations: { research: { status: "flushed" } },
+  });
+});
+
+test("a flush answers flushed when PostHog accepts what was queued in an upload the client had begun", async () => {
+  let accept = () => {};
+
+  const { sdk, batches, changeAppState } = createRealPostHog({
+    answer: () =>
+      new Promise((resolve) => {
+        accept = () => resolve(200);
+      }),
+  });
+
+  const trace = createTrace(sdk);
+
+  trace.start();
+  await trace.track("Checkout Started", { value: 1 }).settled;
+  changeAppState("inactive");
+  await vi.waitFor(() => expect(batches).toHaveLength(1));
+
+  const flushing = trace.flush({ timeout: 1_500 });
+
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  accept();
+
+  await expect(flushing).resolves.toMatchObject({
+    destinations: { research: { status: "flushed" } },
+  });
+});

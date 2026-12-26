@@ -1,4 +1,5 @@
 import { createRequire } from "node:module";
+import { dirname } from "node:path";
 import type { PostHog as RealPostHog } from "posthog-react-native";
 import { onTestFinished, vi } from "vitest";
 
@@ -26,9 +27,15 @@ export const createRealPostHog = ({
   storage?: Map<string, string>;
   options?: { defaultOptIn?: boolean };
 } = {}) => {
-  const requireClient = createRequire(
-    requireHere.resolve("posthog-react-native"),
-  );
+  const entry = requireHere.resolve("posthog-react-native");
+  const requireClient = createRequire(entry);
+
+  // Each client gets its own copy of the package, or it would keep the host of the one before.
+  for (const file of Object.keys(requireClient.cache)) {
+    if (file.startsWith(dirname(entry))) {
+      Reflect.deleteProperty(requireClient.cache, file);
+    }
+  }
 
   const host = requireClient.resolve("react-native");
   const listeners: ((state: string) => void)[] = [];

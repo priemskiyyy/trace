@@ -18,6 +18,11 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["vitest.config.ts", "tests/**/*.ts", "docs/.vitepress/config.ts"],
+  "include": [
+    "vitest.config.ts",
+    "tests/**/*.ts",
+    "docs/.vitepress/config.ts",
+    "examples/*.ts"
+  ],
   "exclude": ["**/node_modules", "**/dist", ".artifacts"]
 }

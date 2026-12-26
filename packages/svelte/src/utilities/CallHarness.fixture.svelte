@@ -12,6 +12,6 @@
   const props: Props = $props();
 </script>
 
-<TraceProvider trace={props.trace}
-  ><Call use={props.use} watch={props.watch} /></TraceProvider
->
+<TraceProvider trace={props.trace}>
+  <Call use={props.use} watch={props.watch} />
+</TraceProvider>

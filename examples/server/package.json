@@ -5,7 +5,7 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite build && node dist/main.js",
-    "lint:typescript": "tsc --noEmit"
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit"
   },
   "dependencies": {
     "@priemskiyyy/trace": "workspace:*",

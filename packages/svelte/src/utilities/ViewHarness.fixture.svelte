@@ -19,10 +19,10 @@
   const props: Props = $props();
 </script>
 
-<TraceProvider trace={props.trace}
-  ><View
+<TraceProvider trace={props.trace}>
+  <View
     onStatus={props.onStatus}
     onDestination={props.onDestination}
     onConsent={props.onConsent}
-  /></TraceProvider
->
+  />
+</TraceProvider>

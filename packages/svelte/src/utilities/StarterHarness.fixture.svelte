@@ -7,6 +7,6 @@
   const props: { trace: RegisteredTrace; use: () => unknown } = $props();
 </script>
 
-<TraceProvider trace={props.trace}
-  ><Starter /><Call use={props.use} /></TraceProvider
->
+<TraceProvider trace={props.trace}>
+  <Starter /><Call use={props.use} />
+</TraceProvider>

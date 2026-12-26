@@ -6,7 +6,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit -p . && vite build",
     "preview": "vite preview",
-    "lint:typescript": "tsc --noEmit -p ."
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "dependencies": {
     "@priemskiyyy/trace": "workspace:*",
@@ -25,8 +25,8 @@
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",
     "tailwindcss": "4.3.3",
-    "typescript": "5.8.3",
-    "vite": "8.3.0",
-    "vite-plugin-solid": "2.11.14"
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vite-plugin-solid": "2.11.17"
   }
 }

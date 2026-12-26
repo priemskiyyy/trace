@@ -51,6 +51,8 @@ const eslint = new ESLint({
         // What Ampli generates, kept byte for byte.
         "**/ampli-v2-generated.ts",
         "scripts/snippets/**",
+        // Apps of their own, with their own aliases, as an agent finds them.
+        "evals/*/**",
       ],
     },
     ...base,
@@ -64,7 +66,7 @@ const eslint = new ESLint({
         "packages/core/src/{mock,testing}.ts",
       ],
     }),
-    ...node({ files: ["scripts/**/*.mjs", "*.config.js"] }),
+    ...node({ files: ["scripts/**/*.mjs", "evals/run.mjs", "*.config.js"] }),
     formatting,
     {
       // The ESLint of the repository owns these comments: AGENTS.md names each of them, and Canon has other rules for the same places.
@@ -73,7 +75,11 @@ const eslint = new ESLint({
     },
     {
       // They print what they found.
-      files: ["scripts/**/*.mjs", "examples/server/src/main.ts"],
+      files: [
+        "scripts/**/*.mjs",
+        "evals/run.mjs",
+        "examples/server/src/main.ts",
+      ],
       rules: { "no-console": "off" },
     },
     {
@@ -101,7 +107,7 @@ const eslint = new ESLint({
     },
     {
       // They read files of this repository, which nobody else writes.
-      files: ["scripts/**/*.mjs"],
+      files: ["scripts/**/*.mjs", "evals/run.mjs"],
       rules: {
         "regexp/no-super-linear-backtracking": "off",
         "regexp/no-unused-capturing-group": "off",

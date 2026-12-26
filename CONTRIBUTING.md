@@ -117,3 +117,5 @@ Use concise prose and conventional commit messages.
 ## Skills
 
 Each package's `skills/` folder ships in its npm package and teaches coding agents to use it, through [TanStack Intent](https://tanstack.com/intent). `pnpm check` validates the skills, and `verify-snippets.mjs` compiles their examples against the built packages, as it does the documentation's. A change to an API or behavior a skill describes updates that skill in the same commit. Record the outcome with `pnpm exec intent maintainer review --updated "<what changed>"`, or `--unchanged "<why>"` when no skill needed a change, so `pnpm exec intent maintainer check` passes.
+
+Whether the skills help is asked in `evals/`: an agent that has never seen this repository gets a ticket, with the skills or without. `pnpm test:evals` proves that the ticket can be solved, and `evals/README.md` says what came out.

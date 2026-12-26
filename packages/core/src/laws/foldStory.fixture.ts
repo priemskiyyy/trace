@@ -19,6 +19,8 @@ export const foldStory = (steps: Action[]) => {
   let user: string | null = null;
   let plan: number | undefined = undefined;
   let plans = 0;
+  let team: string | null = null;
+  let teams = 0;
 
   const land = (place: Place, number: number, outcome: string) => {
     receipts[number]?.set(place, outcome);
@@ -39,7 +41,7 @@ export const foldStory = (steps: Action[]) => {
 
   const track = () => {
     const places: Place[] = isGranted ? ["free", "gated"] : ["free"];
-    const entry: Filed = { number: receipts.length, user, plan };
+    const entry: Filed = { number: receipts.length, user, plan, team };
 
     receipts.push(
       new Map(places.map((place): [Place, string] => [place, "waiting"])),
@@ -65,6 +67,7 @@ export const foldStory = (steps: Action[]) => {
   const signIn = (next: string | null) => {
     if (user !== null && user !== next) {
       plan = undefined;
+      team = null;
       dropWaiting(["free", "gated"], "identity-changed");
     }
 
@@ -91,6 +94,11 @@ export const foldStory = (steps: Action[]) => {
       plan = plans;
     } else if (step === "untrait") {
       plan = undefined;
+    } else if (step === "join") {
+      teams += 1;
+      team = `t_${teams}`;
+    } else if (step === "leave") {
+      team = null;
     } else if (step === "grant") {
       isGranted = true;
     } else if (step === "deny") {

@@ -17,7 +17,7 @@ import type { Action } from "src/laws/World.fixture";
  */
 const LAWS = {
   filed:
-    "each destination files every event it may have, once, in order, under the person who was there and with their traits",
+    "each destination files every event it may have, once, in order, under the person who was there, with their traits and in their group",
   receipts: "every receipt says what became of its event at each destination",
 };
 
@@ -63,13 +63,15 @@ oracleProperty({
           arbitrary: fc.constant<Action>("track"),
         },
         {
-          weight: 9,
+          weight: 11,
           arbitrary: fc.constantFrom<Action[]>(
             "ada",
             "bob",
             "out",
             "trait",
             "untrait",
+            "join",
+            "leave",
             "grant",
             "grant",
             "deny",

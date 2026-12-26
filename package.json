@@ -29,6 +29,7 @@
     "attack": "node scripts/attack.mjs",
     "test:package": "node scripts/verify-packages.mjs",
     "test:mutation": "node scripts/mutate.mjs",
+    "test:evals": "node evals/run.mjs prove",
     "build:docs": "vitepress build docs && node scripts/build-demo.mjs",
     "verify:docs": "node scripts/verify-docs.mjs",
     "verify:snippets": "node scripts/verify-snippets.mjs",

@@ -209,7 +209,7 @@ export const ledger = ({
 ```
 
 - `context.now()` is the Trace's clock: the one the event was stamped with, and the one a test injects.
-- `context.signal` aborts when the Trace gives up on the call.
+- `context.signal` aborts when the Trace gives up on the call. After an await, hand nothing to the provider once it aborted, and answer `indeterminate`: Trace may already be at the next person.
 - After awaiting anything account-dependent, compare the current identity generation, `context.currentGeneration()`, with the event's `event.identity.generation`.
 
 ### Offer `collection` only for a reversible switch
@@ -218,6 +218,7 @@ Use it when the provider has its own opt-out, as the `collection` in Setup does.
 
 - `collection(enabled)` turns the provider's own collection off and on as consent changes.
 - Implement it only when the switch is reversible and destroys nothing.
+- Trace calls it when the destination opens and when consent changes, and not after a `reset`. When the provider's reset forgets its opt-in or opt-out, remember the last `collection` and apply it again at the end of `reset`.
 - Leave out an opt-out that deletes a profile or cannot be turned back on, and say why in the README.
 
 ### Pass the conformance suite

@@ -29,6 +29,10 @@ export type TrackResult =
   | { status: "dropped"; reason: "provider-filtered"; losses?: MappingLoss[] }
   | {
       status: "skipped";
+      /**
+       * `unidentified` is for a server SDK that takes no event without a user or a visitor id. An SDK with a
+       * current user takes the events of a visitor who is not signed in, under nobody.
+       */
       reason: "auth-subject-mismatch" | "unidentified" | "unsupported";
     }
   | { status: "failed"; error: unknown }

@@ -945,11 +945,11 @@ test("traits and a group at Segment's 32 KB limit are sent, and one byte more is
   const session = open(fake, { group: WORKSPACE });
   const user = { id: "ada" };
 
-  const traitsOf = (size: number) => ({
+  const getTraitsCall = (size: number) => ({
     bio: "x".repeat(size - JSON.stringify({ traits: { bio: "" } }).length),
   });
 
-  const groupOf = (size: number) => ({
+  const getGroupCall = (size: number) => ({
     type: "workspace",
     id: "w_1",
     traits: {
@@ -959,14 +959,14 @@ test("traits and a group at Segment's 32 KB limit are sent, and one byte more is
     },
   });
 
-  await session.traits?.({ user, set: traitsOf(32_768), remove: [] });
-  await session.group?.({ user, group: groupOf(32_768) });
+  await session.traits?.({ user, set: getTraitsCall(32_768), remove: [] });
+  await session.group?.({ user, group: getGroupCall(32_768) });
 
   expect(getMethods(fake)).toEqual(["identify", "group"]);
 
   for (const run of [
-    () => session.traits?.({ user, set: traitsOf(32_769), remove: [] }),
-    () => session.group?.({ user, group: groupOf(32_769) }),
+    () => session.traits?.({ user, set: getTraitsCall(32_769), remove: [] }),
+    () => session.group?.({ user, group: getGroupCall(32_769) }),
   ]) {
     expect(getThrown(run)).toMatchObject({
       name: "TraceError",

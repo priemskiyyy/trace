@@ -932,3 +932,37 @@ test("memberships are bounded by the breadth: a further type is refused as group
   ]);
   expect(refused).toEqual([{ path: "groups.project" }]);
 });
+
+test("the same user, traits and group said again tell a provider nothing, lists and objects included", () => {
+  const { trace, identity } = create();
+
+  const say = () => {
+    trace.user({
+      id: "ada",
+      traits: { roles: ["admin", "owner"], address: { city: "Berlin" } },
+    });
+    trace.traits({ roles: ["admin", "owner"] });
+    trace.group("workspace", { id: "w_1", traits: { tags: ["beta"] } });
+  };
+
+  trace.start();
+  say();
+
+  const once = identity().length;
+
+  for (let count = 0; count < 100; count += 1) {
+    say();
+  }
+
+  expect(once).toBe(3);
+  expect(identity()).toHaveLength(once);
+
+  trace.traits({ roles: ["admin"] });
+
+  expect(identity().at(-1)).toEqual({
+    kind: "traits",
+    user: { id: "ada" },
+    set: { roles: ["admin"] },
+    remove: [],
+  });
+});

@@ -193,6 +193,8 @@ export class Trace<
   >();
   #depth = 0;
   #pendingReceipts = 0;
+  #starting: "NO" | "RUNNING" | "WAITING" = "NO";
+  #startAgain = false;
 
   constructor(
     options: TraceOptions<TEvents, TDestinations, TSchema, TPurpose>,
@@ -212,6 +214,7 @@ export class Trace<
     this.#diagnostics = new Diagnostics({
       read: this.#readSnapshot,
       now: read.now,
+      delivered: this.#handleDelivered,
     });
 
     const { api } = this.#diagnostics;
@@ -348,16 +351,30 @@ export class Trace<
       return;
     }
 
+    if (this.#starting !== "NO") {
+      this.#startAgain = true;
+
+      return;
+    }
+
+    this.#starting = "RUNNING";
+
     if (this.#status.get() === IDLE_TRACE_STATUS) {
       this.#status.set(STARTED_TRACE_STATUS);
       this.#record("runtime", DIAGNOSTIC_TYPES.TRACE_STARTED, null);
+      this.#diagnostics.changed();
     }
 
-    for (const { lane } of this.#lanes.values()) {
-      lane.start();
+    this.#startLanes();
+
+    // The failures are heard after `start` returns, and a listener that answers each with another start would never end.
+    if (this.#diagnostics.isRecording()) {
+      this.#starting = "WAITING";
+
+      return;
     }
 
-    this.#diagnostics.changed();
+    this.#settleStart();
   };
 
   /**
@@ -700,6 +717,29 @@ export class Trace<
       destinations,
     });
   };
+
+  #startLanes() {
+    for (const { lane } of this.#lanes.values()) {
+      lane.start();
+    }
+  }
+
+  #handleDelivered = () => {
+    if (this.#starting === "WAITING") {
+      this.#settleStart();
+    }
+  };
+
+  #settleStart() {
+    this.#starting = "RUNNING";
+
+    if (this.#startAgain) {
+      this.#startLanes();
+    }
+
+    this.#starting = "NO";
+    this.#startAgain = false;
+  }
 
   #isDisposed() {
     return this.#status.get() === DISPOSED_TRACE_STATUS;

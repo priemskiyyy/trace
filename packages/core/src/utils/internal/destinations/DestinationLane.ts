@@ -467,6 +467,8 @@ export class DestinationLane {
   }
 
   #become(next: Exclude<State, { state: "IDLE" }>) {
+    const before = this.#state.get().state;
+
     this.#state.set(next);
 
     if (this.#state.get() !== next) {
@@ -474,7 +476,11 @@ export class DestinationLane {
     }
 
     this.#record("destination", STATE_TYPES[next.state], null);
-    this.#options.changed();
+
+    // The snapshot says only that it failed, so another failure changes nothing in it.
+    if (next.state !== "FAILED" || before !== "FAILED") {
+      this.#options.changed();
+    }
   }
 
   #syncConsent() {

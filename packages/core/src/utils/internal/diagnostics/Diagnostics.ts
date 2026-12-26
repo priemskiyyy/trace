@@ -16,6 +16,7 @@ type State =
 export class Diagnostics {
   #state: State;
   #now: () => number;
+  #delivered: () => void;
   #listeners = new Set<() => void>();
   #eventListeners = new Set<(event: TraceDiagnosticEvent) => void>();
   #pending: TraceDiagnosticEvent[] = [];
@@ -23,9 +24,18 @@ export class Diagnostics {
   #notifying = false;
   #scheduled = false;
 
-  constructor({ read, now }: { read: () => TraceSnapshot; now: () => number }) {
+  constructor({
+    read,
+    now,
+    delivered = () => {},
+  }: {
+    read: () => TraceSnapshot;
+    now: () => number;
+    delivered?: () => void;
+  }) {
     this.#state = { state: "ACTIVE", read, snapshot: null };
     this.#now = now;
+    this.#delivered = delivered;
   }
 
   api: TraceDiagnostics = {
@@ -73,6 +83,8 @@ export class Diagnostics {
   };
 
   isDelivering = () => this.#delivering || this.#notifying;
+
+  isRecording = () => this.#delivering;
 
   record = (record: DiagnosticRecord) => {
     if (this.#eventListeners.size === 0 || this.#state.state === "DISPOSED") {
@@ -160,6 +172,8 @@ export class Diagnostics {
     if (this.#state.state === "DISPOSED") {
       this.#eventListeners.clear();
     }
+
+    this.#delivered();
   }
 
   #notify() {

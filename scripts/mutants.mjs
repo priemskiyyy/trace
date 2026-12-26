@@ -88,4 +88,229 @@ export const mutants = [
     replace: "this.#waiting.length > this.#options.capacity + 1",
     describes: "a buffer holding one more than its capacity",
   },
+  {
+    file: "packages/core/src/utils/Trace.ts",
+    find: "if (!candidates.some(this.#consent.isOpen)) {",
+    replace: "if (false) {",
+    describes: "an event that no destination may have, validated and sanitized",
+  },
+  {
+    file: "packages/core/src/utils/Trace.ts",
+    find: "const open = route.filter(this.#consent.isOpen);",
+    replace: "const open = [...route];",
+    describes: "a closed destination kept on the receipt and handed the event",
+  },
+  {
+    file: "packages/core/src/utils/Trace.ts",
+    find: 'typeof call.to === "function" ? null : (call.to ?? this.#defaultTo);',
+    replace: "call.to ?? this.#defaultTo;",
+    describes: "an event's own function used as a route",
+  },
+  {
+    file: "packages/core/src/utils/Trace.ts",
+    find: 'if (this.#starting !== "NO") {',
+    replace: "if (false) {",
+    describes: "a listener that starts again after each failure without an end",
+  },
+  {
+    file: "packages/core/src/utils/Trace.ts",
+    find: "if (this.#diagnostics.isRecording()) {",
+    replace: "if (false) {",
+    describes: "a start inside of a listener that never ends",
+  },
+  {
+    file: "packages/core/src/utils/Trace.ts",
+    find: "isAccepting: () => this.#accepting > 0,",
+    replace: "isAccepting: () => false,",
+    describes: "a sign-in that overtakes the event being accepted",
+  },
+  {
+    file: "packages/core/src/utils/Trace.ts",
+    find: "const changed = this.#identity.target() !== before;",
+    replace: "const changed = false;",
+    describes: "a provider left at the older person after a nested event",
+  },
+  {
+    file: "packages/core/src/utils/Trace.ts",
+    find: "lane.dropBefore(generation),",
+    replace: "lane.dropBefore(0),",
+    describes: "what the previous user left waiting, kept at a switch",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: `    if (!this.#options.isOpen()) {
+      this.#land(pending, { status: "dropped", reason: "consent" });
+
+      return;
+    }
+
+    const current`,
+    replace: "    const current",
+    describes: "an event accepted by a lane without consent",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: `      for (const pending of this.#take(() => true)) {
+        this.#land(pending, { status: "dropped", reason: "consent" });
+      }
+`,
+    replace: "",
+    describes: "what waits kept after consent is taken back",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: `            !this.#options.isOpen() ||
+            this.#current !== pending ||`,
+    replace: "            this.#current !== pending ||",
+    describes: "identity steps that go on after consent is taken back",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "this.#applied = done === steps.length ? planned : null;",
+    replace: "this.#applied = planned;",
+    describes: "a failed step remembered as done",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: `        if (failed) {
+          this.#land(pending, { status: "skipped", reason: "identity-failed" });
+
+          continue;
+        }
+`,
+    replace: "",
+    describes: "an event sent although its identity step failed",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "this.#timeouts >= STALL_TIMEOUTS && steps.length > 0",
+    replace: "false",
+    describes: "an SDK that never answers, called for every event",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "this.#covering = pending.covers;",
+    replace: "this.#covering = 0;",
+    describes: "a flush that waits for what came after it",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: `      ...(pass === null ? [] : [this.#waitForPass(pass)]),
+`,
+    replace: "",
+    describes: "a flush that forgets the identity update before it",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: `        if (this.#switching !== null) {
+          await this.#waitForSwitch();
+        }
+
+        const open`,
+    replace: "        const open",
+    describes: "an event handed over while the collection is switched",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: 'if (next.state !== "FAILED" || before !== "FAILED") {',
+    replace: "if (true) {",
+    describes: "a second failure told as a change of the snapshot",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "if (!this.#flights.delete(flight)) {",
+    replace: `this.#flights.delete(flight);
+    if (false) {`,
+    describes: "a late answer that lands a second time",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/LaneBuffer.ts",
+    find: `    this.#dropLate();
+`,
+    replace: "",
+    describes: "an event too old for its buffer, handed over",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/LaneBuffer.ts",
+    find: "if (waiting.acceptedAt > time) {",
+    replace: "if (false) {",
+    describes: "a clock that went back and keeps an event for ever",
+  },
+  {
+    file: "packages/core/src/utils/internal/identity/planIdentity.ts",
+    find: `applied.generation === target.generation
+`,
+    replace: `true
+`,
+    describes:
+      "the same person back after a sign-out, with the traits of before",
+  },
+  {
+    file: "packages/core/src/utils/internal/identity/planIdentity.ts",
+    find: "if (session.identify && user !== null && base.user?.id !== user.id) {",
+    replace: "if (session.identify && user !== null) {",
+    describes: "a user identified again before every event",
+  },
+  {
+    file: "packages/core/src/utils/internal/identity/planIdentity.ts",
+    find: "traits: Object.freeze({ ...base.traits, ...target.traits }),",
+    replace: "traits: Object.freeze({ ...base.traits }),",
+    describes: "traits sent again with every event",
+  },
+  {
+    file: "packages/core/src/utils/internal/intake/boundLayer.ts",
+    find: "if (cutsAnother) {",
+    replace: "if (false) {",
+    describes: "traits with whole-number keys that grow without a limit",
+  },
+  {
+    file: "packages/core/src/utils/internal/intake/prepareLayer.ts",
+    find: "value: withheld ? undefined : null",
+    replace: "value: null",
+    describes: "the removal of a redacted trait told to a provider",
+  },
+  {
+    file: "packages/core/src/utils/internal/intake/prepareLayer.ts",
+    find: 'reason: policy.redact(key, path) ? "redacted" : "omitted",',
+    replace: 'reason: "omitted",',
+    describes: "a redacted getter reported as left out",
+  },
+  {
+    file: "packages/core/src/utils/internal/privacy/sanitizeValue.ts",
+    find: 'if (!("get" in descriptor) && descriptor.value === undefined) {',
+    replace: "if (false) {",
+    describes: "keys that are not there pushing out the ones that are",
+  },
+  {
+    file: "packages/core/src/utils/internal/privacy/sanitizeValue.ts",
+    find: "walk.ancestors.has(value) || depth >= walk.policy.limits.depth",
+    replace: "depth >= walk.policy.limits.depth",
+    describes: "an object that contains itself, copied until the depth ends",
+  },
+  {
+    file: "packages/core/src/utils/internal/diagnostics/Diagnostics.ts",
+    find: "isDelivering = () => this.#delivering || this.#notifying;",
+    replace: "isDelivering = () => this.#delivering;",
+    describes:
+      "an event tracked from a snapshot listener, which would never end",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/LaneBuffer.ts",
+    find: "const oldest = this.#waiting.shift();\n\n    this.#schedule();",
+    replace: "const oldest = this.#waiting.pop();\n\n    this.#schedule();",
+    describes: "the newest event handed over first",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: 'this.#land(pending, { status: "dropped", reason: "buffer-overflow" });',
+    replace: "",
+    describes:
+      "an event pushed out of its buffer without a word on its receipt",
+  },
+  {
+    file: "packages/core/src/utils/common/isEqual.ts",
+    find: "isEqual(value, other[key])",
+    replace: "Object.is(value, other[key])",
+    describes: "an equal list told to the provider again with every sign-in",
+  },
 ];

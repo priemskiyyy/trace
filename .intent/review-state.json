@@ -599,15 +599,15 @@
       ]
     },
     "source:vitest.config.ts": {
-      "fingerprint": "72f120c50bf8daa46b2c669401aed5021b071c2305e85fc32eecb436c934897c",
+      "fingerprint": "07c5a97be2595ceec07c85d2445a3c66ff4333feb998480cf634e285c4793e08",
       "snapshot": {
-        "vitest.config.ts": "fbaa690ab14db155253b57c3625a19423dcb95310e3079efacc000fd54d2be2a"
+        "vitest.config.ts": "e787008969def95e250d50bbe09cfdecd8ad84babd697c420f5372ddee9de37e"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "9eaf1f2d9339eb2eaa3e2b0b5390091f2ae72d51",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Limits of tests and a tool of the repository.",
       "evidence": [
-        "Changed: vitest.config.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: vitest.config.ts at 9eaf1f2d9339eb2eaa3e2b0b5390091f2ae72d51"
       ]
     },
     "source:CHANGELOG.md": {
@@ -1703,15 +1703,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "9cf60fcd8e5d2d9cb0143250cd53052ab40344e2175dc21cde0ad1cda4cc3def",
+      "fingerprint": "379f44a582e9b8dfb1bb90cfe69ff02663ea50fe6128181de66eed64247f2410",
       "snapshot": {
-        "scripts/mutate.mjs": "09fc1942fa58e18c6f977c599612eab323f4a52e8890d63fd92b0bd7cf5355af"
+        "scripts/mutate.mjs": "73486505868a1bd0352b5046ba8d23bb80a089dd4b98aaf4642d874fbda9c53a"
       },
-      "head": "e5e09968502ad51a658be090f0837da6693426da",
+      "head": "9eaf1f2d9339eb2eaa3e2b0b5390091f2ae72d51",
       "outcome": "no-change",
-      "reason": "A tool of the repository.",
+      "reason": "Limits of tests and a tool of the repository.",
       "evidence": [
-        "Changed: scripts/mutate.mjs at e5e09968502ad51a658be090f0837da6693426da"
+        "Changed: scripts/mutate.mjs at 9eaf1f2d9339eb2eaa3e2b0b5390091f2ae72d51"
       ]
     },
     "source:scripts/packages.mjs": {
@@ -8579,15 +8579,15 @@
       ]
     },
     "source:packages/core/src/laws/identity.test.ts": {
-      "fingerprint": "87f4ccb1578732114672303bb0e3b0ff448128506660541d09a5f33c0fec0ded",
+      "fingerprint": "b0ff48abf37c926948333b93c276733f703f37462e1a93dc37fd70881cc40d60",
       "snapshot": {
-        "packages/core/src/laws/identity.test.ts": "4a896a704d180215c3e338c930e0919005785162bb385bf50a8e0f03419bff54"
+        "packages/core/src/laws/identity.test.ts": "ea92c62b767e5edbae12d8088e4252a73a2ffded433738e148dc15488ce428c9"
       },
-      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "head": "9eaf1f2d9339eb2eaa3e2b0b5390091f2ae72d51",
       "outcome": "no-change",
-      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "reason": "Limits of tests and a tool of the repository.",
       "evidence": [
-        "Changed: packages/core/src/laws/identity.test.ts at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+        "Changed: packages/core/src/laws/identity.test.ts at 9eaf1f2d9339eb2eaa3e2b0b5390091f2ae72d51"
       ]
     },
     "source:packages/core/src/laws/orders.test.ts": {

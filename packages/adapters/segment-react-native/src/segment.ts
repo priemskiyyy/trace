@@ -3,6 +3,7 @@ import type { AnalyticsAdapter, AnalyticsSession } from "@priemskiyyy/trace";
 import type { SegmentAdapterOptions } from "src/types/SegmentAdapterOptions";
 import type { SegmentLike } from "src/types/SegmentLike";
 import { MAX_EVENT_SIZE } from "src/utils/constants/limits";
+import { getCallSize } from "src/utils/getCallSize";
 import { getSegmentProperties } from "src/utils/getSegmentProperties";
 
 /**
@@ -43,9 +44,7 @@ export const segment = <TSdk extends SegmentLike>({
       track: async (event) => {
         const { properties, losses } = getSegmentProperties(event);
 
-        const size = new TextEncoder().encode(
-          JSON.stringify({ event: event.name, properties }),
-        ).length;
+        const size = getCallSize({ event: event.name, properties });
 
         if (size > MAX_EVENT_SIZE) {
           return {
@@ -66,11 +65,22 @@ export const segment = <TSdk extends SegmentLike>({
         return { status: "submitted", evidence: "sdk-call-returned", losses };
       },
       identify: ({ user }) => sdk.identify(user.id),
-      traits: ({ set, remove }) =>
-        sdk.identify(undefined, {
+      traits: ({ set, remove }) => {
+        const traits = {
           ...Object.fromEntries(remove.map((key) => [key, null])),
           ...set,
-        }),
+        };
+
+        if (getCallSize({ traits }) > MAX_EVENT_SIZE) {
+          throw new TraceError({
+            code: "UNSUPPORTED",
+            message:
+              "Segment refuses a call over 32 KB and every other call of its batch with it, so these traits were left out.",
+          });
+        }
+
+        return sdk.identify(undefined, traits);
+      },
       reset: () => sdk.reset(),
       collection: async (enabled) => {
         await sdk.enabled.set(enabled);
@@ -113,7 +123,17 @@ export const segment = <TSdk extends SegmentLike>({
         });
       }
 
-      return sdk.group(membership.id, membership.traits);
+      const { id: groupId, traits } = membership;
+
+      if (getCallSize({ groupId, traits }) > MAX_EVENT_SIZE) {
+        throw new TraceError({
+          code: "UNSUPPORTED",
+          message:
+            "Segment refuses a call over 32 KB and every other call of its batch with it, so this group was left out.",
+        });
+      }
+
+      return sdk.group(groupId, traits);
     };
 
     return session;

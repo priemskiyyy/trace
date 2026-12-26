@@ -43,6 +43,29 @@ export const boundLayer = ({
       root,
     );
 
+    const others = [...trial.keys()].filter((name) => name !== key);
+
+    // An object lists whole-number keys first, so one that arrives last can still take the place of another.
+    const cutsAnother =
+      others.some((name) => getOwnValue(bounded.value, name) === undefined) ||
+      getLossesByKey(others, root, bounded.losses).byKey.size > 0;
+
+    if (cutsAnother) {
+      result.set(
+        key,
+        Object.freeze({
+          value: undefined,
+          losses: getCappedLosses(
+            [...losses, Object.freeze({ path: root, reason: "truncated" })],
+            root,
+            limits.breadth,
+          ),
+        }),
+      );
+
+      continue;
+    }
+
     const fitted = getOwnValue(bounded.value, key);
     const { byKey, rest } = getLossesByKey([key], root, bounded.losses);
 

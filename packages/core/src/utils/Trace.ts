@@ -794,7 +794,9 @@ export class Trace<
       return this.#drop(id, name, "invalid", [UNREADABLE_CALL]);
     }
 
-    const to = call.to ?? this.#defaultTo;
+    // Only `defaults.to` routes by a function; an event's own is a list.
+    const to =
+      typeof call.to === "function" ? null : (call.to ?? this.#defaultTo);
 
     const candidates = resolveRoute({
       configured: this.#names,

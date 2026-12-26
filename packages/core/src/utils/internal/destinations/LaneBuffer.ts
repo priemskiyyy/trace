@@ -38,6 +38,8 @@ export class LaneBuffer<TEntry> {
   };
 
   shift = () => {
+    this.#dropLate();
+
     const oldest = this.#waiting.shift();
 
     this.#schedule();
@@ -90,6 +92,18 @@ export class LaneBuffer<TEntry> {
       Math.max(0, oldest.acceptedAt + this.#options.maxAge - time),
     );
     unrefTimer(this.#expiry);
+  }
+
+  // A suspended device runs no timer, so what is too old can still be here.
+  #dropLate() {
+    const [oldest] = this.#waiting;
+
+    if (
+      oldest !== undefined &&
+      this.#options.now() - oldest.acceptedAt > this.#options.maxAge
+    ) {
+      this.#expire();
+    }
   }
 
   #expire = () => {

@@ -216,3 +216,50 @@ test("a clock that went backwards while the timer ran re-bases the entry rather 
 
   expect(dropped).toEqual([{ entry: "waiting", reason: "expired" }]);
 });
+
+test("what waited past the age is dropped when it is asked for before its timer ran, and what is younger is handed back", () => {
+  vi.useFakeTimers();
+
+  let time = 0;
+
+  const { buffer, dropped } = create({ maxAge: 100, now: () => time });
+
+  buffer.push("late");
+  time = 1;
+  buffer.push("late too");
+  time = 3;
+  buffer.push("younger");
+  time = 102;
+
+  expect(buffer.shift()).toBe("younger");
+  expect(dropped).toEqual([
+    { entry: "late", reason: "expired" },
+    { entry: "late too", reason: "expired" },
+  ]);
+  expect(buffer.shift()).toBeNull();
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+test("exactly at the age an entry is still handed back when its timer did not run", () => {
+  let time = 0;
+
+  const { buffer, dropped } = create({ maxAge: 100, now: () => time });
+
+  buffer.push("first");
+  time = 100;
+
+  expect(buffer.shift()).toBe("first");
+  expect(dropped).toEqual([]);
+});
+
+test("an entry that is not old yet is handed back after the clock went back", () => {
+  let time = 1_000;
+
+  const { buffer, dropped } = create({ maxAge: 100, now: () => time });
+
+  buffer.push("first");
+  time = 0;
+
+  expect(buffer.shift()).toBe("first");
+  expect(dropped).toEqual([]);
+});

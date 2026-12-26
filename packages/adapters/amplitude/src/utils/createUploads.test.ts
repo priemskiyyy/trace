@@ -86,7 +86,7 @@ test("a flush whose own Amplitude flush rejects passes its error on", async () =
   ).rejects.toBe(offline);
 });
 
-test("an upload that resolves nothing, which only an SDK breaking its type can do, counts as refused, the next flush answers failed, and no rejection goes unhandled", async () => {
+test("an upload that resolves nothing, as for a call that was never taken, counts as refused, the next flush answers failed, and no rejection goes unhandled", async () => {
   const uploads = createUploads();
   const unhandled: unknown[] = [];
 
@@ -95,7 +95,6 @@ test("an upload that resolves nothing, which only an SDK breaking its type can d
   };
 
   process.on("unhandledRejection", handleUnhandled);
-  // @ts-expect-error Amplitude resolves every upload with its result, which this one breaks.
   uploads.add(Promise.resolve(undefined));
   await nextMacrotask();
   process.off("unhandledRejection", handleUnhandled);

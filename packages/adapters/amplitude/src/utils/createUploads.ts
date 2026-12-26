@@ -1,28 +1,36 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { FlushResult } from "@priemskiyyy/trace";
 
-type Upload = Promise<{ code: number }>;
+// The SDK types what an identity call answers loosely, and a wrapper that sends nothing answers nothing.
+const isAccepted = (result: unknown) =>
+  typeof result === "object" &&
+  result !== null &&
+  "code" in result &&
+  typeof result.code === "number" &&
+  result.code >= 200 &&
+  result.code < 300;
 
 export const createUploads = () => {
-  const pending = new Set<Upload>();
+  const pending = new Set<Promise<unknown>>();
   let refused = 0;
   let reported = 0;
 
   return {
-    add: (upload: Upload) => {
+    add: (upload: Promise<unknown>) => {
       pending.add(upload);
-      upload
-        .then(({ code }) => {
+      upload.then(
+        (result) => {
           pending.delete(upload);
 
-          if (code < 200 || code >= 300) {
+          if (!isAccepted(result)) {
             refused += 1;
           }
-        })
-        .catch(() => {
+        },
+        () => {
           pending.delete(upload);
           refused += 1;
-        });
+        },
+      );
     },
     flush: (flushed: Promise<unknown>, signal: AbortSignal) => {
       const since = reported;

@@ -46,13 +46,21 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => process.exit(1));
 }
 
+// Vitest says it so for a test and for a hook.
+const OUT_OF_TIME = /(?:Test|Hook) timed out in \d+ms/;
+
 const readFailures = (report) => {
   try {
     return JSON.parse(readFileSync(report, "utf8")).testResults.flatMap(
       ({ assertionResults }) =>
         assertionResults
           .filter(({ status }) => status === "failed")
-          .map(({ fullName }) => fullName),
+          .map(({ fullName, failureMessages }) => ({
+            fullName,
+            isOutOfTime: failureMessages.every((message) =>
+              OUT_OF_TIME.test(message),
+            ),
+          })),
     );
   } catch {
     return null;
@@ -95,6 +103,9 @@ const run = (project, number, patience, chosen = []) =>
         // One red test has noticed it.
         "--bail",
         "1",
+        // Four runs share the machine, and the 5 seconds of Vitest are for one.
+        "--testTimeout",
+        "30000",
         ...chosen,
         "--maxWorkers",
         "1",
@@ -171,7 +182,7 @@ const describeProblem = ({ code, hangs, failed }) => {
   }
 
   if (failed.length > 0) {
-    return `red: ${failed.join(", ")}`;
+    return `red: ${failed.map(({ fullName }) => fullName).join(", ")}`;
   }
 
   return code === 0 ? null : `Vitest ended with ${code}, and no test is red`;
@@ -199,9 +210,8 @@ const patiences = new Map(
 
 console.log(`Baseline green. Planting ${count} mistakes.\n`);
 
-const survivors = [];
-
-await runAll(waiting, async ([number, { file, describes }]) => {
+// "SLOW" says nothing yet: the mistake may have made a test wait for ever, or the machine was busy.
+const plant = async ([number, { file }]) => {
   const project = getProject(file);
   const patience = patiences.get(project);
   const quick = await run(project, `${number}`, patience, WITHOUT_LAWS);
@@ -212,13 +222,31 @@ await runAll(waiting, async ([number, { file, describes }]) => {
       : quick;
 
   if (hangs) {
-    console.log(`caught   ${describes} (the tests hang)`);
+    return "SLOW";
+  }
+
+  // A run also fails when the mistake does not compile, and then no test has noticed it.
+  if (failed === null || failed.length === 0) {
+    return "SURVIVED";
+  }
+
+  return failed.every(({ isOutOfTime }) => isOutOfTime) ? "SLOW" : "CAUGHT";
+};
+
+const survivors = [];
+const slow = [];
+
+await runAll(waiting, async (mutant) => {
+  const [, { describes }] = mutant;
+  const answer = await plant(mutant);
+
+  if (answer === "SLOW") {
+    slow.push(mutant);
 
     return;
   }
 
-  // A run also fails when the mistake does not compile, and then no test has noticed it.
-  if (failed !== null && failed.length > 0) {
+  if (answer === "CAUGHT") {
     console.log(`caught   ${describes}`);
 
     return;
@@ -227,6 +255,25 @@ await runAll(waiting, async ([number, { file, describes }]) => {
   survivors.push(describes);
   console.log(`SURVIVED ${describes}`);
 });
+
+// Alone on the machine, what is still too slow does not end because of the mistake.
+for (const mutant of slow) {
+  const [, { describes }] = mutant;
+  const answer = await plant(mutant);
+
+  if (answer === "SURVIVED") {
+    survivors.push(describes);
+    console.log(`SURVIVED ${describes}`);
+
+    continue;
+  }
+
+  console.log(
+    answer === "SLOW"
+      ? `caught   ${describes} (a test never ends, also alone)`
+      : `caught   ${describes} (alone, after it was too slow beside others)`,
+  );
+}
 
 console.log(`\n${count - survivors.length} of ${count} mutants caught.`);
 

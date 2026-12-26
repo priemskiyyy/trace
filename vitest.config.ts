@@ -338,6 +338,8 @@ export default defineConfig({
   test: {
     globals: false,
     restoreMocks: true,
+    // What takes a second here has taken more than four in CI, and the 5 seconds of Vitest would call that a red test.
+    testTimeout: 20_000,
     projects: [
       {
         ...project("packages", "core"),

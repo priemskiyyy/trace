@@ -6,6 +6,9 @@ import { IdentityState } from "src/utils/internal/identity/IdentityState";
 import { planIdentity } from "src/utils/internal/identity/planIdentity";
 import { expect, test } from "vitest";
 
+// A slow machine that does other things as well has not broken a law.
+const PATIENCE = { timeout: 600_000 };
+
 /*
  * Every short way from one identity to another, against a provider that does only what it is told.
  *
@@ -192,59 +195,71 @@ const play = (story: Change[], stops: number, stranger: Held | null) => {
   };
 };
 
-test("whatever the way, a provider ends with the identity and nothing of anybody else, and a second plan has nothing to do", () => {
-  let count = 0;
+test(
+  "whatever the way, a provider ends with the identity and nothing of anybody else, and a second plan has nothing to do",
+  PATIENCE,
+  () => {
+    let count = 0;
 
-  for (const story of listStories(4)) {
-    // The last stop is the end, which is always made.
-    for (
-      let stops = 0;
-      stops < 2 ** Math.max(0, story.length - 1);
-      stops += 1
-    ) {
-      const { held, truth, again } = play(story, stops, null);
+    for (const story of listStories(4)) {
+      // The last stop is the end, which is always made.
+      for (
+        let stops = 0;
+        stops < 2 ** Math.max(0, story.length - 1);
+        stops += 1
+      ) {
+        const { held, truth, again } = play(story, stops, null);
 
-      count += 1;
+        count += 1;
 
-      if (!isDeepStrictEqual(held, truth) || again.length > 0) {
-        expect(
-          { held, again },
-          `${JSON.stringify(story)} with the stops ${stops.toString(2)}`,
-        ).toEqual({ held: truth, again: [] });
+        if (!isDeepStrictEqual(held, truth) || again.length > 0) {
+          expect(
+            { held, again },
+            `${JSON.stringify(story)} with the stops ${stops.toString(2)}`,
+          ).toEqual({ held: truth, again: [] });
+        }
       }
     }
-  }
 
-  // Every story of up to four changes, with every choice of stops.
-  expect(count).toBe(1 + 12 + 12 ** 2 * 2 + 12 ** 3 * 4 + 12 ** 4 * 8);
-});
+    // Every story of up to four changes, with every choice of stops.
+    expect(count).toBe(1 + 12 + 12 ** 2 * 2 + 12 ** 3 * 4 + 12 ** 4 * 8);
+  },
+);
 
-test("a provider whose identity is unknown is reset first, so nothing of a stranger stays", () => {
-  for (const story of listStories(3)) {
-    const stranger: Held = {
-      user: "mallory",
-      traits: new Map([["role", "owner"]]),
-      group: "w_9",
-      groups: new Map(),
-    };
+test(
+  "a provider whose identity is unknown is reset first, so nothing of a stranger stays",
+  PATIENCE,
+  () => {
+    for (const story of listStories(3)) {
+      const stranger: Held = {
+        user: "mallory",
+        traits: new Map([["role", "owner"]]),
+        group: "w_9",
+        groups: new Map(),
+      };
 
-    const { held, truth, kinds } = play(story, 0, stranger);
+      const { held, truth, kinds } = play(story, 0, stranger);
 
-    expect(kinds[0], JSON.stringify(story)).toBe("reset");
-    expect(held, JSON.stringify(story)).toEqual(truth);
-  }
-});
+      expect(kinds[0], JSON.stringify(story)).toBe("reset");
+      expect(held, JSON.stringify(story)).toEqual(truth);
+    }
+  },
+);
 
-test("a first sign-in never resets, whatever the visitor said about themselves before", () => {
-  const before = CHANGES.filter(({ op }) => op !== "user");
+test(
+  "a first sign-in never resets, whatever the visitor said about themselves before",
+  PATIENCE,
+  () => {
+    const before = CHANGES.filter(({ op }) => op !== "user");
 
-  for (const first of before) {
-    for (const second of before) {
-      const story: Change[] = [first, second, { op: "user", id: "ada" }];
+    for (const first of before) {
+      for (const second of before) {
+        const story: Change[] = [first, second, { op: "user", id: "ada" }];
 
-      for (let stops = 0; stops < 4; stops += 1) {
-        expect(play(story, stops, null).kinds).not.toContain("reset");
+        for (let stops = 0; stops < 4; stops += 1) {
+          expect(play(story, stops, null).kinds).not.toContain("reset");
+        }
       }
     }
-  }
-});
+  },
+);

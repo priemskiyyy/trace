@@ -3,19 +3,19 @@
   "baseline": "e5e2012a496b5480599cdc7ee281bae5de13d651",
   "items": {
     "skill:packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": {
-      "fingerprint": "75d496b7c3c2a3abd551da39d9d001610e3e62924e0875617746d10c1306b254",
+      "fingerprint": "689a858c2ac2493906e50ab2615a07fa132de0f17925a8c0789aa4b9c1a91348",
       "snapshot": {
         "docs/adapters/amplitude.md": "08f3f5deec5bdac1164da88d7ca1e6509fb9ebdeca98f5b8f8a9fed9e9d74e23",
-        "packages/adapters/amplitude/README.md": "8732aebef49be0952e8b31083a382b0bf3a408de000bfb53fbc94646b1962db6",
-        "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "fadbec1352d7cbaf89f2ef015a191570dd35b0ad574584150d8adc27ef92500f",
-        "packages/adapters/amplitude/src/amplitude.ts": "2be25ae25a44e3b26c2e93f32809f86c017d9cddef58491ae39075601aa03439",
+        "packages/adapters/amplitude/README.md": "60b7bf40285b41af70e192e3e7f79c955377b563b1b1dc8ce0b25bcb514121a4",
+        "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "18f38b3add104e7956d0bee79566cb13bac0f41d265851c2ce26648755761882",
+        "packages/adapters/amplitude/src/amplitude.ts": "394049b56bbf1dbbe0afebb3729c0d734e5745e11abda5009e66016e569f20de",
         "packages/adapters/amplitude/src/identityPlugin.ts": "3fff3c2ce32621b095327c3e2b8eb0da069f2576f9e2ff376bac01f5f6d8a392"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/amplitude/src/amplitude.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/amplitude/README.md, packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md, packages/adapters/amplitude/src/amplitude.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "skill:packages/adapters/google-analytics/skills/google-analytics-adapter/SKILL.md": {
@@ -54,19 +54,19 @@
       ]
     },
     "skill:packages/adapters/posthog/skills/posthog-adapter/SKILL.md": {
-      "fingerprint": "db5ab7ce9805a4775cf00ca0533cf5b37590ee78b13ea188a5aa38c161888ead",
+      "fingerprint": "dea13afe65a43d98807641d365b66c107e28b07b74746fb16c2467ed526d9cb2",
       "snapshot": {
         "docs/adapters/posthog.md": "362a5ea0856932b8fe67dfe6b5fb72169562de3c96af41627c4bfc302b3d16da",
         "docs/consent.md": "d2638ba096c16b1e46c9cfaf148e5f29417b39557e15d41cbb8188611842c2d9",
-        "packages/adapters/posthog/README.md": "d0f3b763b77434abeacce101cab9d512b02500d1f3bd3fe750b3ab2249875842",
+        "packages/adapters/posthog/README.md": "489cbfff566e1282a89dd36df1123e9240fd7a8c7e2626058b05a3c18538ca52",
         "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "ba19ec70abfc33556c0f3ec1524fc699c491563c09ac287a4a5a486b94388903",
-        "packages/adapters/posthog/src/posthog.ts": "86cb1f07c22a887b40bef5ba6555aa6b54b9d2353b4c14f9a3fcd102fe47353e"
+        "packages/adapters/posthog/src/posthog.ts": "045c8498d8f985c944a568e426aae6ec260303ebeab79790ebf7277a49fa6627"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/posthog/src/posthog.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/posthog/README.md, packages/adapters/posthog/src/posthog.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "skill:packages/core/skills/declare-events/SKILL.md": {
@@ -107,38 +107,38 @@
       ]
     },
     "skill:packages/core/skills/identify-users/SKILL.md": {
-      "fingerprint": "4f3e6949f1fac7ffe0dd5a6f2a7df661b18fa42fab6f6202aa41c5ffa6076398",
+      "fingerprint": "436dd3426f829474a887f0518b4b53157d32c4924a2c7c094882dabef141b0ee",
       "snapshot": {
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
         "docs/groups.md": "6f61a93321eb85493ca1f83eadd16cdb8de8b48e3324b04afe7a614383496aa0",
         "docs/privacy.md": "f1b45ba47dc85d968728f2a36e8b2c919d0764d25c4e3cfd946db1d58c65e99c",
-        "docs/users.md": "755e8c821ef0f48a77d51c0d138b4acd130a6e8aa28d538c94e833bfc07694fd",
-        "packages/core/skills/identify-users/SKILL.md": "93094d7fe37653739bdd7497a470528195b663eccddb686e37e2e6c8238792dd",
+        "docs/users.md": "847d7edc9c944852185ec90e1963a03c0fa91eb12292c5b60aa2eb10abb4d8a3",
+        "packages/core/skills/identify-users/SKILL.md": "4f9226b7e0884fa8eda18c0261e4a951b3f3303fe6e6b34e8a29eef9840138e6",
         "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740",
         "packages/core/src/utils/internal/identity/planIdentity.ts": "66440b45f8ae4091658983197d43e9179395f9f9e0776f8569ee4385d29450ff"
       },
-      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
-      "outcome": "no-change",
-      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/core/src/utils/Trace.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+        "Changed: docs/users.md, packages/core/skills/identify-users/SKILL.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "skill:packages/core/skills/migrate-to-trace/SKILL.md": {
-      "fingerprint": "58864fdf0ba075e5185e02b56698b350bff967ad467d8145d3360b3468005e7b",
+      "fingerprint": "ddc02b7c8c2d7f8a23499b76eb3864e10b8d9cf7459e2efe3cdf60a3c16ecf42",
       "snapshot": {
         "docs/consent.md": "d2638ba096c16b1e46c9cfaf148e5f29417b39557e15d41cbb8188611842c2d9",
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
         "docs/native-access.md": "bfb3bd99cd81d2fc86692c7f150d4b95e6fa5d71a1a25d17f02dd02896e6a683",
         "docs/recipes.md": "2db46e4f5ff4056fad73825598a67aa8f14a76ed7639ee582bae9f45d04ec3da",
-        "docs/users.md": "755e8c821ef0f48a77d51c0d138b4acd130a6e8aa28d538c94e833bfc07694fd",
+        "docs/users.md": "847d7edc9c944852185ec90e1963a03c0fa91eb12292c5b60aa2eb10abb4d8a3",
         "packages/core/skills/migrate-to-trace/SKILL.md": "6355fa480223705131896c161a5f395bb07622383d412e92a9df9185c0fedd75"
       },
-      "head": "36e48e9f04ec13adf8cc29ec667a6ee0d54c05c4",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/core/skills/migrate-to-trace/SKILL.md at 4fd3fcc48fd10679a4f19d1e488d77ba19482442"
+        "Changed: docs/users.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "skill:packages/core/skills/test-tracking/SKILL.md": {
@@ -160,12 +160,12 @@
       ]
     },
     "skill:packages/core/skills/trace-runtime/SKILL.md": {
-      "fingerprint": "542c2228667899dbb1c91bc663d8c11eb0dd131bf879a6657197d9def92b3f0f",
+      "fingerprint": "f894ac477eedffbecb933924fc4762d95e6750a39fea639c82d548a8355d5eb2",
       "snapshot": {
         "docs/configuration.md": "5f9d364d031c39760cef1004524eeec6ed5e37871454c1e249ef5f99c810529f",
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
         "docs/devtools.md": "08683d824e256396b5e9e97ce90eef2d26983d830a614a9e7dd2993620292671",
-        "docs/flush.md": "9389a8677cd1c695698be8661f8bad15f16848163d05c8650325deee267d7a01",
+        "docs/flush.md": "2409bcbb98d27d01c7abb33e0b82743d495d1edcde368dc5184abffd3155948e",
         "docs/mental-model.md": "e1fcb42c91a9a517cb2bf90fd36a463971040cc6d33a6a93879f73bc84021128",
         "docs/native-access.md": "bfb3bd99cd81d2fc86692c7f150d4b95e6fa5d71a1a25d17f02dd02896e6a683",
         "docs/receipts.md": "8dc526374f01f0d2509b53c4bc376afeae342e42264c2d991ecff8b9aedef399",
@@ -183,17 +183,17 @@
         "packages/core/src/types/TraceOptions.ts": "214dba807f85098d28f2cc279795e1d32408e4b061da5bf596032ad28e65e77c",
         "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740"
       },
-      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
-      "outcome": "no-change",
-      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: docs/flush.md, packages/core/src/utils/Trace.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+        "Changed: docs/flush.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "skill:packages/core/skills/track-on-server/SKILL.md": {
-      "fingerprint": "ed7a5aa5c274a6b8927fd346a0bc21c3ee2a56e445f71ceb7c823a2776ce76e6",
+      "fingerprint": "2eec51480ca199a280735fbc6da8edaf04748e188eaae87c238f1ff7f34f69a6",
       "snapshot": {
-        "docs/flush.md": "9389a8677cd1c695698be8661f8bad15f16848163d05c8650325deee267d7a01",
+        "docs/flush.md": "2409bcbb98d27d01c7abb33e0b82743d495d1edcde368dc5184abffd3155948e",
         "docs/server-rendering.md": "280daf96e5abc8c0853091004be84d5828c651b790a29f768ff78f91373f3ca9",
         "docs/servers.md": "634cfacbb5af8c3c5d17ead4d24a4de49f8eaee12be4a15a9c5c67db152e97e6",
         "packages/adapters/amplitude-node/README.md": "f6e27dbb04fbee3807f9578ba81e87164d9828b7215df500bab0b2c8e4494871",
@@ -202,11 +202,11 @@
         "packages/core/skills/track-on-server/SKILL.md": "90379a280a7e96b1a25b4ad2bf6687949ae9071b812f70333de2f48a0d296b71",
         "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740"
       },
-      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
-      "outcome": "no-change",
-      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: docs/flush.md, packages/core/src/utils/Trace.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+        "Changed: docs/flush.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
@@ -331,7 +331,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "8866eb99280477ec6f3318e8a8139c91109be2126c2b3ce794300117562e6c61",
+      "fingerprint": "6fdc71a8170e8f74df34631bfc41032dccab062626eb456551be632c0a8d8b7d",
       "snapshot": {
         "_artifacts/domain_map.yaml": "aa6572e0c43016948a583b498d56564b847364162fe4d96cd11f9f0a8e98b880",
         "_artifacts/skill_spec.md": "7f0506234e162640a6141716cb7d72474bc4f1cea9765a57d9b48f3aaa5768a5",
@@ -344,7 +344,7 @@
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
         "docs/devtools.md": "08683d824e256396b5e9e97ce90eef2d26983d830a614a9e7dd2993620292671",
         "docs/events.md": "704788f7078315c9e9bae1bb08bb51b088719e6e1bb33161451e6be11c1bafef",
-        "docs/flush.md": "9389a8677cd1c695698be8661f8bad15f16848163d05c8650325deee267d7a01",
+        "docs/flush.md": "2409bcbb98d27d01c7abb33e0b82743d495d1edcde368dc5184abffd3155948e",
         "docs/groups.md": "6f61a93321eb85493ca1f83eadd16cdb8de8b48e3324b04afe7a614383496aa0",
         "docs/http-backend.md": "ec7a63b60957c0697900e5901ef7f84e6a0475096eb708928acb928fa4a830f3",
         "docs/mental-model.md": "e1fcb42c91a9a517cb2bf90fd36a463971040cc6d33a6a93879f73bc84021128",
@@ -362,13 +362,13 @@
         "docs/testing.md": "73d171f8a4ecd78216bcc6093329fefb012a1225c7e0facb91a72ea341892784",
         "docs/tracking.md": "927e94f67a168f54b30c0472d1367d1c9d7f0d2e51faacaa28bac2009dbac4dd",
         "docs/troubleshooting.md": "720841333f1bbf90850096b28cf26e7478928c9cfdba9df7cb7aa58cb2b3050d",
-        "docs/users.md": "755e8c821ef0f48a77d51c0d138b4acd130a6e8aa28d538c94e833bfc07694fd",
+        "docs/users.md": "847d7edc9c944852185ec90e1963a03c0fa91eb12292c5b60aa2eb10abb4d8a3",
         "docs/vue.md": "90e78c6960b60b816a6e2444284d5151adc2bc057b1e5b02b1ffb78f3e5e5a80",
         "docs/writing-an-adapter.md": "9758edc04f77cc65bf0c6ac5fa0a53797078e50635d0c310c69f7732941f3af4",
         "packages/adapters/amplitude-node/README.md": "f6e27dbb04fbee3807f9578ba81e87164d9828b7215df500bab0b2c8e4494871",
-        "packages/adapters/amplitude/README.md": "8732aebef49be0952e8b31083a382b0bf3a408de000bfb53fbc94646b1962db6",
-        "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "fadbec1352d7cbaf89f2ef015a191570dd35b0ad574584150d8adc27ef92500f",
-        "packages/adapters/amplitude/src/amplitude.ts": "2be25ae25a44e3b26c2e93f32809f86c017d9cddef58491ae39075601aa03439",
+        "packages/adapters/amplitude/README.md": "60b7bf40285b41af70e192e3e7f79c955377b563b1b1dc8ce0b25bcb514121a4",
+        "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "18f38b3add104e7956d0bee79566cb13bac0f41d265851c2ce26648755761882",
+        "packages/adapters/amplitude/src/amplitude.ts": "394049b56bbf1dbbe0afebb3729c0d734e5745e11abda5009e66016e569f20de",
         "packages/adapters/amplitude/src/identityPlugin.ts": "3fff3c2ce32621b095327c3e2b8eb0da069f2576f9e2ff376bac01f5f6d8a392",
         "packages/adapters/console/src/console.ts": "ae83d491891c3e00f65c20557dec78aa2aee03ee30008b7afd99609c2bb56397",
         "packages/adapters/google-analytics/README.md": "02afb82c33865b04366e805dca09235405e874b294cd1275f8dd88229f2bcb86",
@@ -384,12 +384,12 @@
         "packages/adapters/http/src/types/HttpRequest.ts": "00e5f078913dc6f34a8633b0a1b06d4f64bba2996b92ab94dbc9688b7a70def9",
         "packages/adapters/mixpanel-node/README.md": "72a860c3cc8b406f58e7f479e147873aada2941bda1b7e0a10ea7180bc9c464d",
         "packages/adapters/posthog-node/src/types/PostHogAdapterOptions.ts": "562b1a17d8d5d299d93dc228ce355886517c9b949479906ac6011596bbbc7afb",
-        "packages/adapters/posthog/README.md": "d0f3b763b77434abeacce101cab9d512b02500d1f3bd3fe750b3ab2249875842",
+        "packages/adapters/posthog/README.md": "489cbfff566e1282a89dd36df1123e9240fd7a8c7e2626058b05a3c18538ca52",
         "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "ba19ec70abfc33556c0f3ec1524fc699c491563c09ac287a4a5a486b94388903",
-        "packages/adapters/posthog/src/posthog.ts": "86cb1f07c22a887b40bef5ba6555aa6b54b9d2353b4c14f9a3fcd102fe47353e",
+        "packages/adapters/posthog/src/posthog.ts": "045c8498d8f985c944a568e426aae6ec260303ebeab79790ebf7277a49fa6627",
         "packages/core/skills/declare-events/SKILL.md": "3637792fd3c208d5dd9c0580986621447613f06a8869dd8d7112b97a13ce92ac",
         "packages/core/skills/gate-consent/SKILL.md": "489f49e257998a0cf4cde76bd534b1edde216415de32f7313d3069d76f970bec",
-        "packages/core/skills/identify-users/SKILL.md": "93094d7fe37653739bdd7497a470528195b663eccddb686e37e2e6c8238792dd",
+        "packages/core/skills/identify-users/SKILL.md": "4f9226b7e0884fa8eda18c0261e4a951b3f3303fe6e6b34e8a29eef9840138e6",
         "packages/core/skills/migrate-to-trace/SKILL.md": "6355fa480223705131896c161a5f395bb07622383d412e92a9df9185c0fedd75",
         "packages/core/skills/test-tracking/SKILL.md": "c165547feff84d8e89c186a7676c4b51de4528c975061da1229a81b42f43cbb0",
         "packages/core/skills/trace-runtime/SKILL.md": "32c7c822909080d95cbd5eaff1cada03f151a1924808af44ab59c8d293e4a4e3",
@@ -459,11 +459,11 @@
         "packages/vue/src/context/TraceProvider.ts": "fcf954c5797835ff369944d08749ac6aeb1e73896028ae760fa8abf835f3336a",
         "packages/vue/src/index.ts": "70dc6c48ab22602afb3a13f2f27b45cb759847c20cda1c89cdd4690fdd24ad27"
       },
-      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
-      "outcome": "no-change",
-      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: docs/flush.md, packages/core/src/utils/Trace.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+        "Changed: docs/flush.md, docs/users.md, packages/adapters/amplitude/README.md, packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md, packages/adapters/amplitude/src/amplitude.ts, packages/adapters/posthog/README.md, packages/adapters/posthog/src/posthog.ts, packages/core/skills/identify-users/SKILL.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:docs/api.md": {
@@ -2987,15 +2987,15 @@
       ]
     },
     "source:packages/adapters/ampli/src/ampli.sdk.test.ts": {
-      "fingerprint": "2039786c7536cd6605b404b364031111afb4afcb556d4cbc9529db7d0c3a5066",
+      "fingerprint": "f9d0c287c7a79497a97a95519aabeb4ae26bd46f1be6fe227d035be0882ae6c1",
       "snapshot": {
-        "packages/adapters/ampli/src/ampli.sdk.test.ts": "0f47e978bc98d6ea547e909ea565ba8f6ee3985a17067eb9265cf52535776ed1"
+        "packages/adapters/ampli/src/ampli.sdk.test.ts": "8901a1e094b0620d558e54a0e46b62e84b62ae4aad0a2cb42cd2d217c7ae4104"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/ampli/src/ampli.sdk.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/ampli/src/ampli.sdk.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/ampli/src/ampli.test.ts": {
@@ -3011,15 +3011,15 @@
       ]
     },
     "source:packages/adapters/ampli/src/ampli.ts": {
-      "fingerprint": "66888732891bf8beadff3191055631477ab8c66e9efe3e7ed00a50b624d269af",
+      "fingerprint": "170ee0c7d86f97ff89ec90bf77e973a41267afaf50bc22cf2c5b2d0031922795",
       "snapshot": {
-        "packages/adapters/ampli/src/ampli.ts": "50f00ec6470729a6b8710c07b5c18c40d7ed9aff8f1c0e2f2df7aa41ec6e9b0b"
+        "packages/adapters/ampli/src/ampli.ts": "83e1ce1983b38849d3475b285c83763e0ef437c19bbb72fae567e8387590b4d5"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/ampli/src/ampli.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/ampli/src/ampli.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/ampli/src/conformance.test.ts": {
@@ -3347,15 +3347,15 @@
       ]
     },
     "source:packages/adapters/amplitude/src/amplitude.sdk.test.ts": {
-      "fingerprint": "08290adc7b3f02b5543b7036c47c380a1620ef46b209346b554b06107e65f4c0",
+      "fingerprint": "619e3b1896cdf6079f666872830b6cf9b0cfc9a9cd518491effa060f1ebe034f",
       "snapshot": {
-        "packages/adapters/amplitude/src/amplitude.sdk.test.ts": "ae53170b8de6cd3493d60e70a870384da73b11e5e5e5daa62281a3e7f12b4699"
+        "packages/adapters/amplitude/src/amplitude.sdk.test.ts": "4fbb6f420a66ac445c6c820bbfc6cf2146cb543e28d2784ddfcbae363c2a8ede"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/amplitude/src/amplitude.sdk.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/amplitude/src/amplitude.sdk.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/amplitude/src/amplitude.test.ts": {
@@ -3419,27 +3419,27 @@
       ]
     },
     "source:packages/adapters/amplitude/src/utils/applyGroup.test.ts": {
-      "fingerprint": "e68974183c33345395d9912bce7dbcd697bc6a0d5bf72148608a39d522ee367b",
+      "fingerprint": "4cd0185b23bcae2d37076f6232f15087a64936e68c3a770982cbf7a002765c3b",
       "snapshot": {
-        "packages/adapters/amplitude/src/utils/applyGroup.test.ts": "d2985524c53c34c41fa1d724da3a15257874ca77856f31085df7fa9983421a88"
+        "packages/adapters/amplitude/src/utils/applyGroup.test.ts": "aee788f95fff029358a7cb56d109b7926057cb83b996bf8af737f22fd4b98e91"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/amplitude/src/utils/applyGroup.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/amplitude/src/utils/applyGroup.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/amplitude/src/utils/applyGroup.ts": {
-      "fingerprint": "133e05efb0139406eab2841854bec27ea6617716bdab1d0d9090a428d3032c74",
+      "fingerprint": "2565c4125d133350b7879c671247c20cbd4cb393ffc1894b85c99fa7a8616fcd",
       "snapshot": {
-        "packages/adapters/amplitude/src/utils/applyGroup.ts": "2fc63ba5ca40a25007b84acf915bd1bff2750b96161d726601d214ee3a902f4a"
+        "packages/adapters/amplitude/src/utils/applyGroup.ts": "01c5dc075915a42827fca7c33c7b6f0d84586400f817f71f212ce87d5137bcdf"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/amplitude/src/utils/applyGroup.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/amplitude/src/utils/applyGroup.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/amplitude/src/utils/applyPinnedCall.test.ts": {
@@ -3467,27 +3467,27 @@
       ]
     },
     "source:packages/adapters/amplitude/src/utils/applyTraits.test.ts": {
-      "fingerprint": "e2168a120d50d509ca41930d011078c1e79ed18baf86e861ff87d0ee25d699c7",
+      "fingerprint": "e8ca2a86f77f56c62be31f809e27a1416e063c06c5316f33c7235d9bed3f7e62",
       "snapshot": {
-        "packages/adapters/amplitude/src/utils/applyTraits.test.ts": "dea8320e70fa1102ddb3c2440a1f980c30cecccda81c127a19e9cdacd6835416"
+        "packages/adapters/amplitude/src/utils/applyTraits.test.ts": "7e67496ec0539a88115289674b5f2435a9db7d8b5dcec51aa6a3b35b6b9bbdfe"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/amplitude/src/utils/applyTraits.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/amplitude/src/utils/applyTraits.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/amplitude/src/utils/applyTraits.ts": {
-      "fingerprint": "0ae0930689d9f737df71e4e2bde00f4392353426070c4865f5fb66f305ae031f",
+      "fingerprint": "8908eb31652e537996ee6bbcebe3829ede8e8f8950334ce9d81928dd39ab72c6",
       "snapshot": {
-        "packages/adapters/amplitude/src/utils/applyTraits.ts": "471e16f34a5f5f6d62204c6b0cb993fdc4783922df261bffdc81f51d151fa1e9"
+        "packages/adapters/amplitude/src/utils/applyTraits.ts": "1079df23e3cd3ced85a89ddd6b9e828d4c45f80ecf26f2bfd8da47f4ea313509"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/amplitude/src/utils/applyTraits.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/amplitude/src/utils/applyTraits.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/amplitude/src/utils/createIdentify.test.ts": {
@@ -3515,15 +3515,15 @@
       ]
     },
     "source:packages/adapters/amplitude/src/utils/createUploads.test.ts": {
-      "fingerprint": "226b9f0db478fd8932e1bc83f4ea7981470a8adcd21ab5b66dfa9cc890f69432",
+      "fingerprint": "69367ac695cbba638c94a5a4bd1fc37dd16c722ae47479153a342ecb8f0a9519",
       "snapshot": {
-        "packages/adapters/amplitude/src/utils/createUploads.test.ts": "82e05baa2651d40d2cac909e251f38393a828d5b6c1db5a1057c158c1840597d"
+        "packages/adapters/amplitude/src/utils/createUploads.test.ts": "a97d42eb0c190266e253cecba74f5e5926529124e7b79adf2034798b2ba9c73a"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/amplitude/src/utils/createUploads.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/amplitude/src/utils/createUploads.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/amplitude/src/utils/getAmplitudeProperties.test.ts": {
@@ -4559,27 +4559,27 @@
       ]
     },
     "source:packages/adapters/mixpanel-node/src/mixpanel.test.ts": {
-      "fingerprint": "315e44299b287dc8c9488d1aba2baaa2c86976fba3f3ab71b913d203856e7045",
+      "fingerprint": "4b8d2fad88815d86cf7353d5924422bfdebfb0a8ddc0515c7b01602ac87f8c0c",
       "snapshot": {
-        "packages/adapters/mixpanel-node/src/mixpanel.test.ts": "28ff041f82ace7cd1faf6712e6894c7ca03f03cba4b80e537129cb86991dfb55"
+        "packages/adapters/mixpanel-node/src/mixpanel.test.ts": "37287968027a9424fc5438cd93d9ae0a89b30e89a46ba51c47949e6de7872ad0"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/mixpanel-node/src/mixpanel.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/mixpanel-node/src/mixpanel.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/mixpanel-node/src/mixpanel.ts": {
-      "fingerprint": "aa468b99e947f6ce37de12dd5dd40afbfb40d6e517dc2e01f671c3c13e87c6a1",
+      "fingerprint": "ea8f499cbf6885c48ff8c582b209486ff7904ea27d9e86c8331ede2f9150ca37",
       "snapshot": {
-        "packages/adapters/mixpanel-node/src/mixpanel.ts": "63a756b9eca361751a857e54041fa3567eb8f7c26b03d4029ef4e018b7a5846a"
+        "packages/adapters/mixpanel-node/src/mixpanel.ts": "77624fcffc98eb54d73fb7b479b86b265f8fd281b7ed67ab0dca5b295d3f4705"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/mixpanel-node/src/mixpanel.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/mixpanel-node/src/mixpanel.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/mixpanel-node/src/utils/createRequests.test.ts": {
@@ -5219,15 +5219,15 @@
       ]
     },
     "source:packages/adapters/posthog-react-native/src/fakePostHog.fixture.ts": {
-      "fingerprint": "c620aaae38167536e86f35a373889d8d0680bf70d6c36c379d66f433654a4ee9",
+      "fingerprint": "7ccfee4bc9a12620aac1f81e948ce92c1e25f31ad291d66f1ec113b86901f29f",
       "snapshot": {
-        "packages/adapters/posthog-react-native/src/fakePostHog.fixture.ts": "afd16157800a571ab51dbcfb7cbdc7bf2698bd18b20549d475f21ba78ad780a0"
+        "packages/adapters/posthog-react-native/src/fakePostHog.fixture.ts": "9e1edb0510ac66f8c8aca2d15626489dca78b2353d10641ee724760471cbe2ba"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/posthog-react-native/src/fakePostHog.fixture.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/posthog-react-native/src/fakePostHog.fixture.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/posthog-react-native/src/index.test.ts": {
@@ -5243,27 +5243,27 @@
       ]
     },
     "source:packages/adapters/posthog-react-native/src/posthog.test.ts": {
-      "fingerprint": "45a8dd3d853e1feb97e1219ff5f9139bd7ea373f95f4cd7492b0146e5bab4531",
+      "fingerprint": "51568afec1f38d37c1452733aff39f9276f1ee0f864ba03b6761ddb3092d7a14",
       "snapshot": {
-        "packages/adapters/posthog-react-native/src/posthog.test.ts": "ad08b5af33ba2bdca798351b2ef8a587e15a54bcb7dbfb8dc90e6db391025fa2"
+        "packages/adapters/posthog-react-native/src/posthog.test.ts": "adbcf8be5ed2f7c74e6b7676ec7c10459dc169bc216cda12719013ae0611f868"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/posthog-react-native/src/posthog.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/posthog-react-native/src/posthog.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/posthog-react-native/src/posthog.ts": {
-      "fingerprint": "ce978cdb33a44c4bd87319619a163789b6a7f28a0eacb3a835de60d1a080f0c1",
+      "fingerprint": "99427f4dae9b8c85af4a34906c376a7aa4a5b9225caf50805e8f74b2864f4228",
       "snapshot": {
-        "packages/adapters/posthog-react-native/src/posthog.ts": "acc928984965644a0f427b8333b2b0a0dd3eb149d5ac63ff39e61a859ab5af6d"
+        "packages/adapters/posthog-react-native/src/posthog.ts": "394e921f82ad14f0200aeb29078c0712930300228d6373777983bfecd932c36b"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/posthog-react-native/src/posthog.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/posthog-react-native/src/posthog.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/posthog-react-native/src/utils/applyCollection.test.ts": {
@@ -5387,27 +5387,27 @@
       ]
     },
     "source:packages/adapters/posthog/src/posthog.sdk.test.ts": {
-      "fingerprint": "80f6ba7d45a4895acd5cec763119318ae85fc1d079e24e6f528b8fc79d14801e",
+      "fingerprint": "0b4222da8a9ea74f730cfe06fe49a464f759d9d80aec3710f5bce80595ac8b72",
       "snapshot": {
-        "packages/adapters/posthog/src/posthog.sdk.test.ts": "7b277ee5d0666f1665499a080805da637621ae423bab7eb97f6c24ab051da8ba"
+        "packages/adapters/posthog/src/posthog.sdk.test.ts": "832dba32085bcf88e31493745f4ea7beb0568851184eee5042897b037469fc73"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/posthog/src/posthog.sdk.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/posthog/src/posthog.sdk.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/posthog/src/posthog.test.ts": {
-      "fingerprint": "f5d2e3bfa0d526657e7feace97eb0df2c8cd945298e85a39510bb7cb9d6db6b1",
+      "fingerprint": "b56544fdd254a703c209daddf859d6084a8081f5180de87b56961dc6131665d9",
       "snapshot": {
-        "packages/adapters/posthog/src/posthog.test.ts": "dd28e8c285ab03ec31cb4bd9d78a22f1a7db4c2d2d7bdc0a0d51ba1f2c27ea14"
+        "packages/adapters/posthog/src/posthog.test.ts": "757f6816e53424fedb690c4bbb29e21139d6e642346b4b6daeeba812f1bc40d5"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/posthog/src/posthog.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/posthog/src/posthog.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/posthog/src/utils/applyCollection.test.ts": {
@@ -5723,27 +5723,27 @@
       ]
     },
     "source:packages/adapters/segment-node/src/segment.test.ts": {
-      "fingerprint": "56ce956aa870709db8b63901f70a710395a13c28e0841e6aa5ccaa4a6d24edb4",
+      "fingerprint": "5398866f91eba76e47aa9e428ab7ff45ccb6b48e12403cb69ea374280b69f529",
       "snapshot": {
-        "packages/adapters/segment-node/src/segment.test.ts": "232276b8e25a6f462fd7cefd512c3ed5e58a1abf6303295d5f2e7e5c59889dda"
+        "packages/adapters/segment-node/src/segment.test.ts": "45a4143999f6d4c73e47ce4993fbd501f884db183757de864ad8de4c4ed1c059"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/segment-node/src/segment.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/segment-node/src/segment.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/segment-node/src/segment.ts": {
-      "fingerprint": "91dc0c9f1869fe9113d7c2b2ac0b1b48ec83bb9515467535cb9adb099cfbe5f2",
+      "fingerprint": "9d82bfd5f7e3b9bf5fea9797efb414b4f5d822f7fefd2469f8f886be657536fd",
       "snapshot": {
-        "packages/adapters/segment-node/src/segment.ts": "078d68093c8477d91d861d0fca41ac2bc55373d139bb01fab01e466d957e043b"
+        "packages/adapters/segment-node/src/segment.ts": "ec6788367c9972b79ed7782b9d43d0156de528553c6e72b5315e904b1fff5864"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/segment-node/src/segment.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/segment-node/src/segment.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/segment-node/src/utils/createFlush.test.ts": {
@@ -5831,27 +5831,27 @@
       ]
     },
     "source:packages/adapters/segment-react-native/src/segment.test.ts": {
-      "fingerprint": "b80a2c37ef73e3e95fac864a2c3082c8cfe871f1639388460d6f0dc339d0c576",
+      "fingerprint": "0cc20697d12fe3569b1276b04026ccef24b30dcad4815cb9f5a7f8dc06607869",
       "snapshot": {
-        "packages/adapters/segment-react-native/src/segment.test.ts": "33740283ac7db430a78b8c936fccd001feeab9629ae4a28f8f30772b71a80f86"
+        "packages/adapters/segment-react-native/src/segment.test.ts": "c4531ca211dd077e6b39ac88d8b1afbb2e6b864bd83fcce727a4d7cb16732001"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/segment-react-native/src/segment.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/segment-react-native/src/segment.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/segment-react-native/src/segment.ts": {
-      "fingerprint": "264191a9f329657b600a6327c953b3eff0a9331b2cc51b02d38d8790f806d19e",
+      "fingerprint": "e27ef7160af2d173c262101b77a09dc1107ef6773e33464938e505d3a900a542",
       "snapshot": {
-        "packages/adapters/segment-react-native/src/segment.ts": "82e836ac0701a0976d75a15dcc1dfb3e01b30150e44b7832e258f679dd7e438a"
+        "packages/adapters/segment-react-native/src/segment.ts": "791c22a8066ae6516511b055d47add0e48f9abfe500c4bf062975fd62a8e3a6b"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
       "evidence": [
-        "Changed: packages/adapters/segment-react-native/src/segment.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/segment-react-native/src/segment.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     },
     "source:packages/adapters/segment-react-native/src/utils/getSegmentProperties.test.ts": {
@@ -8264,6 +8264,246 @@
       "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
         "Changed: packages/core/src/utils/start.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+      ]
+    },
+    "source:docs/provider-limitations.md": {
+      "fingerprint": "ea8814d3829419513a5603250e1f325ed04ad04bb3f166c561b087d31ff022ff",
+      "snapshot": {
+        "docs/provider-limitations.md": "193ed271783393c89d616911513807c59baaf0b31a5fefbba2d17a864df1d621"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: docs/provider-limitations.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:docs/verification.md": {
+      "fingerprint": "84f8fc9c3effe6246a7a2a323a17908783e9e7a00afaf0986f2f355a272d800f",
+      "snapshot": {
+        "docs/verification.md": "7ebcc6aa410a9ecea35b6722e802537203e750e2a8e190ab9aff3e712d88d12d"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: docs/verification.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/ampli/src/utils/createUploads.ts": {
+      "fingerprint": "9d539a0b83a728cce16d51522d860068b8afd481845408829e4996eb70cb3fb8",
+      "snapshot": {
+        "packages/adapters/ampli/src/utils/createUploads.ts": "dc726f35be3905c6fc333d7531f80e5f495ad84970e6fa21e7f212c11514f33b"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/ampli/src/utils/createUploads.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/amplitude/src/types/internal/Uploads.ts": {
+      "fingerprint": "39fe643f71d202ff6d4b99f5a0364d83fcd5a634cd67772bbe28864badc87ca6",
+      "snapshot": {
+        "packages/adapters/amplitude/src/types/internal/Uploads.ts": "b1c6af4c7fea2f489352a729d52438878110292fc916bc3d21708f3345ba5a09"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/amplitude/src/types/internal/Uploads.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/amplitude/src/utils/createUploads.ts": {
+      "fingerprint": "3f636369e29fd756079360d041cdf106ff468bb134d29d18482b7556476a9490",
+      "snapshot": {
+        "packages/adapters/amplitude/src/utils/createUploads.ts": "dc726f35be3905c6fc333d7531f80e5f495ad84970e6fa21e7f212c11514f33b"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/amplitude/src/utils/createUploads.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/firebase-react-native/README.md": {
+      "fingerprint": "171678c19500116fbd00b5c388f9041392ba131b35b926c0afc96c00af913977",
+      "snapshot": {
+        "packages/adapters/firebase-react-native/README.md": "f23cc7a2831e2933856dd8bd387155886e122786d296ee09a2241b2e792d9a82"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/firebase-react-native/README.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/posthog-react-native/README.md": {
+      "fingerprint": "c4e2a833289afc8f4f96c8201159d4818978e18a051ca14ed3d2768e7283d282",
+      "snapshot": {
+        "packages/adapters/posthog-react-native/README.md": "fe326420dbf0a319f3df782978a2883efc744f2beade6e7c0a5785625fe72fb6"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/posthog-react-native/README.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/posthog-react-native/src/posthog.sdk.test.ts": {
+      "fingerprint": "c475ec568be44afff73c2046de9f70130c4d093e2281c347c7b97b8828da9646",
+      "snapshot": {
+        "packages/adapters/posthog-react-native/src/posthog.sdk.test.ts": "ced2ab3a3e07f4e9968e83d71830115305d208292de5f0d8c136acb310324aae"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/posthog-react-native/src/posthog.sdk.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/posthog-react-native/src/realPostHog.fixture.ts": {
+      "fingerprint": "9b7dc4af2269ff51e3300adcce9dd3bca824d51563897d0a48a65ed596d22c5b",
+      "snapshot": {
+        "packages/adapters/posthog-react-native/src/realPostHog.fixture.ts": "31094e9bc461d574774939d214e8113dc874753b08b6ae9a8e005be73e63362d"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/posthog-react-native/src/realPostHog.fixture.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/posthog-react-native/src/utils/constants/storage.ts": {
+      "fingerprint": "2154b2746a7c13c8ea001da57103d133241052724de69b1cbde942da29511cd3",
+      "snapshot": {
+        "packages/adapters/posthog-react-native/src/utils/constants/storage.ts": "2b6ec0d1204a67d165d24116590b67f0b4ee5648e1c867dbb60ad6e4653ae742"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/posthog-react-native/src/utils/constants/storage.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/posthog-react-native/src/utils/createFlush.ts": {
+      "fingerprint": "792ee3a422cd1b708c553d1fab8b4bc8f028375875bbd66f4b07fa173fda80b1",
+      "snapshot": {
+        "packages/adapters/posthog-react-native/src/utils/createFlush.ts": "6fa9713ca319017620edeafaa1039f53e676f7a011d760fe0d921dc1d68de6e4"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/posthog-react-native/src/utils/createFlush.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/posthog-react-native/src/utils/isOptedOut.ts": {
+      "fingerprint": "bf4ffa97e24c2dd0b3b87b4e9fa54aede7c9d84de258d4d105af9db4949e7fa1",
+      "snapshot": {
+        "packages/adapters/posthog-react-native/src/utils/isOptedOut.ts": "707e7f8cc8fc9d9507c751d2194b5d664255fe60d237dce30a4220d4bc735931"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/posthog-react-native/src/utils/isOptedOut.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/posthog/src/fakePostHog.fixture.ts": {
+      "fingerprint": "3bc2ad521ff01426bfe2eaa919b982a94ffcf20b74229f91a60e7c128f5bc7e9",
+      "snapshot": {
+        "packages/adapters/posthog/src/fakePostHog.fixture.ts": "9efd46635b5cf2b325af8c1a9568a7cdb0c1446057bef06d2594a2f23aa06d66"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/posthog/src/fakePostHog.fixture.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/posthog/src/utils/isOptedOut.ts": {
+      "fingerprint": "1db2f6daf59a511614fea06b281386894258d733cd0395e92e7df92642b14748",
+      "snapshot": {
+        "packages/adapters/posthog/src/utils/isOptedOut.ts": "1d2cf7e6470e1096cbc44569472931adc2eac39d9bbfcb53ac99325eeefe7e2a"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/posthog/src/utils/isOptedOut.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/segment-node/README.md": {
+      "fingerprint": "af784674cbe4cd7bbe79c224add6d66c65d185944446533be8a2686d347b7d39",
+      "snapshot": {
+        "packages/adapters/segment-node/README.md": "5d7e274e947141bb23eb71dd205616c71dfbc05b6f41de9d9e8b1b0fd8ac7f5c"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/segment-node/README.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/segment-node/src/utils/getCallSize.test.ts": {
+      "fingerprint": "0cc53753eed2f2f7dfa16cb6e9962e6e63ac7facbf6d7df1f5bab384e3900fbc",
+      "snapshot": {
+        "packages/adapters/segment-node/src/utils/getCallSize.test.ts": "dbbe2fa4eb047dbae560c8549cd80c3ac887cd1b59dd150463f048cad2d3cb04"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/segment-node/src/utils/getCallSize.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/segment-node/src/utils/getCallSize.ts": {
+      "fingerprint": "d6bfba34e39c1468c40988bb4700d96c36d5fdc704bb09e6bd3801c5c83f7513",
+      "snapshot": {
+        "packages/adapters/segment-node/src/utils/getCallSize.ts": "ca2e13094f090429496bb870ee75898e7063bd0dab9e1318ddadb59e44ca6657"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/segment-node/src/utils/getCallSize.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/segment-react-native/README.md": {
+      "fingerprint": "3b2c93a66955d4e0e0164482f0f16dd2ad801d9a67ed57962b880aa7f09ae3f5",
+      "snapshot": {
+        "packages/adapters/segment-react-native/README.md": "1071b8fa0a82c525416f30e0a3c42c98f2b7760cddb0667b7821d0fa037581bf"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/segment-react-native/README.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/segment-react-native/src/utils/getCallSize.test.ts": {
+      "fingerprint": "9cdc7bb73327e13902ced31f832e2e9a116c948e2acc8ff8931208733df06b3b",
+      "snapshot": {
+        "packages/adapters/segment-react-native/src/utils/getCallSize.test.ts": "dbbe2fa4eb047dbae560c8549cd80c3ac887cd1b59dd150463f048cad2d3cb04"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/segment-react-native/src/utils/getCallSize.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+      ]
+    },
+    "source:packages/adapters/segment-react-native/src/utils/getCallSize.ts": {
+      "fingerprint": "65c0b95d04003659a0f1b9e6685398f511de6c81d7618d7e1e68d84f556ee6b7",
+      "snapshot": {
+        "packages/adapters/segment-react-native/src/utils/getCallSize.ts": "ca2e13094f090429496bb870ee75898e7063bd0dab9e1318ddadb59e44ca6657"
+      },
+      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "outcome": "updated",
+      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "evidence": [
+        "Changed: packages/adapters/segment-react-native/src/utils/getCallSize.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
       ]
     }
   }

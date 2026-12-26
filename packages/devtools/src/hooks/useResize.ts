@@ -70,14 +70,16 @@ export const useResize = ({
       onSizeChange(clamp(startSize + getDragDistance(event, move)));
     };
 
-    const handlePointerUp = () => {
+    const handleDragEnd = () => {
       handle.removeEventListener("pointermove", handlePointerMove);
-      handle.removeEventListener("pointerup", handlePointerUp);
+      handle.removeEventListener("pointerup", handleDragEnd);
+      handle.removeEventListener("pointercancel", handleDragEnd);
     };
 
     handle.setPointerCapture(event.pointerId);
     handle.addEventListener("pointermove", handlePointerMove);
-    handle.addEventListener("pointerup", handlePointerUp);
+    handle.addEventListener("pointerup", handleDragEnd);
+    handle.addEventListener("pointercancel", handleDragEnd);
   };
 
   const handleKeyDown = (event: KeyboardEvent) => {

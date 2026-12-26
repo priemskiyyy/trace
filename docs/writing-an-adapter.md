@@ -97,13 +97,13 @@ An answer the contract does not allow is a failure with `TraceError` `INVALID_AN
 
 **An identity the provider refuses is a failure when sending it anyway would file that user's events under someone else's history** (Heap merges its anonymous history into the next user identified). Throw a failure such as `DELIVERY_FAILED`, never `UNSUPPORTED`, so the lane skips that user's events as `identity-failed` instead of risking them.
 
-**Check the account when you await.** If `track` awaits anything account-dependent, compare `context.currentGeneration()` with `event.identity.generation` afterward, and answer `skipped: auth-subject-mismatch` when they differ.
+**Check the account when you await.** If `track` awaits anything account-dependent, compare `context.currentGeneration()` with `event.identity.generation` afterward, and answer `skipped: auth-subject-mismatch` when they differ. Look at `context.signal` there as well. When it aborted, Trace has gone on without this call, so hand nothing to the provider and answer `indeterminate`.
 
 **Time comes from the context.** An adapter never reads the wall clock: `context.now()` is the Trace's clock, so an age rule such as Mixpanel's five-day window runs on the same clock the event was stamped with, and on a test's clock when one is injected.
 
 **Types before runtime checks.** What the types enforce (required options, a mapping typed from the registry, a value's shape) is not checked again at runtime. Runtime code handles only what arrives at runtime: event data, the provider's own answers, the SDK's state.
 
-**`collection` only for a reversible, non-destructive switch.** One that deletes a profile or cannot be turned back on is left out, and the README says why.
+**`collection` only for a reversible, non-destructive switch.** One that deletes a profile or cannot be turned back on is left out, and the README says why. Trace calls it when the destination opens and when consent changes, and not after a `reset`. When the provider's reset forgets its opt-in or opt-out, as PostHog's does, the adapter remembers the last `collection` and applies it again at the end of its `reset`. Otherwise a sign-out stops the provider for everybody who comes after, or starts it for somebody who refused.
 
 **Text over a provider's limit.** Where the provider cuts over-long text itself, report `truncated` and let it cut. Where the provider refuses over-long text rather than cutting it, cut the text yourself only where a loss can name the path (properties, context); where no loss can name it (an identity update), leave the value out whole and throw `UNSUPPORTED`, so no stored profile value is ever altered silently or partly.
 

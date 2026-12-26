@@ -90,38 +90,38 @@
       ]
     },
     "skill:packages/core/skills/gate-consent/SKILL.md": {
-      "fingerprint": "2402c7a26539405a269104020475aa7c82885addbb0f4d8d02e8a927d3f4ea75",
+      "fingerprint": "7ec0829ebf662756c6754467a8e7134f7716efdfa48c9fdfcf693f4b9869bca9",
       "snapshot": {
         "docs/consent.md": "d2638ba096c16b1e46c9cfaf148e5f29417b39557e15d41cbb8188611842c2d9",
         "docs/servers.md": "634cfacbb5af8c3c5d17ead4d24a4de49f8eaee12be4a15a9c5c67db152e97e6",
         "packages/core/skills/gate-consent/SKILL.md": "489f49e257998a0cf4cde76bd534b1edde216415de32f7313d3069d76f970bec",
         "packages/core/src/types/TraceConsent.ts": "0b916639fd3edc28f5758824898fc1226ea819cacabb400e6f8adc3b45972eee",
-        "packages/core/src/utils/Trace.ts": "9853fe33600990d817b85e8557eaa2b87b3349fc752827ebe1ad2e3a55b2ef9f",
+        "packages/core/src/utils/Trace.ts": "e090acfeda77d26db006bb4c286b9b80ca316e020f6becc320d387e16cd3f88b",
         "packages/core/src/utils/internal/consent/ConsentState.ts": "de75c4d8a6a6120341a27843f1e420fa20a8fa06d05cc9d68c0480b2eb40d6c4"
       },
-      "head": "36e48e9f04ec13adf8cc29ec667a6ee0d54c05c4",
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/skills/gate-consent/SKILL.md at 4fd3fcc48fd10679a4f19d1e488d77ba19482442"
+        "Changed: packages/core/src/utils/Trace.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
       ]
     },
     "skill:packages/core/skills/identify-users/SKILL.md": {
-      "fingerprint": "22f5e11e767d528e0921198f9848ffe9c97228e222c285eec4fd4b4e5b80a9e6",
+      "fingerprint": "4401747803b0760528af38f6daddb4030b23caf37c50e7a7becb7ac395153f67",
       "snapshot": {
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
         "docs/groups.md": "6f61a93321eb85493ca1f83eadd16cdb8de8b48e3324b04afe7a614383496aa0",
         "docs/privacy.md": "f1b45ba47dc85d968728f2a36e8b2c919d0764d25c4e3cfd946db1d58c65e99c",
         "docs/users.md": "755e8c821ef0f48a77d51c0d138b4acd130a6e8aa28d538c94e833bfc07694fd",
         "packages/core/skills/identify-users/SKILL.md": "93094d7fe37653739bdd7497a470528195b663eccddb686e37e2e6c8238792dd",
-        "packages/core/src/utils/Trace.ts": "9853fe33600990d817b85e8557eaa2b87b3349fc752827ebe1ad2e3a55b2ef9f",
+        "packages/core/src/utils/Trace.ts": "e090acfeda77d26db006bb4c286b9b80ca316e020f6becc320d387e16cd3f88b",
         "packages/core/src/utils/internal/identity/planIdentity.ts": "66440b45f8ae4091658983197d43e9179395f9f9e0776f8569ee4385d29450ff"
       },
-      "head": "36e48e9f04ec13adf8cc29ec667a6ee0d54c05c4",
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/skills/identify-users/SKILL.md at 4fd3fcc48fd10679a4f19d1e488d77ba19482442"
+        "Changed: packages/core/src/utils/Trace.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
       ]
     },
     "skill:packages/core/skills/migrate-to-trace/SKILL.md": {
@@ -160,7 +160,7 @@
       ]
     },
     "skill:packages/core/skills/trace-runtime/SKILL.md": {
-      "fingerprint": "57b61ec3f17fde80754da7f077dfaf4546e24cc30680aea0562a987d979fdc99",
+      "fingerprint": "34d37372169e45d6fa444947b597fe223b3ffe11c1abff4f18ad9a94657ac4cd",
       "snapshot": {
         "docs/configuration.md": "5f9d364d031c39760cef1004524eeec6ed5e37871454c1e249ef5f99c810529f",
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
@@ -181,17 +181,17 @@
         "packages/core/src/types/Receipt.ts": "f2b473406c457dec9508ab29652514dc5ec06ac22da189b64884b5565832084f",
         "packages/core/src/types/ReceiptStatus.ts": "4ebf0c1f42f13cf09320f0067ebcca4ff1638313cb538aa594d26fab77943e34",
         "packages/core/src/types/TraceOptions.ts": "214dba807f85098d28f2cc279795e1d32408e4b061da5bf596032ad28e65e77c",
-        "packages/core/src/utils/Trace.ts": "9853fe33600990d817b85e8557eaa2b87b3349fc752827ebe1ad2e3a55b2ef9f"
+        "packages/core/src/utils/Trace.ts": "e090acfeda77d26db006bb4c286b9b80ca316e020f6becc320d387e16cd3f88b"
       },
-      "head": "36e48e9f04ec13adf8cc29ec667a6ee0d54c05c4",
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/skills/trace-runtime/SKILL.md at 4fd3fcc48fd10679a4f19d1e488d77ba19482442"
+        "Changed: packages/core/src/utils/Trace.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
       ]
     },
     "skill:packages/core/skills/track-on-server/SKILL.md": {
-      "fingerprint": "2fc7c130d25f9fb41c54a1200536241b4c190554a21a53b21b4b45bcd76a6657",
+      "fingerprint": "650ba94579c03309696c7bf862e326f8d7ca72b4eb1112808f6d7a366aa4f8d6",
       "snapshot": {
         "docs/flush.md": "8f0af3852e59e1df095003964141c760861f2cf73e5f25eab3aac62560fc955d",
         "docs/server-rendering.md": "280daf96e5abc8c0853091004be84d5828c651b790a29f768ff78f91373f3ca9",
@@ -200,13 +200,13 @@
         "packages/adapters/mixpanel-node/README.md": "72a860c3cc8b406f58e7f479e147873aada2941bda1b7e0a10ea7180bc9c464d",
         "packages/adapters/posthog-node/src/types/PostHogAdapterOptions.ts": "562b1a17d8d5d299d93dc228ce355886517c9b949479906ac6011596bbbc7afb",
         "packages/core/skills/track-on-server/SKILL.md": "90379a280a7e96b1a25b4ad2bf6687949ae9071b812f70333de2f48a0d296b71",
-        "packages/core/src/utils/Trace.ts": "9853fe33600990d817b85e8557eaa2b87b3349fc752827ebe1ad2e3a55b2ef9f"
+        "packages/core/src/utils/Trace.ts": "e090acfeda77d26db006bb4c286b9b80ca316e020f6becc320d387e16cd3f88b"
       },
-      "head": "36e48e9f04ec13adf8cc29ec667a6ee0d54c05c4",
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/skills/track-on-server/SKILL.md at 4fd3fcc48fd10679a4f19d1e488d77ba19482442"
+        "Changed: packages/core/src/utils/Trace.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
@@ -331,7 +331,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9053057ccb0b35df6d790fafbbaa6406f079c18b743d63c5340f69a83193b32b",
+      "fingerprint": "db7c82414a49a117f150f8c506b6fa562bc393c48a76847dd1752de7d22debeb",
       "snapshot": {
         "_artifacts/domain_map.yaml": "aa6572e0c43016948a583b498d56564b847364162fe4d96cd11f9f0a8e98b880",
         "_artifacts/skill_spec.md": "7f0506234e162640a6141716cb7d72474bc4f1cea9765a57d9b48f3aaa5768a5",
@@ -418,7 +418,7 @@
         "packages/core/src/types/TrackContext.ts": "7dbbab5234b4dbab964694be5af4f2d2c5a59eb79ebe48ddadbe653abd92948b",
         "packages/core/src/types/TrackResult.ts": "2bb99469e71a0aced727763eecf94529be6ba9a1814902056321bf50458bf19e",
         "packages/core/src/types/TrackedEventOf.ts": "1d540e054ac552b90488496f7b58b290ce2bfcc8a3094b8e1a6abd4afb6bdaa9",
-        "packages/core/src/utils/Trace.ts": "9853fe33600990d817b85e8557eaa2b87b3349fc752827ebe1ad2e3a55b2ef9f",
+        "packages/core/src/utils/Trace.ts": "e090acfeda77d26db006bb4c286b9b80ca316e020f6becc320d387e16cd3f88b",
         "packages/core/src/utils/event.ts": "0982e7531910ac69d1f420374d1efac001bc5c4b920a833defc70ae38adb3666",
         "packages/core/src/utils/internal/consent/ConsentState.ts": "de75c4d8a6a6120341a27843f1e420fa20a8fa06d05cc9d68c0480b2eb40d6c4",
         "packages/core/src/utils/internal/identity/planIdentity.ts": "66440b45f8ae4091658983197d43e9179395f9f9e0776f8569ee4385d29450ff",
@@ -459,11 +459,11 @@
         "packages/vue/src/context/TraceProvider.ts": "5316cec97120f59dd8da66d3e5b41e640752fe6451f2a0d509af82f594e780b3",
         "packages/vue/src/index.ts": "70dc6c48ab22602afb3a13f2f27b45cb759847c20cda1c89cdd4690fdd24ad27"
       },
-      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
       "evidence": [
-        "Changed: packages/adapters/amplitude/README.md, packages/adapters/google-analytics/README.md, packages/adapters/posthog/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
+        "Changed: packages/core/src/utils/Trace.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
       ]
     },
     "source:docs/api.md": {
@@ -479,27 +479,27 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "82360e28ac0aa573b042479ad150f3a8923d4114dd30aeee60d727319d87b8ea",
+      "fingerprint": "c22da544a687439334ffe4fee1fdbb062f966fdfcc89076e151e5945138837f7",
       "snapshot": {
-        "CONTRIBUTING.md": "6e08f0149d95056de012a8ee0f664472018abe12348387f837bd508b80d3b443"
+        "CONTRIBUTING.md": "ad9a68a9eabc486b6e3186735629b9b9cfd1b24cb42ee6d8d0e8d0a6e9a01987"
       },
-      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
       "outcome": "no-change",
-      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at fb7d1cba3f09d23984b4a44df2d972407092e140"
+        "Changed: CONTRIBUTING.md at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
-      "fingerprint": "c4f70785a9d0b6ca916f5212ab0c1c0562c48585024e4b8bab64c77bcf733ee8",
+      "fingerprint": "66e3789ad68ade9440c91bd487c52e0f2fbd05d6c7ce384fe9df401c76fe5888",
       "snapshot": {
-        ".github/workflows/docs.test.yml": "2505139a46f6d3c22d737457a1d22462114105ad0e3f6d46cdd2f7ff4fe49482"
+        ".github/workflows/docs.test.yml": "bddf70aca2de5ee669a0624cb7931c9d5873ec1ef8208b0b105083052d233d6c"
       },
-      "head": "fb7d1cba3f09d23984b4a44df2d972407092e140",
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
       "outcome": "no-change",
-      "reason": "Snippet verifier, its declarations, the check script and CI paths; no skill teaches them",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
       "evidence": [
-        "Changed: .github/workflows/docs.test.yml at fb7d1cba3f09d23984b4a44df2d972407092e140"
+        "Changed: .github/workflows/docs.test.yml at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
       ]
     },
     "source:scripts/snippets/google-analytics-adapter/src/events.d.ts": {
@@ -803,15 +803,975 @@
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "c38d5d382a927f7870ccb564a81f4c8f686ea819516f12e265cba1e569e80dda",
+      "fingerprint": "cf3c0f65f08b94967fe5f2e10c01e8dafe9cbb00347949221677e38b0de66db8",
       "snapshot": {
-        "pnpm-workspace.yaml": "f3182fc6848b058912329e23ebc2568c55c085a95c7378adf3ddcb2e0eb0d77c"
+        "pnpm-workspace.yaml": "56d11221339383cf906c073e97069b3c5cf55caf44770a3eb8ca6c85ef736968"
       },
-      "head": "e06240ef1c40c1c8a5f08826e6c7aa28c5892b73",
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at e06240ef1c40c1c8a5f08826e6c7aa28c5892b73"
+        "Changed: pnpm-workspace.yaml at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:.github/workflows/packages.test.yml": {
+      "fingerprint": "51b369049615bfa5ae1a31908d10ae26555050bc611dd3e0a4faac99e398381a",
+      "snapshot": {
+        ".github/workflows/packages.test.yml": "72c04209d9f36146995c9c66ed6a9b1300f82b54b261aa159f9471027c75d79a"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: .github/workflows/packages.test.yml at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:docs/tsconfig.json": {
+      "fingerprint": "85d1635e5ce6ac67e33f0326fc05fbcfc12dc367a9ef970a629d8c859569aefe",
+      "snapshot": {
+        "docs/tsconfig.json": "a36edcf68a95b97158ad02a0d06f7163c345e6b5fe8e9313775309c025a43741"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: docs/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:examples/expo/tsconfig.json": {
+      "fingerprint": "02ea67bae86ddc1473b7e4c7e53094240c8a66649c9f3f0fa3920d7945373619",
+      "snapshot": {
+        "examples/expo/tsconfig.json": "1d63f361950f50f699f05c57d25d8b09339610f3f27dfdbbf211a7be0fbfdf93"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: examples/expo/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:examples/react/tsconfig.json": {
+      "fingerprint": "5c31641b1c5163b7ba85eeadf6b9c1d1e150ec477933a84adcab9059fc3611df",
+      "snapshot": {
+        "examples/react/tsconfig.json": "4a0178a5affe06d8e6762da36e4f7086f077f2492ca1faae6cc881dbc86fa014"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: examples/react/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:examples/server/tsconfig.json": {
+      "fingerprint": "c38b6855561da730b1f342da66f7ccfd4b1efc3c4a1b6779fdf4dddc2e1bb34b",
+      "snapshot": {
+        "examples/server/tsconfig.json": "092672a96719aa12816e11d17818d3e19f6c56b92fbb16e7612c363a3a004ba3"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: examples/server/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:examples/shared/tsconfig.json": {
+      "fingerprint": "71ad1565bc8ec04c85c064b63b67d5edaaf364cc82db8c0a4c9e58611481f893",
+      "snapshot": {
+        "examples/shared/tsconfig.json": "18fb7a9dd69ea065b79c06ec604c5bed3f6bfc7a10d66bcf5d1ef28d62e3a537"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: examples/shared/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:examples/solid/tsconfig.json": {
+      "fingerprint": "227972bf8e26ccf7c83382463bf975d31dbbc0f19ece3c25afc11f19b518eda5",
+      "snapshot": {
+        "examples/solid/tsconfig.json": "d90120655db3e127f69446d309d873684cc315699cf65cd897e86991149e218d"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: examples/solid/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:examples/svelte/src/components/Shop/CartPanel.svelte": {
+      "fingerprint": "1e34f3f4c5063d0944f581f8b0468d8a681ebb73b76322782d12869b1aaa860a",
+      "snapshot": {
+        "examples/svelte/src/components/Shop/CartPanel.svelte": "bf5f19d3bdcec62c7f5a70931ecece352eb0f4a003fd8faa702aa91779a34ab6"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Shop/CartPanel.svelte at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:examples/svelte/src/components/Shop/LatestReceipt.svelte": {
+      "fingerprint": "a16177817d9999ac551973bc9f995489f03e798917b10f88d28360cec2c264d7",
+      "snapshot": {
+        "examples/svelte/src/components/Shop/LatestReceipt.svelte": "7b946dbd0cfae51f6a17cb09f02afe94efe7b83d6d552c15c04da2c978a9d8f0"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Shop/LatestReceipt.svelte at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:examples/svelte/src/components/Shop/ProductGrid.svelte": {
+      "fingerprint": "a53974c4be1db9a2598386135d6229dd7411017f5a5881235f322c8e8b68a199",
+      "snapshot": {
+        "examples/svelte/src/components/Shop/ProductGrid.svelte": "7405912fd21ebbca692062423b03ec0291649b9511e6c4379e1b38940a751108"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Shop/ProductGrid.svelte at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:examples/svelte/tsconfig.json": {
+      "fingerprint": "27ced6f7c32720613f10375bdd19dfb7a81496456b28a9be3ad1989ed2480577",
+      "snapshot": {
+        "examples/svelte/tsconfig.json": "8eb8dfd6127cdf665b8062064b876c1ff078bab24ff05afdada4077aec213c81"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: examples/svelte/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:examples/vue/tsconfig.json": {
+      "fingerprint": "36ae98b10112d779bc5e40e4efe0a889828f7579ef34033c392a77f42fb10930",
+      "snapshot": {
+        "examples/vue/tsconfig.json": "0c7aef88e1bdbbc16a3a36f700b240844c4ebb830aab7e5c4b724af51a615687"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: examples/vue/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/ampli/src/trackedEvent.fixture.ts": {
+      "fingerprint": "57df8b4cff383b116d19954d36ba43f95ed4b933a4348c2f46d19721d7957a2e",
+      "snapshot": {
+        "packages/adapters/ampli/src/trackedEvent.fixture.ts": "f0916a4c93c38d955257ba7d0ad65fa47a0931692a9bbf043a1bc319b39ece02"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/ampli/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/ampli/src/utils/createIdentify.ts": {
+      "fingerprint": "c6ee663171186a1bc30298d71c4eaf8456b6fff8e5ef9c9015cf54ad03199713",
+      "snapshot": {
+        "packages/adapters/ampli/src/utils/createIdentify.ts": "1ff89fba32d011a98c52d011db9bd92b0c313edf1e05930a1168c48ee636305b"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/ampli/src/utils/createIdentify.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/ampli/tsconfig.json": {
+      "fingerprint": "006e560879dba988272786f85f9037588ac56fce8fa469c67947793ac7b73f79",
+      "snapshot": {
+        "packages/adapters/ampli/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/ampli/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/amplitude-node/src/trackedEvent.fixture.ts": {
+      "fingerprint": "86a6ac00757b5292f79b581a49e986024e667ad8061bf5b4f1029df84745249f",
+      "snapshot": {
+        "packages/adapters/amplitude-node/src/trackedEvent.fixture.ts": "97fd9e755a30aba9985d01f19458a7eb16b60b92faf92c1064d292730524cfa1"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/amplitude-node/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/amplitude-node/tsconfig.json": {
+      "fingerprint": "94044f450d622096091bb515f061ef4a2f4125e6b1ecee5204809426c9739255",
+      "snapshot": {
+        "packages/adapters/amplitude-node/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/amplitude-node/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/amplitude/tsconfig.json": {
+      "fingerprint": "69e5f06e5388e323342bc57ea39d9bc188e7ef4344de8ddd774fd1e3061aaaf2",
+      "snapshot": {
+        "packages/adapters/amplitude/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/amplitude/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/console/tsconfig.json": {
+      "fingerprint": "0a019dd3eee040cbfda046b32913eb452ba637add09fd6f7d7eb8acce5be6a61",
+      "snapshot": {
+        "packages/adapters/console/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/console/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/fathom/src/trackedEvent.fixture.ts": {
+      "fingerprint": "46172b7cc202c7916ae53d823d1b45ba57a0e5f685bb9902f51d6b3006806cd5",
+      "snapshot": {
+        "packages/adapters/fathom/src/trackedEvent.fixture.ts": "aeb93cb2805a131161b751780a91f3b060a2963b3e2a9dc77cf5331c7db956b4"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/fathom/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/fathom/tsconfig.json": {
+      "fingerprint": "9de691c69a4d3f00fe3104ecf20cba8ea8411d906c51cf95fab0b1d6b226d9a6",
+      "snapshot": {
+        "packages/adapters/fathom/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/fathom/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/firebase-react-native/src/trackedEvent.fixture.ts": {
+      "fingerprint": "ebc2fa037dba52b21d6fff350a46fb517cf2810935587f121241797736bd5067",
+      "snapshot": {
+        "packages/adapters/firebase-react-native/src/trackedEvent.fixture.ts": "b7a57e5416923e1e5de0440ec410bea95a2933a51a085230c94f0ef11abacd2f"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-react-native/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/firebase-react-native/tsconfig.json": {
+      "fingerprint": "f3ee5e24414d50737b8aeb68672e14b00072f813fb2350bd26ad6821a8642fad",
+      "snapshot": {
+        "packages/adapters/firebase-react-native/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-react-native/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/firebase/src/trackedEvent.fixture.ts": {
+      "fingerprint": "2b9eef991f2e7963c69c0c2acdaabcddd4467985e0c1859438a09368323e848c",
+      "snapshot": {
+        "packages/adapters/firebase/src/trackedEvent.fixture.ts": "b7a57e5416923e1e5de0440ec410bea95a2933a51a085230c94f0ef11abacd2f"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/firebase/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/firebase/tsconfig.json": {
+      "fingerprint": "5d02b0bbcbd2ba370185d98ab7805c498b6ad0b4c6a384715c915338597c3a93",
+      "snapshot": {
+        "packages/adapters/firebase/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/firebase/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/google-analytics/src/fakeGtag.fixture.ts": {
+      "fingerprint": "4e0e0b1ef394b1037950833d019d8ba23ffb8b68df456f8a840e2698360f9e3d",
+      "snapshot": {
+        "packages/adapters/google-analytics/src/fakeGtag.fixture.ts": "817090457f6d7d4d8bad5784e3e5eb5a13366afdb58edcaa233a4d4e1dff3569"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/google-analytics/src/fakeGtag.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/google-analytics/src/trackedEvent.fixture.ts": {
+      "fingerprint": "bcd2d382fe9c25c028b0d494e84e0dc099bbb56f5f11f41d9dd0b981e567c0d2",
+      "snapshot": {
+        "packages/adapters/google-analytics/src/trackedEvent.fixture.ts": "b7a57e5416923e1e5de0440ec410bea95a2933a51a085230c94f0ef11abacd2f"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/google-analytics/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/google-analytics/tsconfig.json": {
+      "fingerprint": "8d4dc7b01ef18494f9b74729c8c78455a4b949c15d646faba8fb20507601410d",
+      "snapshot": {
+        "packages/adapters/google-analytics/tsconfig.json": "ea65a84a17a6ca8280a690b80c9a36cf4974cd9c7f8211d2a536b883c9383418"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/google-analytics/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/heap/src/trackedEvent.fixture.ts": {
+      "fingerprint": "99543b79ffd46ed1347bfc16a66b011566303c69d7fe72b6d7b9f2872fdeee42",
+      "snapshot": {
+        "packages/adapters/heap/src/trackedEvent.fixture.ts": "aeb93cb2805a131161b751780a91f3b060a2963b3e2a9dc77cf5331c7db956b4"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/heap/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/heap/tsconfig.json": {
+      "fingerprint": "1563a4533e23a84f95f1a345e08aa102b635987e6fc56c56f53b102af2c76760",
+      "snapshot": {
+        "packages/adapters/heap/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/heap/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/http/tsconfig.json": {
+      "fingerprint": "d1e6093cf760db2c9933cf30b04272f9d731712f5c6f54476006e3ac5ac32da1",
+      "snapshot": {
+        "packages/adapters/http/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/http/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/mixpanel-node/src/trackedEvent.fixture.ts": {
+      "fingerprint": "1e726bae23a400432e0e76dc95406872e3e917978e7a6ab091769c579f8f83d1",
+      "snapshot": {
+        "packages/adapters/mixpanel-node/src/trackedEvent.fixture.ts": "97fd9e755a30aba9985d01f19458a7eb16b60b92faf92c1064d292730524cfa1"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/mixpanel-node/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/mixpanel-node/tsconfig.json": {
+      "fingerprint": "e7659c1e4f3d0660bb9e4bf2ff1e88ec8e661e183ce363fb540cd4215e4f24ce",
+      "snapshot": {
+        "packages/adapters/mixpanel-node/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/mixpanel-node/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/mixpanel-react-native/src/trackedEvent.fixture.ts": {
+      "fingerprint": "cd4baefc2869470cb89ff0db5ceeffbbbe8c9eeac70629cbb32e8141f3ce712a",
+      "snapshot": {
+        "packages/adapters/mixpanel-react-native/src/trackedEvent.fixture.ts": "4a0467bc7fb027d8f553fe045224889ede6b9839efd69fc540ffef47c7f51ac5"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/mixpanel-react-native/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/mixpanel-react-native/tsconfig.json": {
+      "fingerprint": "dba0f7edcae5b5662155744571a187df6b58b482d4edd0050d4cb99d11f1f055",
+      "snapshot": {
+        "packages/adapters/mixpanel-react-native/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/mixpanel-react-native/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/mixpanel/src/fakeMixpanel.fixture.ts": {
+      "fingerprint": "8860ae430e8e8c6f28144495bf151698398f870c44fd06afd0a60f76e54cc7f4",
+      "snapshot": {
+        "packages/adapters/mixpanel/src/fakeMixpanel.fixture.ts": "cd617911c0fb5afd6d1029d89965a3d698b7d7c94b8fa02abe01dc35600b5c93"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/mixpanel/src/fakeMixpanel.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/mixpanel/src/trackedEvent.fixture.ts": {
+      "fingerprint": "dc17fe6b74a114b8cd407c40e4f99e4027ea42d2a5ad778a56e8283b14a175cd",
+      "snapshot": {
+        "packages/adapters/mixpanel/src/trackedEvent.fixture.ts": "966acdd735fb161264423d3824df96ad6c3bee259f5a462f02dd6bc3eb65c4e9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/mixpanel/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/mixpanel/tsconfig.json": {
+      "fingerprint": "e9ac575cacd3f306d53d21e03e6d33f767337699d76d8df9f9cd0cef84f2a615",
+      "snapshot": {
+        "packages/adapters/mixpanel/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/mixpanel/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/plausible/src/trackedEvent.fixture.ts": {
+      "fingerprint": "5702e985dcc6d6f2720ed816359fddc71bcb15ee2f59fb60bc6256c9e32937ad",
+      "snapshot": {
+        "packages/adapters/plausible/src/trackedEvent.fixture.ts": "aeb93cb2805a131161b751780a91f3b060a2963b3e2a9dc77cf5331c7db956b4"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/plausible/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/plausible/tsconfig.json": {
+      "fingerprint": "f3b6e8a99975e3c41465c75e69983c6cb343b3816e591801b869371e6dc61155",
+      "snapshot": {
+        "packages/adapters/plausible/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/plausible/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/posthog-node/src/fakePostHog.fixture.ts": {
+      "fingerprint": "fc6e0085fb2346c892945ff40a5f2e337652088cce9f9fd1fa5b95ee6e522f2e",
+      "snapshot": {
+        "packages/adapters/posthog-node/src/fakePostHog.fixture.ts": "c2d5ee1aab72cb5813cad07a7b7ddf69dc070287803364e38ece0de4d0acbc87"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/posthog-node/src/fakePostHog.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/posthog-node/src/trackedEvent.fixture.ts": {
+      "fingerprint": "0f3e90ae2d861df0220e1e44e8c3229dd75267485808b1f147b32a8304698940",
+      "snapshot": {
+        "packages/adapters/posthog-node/src/trackedEvent.fixture.ts": "97fd9e755a30aba9985d01f19458a7eb16b60b92faf92c1064d292730524cfa1"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/posthog-node/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/posthog-node/tsconfig.json": {
+      "fingerprint": "6ff4c625bede28f5b3b5414e419a5cd45b38d8e2c10dfb0e4a50111a166ecbf5",
+      "snapshot": {
+        "packages/adapters/posthog-node/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/posthog-node/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/posthog-react-native/src/trackedEvent.fixture.ts": {
+      "fingerprint": "4f127e33a92816d0bcf1ed628f13e8f778f79c638695ec3065a7bd901c0174a3",
+      "snapshot": {
+        "packages/adapters/posthog-react-native/src/trackedEvent.fixture.ts": "485068b2ccdcc7bcfe3d6c4b5d98062e466c07b44c1a28f3174290d1cb8d088b"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/posthog-react-native/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/posthog-react-native/tsconfig.json": {
+      "fingerprint": "552c014b71725c5553b68cd274b08626cc27d386b0f49500f11643cdd03fd502",
+      "snapshot": {
+        "packages/adapters/posthog-react-native/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/posthog-react-native/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/posthog/tsconfig.json": {
+      "fingerprint": "b636202ccc7cd077cfbc6bf92b8b5c3df5b9c1a28c7f0574d06015f34663bbd1",
+      "snapshot": {
+        "packages/adapters/posthog/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/posthog/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/rudderstack/src/fakeRudderStack.fixture.ts": {
+      "fingerprint": "adb7f693887d70a2b989dbae546b7da2e04d78ba802aa2faf58e2b14f24e81cd",
+      "snapshot": {
+        "packages/adapters/rudderstack/src/fakeRudderStack.fixture.ts": "a5076427f367e692ba8eff9b8b7592881159ce18787d41971a5b35b747aaf55a"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/rudderstack/src/fakeRudderStack.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/rudderstack/src/trackedEvent.fixture.ts": {
+      "fingerprint": "a312db74fa95f2d67ec93dc21edad56b2721ef55d71d7aaf376af625c6b88da2",
+      "snapshot": {
+        "packages/adapters/rudderstack/src/trackedEvent.fixture.ts": "6159ef1f523c58504a2a2670ac131221dfc63776eecc0ca26eb7fa75f57a1d8c"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/rudderstack/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/rudderstack/tsconfig.json": {
+      "fingerprint": "6c80cb7c0acd679708c916d081a5c9e551e94a794a3203957ba54d91ba1c225c",
+      "snapshot": {
+        "packages/adapters/rudderstack/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/rudderstack/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/segment-node/src/trackedEvent.fixture.ts": {
+      "fingerprint": "2d98b4b173bfd90a8b0987eec4cdb1847960160384ef09d30598c376516ae5fd",
+      "snapshot": {
+        "packages/adapters/segment-node/src/trackedEvent.fixture.ts": "97fd9e755a30aba9985d01f19458a7eb16b60b92faf92c1064d292730524cfa1"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/segment-node/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/segment-node/tsconfig.json": {
+      "fingerprint": "36050955948c165dc44b544e5dadedd557d2a31241f542c9c7a2c3a9c68b5a6f",
+      "snapshot": {
+        "packages/adapters/segment-node/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/segment-node/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/segment-react-native/src/trackedEvent.fixture.ts": {
+      "fingerprint": "a3f873fc3d77954b3f4147777e846a08f9dbf005db4f5d25edfc0a715a960b39",
+      "snapshot": {
+        "packages/adapters/segment-react-native/src/trackedEvent.fixture.ts": "485068b2ccdcc7bcfe3d6c4b5d98062e466c07b44c1a28f3174290d1cb8d088b"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/segment-react-native/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/segment-react-native/tsconfig.json": {
+      "fingerprint": "2d9fecb53163aa1cdc84069fbba41033ff275573ba7bdced1dd7647fe6e96f06",
+      "snapshot": {
+        "packages/adapters/segment-react-native/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/segment-react-native/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/segment/src/trackedEvent.fixture.ts": {
+      "fingerprint": "3dad2481ad4d67481df718128ec24634eb421bd834fee919a0a2019ea8741f18",
+      "snapshot": {
+        "packages/adapters/segment/src/trackedEvent.fixture.ts": "6159ef1f523c58504a2a2670ac131221dfc63776eecc0ca26eb7fa75f57a1d8c"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/segment/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/segment/tsconfig.json": {
+      "fingerprint": "dd101f11c578ff43b6c14898b3bff50fef317d0bd897555967bcf9e3c2c4d710",
+      "snapshot": {
+        "packages/adapters/segment/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/segment/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/umami/src/trackedEvent.fixture.ts": {
+      "fingerprint": "a5602da966148c8f2f3760a1cf402827766e772d350c73e553ac415a85ec9896",
+      "snapshot": {
+        "packages/adapters/umami/src/trackedEvent.fixture.ts": "aeb93cb2805a131161b751780a91f3b060a2963b3e2a9dc77cf5331c7db956b4"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/umami/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/umami/tsconfig.json": {
+      "fingerprint": "3d545a07bb43efaadf373d8d6dca381ef09bfede438f22eae9a2ba9b1c41212e",
+      "snapshot": {
+        "packages/adapters/umami/tsconfig.json": "fde6d46ff7ed97154912dac13f4c7183f15753a7c4ee8d112e341c0a06ac9148"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/umami/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/vercel/src/trackedEvent.fixture.ts": {
+      "fingerprint": "f5f6d90e91b403deadbba076fc400c47b615b3291a317862214259946218dc18",
+      "snapshot": {
+        "packages/adapters/vercel/src/trackedEvent.fixture.ts": "aeb93cb2805a131161b751780a91f3b060a2963b3e2a9dc77cf5331c7db956b4"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/vercel/src/trackedEvent.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/adapters/vercel/tsconfig.json": {
+      "fingerprint": "6dcd6d56ddfcf6568d6989f05a6d64c051c0116383c7e54853bc689700bba890",
+      "snapshot": {
+        "packages/adapters/vercel/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/adapters/vercel/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/core/tsconfig.json": {
+      "fingerprint": "55e0e31fc1c24dc89fab68289dcedd0dbfce877419c7fe5b5481a9a5842b4aae",
+      "snapshot": {
+        "packages/core/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/core/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/devtools/src/svelteModules.d.ts": {
+      "fingerprint": "e65f47355c4b88f16455a5df6c87aceaa17483fa3c521bb1dfe00d7c2f20fc73",
+      "snapshot": {
+        "packages/devtools/src/svelteModules.d.ts": "2db0ba778723552ad77c7fc8f00357d247bd66a00e184bf71ca918e2f2352c5b"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/devtools/src/svelteModules.d.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/devtools/tsconfig.json": {
+      "fingerprint": "374cc8814411beed91e0cd790fb216e73e82e476737434635bae8da6312f1d33",
+      "snapshot": {
+        "packages/devtools/tsconfig.json": "3709d1d9477021302d9ae5230a09fbd1636ed4d42e673ff76bcf5b8587efdbeb"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/devtools/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/react/tsconfig.json": {
+      "fingerprint": "56a4df9f342e3c1a0efd5f05167a66725e0e70d3e1dd80419233e1610d49c0e2",
+      "snapshot": {
+        "packages/react/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/react/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/solid/tsconfig.json": {
+      "fingerprint": "052c64c53c4d25144d58000863668217ca0eff38445397c5198f91e0ae85332a",
+      "snapshot": {
+        "packages/solid/tsconfig.json": "30e5000d650ddb49502efe174f5c4524ad569ba9074b85f75be47bb8fb5e0911"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/solid/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/svelte/src/utilities/CallHarness.fixture.svelte": {
+      "fingerprint": "619d0fca2b8ec1419715f044163d51f89f872209ed3f326d9c3e950240c87713",
+      "snapshot": {
+        "packages/svelte/src/utilities/CallHarness.fixture.svelte": "6f2d1b1f4dbf029bcb1190e02a077efd058f2b96090c1385446c8cb92cacca2a"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/CallHarness.fixture.svelte at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/svelte/src/utilities/NamedHarness.fixture.svelte": {
+      "fingerprint": "8506c22b1db205db565cd4019aae11f60bebdfe13aac3fda8a7521e196ddf57e",
+      "snapshot": {
+        "packages/svelte/src/utilities/NamedHarness.fixture.svelte": "8c755011214470f4bef35abe1427fbaf996e9ed72122b63012bc207e9e8a2bb4"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/NamedHarness.fixture.svelte at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/svelte/src/utilities/StarterHarness.fixture.svelte": {
+      "fingerprint": "29d2e2b93f26f89eb1f8b4412ae0dd3229b04de1fef3cf7ad7239318447c5721",
+      "snapshot": {
+        "packages/svelte/src/utilities/StarterHarness.fixture.svelte": "23d7f434a79ea15c4f8ae8f03a8697997209384c653eb57371c10dbec7e7bdfe"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/StarterHarness.fixture.svelte at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/svelte/src/utilities/View.fixture.svelte": {
+      "fingerprint": "3485a4cc236816d55a544dae1429c2084f35343c28ee73d3f0fcd61a5fdcaf07",
+      "snapshot": {
+        "packages/svelte/src/utilities/View.fixture.svelte": "8bc5cfa44b8304b44f85d1209e1455eaefe51c1d680449e2215d82d89099d0c0"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/View.fixture.svelte at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/svelte/src/utilities/ViewHarness.fixture.svelte": {
+      "fingerprint": "336cb91c70e62585e20749846afb344204f4c6cb3f388ee4cd41ecd6e97f0958",
+      "snapshot": {
+        "packages/svelte/src/utilities/ViewHarness.fixture.svelte": "fce7c2f74081f070aad3ac537dfab9585903ac69ad225765ec6fa75062632560"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/ViewHarness.fixture.svelte at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/svelte/tsconfig.json": {
+      "fingerprint": "496313d6f80e62628bbc621a5bde4854e39cdb43a8fa3b2cecc1540b874e359b",
+      "snapshot": {
+        "packages/svelte/tsconfig.json": "67af1ef541bc27e83ee507f3b89cda0860f3d19e463372c4e80fc3a1ddbdf0a0"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/svelte/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:packages/vue/tsconfig.json": {
+      "fingerprint": "8ab398663b91618615beb797f2c9ed016799ab22bcb7c7d3cbefe0de430adc89",
+      "snapshot": {
+        "packages/vue/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/vue/tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "ce485c6ff7c8f4723fb56ab6410d03f922b4dec31621b2e8be83667d82a93fb0",
+      "snapshot": {
+        "scripts/check.mjs": "1e03e54118546cfa2dc4d01d51fe37bb145184b0096cfb9516c8b303582cc0e7"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: scripts/check.mjs at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "fa5d0ac603704c648b56e5f7f63304e48c500ca20d11d441b87cd2ddb086342d",
+      "snapshot": {
+        "scripts/mutants.mjs": "bc0c57d1fd967cb6e5971f24b7c4c555765cd2ce4721eca3209259b2a839ca75"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:scripts/mutate.config.mjs": {
+      "fingerprint": "41ad8eb594c0af9c4a27668a27b583af4d114b4c872266ecdfa2e96b93943d58",
+      "snapshot": {
+        "scripts/mutate.config.mjs": "a3ccc5ea98e75e9eefea8b1e7bcbc8b9137ada8cf7e77736dd63555096d13ad7"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: scripts/mutate.config.mjs at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:scripts/mutate.mjs": {
+      "fingerprint": "128bf457e80ac5189265c7e15c8876019c6dec64a05f979b7afd6dabfea3ab66",
+      "snapshot": {
+        "scripts/mutate.mjs": "b64f104b75e1a144065275ce1f30bacbe3c661d244ec5b507bdec6fe82af1eb9"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: scripts/mutate.mjs at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:scripts/packages.mjs": {
+      "fingerprint": "3c3475b8a0b12c419b3b518cca5afb6f2ecfabe2051b82c50151c8931e94c55b",
+      "snapshot": {
+        "scripts/packages.mjs": "232147ad4f8e4cd66a01e831ce7d8573c9b4928c838541da7a35f582a5f405b2"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: scripts/packages.mjs at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:scripts/verify-no-any.mjs": {
+      "fingerprint": "109fe4af1f19e3b8ce70ece4015226a11793f97f1131e317cecf2c61ce1112d9",
+      "snapshot": {
+        "scripts/verify-no-any.mjs": "c1adf7da62696d8c258e1cdb08a651466847c79b1977bd019d71121b906de80b"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: scripts/verify-no-any.mjs at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:scripts/verify-packages.mjs": {
+      "fingerprint": "b4b45b2ad0c9f9c33176119e19e3721f4e831728d2f9cbf5574c7d4638ec0458",
+      "snapshot": {
+        "scripts/verify-packages.mjs": "60d1d6692eead586fad54cef250ad49bb4cf2b6a6d25cf94d724e7dfb153c81f"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: scripts/verify-packages.mjs at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:tests/types/public-api.ts": {
+      "fingerprint": "5b5b69d0462d77fc69ad55bafaadb942321923ba083857f37c2c927c0201dd32",
+      "snapshot": {
+        "tests/types/public-api.ts": "571b39ba345e9c305db2e56fcd909c0065f979927809170680c5d1a50a2ed504"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: tests/types/public-api.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+      ]
+    },
+    "source:tsconfig.json": {
+      "fingerprint": "7155588de2ed98466f31a5b118ffef4f0ed8136d6d021da44895a24cfde06952",
+      "snapshot": {
+        "tsconfig.json": "3e32649307f9c8cf61b3f1369cc27daadf33c5ac4ed8b7bb9954c1b62d3a744f"
+      },
+      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
+      "outcome": "no-change",
+      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "evidence": [
+        "Changed: tsconfig.json at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
       ]
     }
   }

@@ -527,3 +527,39 @@ test.each(["always", "on_reject"] satisfies PostHogConfig["cookieless_mode"][])(
     );
   },
 );
+
+test.each([
+  { choice: "opted out", byDefault: false, isCaptured: false },
+  { choice: "opted in", byDefault: true, isCaptured: true },
+])(
+  "a posthog-js the application $choice itself stays so after a sign-out, which PostHog's reset forgets",
+  async ({ byDefault, isCaptured }) => {
+    const { sdk, events: captured } = createPostHog({
+      opt_out_capturing_by_default: byDefault,
+    });
+
+    const trace = new Trace({
+      events: { "Checkout Started": event<{ value: number }>() },
+      destinations: { research: posthog({ sdk }) },
+    });
+
+    trace.start();
+    trace.user({ id: "ada" });
+
+    if (isCaptured) {
+      sdk.opt_in_capturing({ captureEventName: false });
+    } else {
+      sdk.opt_out_capturing();
+    }
+
+    const before = captured.length;
+
+    trace.user(null);
+    await trace.track("Checkout Started", { value: 2 }).settled;
+
+    expect(sdk.has_opted_out_capturing()).toBe(!isCaptured);
+    expect(captured.slice(before).map(({ event: name }) => name)).toEqual(
+      isCaptured ? ["Checkout Started"] : [],
+    );
+  },
+);

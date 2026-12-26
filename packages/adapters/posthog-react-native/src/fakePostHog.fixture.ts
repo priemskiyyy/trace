@@ -188,6 +188,9 @@ export const fakePostHog = ({
 
   const sdk = {
     isDisabled: disabled,
+    get optedOut() {
+      return state.optedOut ?? !defaultOptIn;
+    },
     ready: async () => {
       record("ready");
       await loading;

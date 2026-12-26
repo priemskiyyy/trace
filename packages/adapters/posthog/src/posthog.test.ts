@@ -352,7 +352,18 @@ test("reset applies an opt-out again, since PostHog's reset returns consent to a
   expect(fake.state.optedOut).toBe(true);
 });
 
-test("reset leaves consent to PostHog's configuration when Trace never switched collection", () => {
+test("reset applies the opt-out again to a client that cannot say whether it is opted out", () => {
+  const { fake, session } = open();
+
+  Reflect.deleteProperty(fake.sdk, "has_opted_out_capturing");
+  session.collection?.(false);
+  session.reset?.();
+
+  expect(fake.calls.opt_out_capturing).toBe(2);
+  expect(fake.state.optedOut).toBe(true);
+});
+
+test("reset switches nothing when Trace never switched collection and PostHog comes back as it was", () => {
   const { fake, session } = open();
 
   session.reset?.();

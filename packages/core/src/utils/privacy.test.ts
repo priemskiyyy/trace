@@ -694,3 +694,24 @@ test("a trait that grows past the total size is left as it was and reported, and
     { kind: "traits", user: null, set: { b: "y".repeat(10) }, remove: [] },
   ]);
 });
+
+test("keys given as undefined never push a real property out, at any depth", () => {
+  const mock = createMockAdapter();
+  const trace = new Trace({ events, destinations: { product: mock.adapter } });
+
+  const absent = Object.fromEntries(
+    Array.from({ length: 50 }, (_, index) => [`filter${index}`, undefined]),
+  );
+
+  trace.start();
+  trace.track("Card Added", {
+    ...absent,
+    brand: "visa",
+    card: { ...absent, last: "4242" },
+  });
+
+  expect(mock.sessions[0]?.events[0]?.properties).toEqual({
+    brand: "visa",
+    card: { last: "4242" },
+  });
+});

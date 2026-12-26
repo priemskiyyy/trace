@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getCappedLosses } from "src/utils/internal/intake/getCappedLosses";
+import { expect, test } from "vitest";
 
 test("a list within the breadth is kept as it is, once each", () => {
   expect(

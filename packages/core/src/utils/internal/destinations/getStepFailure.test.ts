@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import type { IdentityStep } from "src/types/internal/IdentityStep";
 import type { StepAnswer } from "src/types/internal/StepAnswer";
 import { getStepFailure } from "src/utils/internal/destinations/getStepFailure";
 import { TraceError } from "src/utils/TraceError";
+import { expect, test } from "vitest";
 
 const RESET: IdentityStep = { kind: "reset" };
 

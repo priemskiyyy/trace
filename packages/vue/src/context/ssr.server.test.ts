@@ -7,11 +7,6 @@ import type {
   TraceStatus,
 } from "@priemskiyyy/trace";
 import { createMockAdapter } from "@priemskiyyy/trace/mock";
-import { expect, test, vi } from "vitest";
-import { createSSRApp, defineComponent, h } from "vue";
-import type { Component } from "vue";
-import { renderToString } from "vue/server-renderer";
-
 import { spyOnTrace } from "src/composables/spyOnTrace.fixture";
 import { useConsent } from "src/composables/useConsent";
 import { useDestinationStatus } from "src/composables/useDestinationStatus";
@@ -22,6 +17,10 @@ import type {
   RegisteredPurpose,
   RegisteredTrace,
 } from "src/types/Register";
+import { expect, test, vi } from "vitest";
+import type { Component } from "vue";
+import { createSSRApp, defineComponent, h } from "vue";
+import { renderToString } from "vue/server-renderer";
 
 const create = () => {
   const mock = createMockAdapter();

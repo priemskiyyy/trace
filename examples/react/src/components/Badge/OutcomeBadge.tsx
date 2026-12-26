@@ -1,8 +1,7 @@
-import type React from "react";
-
 import { OUTCOME_LABELS } from "example-shared/boutique/reporting/constants/labels";
 import type { OutcomeStatus } from "example-shared/boutique/reporting/types/OutcomeStatus";
 import { OUTCOME_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { OutcomeIcon } from "src/components/Badge/OutcomeIcon";
 

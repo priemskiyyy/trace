@@ -1,5 +1,4 @@
 import type { EventDefinition } from "@priemskiyyy/trace";
-
 import type { AmpliEventClass } from "src/types/AmpliEventClass";
 
 /**

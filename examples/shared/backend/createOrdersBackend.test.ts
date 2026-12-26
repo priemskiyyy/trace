@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-
 import { createOrdersBackend } from "example-shared/backend/createOrdersBackend";
 
 const fakeEvent = (id: string, userId: string | null) => ({

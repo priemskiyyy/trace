@@ -8,8 +8,6 @@ import type {
 } from "@priemskiyyy/trace";
 import { createMockAdapter } from "@priemskiyyy/trace/mock";
 import { hydrate } from "solid-js/web";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { VIEW_MARKUP } from "src/context/serverMarkup.fixture";
 import { TraceProvider } from "src/context/TraceProvider";
 import { View } from "src/context/View.fixture";
@@ -18,6 +16,7 @@ import type {
   RegisteredPurpose,
   RegisteredTrace,
 } from "src/types/Register";
+import { afterEach, expect, test, vi } from "vitest";
 
 const disposals: (() => void)[] = [];
 

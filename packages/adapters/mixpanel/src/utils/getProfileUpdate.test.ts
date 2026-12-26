@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import {
   RESERVED_GROUP_PROPERTIES,
   RESERVED_PROFILE_PROPERTIES,
 } from "src/utils/constants/properties";
 import { getProfileUpdate } from "src/utils/getProfileUpdate";
+import { expect, test } from "vitest";
 
 const range = (count: number) =>
   Array.from({ length: count }, (_, index) => index);

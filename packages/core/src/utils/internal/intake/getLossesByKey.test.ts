@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getLossesByKey } from "src/utils/internal/intake/getLossesByKey";
+import { expect, test } from "vitest";
 
 test("a loss belongs to the key its path names, nested or not", () => {
   const { byKey, rest } = getLossesByKey(["plan", "profile"], "traits", [

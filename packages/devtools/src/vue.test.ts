@@ -2,14 +2,13 @@ import { TraceProvider } from "@priemskiyyy/trace-vue";
 import type { RegisteredTrace } from "@priemskiyyy/trace-vue";
 import { fireEvent, within } from "@testing-library/dom";
 import { mount } from "@vue/test-utils";
-import { afterEach, expect, test } from "vitest";
-import { defineComponent, h, nextTick, shallowRef } from "vue";
-import type { ShallowRef } from "vue";
-
 import { createTrace } from "src/createTrace.fixture";
 import { spyOnTrace } from "src/spyOnTrace.fixture";
 import type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
 import { TraceDevtools } from "src/vue";
+import { afterEach, expect, test } from "vitest";
+import type { ShallowRef } from "vue";
+import { defineComponent, h, nextTick, shallowRef } from "vue";
 
 afterEach(() => {
   localStorage.clear();

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getKeptProperties } from "src/utils/getKeptProperties";
+import { expect, test } from "vitest";
 
 test("a string of the limit's length is kept, and a value holding one character more anywhere in it is left out whole and named by its own path", () => {
   expect(

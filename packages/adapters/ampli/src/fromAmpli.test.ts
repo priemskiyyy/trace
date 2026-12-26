@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import {
   EventNoProperties,
   EventWithAllProperties,
@@ -9,6 +7,7 @@ import {
 } from "src/ampli-v2-generated";
 import type { EventWithAllPropertiesProperties } from "src/ampli-v2-generated";
 import { fromAmpli } from "src/fromAmpli";
+import { expect, test } from "vitest";
 
 const events = fromAmpli({
   "Event No Properties": EventNoProperties,

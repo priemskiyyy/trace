@@ -1,10 +1,9 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
 import { PostHog } from "posthog-node";
-import { afterEach, expect, test } from "vitest";
-
 import { posthog } from "src/posthog";
 import { createTrackedEvent, TRACKED_EVENT } from "src/trackedEvent.fixture";
+import { afterEach, expect, test } from "vitest";
 
 const { id: EVENT_ID, timestamp: TIMESTAMP } = TRACKED_EVENT;
 const VISITOR = "visitor-7";

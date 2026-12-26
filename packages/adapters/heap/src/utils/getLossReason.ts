@@ -1,5 +1,4 @@
 import type { MappingLoss } from "@priemskiyyy/trace";
-
 import { ARRAY_SEPARATOR, MAX_VALUE_LENGTH } from "src/utils/constants/limits";
 import { isPropertyName } from "src/utils/isPropertyName";
 

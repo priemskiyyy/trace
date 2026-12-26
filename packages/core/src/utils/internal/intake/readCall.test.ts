@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { readCall } from "src/utils/internal/intake/readCall";
+import { expect, test } from "vitest";
 
 const NO_CALL = { to: undefined, context: undefined, timestamp: undefined };
 

@@ -1,6 +1,5 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { AnalyticsAdapter } from "@priemskiyyy/trace";
-
 import type { GoogleAnalyticsAdapterOptions } from "src/types/GoogleAnalyticsAdapterOptions";
 import type { GtagLike } from "src/types/GtagLike";
 import { MAX_USER_ID_LENGTH } from "src/utils/constants/limits";

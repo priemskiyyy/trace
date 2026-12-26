@@ -1,6 +1,5 @@
 import { useTrace } from "@priemskiyyy/trace-react";
 import type React from "react";
-
 import { useObservable } from "src/hooks/useObservable";
 
 /** What Trace's diagnostics say about the session, which carries no event values. */

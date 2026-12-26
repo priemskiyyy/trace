@@ -1,5 +1,4 @@
 import type { HttpRequest } from "@priemskiyyy/trace-http";
-
 import type { BackendState } from "example-shared/backend/types/BackendState";
 import type { NetworkRequest } from "example-shared/backend/types/NetworkRequest";
 import { createEventLog } from "example-shared/utils/createEventLog";

@@ -1,6 +1,5 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { AnalyticsAdapter, TrackResult } from "@priemskiyyy/trace";
-
 import type { MixpanelAdapterOptions } from "src/types/MixpanelAdapterOptions";
 import type { MixpanelLike } from "src/types/MixpanelLike";
 import {

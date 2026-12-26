@@ -1,6 +1,6 @@
-import type { MappingLoss } from "src/types/MappingLoss";
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import type { Sanitized } from "src/types/internal/Sanitized";
+import type { MappingLoss } from "src/types/MappingLoss";
 import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { isPlainObject } from "src/utils/common/isPlainObject";
 import { UNSAFE_PROPERTY_KEYS } from "src/utils/constants/privacy";

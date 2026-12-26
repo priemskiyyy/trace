@@ -1,10 +1,9 @@
 import { fireEvent, waitFor, within } from "@testing-library/dom";
-import { mount, unmount } from "svelte";
-import { afterEach, expect, test } from "vitest";
-
 import { startBoutique } from "example-shared/boutique/reporting/startBoutique";
 import type { BoutiqueRuntime } from "example-shared/boutique/reporting/types/BoutiqueRuntime";
 import Application from "src/Application.svelte";
+import { mount, unmount } from "svelte";
+import { afterEach, expect, test } from "vitest";
 
 const runtimes: BoutiqueRuntime[] = [];
 const disposals: (() => void)[] = [];

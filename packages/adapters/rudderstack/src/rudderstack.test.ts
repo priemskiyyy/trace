@@ -1,11 +1,10 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import type { TraceDiagnosticEvent } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { fakeRudderStack } from "src/fakeRudderStack.fixture";
 import { rudderstack } from "src/rudderstack";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
 import { MAX_EVENT_SIZE } from "src/utils/constants/limits";
+import { expect, test } from "vitest";
 
 type FakeRudderStack = ReturnType<typeof fakeRudderStack>;
 

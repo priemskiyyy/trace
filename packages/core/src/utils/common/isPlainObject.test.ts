@@ -1,7 +1,6 @@
 import { runInNewContext } from "node:vm";
-import { expect, test } from "vitest";
-
 import { isPlainObject } from "src/utils/common/isPlainObject";
+import { expect, test } from "vitest";
 
 test("a plain object, an object without a prototype and a plain object from another realm are plain", () => {
   expect(isPlainObject({ cart: { id: "c_1" } })).toBe(true);

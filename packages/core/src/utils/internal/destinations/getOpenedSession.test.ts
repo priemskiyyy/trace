@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { AnalyticsSession } from "src/types/AnalyticsSession";
 import { getOpenedSession } from "src/utils/internal/destinations/getOpenedSession";
+import { expect, test } from "vitest";
 
 const INVALID_ANSWER: unknown = expect.objectContaining({
   name: "TraceError",

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getCutLosses } from "src/utils/getCutLosses";
+import { expect, test } from "vitest";
 
 test("a string of the limit's length goes without a loss, and one character more is a truncated loss", () => {
   expect(getCutLosses("abcdefgh", "properties.note", 8)).toStrictEqual([]);

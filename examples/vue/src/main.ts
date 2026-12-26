@@ -1,7 +1,6 @@
-import { createApp } from "vue";
-
 import { startBoutique } from "example-shared/boutique/reporting/startBoutique";
 import Application from "src/Application.vue";
+import { createApp } from "vue";
 import "src/styles.css";
 
 const root = document.getElementById("root");

@@ -1,8 +1,7 @@
 import { Eraser, Receipt } from "@phosphor-icons/react";
-import type React from "react";
-
 import type { BoutiqueRuntime } from "example-shared/boutique/reporting/types/BoutiqueRuntime";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";
 import { OutcomeLegend } from "src/components/Receipt/OutcomeLegend";

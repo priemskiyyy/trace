@@ -1,6 +1,5 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { AnalyticsAdapter } from "@priemskiyyy/trace";
-
 import type { PostHogAdapterOptions } from "src/types/PostHogAdapterOptions";
 import type { PostHogLike } from "src/types/PostHogLike";
 import { applyCollection } from "src/utils/applyCollection";

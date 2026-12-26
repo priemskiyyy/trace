@@ -1,5 +1,4 @@
 import { For, Show } from "solid-js";
-
 import type { ContextLoss } from "src/types/internal/ContextLoss";
 
 type LossListProps = {

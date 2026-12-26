@@ -1,7 +1,4 @@
 import type { DestinationOutcome } from "@priemskiyyy/trace";
-import type { Component } from "solid-js";
-import { Show } from "solid-js";
-
 import { DESTINATION_GUIDES } from "example-shared/boutique/reporting/constants/destinations";
 import { OUTCOME_LABELS } from "example-shared/boutique/reporting/constants/labels";
 import { getOutcomeStatus } from "example-shared/boutique/reporting/getOutcomeStatus";
@@ -9,6 +6,8 @@ import type { BoutiqueDestination } from "example-shared/boutique/reporting/type
 import { formatLoss } from "example-shared/formatting/formatLoss";
 import { formatOutcome } from "example-shared/formatting/formatOutcome";
 import { OUTCOME_TONES } from "example-shared/ui/constants/tones";
+import { Show } from "solid-js";
+import type { Component } from "solid-js";
 import { ToneBadge } from "src/components/Badge/ToneBadge";
 
 type DestinationOutcomeRowProps = {

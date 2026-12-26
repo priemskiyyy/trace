@@ -2,9 +2,8 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import type { TrackedEvent } from "@priemskiyyy/trace";
 import * as Fathom from "fathom-client";
-import { afterEach, expect, onTestFinished, test, vi } from "vitest";
-
 import { fathom } from "src/fathom";
+import { afterEach, expect, onTestFinished, test, vi } from "vitest";
 
 const events = {
   "Order Completed": event<{ order_id: string; total: number }>(),

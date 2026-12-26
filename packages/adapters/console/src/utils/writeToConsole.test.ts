@@ -1,8 +1,7 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { EVENT, GROUP, IDENTIFY, TRAITS } from "src/calls.fixture";
 import type { ConsoleEntry } from "src/types/ConsoleEntry";
 import { writeToConsole } from "src/utils/writeToConsole";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.unstubAllGlobals();

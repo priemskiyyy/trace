@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { resolveCount } from "src/utils/internal/options/resolveCount";
+import { expect, test } from "vitest";
 
 test("a count left undefined takes its default", () => {
   expect(resolveCount("buffer.capacity", undefined, 100)).toBe(100);

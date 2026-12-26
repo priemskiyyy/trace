@@ -1,5 +1,3 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MockAdapterOptions } from "src/mock/types/MockAdapterOptions";
 import type { MockSession } from "src/mock/types/MockSession";
@@ -10,6 +8,7 @@ import type { StandardSchema } from "src/types/StandardSchema";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { event } from "src/utils/event";
 import { Trace } from "src/utils/Trace";
+import { expect, test, vi } from "vitest";
 
 const events = {
   "App Opened": event(),

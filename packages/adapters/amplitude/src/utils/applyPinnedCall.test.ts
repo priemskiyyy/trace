@@ -1,9 +1,8 @@
 import { TraceError } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { fakeAmplitude } from "src/fakeAmplitude.fixture";
 import { identityPlugin } from "src/identityPlugin";
 import { applyPinnedCall } from "src/utils/applyPinnedCall";
+import { expect, test } from "vitest";
 
 const setUp = async () => {
   const fake = fakeAmplitude();

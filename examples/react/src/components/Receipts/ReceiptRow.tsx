@@ -1,7 +1,5 @@
 import { CaretRight } from "@phosphor-icons/react";
 import type { Receipt } from "@priemskiyyy/trace";
-import type React from "react";
-
 import {
   DESTINATION_GUIDES,
   DESTINATION_NAMES,
@@ -14,6 +12,7 @@ import { formatAccount } from "example-shared/formatting/formatAccount";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatShortId } from "example-shared/formatting/formatShortId";
 import { OUTCOME_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { OutcomeIcon } from "src/components/Badge/OutcomeIcon";
 import { ReceiptStateBadge } from "src/components/Badge/ReceiptStateBadge";

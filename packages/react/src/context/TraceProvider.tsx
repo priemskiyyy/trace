@@ -1,5 +1,4 @@
 import type { PropsWithChildren } from "react";
-
 import { TraceContext } from "src/context/TraceContext";
 import type { RegisteredTrace } from "src/types/Register";
 

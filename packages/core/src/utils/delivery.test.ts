@@ -1,10 +1,9 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { Receipt } from "src/types/Receipt";
 import type { StandardSchema } from "src/types/StandardSchema";
 import { event } from "src/utils/event";
 import { Trace } from "src/utils/Trace";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

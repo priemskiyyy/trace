@@ -1,11 +1,10 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AnalyticsSession } from "src/types/AnalyticsSession";
 import type { StandardSchema } from "src/types/StandardSchema";
 import { event } from "src/utils/event";
 import { readOptions } from "src/utils/internal/options/readOptions";
 import { isSensitiveKey } from "src/utils/isSensitiveKey";
+import { afterEach, expect, test, vi } from "vitest";
 
 const product = createMockAdapter({ name: "amplitude" }).adapter;
 const research = createMockAdapter({ name: "posthog" }).adapter;

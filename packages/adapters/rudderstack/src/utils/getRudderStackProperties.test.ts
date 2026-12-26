@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { createTrackedEvent } from "src/trackedEvent.fixture";
 import { RESERVED_PROPERTIES } from "src/utils/constants/properties";
 import { getRudderStackProperties } from "src/utils/getRudderStackProperties";
+import { expect, test } from "vitest";
 
 test("the context goes under the properties, and a context key a property shadows is an omitted loss", () => {
   expect(

@@ -1,5 +1,4 @@
 import { For, Show, createMemo } from "solid-js";
-
 import { CopyButton } from "src/components/Timeline/CopyButton";
 import { LossList } from "src/components/Timeline/LossList";
 import { useTimeline } from "src/components/Timeline/useTimeline";

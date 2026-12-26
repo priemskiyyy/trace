@@ -1,7 +1,6 @@
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
-import { beforeEach, vi } from "vitest";
-
 import { console } from "src/console";
+import { beforeEach, vi } from "vitest";
 
 beforeEach(() => {
   vi.spyOn(globalThis.console, "info").mockImplementation(() => {});

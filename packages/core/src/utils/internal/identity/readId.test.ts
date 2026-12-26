@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { readId } from "src/utils/internal/identity/readId";
+import { expect, test } from "vitest";
 
 test("an id is read as it is, and one that cannot be read is undefined", () => {
   const unreadable = {

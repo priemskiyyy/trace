@@ -1,6 +1,5 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { AnalyticsAdapter } from "@priemskiyyy/trace";
-
 import type { FirebaseAdapterOptions } from "src/types/FirebaseAdapterOptions";
 import { MAX_USER_ID_LENGTH } from "src/utils/constants/limits";
 import { EVENT_NAME, RESERVED_EVENT_NAMES } from "src/utils/constants/names";

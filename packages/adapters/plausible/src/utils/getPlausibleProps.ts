@@ -1,5 +1,4 @@
 import type { MappingLoss, TrackedEvent } from "@priemskiyyy/trace";
-
 import {
   MAX_NAME_LENGTH,
   MAX_PROPERTIES,

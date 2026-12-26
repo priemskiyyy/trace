@@ -3,9 +3,8 @@ import type {
   TraceDiagnosticType,
   TrackedEvent,
 } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { EventLog } from "src/utils/EventLog";
+import { expect, test } from "vitest";
 
 const diagnostic = (
   type: TraceDiagnosticType,

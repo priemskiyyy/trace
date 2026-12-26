@@ -1,5 +1,4 @@
 import type { PostHogLike } from "@priemskiyyy/trace-posthog-node";
-
 import type { ProviderCall } from "example-shared/simulated/types/ProviderCall";
 import { createEventLog } from "example-shared/utils/createEventLog";
 

@@ -1,11 +1,10 @@
 import { TraceProvider } from "@priemskiyyy/trace-solid";
 import { createComponent } from "solid-js";
 import { renderToString } from "solid-js/web";
-import { expect, test } from "vitest";
-
 import { createTrace } from "src/createTrace.fixture";
 import { TraceDevtools } from "src/solid";
 import { spyOnTrace } from "src/spyOnTrace.fixture";
+import { expect, test } from "vitest";
 
 test("on a server the Solid wrapper renders nothing and observes nothing", () => {
   const { mock, trace } = createTrace();

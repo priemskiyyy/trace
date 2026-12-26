@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { identityPlugin } from "src/identityPlugin";
+import { expect, test } from "vitest";
 
 test("the plugin is an enrichment plugin with a name of its own, so Amplitude runs it after its context plugin and adds it once", () => {
   const plugin = identityPlugin();

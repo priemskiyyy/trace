@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import type { IdentityStep } from "src/types/internal/IdentityStep";
 import type { IdentityTarget } from "src/types/internal/IdentityTarget";
 import type { SessionIdentityMethods } from "src/types/internal/SessionIdentityMethods";
 import { planIdentity } from "src/utils/internal/identity/planIdentity";
+import { expect, test } from "vitest";
 
 type Case = {
   name: string;

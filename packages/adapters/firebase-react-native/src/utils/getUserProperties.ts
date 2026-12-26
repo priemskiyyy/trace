@@ -1,5 +1,4 @@
 import type { TraitsUpdate } from "@priemskiyyy/trace";
-
 import { MAX_USER_PROPERTY_VALUE_LENGTH } from "src/utils/constants/limits";
 import {
   RESERVED_USER_PROPERTY_NAMES,

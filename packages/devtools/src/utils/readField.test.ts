@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { readField } from "src/utils/readField";
+import { expect, test } from "vitest";
 
 test("an own field is read, even one named after a prototype member", () => {
   expect(readField({ reason: "consent" }, "reason")).toBe("consent");

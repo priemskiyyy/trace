@@ -1,5 +1,4 @@
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
-
 import { fakeSegment } from "src/fakeSegment.fixture";
 import { segment } from "src/segment";
 

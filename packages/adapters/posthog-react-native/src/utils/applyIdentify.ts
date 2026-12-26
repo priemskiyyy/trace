@@ -1,5 +1,4 @@
 import { TraceError } from "@priemskiyyy/trace";
-
 import type { PostHogLike } from "src/types/PostHogLike";
 import {
   MAX_DISTINCT_ID_LENGTH,

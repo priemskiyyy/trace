@@ -1,5 +1,4 @@
 import type { MappingLoss, TrackedEvent } from "@priemskiyyy/trace";
-
 import { isReservedKey } from "src/utils/isReservedKey";
 
 export const getPostHogProperties = ({

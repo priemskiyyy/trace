@@ -1,7 +1,6 @@
 import type { TrackedEvent } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { getPostHogProperties } from "src/utils/getPostHogProperties";
+import { expect, test } from "vitest";
 
 const createEvent = (
   properties: Record<string, unknown>,

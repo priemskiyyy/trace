@@ -56,7 +56,7 @@ export const fakeFirebase = ({ hold = [] }: { hold?: string[] } = {}) => {
   };
 
   const calls: FakeCall[] = [];
-  const held: Array<() => void> = [];
+  const held: (() => void)[] = [];
 
   const record = (method: string, ...args: unknown[]) => {
     calls.push({ method, args });

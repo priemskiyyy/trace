@@ -5,8 +5,6 @@ import type { MockAdapterOptions } from "@priemskiyyy/trace/mock";
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
 import { createEffect, createSignal, onMount } from "solid-js";
 import type { JSX } from "solid-js";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { TraceProvider } from "src/context/TraceProvider";
 import { spyOnTrace } from "src/primitives/spyOnTrace.fixture";
 import { useConsent } from "src/primitives/useConsent";
@@ -18,6 +16,7 @@ import type {
   RegisteredPurpose,
   RegisteredTrace,
 } from "src/types/Register";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 

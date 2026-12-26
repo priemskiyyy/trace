@@ -6,7 +6,6 @@ import type { ProductId } from "example-shared/boutique/catalog/types/ProductId"
 import { formatMoney } from "example-shared/formatting/formatMoney";
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
 import { Button } from "src/components/Button/Button";
 
 type ProductGridProps = { onAdd: (productId: ProductId) => void };

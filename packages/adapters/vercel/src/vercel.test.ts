@@ -1,10 +1,9 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import type { TrackContext } from "@priemskiyyy/trace";
-import { expect, onTestFinished, test } from "vitest";
-
 import { fakeVercel } from "src/fakeVercel.fixture";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
 import { vercel } from "src/vercel";
+import { expect, onTestFinished, test } from "vitest";
 
 const TIMESTAMP = 1_767_225_600_000;
 

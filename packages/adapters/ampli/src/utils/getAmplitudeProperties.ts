@@ -1,5 +1,4 @@
 import type { MappingLoss, TrackedEvent } from "@priemskiyyy/trace";
-
 import { MAX_DEPTH, MAX_VALUE_LENGTH } from "src/utils/constants/limits";
 
 export const getAmplitudeProperties = ({

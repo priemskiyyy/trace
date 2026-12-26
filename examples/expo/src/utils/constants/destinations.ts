@@ -1,5 +1,4 @@
 import type { RegisteredDestinationName } from "@priemskiyyy/trace-react";
-
 import type { DestinationGuide } from "example-shared/boutique/reporting/types/DestinationGuide";
 
 export const DESTINATION_NAMES: RegisteredDestinationName[] = [

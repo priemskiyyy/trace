@@ -1,5 +1,4 @@
 import type { MappingLoss, TrackedEvent } from "@priemskiyyy/trace";
-
 import { MAX_TEXT_LENGTH } from "src/utils/constants/limits";
 import { TIMESTAMP_LOSS } from "src/utils/constants/losses";
 

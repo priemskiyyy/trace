@@ -1,5 +1,4 @@
 import type { PostHogLike } from "@priemskiyyy/trace-posthog-react-native";
-
 import type { ProviderCall } from "example-shared/simulated/types/ProviderCall";
 import { createEventLog } from "example-shared/utils/createEventLog";
 import { createValueStore } from "example-shared/utils/createValueStore";

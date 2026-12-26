@@ -1,5 +1,4 @@
 import type { TrackedEvent } from "@priemskiyyy/trace";
-
 import type { FathomLike } from "src/types/FathomLike";
 
 /**

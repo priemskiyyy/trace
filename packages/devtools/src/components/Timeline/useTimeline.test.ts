@@ -1,7 +1,6 @@
 import { createRoot } from "solid-js";
-import { expect, test } from "vitest";
-
 import { useTimeline } from "src/components/Timeline/useTimeline";
+import { expect, test } from "vitest";
 
 test("a timeline part used outside its timeline fails loudly", () => {
   expect(() =>

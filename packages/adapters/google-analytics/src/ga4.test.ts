@@ -1,10 +1,9 @@
 import { event } from "@priemskiyyy/trace";
 import type { TrackedEvent } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { ga4 } from "src/ga4";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
 import type { Ga4Event } from "src/types/Ga4Event";
+import { expect, test } from "vitest";
 
 const events = {
   "Checkout Started": event<{ total: number }>(),

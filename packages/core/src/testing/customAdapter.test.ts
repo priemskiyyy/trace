@@ -1,5 +1,3 @@
-import { expect, expectTypeOf, test } from "vitest";
-
 // Keep adapter construction on public exports to catch gaps in the authoring API.
 import { event, Trace, TraceError } from "src/index";
 import type {
@@ -9,6 +7,7 @@ import type {
   TrackResult,
 } from "src/index";
 import { testAnalyticsAdapter } from "src/testing";
+import { expect, expectTypeOf, test } from "vitest";
 
 type BeaconLike = {
   ready: boolean;

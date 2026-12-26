@@ -2,8 +2,8 @@ import { event, Trace } from "@priemskiyyy/trace";
 import { posthog } from "@priemskiyyy/trace-posthog-node";
 import { segment } from "@priemskiyyy/trace-segment-node";
 import type { createSimulatedServerProviders } from "example-shared/simulated/createSimulatedServerProviders";
-import type { z } from "zod";
 import type { trackedEventSchema } from "src/requests";
+import type { z } from "zod";
 
 type TrackedEventPayload = z.infer<typeof trackedEventSchema>;
 

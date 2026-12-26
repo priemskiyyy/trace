@@ -1,6 +1,5 @@
 import { Identify } from "@amplitude/analytics-browser";
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
-
 import { ampli } from "src/ampli";
 import { fakeAmpli } from "src/fakeAmpli.fixture";
 import { identityPlugin } from "src/identityPlugin";

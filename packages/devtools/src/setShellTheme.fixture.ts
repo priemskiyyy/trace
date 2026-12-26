@@ -1,5 +1,4 @@
 import { fireEvent, waitFor } from "@testing-library/dom";
-
 import type { TraceDevtoolsTheme } from "src/types/TraceDevtoolsTheme";
 
 // TanStack Devtools has no API for its theme once mounted, so a test changes it as a user does, in the Settings tab.

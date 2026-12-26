@@ -11,7 +11,6 @@ import type { MockAdapterOptions } from "@priemskiyyy/trace/mock";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { flushSync } from "svelte";
 import { afterEach, expect, test, vi } from "vitest";
-
 import type { ReadableValue } from "../types/ReadableValue.js";
 import type {
   RegisteredEvents,

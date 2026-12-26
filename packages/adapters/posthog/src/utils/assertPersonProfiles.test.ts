@@ -1,9 +1,8 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { PostHogConfig } from "posthog-js";
-import { expect, test } from "vitest";
-
 import { fakePostHog } from "src/fakePostHog.fixture";
 import { assertPersonProfiles } from "src/utils/assertPersonProfiles";
+import { expect, test } from "vitest";
 
 const getThrown = (call: () => unknown) => {
   try {

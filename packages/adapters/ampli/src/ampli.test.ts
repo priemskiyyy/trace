@@ -5,8 +5,6 @@ import type {
   TraceDiagnosticEvent,
   TrackContext,
 } from "@priemskiyyy/trace";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { ampli } from "src/ampli";
 import {
   EventNoProperties,
@@ -17,6 +15,7 @@ import { fakeAmpli } from "src/fakeAmpli.fixture";
 import { fromAmpli } from "src/fromAmpli";
 import { identityPlugin } from "src/identityPlugin";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

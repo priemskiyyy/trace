@@ -1,9 +1,8 @@
-import { expect, test, vi } from "vitest";
-
 import type { DiagnosticRecord } from "src/types/internal/DiagnosticRecord";
 import type { TraceDiagnosticEvent } from "src/types/TraceDiagnosticEvent";
 import type { TraceSnapshot } from "src/types/TraceSnapshot";
 import { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
+import { expect, test, vi } from "vitest";
 
 const snapshotOf = (pendingReceipts: number): TraceSnapshot => ({
   status: { state: "started" },

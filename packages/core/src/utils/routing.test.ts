@@ -1,10 +1,9 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { Receipt } from "src/types/Receipt";
 import type { TrackedEvent } from "src/types/TrackedEvent";
 import { event } from "src/utils/event";
 import { Trace } from "src/utils/Trace";
+import { expect, test, vi } from "vitest";
 
 const events = {
   "App Opened": event(),

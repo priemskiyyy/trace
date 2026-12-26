@@ -1,5 +1,4 @@
 import type { TrackedEvent } from "@priemskiyyy/trace";
-
 import { LINE_PREFIX } from "src/utils/constants/lines";
 
 export const formatTrackLine = ({ name, properties }: TrackedEvent) => {

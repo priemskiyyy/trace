@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getDistinctId } from "src/utils/getDistinctId";
+import { expect, test } from "vitest";
 
 test("a signed-in call goes under its user, whatever the visitor id", () => {
   expect(getDistinctId({ id: "ada" }, "visitor-7")).toBe("ada");

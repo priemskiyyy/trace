@@ -1,6 +1,6 @@
-import type { ProductId } from "example-shared/boutique/catalog/types/ProductId";
-import { getProduct } from "example-shared/boutique/catalog/getProduct";
 import type { Cart } from "example-shared/boutique/cart/types/Cart";
+import { getProduct } from "example-shared/boutique/catalog/getProduct";
+import type { ProductId } from "example-shared/boutique/catalog/types/ProductId";
 import { createValueStore } from "example-shared/utils/createValueStore";
 
 /** A cart held in the page: add and remove products, and check out to start a new one. */

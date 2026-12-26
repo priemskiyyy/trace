@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createTrackedEvent } from "src/trackedEvent.fixture";
 import { getPostHogProperties } from "src/utils/getPostHogProperties";
+import { expect, test } from "vitest";
 
 test("the context goes under the properties, and a context key a property shadows is an omitted loss", () => {
   expect(

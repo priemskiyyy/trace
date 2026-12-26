@@ -1,5 +1,4 @@
 import type { ConsentDecision, DestinationOutcome } from "@priemskiyyy/trace";
-
 import { DESTINATION_GUIDES } from "example-shared/boutique/reporting/constants/destinations";
 import type { BoutiqueDestination } from "example-shared/boutique/reporting/types/BoutiqueDestination";
 import { formatOutcome } from "example-shared/formatting/formatOutcome";

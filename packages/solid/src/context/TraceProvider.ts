@@ -1,6 +1,5 @@
 import { createComponent, createMemo } from "solid-js";
 import type { ParentProps } from "solid-js";
-
 import { TraceContext } from "src/context/TraceContext";
 import type { RegisteredTrace } from "src/types/Register";
 

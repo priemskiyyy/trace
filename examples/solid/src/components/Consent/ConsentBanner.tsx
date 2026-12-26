@@ -1,8 +1,7 @@
 import { useConsent, useTrace } from "@priemskiyyy/trace-solid";
+import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import type { Component } from "solid-js";
 import { Show } from "solid-js";
-
-import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 
 export const ConsentBanner: Component = () => {
   const trace = useTrace();

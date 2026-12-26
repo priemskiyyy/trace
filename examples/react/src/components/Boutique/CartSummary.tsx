@@ -1,8 +1,6 @@
 import { ShoppingCart, Trash } from "@phosphor-icons/react";
 import type { Receipt } from "@priemskiyyy/trace";
 import { useTrace } from "@priemskiyyy/trace-react";
-import type React from "react";
-
 import { getCartItemCount } from "example-shared/boutique/cart/getCartItemCount";
 import { getCartTotal } from "example-shared/boutique/cart/getCartTotal";
 import type { CartStore } from "example-shared/boutique/cart/types/CartStore";
@@ -11,6 +9,7 @@ import type { BoutiqueDestination } from "example-shared/boutique/reporting/type
 import { formatItemCount } from "example-shared/formatting/formatItemCount";
 import { formatMoney } from "example-shared/formatting/formatMoney";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { useObservable } from "src/hooks/useObservable";
 

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getUserProperties } from "src/utils/getUserProperties";
+import { expect, test } from "vitest";
 
 test("a set keeps its values as they are and a removal becomes null", () => {
   expect(

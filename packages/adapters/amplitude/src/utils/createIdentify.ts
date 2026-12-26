@@ -1,5 +1,4 @@
 import { TraceError } from "@priemskiyyy/trace";
-
 import type { AmplitudeIdentifyLike } from "src/types/AmplitudeIdentifyLike";
 import { getIdentifyValue } from "src/utils/getIdentifyValue";
 

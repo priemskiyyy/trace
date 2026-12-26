@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getRudderStackTraits } from "src/utils/getRudderStackTraits";
+import { expect, test } from "vitest";
 
 test("text, numbers and booleans make one complete update", () => {
   expect(

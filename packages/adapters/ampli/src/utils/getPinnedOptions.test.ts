@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { identityPlugin } from "src/identityPlugin";
 import { getPinnedOptions } from "src/utils/getPinnedOptions";
+import { expect, test } from "vitest";
 
 const createPlugin = async () => {
   const plugin = identityPlugin();

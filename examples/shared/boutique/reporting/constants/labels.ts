@@ -5,7 +5,6 @@ import type {
   ReceiptStatus,
   TraceStatus,
 } from "@priemskiyyy/trace";
-
 import type { NetworkRequest } from "example-shared/backend/types/NetworkRequest";
 import type { CollectionState } from "example-shared/boutique/reporting/types/CollectionState";
 import type { OutcomeStatus } from "example-shared/boutique/reporting/types/OutcomeStatus";

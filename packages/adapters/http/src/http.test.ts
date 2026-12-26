@@ -1,9 +1,8 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import type { TrackContext, TrackedEvent } from "@priemskiyyy/trace";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { fakeRequest } from "src/fakeRequest.fixture";
 import { http } from "src/http";
+import { afterEach, expect, test, vi } from "vitest";
 
 type FakeRequest = ReturnType<typeof fakeRequest>;
 

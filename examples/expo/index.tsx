@@ -1,7 +1,6 @@
 import { registerRootComponent } from "expo";
 import type React from "react";
 import { AppState } from "react-native";
-
 import { Application } from "src/Application";
 import { startBoutique } from "src/utils/startBoutique";
 

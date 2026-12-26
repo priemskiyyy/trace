@@ -1,6 +1,5 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { AnalyticsAdapter, AnalyticsSession } from "@priemskiyyy/trace";
-
 import type { RudderStackAdapterOptions } from "src/types/RudderStackAdapterOptions";
 import type { RudderStackLike } from "src/types/RudderStackLike";
 import { MAX_EVENT_SIZE } from "src/utils/constants/limits";

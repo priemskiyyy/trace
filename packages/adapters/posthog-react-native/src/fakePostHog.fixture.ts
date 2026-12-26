@@ -92,7 +92,7 @@ export const fakePostHog = ({
   const calls: FakeCall[] = [];
   const queue: QueuedEvent[] = [];
   const sent: QueuedEvent[] = [];
-  const held: Array<() => void> = [];
+  const held: (() => void)[] = [];
 
   let isLoaded = false;
   let anonymousCount = 0;

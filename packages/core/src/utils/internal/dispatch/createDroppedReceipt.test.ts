@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { createDroppedReceipt } from "src/utils/internal/dispatch/createDroppedReceipt";
+import { expect, test, vi } from "vitest";
 
 const isDeepFrozen = (value: unknown): boolean => {
   if (typeof value !== "object" || value === null) {

@@ -1,10 +1,9 @@
 import type { DestinationStatus } from "@priemskiyyy/trace";
-import { toValue } from "vue";
-import type { ComputedRef, MaybeRefOrGetter } from "vue";
-
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { useTrace } from "src/composables/useTrace";
 import type { RegisteredDestinationName } from "src/types/Register";
+import type { ComputedRef, MaybeRefOrGetter } from "vue";
+import { toValue } from "vue";
 
 const IDLE_DESTINATION_STATUS = Object.freeze({
   state: "idle",

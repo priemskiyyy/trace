@@ -4,11 +4,10 @@ import type {
   TraceDiagnosticEvent,
   TrackContext,
 } from "@priemskiyyy/trace";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { fakeSegment } from "src/fakeSegment.fixture";
 import { segment } from "src/segment";
 import { createTrackedEvent, TRACKED_EVENT } from "src/trackedEvent.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 type FakeSegment = ReturnType<typeof fakeSegment>;
 

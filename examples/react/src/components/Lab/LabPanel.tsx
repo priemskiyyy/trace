@@ -6,13 +6,12 @@ import {
   WifiSlash,
 } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import type { OrdersBackend } from "example-shared/backend/types/OrdersBackend";
 import type { BoutiqueRuntime } from "example-shared/boutique/reporting/types/BoutiqueRuntime";
 import { LATENCY_OPTIONS } from "example-shared/lab/constants/latencyOptions";
 import type { SimulatedProviders } from "example-shared/simulated/types/SimulatedProviders";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type React from "react";
 import { LabControl } from "src/components/Lab/LabControl";
 import { LabField } from "src/components/Lab/LabField";
 import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";

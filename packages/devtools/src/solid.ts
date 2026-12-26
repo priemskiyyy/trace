@@ -1,10 +1,9 @@
-import { TraceDevtools as Devtools } from "@priemskiyyy/trace-devtools";
 import { useTrace } from "@priemskiyyy/trace-solid";
 import { createEffect, onCleanup, onMount } from "solid-js";
 import { isServer } from "solid-js/web";
-
 import type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
+import { TraceDevtools as Devtools } from "@priemskiyyy/trace-devtools";
 
 export type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
 

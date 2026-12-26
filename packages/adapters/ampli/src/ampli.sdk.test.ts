@@ -2,8 +2,6 @@
 import * as amplitude from "@amplitude/analytics-browser";
 import { Trace } from "@priemskiyyy/trace";
 import type { TraceDiagnosticEvent } from "@priemskiyyy/trace";
-import { afterEach, expect, onTestFinished, test, vi } from "vitest";
-
 import { ampli } from "src/ampli";
 import {
   Ampli,
@@ -14,6 +12,7 @@ import type { EventWithAllPropertiesProperties } from "src/ampli-v2-generated";
 import { fromAmpli } from "src/fromAmpli";
 import { identityPlugin } from "src/identityPlugin";
 import type { IdentityPlugin } from "src/types/IdentityPlugin";
+import { afterEach, expect, onTestFinished, test, vi } from "vitest";
 
 afterEach(() => {
   vi.unstubAllGlobals();

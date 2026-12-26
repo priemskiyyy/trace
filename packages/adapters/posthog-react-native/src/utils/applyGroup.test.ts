@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { fakePostHog } from "src/fakePostHog.fixture";
 import { applyGroup } from "src/utils/applyGroup";
+import { expect, test } from "vitest";
 
 test("a membership is PostHog's group, with its traits", async () => {
   const fake = fakePostHog();

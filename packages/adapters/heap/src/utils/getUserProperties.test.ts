@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getUserProperties } from "src/utils/getUserProperties";
+import { expect, test } from "vitest";
 
 test("text, numbers and booleans are kept, and the update is complete", () => {
   expect(

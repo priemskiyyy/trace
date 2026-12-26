@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createTrackedEvent } from "src/trackedEvent.fixture";
 import { getUmamiEvent } from "src/utils/getUmamiEvent";
+import { expect, test } from "vitest";
 
 const TIMESTAMP_LOSS = { path: "timestamp", reason: "unsupported" };
 

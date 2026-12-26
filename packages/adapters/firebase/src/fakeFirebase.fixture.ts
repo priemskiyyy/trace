@@ -25,7 +25,7 @@ export const fakeFirebase = ({ hold = false }: { hold?: boolean } = {}) => {
   };
 
   const state = { deleted: false };
-  const callbacks: Array<() => void> = [];
+  const callbacks: (() => void)[] = [];
 
   const calls = {
     getAnalytics: 0,

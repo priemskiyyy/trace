@@ -1,12 +1,11 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import type { MappingLoss, TrackedEvent } from "@priemskiyyy/trace";
-import { afterEach, expect, onTestFinished, test } from "vitest";
-
 import { fakeGtag } from "src/fakeGtag.fixture";
 import { ga4 } from "src/ga4";
 import { googleAnalytics } from "src/googleAnalytics";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
 import type { Ga4EventMap } from "src/types/Ga4EventMap";
+import { afterEach, expect, onTestFinished, test } from "vitest";
 
 type FakeGtag = ReturnType<typeof fakeGtag>;
 

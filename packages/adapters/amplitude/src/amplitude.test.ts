@@ -6,11 +6,10 @@ import type {
   TrackContext,
   TrackedEvent,
 } from "@priemskiyyy/trace";
-import { afterEach, expect, onTestFinished, test, vi } from "vitest";
-
 import { amplitude } from "src/amplitude";
 import { fakeAmplitude } from "src/fakeAmplitude.fixture";
 import { identityPlugin } from "src/identityPlugin";
+import { afterEach, expect, onTestFinished, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

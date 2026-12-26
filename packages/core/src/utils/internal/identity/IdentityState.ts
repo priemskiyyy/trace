@@ -1,7 +1,7 @@
-import type { TrackedEvent } from "src/types/TrackedEvent";
 import type { IdentityGroup } from "src/types/internal/IdentityGroup";
 import type { IdentityTarget } from "src/types/internal/IdentityTarget";
 import type { UserChange } from "src/types/internal/UserChange";
+import type { TrackedEvent } from "src/types/TrackedEvent";
 import { getOwnValue } from "src/utils/common/getOwnValue";
 import { getChangedEntries } from "src/utils/internal/identity/getChangedEntries";
 import { getNextMembership } from "src/utils/internal/identity/getNextMembership";

@@ -1,6 +1,5 @@
-import type { Component } from "solid-js";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type { Component } from "solid-js";
 import { StatusBadge } from "src/components/Badge/StatusBadge";
 import { ToneBadge } from "src/components/Badge/ToneBadge";
 

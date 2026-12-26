@@ -1,5 +1,4 @@
 import type { GroupUpdate } from "@priemskiyyy/trace";
-
 import { LINE_PREFIX } from "src/utils/constants/lines";
 
 export const formatGroupLine = ({ group }: GroupUpdate) => {

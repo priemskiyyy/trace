@@ -1,10 +1,9 @@
 import { event, Trace, TraceError } from "@priemskiyyy/trace";
 import type { TraceDiagnosticEvent } from "@priemskiyyy/trace";
-import { expect, onTestFinished, test } from "vitest";
-
 import { fakeSegment } from "src/fakeSegment.fixture";
 import { segment } from "src/segment";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
+import { expect, onTestFinished, test } from "vitest";
 
 type FakeSegment = ReturnType<typeof fakeSegment>;
 

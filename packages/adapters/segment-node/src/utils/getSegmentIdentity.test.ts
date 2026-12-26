@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSegmentIdentity } from "src/utils/getSegmentIdentity";
+import { expect, test } from "vitest";
 
 test("a user and an anonymous id travel together, so Segment links the visitor to the user", () => {
   expect(getSegmentIdentity({ id: "ada" }, "visitor-7")).toStrictEqual({

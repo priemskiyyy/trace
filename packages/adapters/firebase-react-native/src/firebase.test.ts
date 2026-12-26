@@ -4,13 +4,12 @@ import type {
   TraceDiagnosticEvent,
   TrackedEvent,
 } from "@priemskiyyy/trace";
-import { expect, onTestFinished, test } from "vitest";
-
 import { fakeFirebase } from "src/fakeFirebase.fixture";
 import { firebase } from "src/firebase";
 import { ga4 } from "src/ga4";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
 import type { Ga4EventMap } from "src/types/Ga4EventMap";
+import { expect, onTestFinished, test } from "vitest";
 
 type FakeFirebase = ReturnType<typeof fakeFirebase>;
 

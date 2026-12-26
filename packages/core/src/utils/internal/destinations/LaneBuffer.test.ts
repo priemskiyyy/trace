@@ -1,6 +1,5 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { LaneBuffer } from "src/utils/internal/destinations/LaneBuffer";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

@@ -1,6 +1,5 @@
 import { createSignal } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { PanelBody } from "src/components/Panel/PanelBody";
 import { PanelHeader } from "src/components/Panel/PanelHeader";
 import { useObservableValue } from "src/hooks/useObservableValue";

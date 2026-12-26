@@ -2,7 +2,6 @@ import type {
   DestinationOutcome,
   TraceDiagnosticType,
 } from "@priemskiyyy/trace";
-
 import type { EventOutcome } from "src/types/internal/EventOutcome";
 import type { RecordedEvent } from "src/types/internal/RecordedEvent";
 

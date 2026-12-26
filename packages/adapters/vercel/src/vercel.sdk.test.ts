@@ -1,9 +1,8 @@
 // @vitest-environment jsdom
 import { event, Trace } from "@priemskiyyy/trace";
 import { inject, track } from "@vercel/analytics";
-import { afterEach, expect, onTestFinished, test, vi } from "vitest";
-
 import { vercel } from "src/vercel";
+import { afterEach, expect, onTestFinished, test, vi } from "vitest";
 
 const SERVER_ERROR = new Error(
   "[Vercel Web Analytics] Please import `track` from `@vercel/analytics/server` when using this function in a server environment",

@@ -1,12 +1,10 @@
 import { createServer } from "node:http";
-
 import { event, Trace } from "@priemskiyyy/trace";
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
 import Mixpanel from "mixpanel";
-import { afterAll, beforeEach, expect, test, vi } from "vitest";
-
 import { mixpanel } from "src/mixpanel";
 import { createTrackedEvent, TRACKED_EVENT } from "src/trackedEvent.fixture";
+import { afterAll, beforeEach, expect, test, vi } from "vitest";
 
 type Received = { endpoint: string; data: unknown };
 

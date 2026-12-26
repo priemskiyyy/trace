@@ -1,7 +1,6 @@
 import clsx from "clsx";
-import type React from "react";
-
 import type { OutcomeStatus } from "example-shared/boutique/reporting/types/OutcomeStatus";
+import type React from "react";
 import { OUTCOME_ICONS } from "src/utils/constants/icons";
 
 type OutcomeIconProps = { status: OutcomeStatus };

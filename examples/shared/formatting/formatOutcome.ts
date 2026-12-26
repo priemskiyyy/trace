@@ -1,6 +1,5 @@
 import type { DestinationOutcome, TrackEvidence } from "@priemskiyyy/trace";
 import { match } from "ts-pattern";
-
 import { formatError } from "example-shared/formatting/formatError";
 
 type Reason<TStatus extends "dropped" | "skipped" | "indeterminate"> = Extract<

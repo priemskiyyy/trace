@@ -1,6 +1,5 @@
 import type { ObservableValue } from "@priemskiyyy/trace";
 import { useEffect, useEffectEvent, useRef, useSyncExternalStore } from "react";
-
 import { isolate } from "src/utils/isolate";
 
 type Release<TValue> = { value: ObservableValue<TValue>; snapshot: TValue };

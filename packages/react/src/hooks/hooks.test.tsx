@@ -13,8 +13,6 @@ import {
 } from "@testing-library/react";
 import { StrictMode, useEffect, useLayoutEffect } from "react";
 import type { PropsWithChildren } from "react";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { TraceProvider } from "src/context/TraceProvider";
 import { spyOnTrace } from "src/hooks/spyOnTrace.fixture";
 import { useConsent } from "src/hooks/useConsent";
@@ -22,6 +20,7 @@ import { useDestinationStatus } from "src/hooks/useDestinationStatus";
 import { useTrace } from "src/hooks/useTrace";
 import { useTraceStatus } from "src/hooks/useTraceStatus";
 import type { RegisteredEvents, RegisteredPurpose } from "src/types/Register";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 

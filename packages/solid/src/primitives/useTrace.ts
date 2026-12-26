@@ -1,7 +1,6 @@
 import { TraceError } from "@priemskiyyy/trace";
 import { useContext } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { TraceContext } from "src/context/TraceContext";
 import type { RegisteredTrace } from "src/types/Register";
 

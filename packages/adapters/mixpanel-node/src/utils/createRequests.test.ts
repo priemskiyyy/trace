@@ -1,7 +1,6 @@
 import { TraceError } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { createRequests } from "src/utils/createRequests";
+import { expect, test } from "vitest";
 
 type Callback = (error: Error | undefined) => void;
 

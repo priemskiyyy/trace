@@ -1,7 +1,6 @@
-import { expect, test, vi } from "vitest";
-
 import type { TrackedEvent } from "src/types/TrackedEvent";
 import { resolveRoute } from "src/utils/internal/routing/resolveRoute";
+import { expect, test, vi } from "vitest";
 
 const configured = ["product", "research", "warehouse"];
 

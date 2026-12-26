@@ -1,8 +1,7 @@
 import type { FlushResult } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { fakeSegment } from "src/fakeSegment.fixture";
 import { createFlush } from "src/utils/createFlush";
+import { expect, test } from "vitest";
 
 const queueOne = ({ sdk }: ReturnType<typeof fakeSegment>) => {
   sdk.track({

@@ -1,15 +1,14 @@
 import type { Receipt } from "@priemskiyyy/trace";
 import { TraceDevtools } from "@priemskiyyy/trace-devtools/solid";
 import { TraceProvider } from "@priemskiyyy/trace-solid";
-import type { Component } from "solid-js";
-import { createSignal } from "solid-js";
-
 import { createCart } from "example-shared/boutique/cart/createCart";
 import type { ProductId } from "example-shared/boutique/catalog/types/ProductId";
 import { createTrackedReceipt } from "example-shared/boutique/reporting/createTrackedReceipt";
 import type { BoutiqueDestination } from "example-shared/boutique/reporting/types/BoutiqueDestination";
 import type { BoutiqueRuntime } from "example-shared/boutique/reporting/types/BoutiqueRuntime";
 import type { TrackedReceipt } from "example-shared/boutique/reporting/types/TrackedReceipt";
+import { createSignal } from "solid-js";
+import type { Component } from "solid-js";
 import { ConsentBanner } from "src/components/Consent/ConsentBanner";
 import { PageHeader } from "src/components/PageHeader/PageHeader";
 import { CartPanel } from "src/components/Shop/CartPanel";

@@ -1,5 +1,4 @@
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
-
 import { fakeVercel } from "src/fakeVercel.fixture";
 import { vercel } from "src/vercel";
 

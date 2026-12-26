@@ -1,8 +1,7 @@
-import { expect, test, vi } from "vitest";
-
 import type { AnalyticsSession } from "src/types/AnalyticsSession";
 import type { IdentityStep } from "src/types/internal/IdentityStep";
 import { callIdentityStep } from "src/utils/internal/destinations/callIdentityStep";
+import { expect, test, vi } from "vitest";
 
 const ADA = { id: "ada" };
 

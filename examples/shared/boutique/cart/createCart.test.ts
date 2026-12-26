@@ -1,5 +1,4 @@
 import { afterEach, expect, test, vi } from "vitest";
-
 import { createCart } from "example-shared/boutique/cart/createCart";
 
 afterEach(() => {

@@ -1,5 +1,4 @@
 import type { MappingLoss } from "@priemskiyyy/trace";
-
 import type { Ga4Item } from "src/types/Ga4Item";
 import {
   MAX_CUSTOM_ITEM_PARAMETERS,

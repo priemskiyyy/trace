@@ -1,6 +1,5 @@
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";
 import { DestinationOutcomeRow } from "src/components/Shop/DestinationOutcomeRow";

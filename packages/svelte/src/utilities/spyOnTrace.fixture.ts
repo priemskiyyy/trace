@@ -1,6 +1,5 @@
 import type { DestinationHandle } from "@priemskiyyy/trace";
 import { vi } from "vitest";
-
 import type { RegisteredTrace } from "../types/Register.js";
 
 export const spyOnTrace = (trace: RegisteredTrace) => {

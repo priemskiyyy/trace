@@ -1,6 +1,5 @@
-import { render } from "solid-js/web";
-
 import { startBoutique } from "example-shared/boutique/reporting/startBoutique";
+import { render } from "solid-js/web";
 import { Application } from "src/Application";
 import "src/styles.css";
 

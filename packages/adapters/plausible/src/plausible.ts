@@ -1,5 +1,4 @@
 import type { AnalyticsAdapter, TrackResult } from "@priemskiyyy/trace";
-
 import type { PlausibleAdapterOptions } from "src/types/PlausibleAdapterOptions";
 import type { PlausibleLike } from "src/types/PlausibleLike";
 import { getPlausibleProps } from "src/utils/getPlausibleProps";

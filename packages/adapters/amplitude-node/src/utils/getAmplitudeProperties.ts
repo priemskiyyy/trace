@@ -1,5 +1,4 @@
 import type { MappingLoss, TrackedEvent } from "@priemskiyyy/trace";
-
 import { getPropertyValue } from "src/utils/getPropertyValue";
 
 type Mapped = { key: string; kept: unknown[]; losses: MappingLoss[] };

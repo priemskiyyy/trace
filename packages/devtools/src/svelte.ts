@@ -1,9 +1,8 @@
-import { TraceDevtools as Devtools } from "@priemskiyyy/trace-devtools";
 import { useTrace } from "@priemskiyyy/trace-svelte";
-import type { Attachment } from "svelte/attachments";
-
 import type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
+import type { Attachment } from "svelte/attachments";
+import { TraceDevtools as Devtools } from "@priemskiyyy/trace-devtools";
 
 export type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
 

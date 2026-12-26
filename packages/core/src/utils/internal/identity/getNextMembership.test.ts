@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getNextMembership } from "src/utils/internal/identity/getNextMembership";
+import { expect, test } from "vitest";
 
 test("leaving answers null, whatever was held", () => {
   expect(getNextMembership({ id: "w_1", traits: {} }, null)).toBeNull();

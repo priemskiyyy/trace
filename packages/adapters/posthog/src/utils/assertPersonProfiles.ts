@@ -1,5 +1,4 @@
 import { TraceError } from "@priemskiyyy/trace";
-
 import type { PostHogLike } from "src/types/PostHogLike";
 import { NO_PERSON_PROFILES } from "src/utils/constants/identity";
 

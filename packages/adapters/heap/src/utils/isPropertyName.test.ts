@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isPropertyName } from "src/utils/isPropertyName";
+import { expect, test } from "vitest";
 
 test("a name of fewer than 512 characters that takes at most 512 bytes is taken", () => {
   expect(isPropertyName("k".repeat(511))).toBe(true);

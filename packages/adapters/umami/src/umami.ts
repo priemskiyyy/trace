@@ -1,5 +1,4 @@
 import type { AnalyticsAdapter } from "@priemskiyyy/trace";
-
 import type { UmamiAdapterOptions } from "src/types/UmamiAdapterOptions";
 import type { UmamiLike } from "src/types/UmamiLike";
 import { getUmamiEvent } from "src/utils/getUmamiEvent";

@@ -8,7 +8,6 @@ import {
   untrack,
 } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { isolate } from "src/utils/isolate";
 
 export const useObservableValue = <TValue>(

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatGroupLine } from "src/formatting/formatGroupLine";
+import { expect, test } from "vitest";
 
 test.each([
   {

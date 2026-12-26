@@ -1,8 +1,7 @@
 import type { TraceStatus } from "@priemskiyyy/trace";
-import type { ComputedRef } from "vue";
-
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { useTrace } from "src/composables/useTrace";
+import type { ComputedRef } from "vue";
 
 const IDLE_TRACE_STATUS = Object.freeze({
   state: "idle",

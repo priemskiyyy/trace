@@ -1,5 +1,4 @@
 import type { MappingLoss, TrackedEvent } from "@priemskiyyy/trace";
-
 import { TIMESTAMP_LOSS } from "src/utils/constants/losses";
 import { getLossReason } from "src/utils/getLossReason";
 

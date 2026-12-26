@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { fakeAmplitude } from "src/fakeAmplitude.fixture";
 import { getPinnedOptions } from "src/utils/getPinnedOptions";
+import { expect, test } from "vitest";
 
 test("a call is pinned to its user and to the device Amplitude holds when the call is made", () => {
   const fake = fakeAmplitude();

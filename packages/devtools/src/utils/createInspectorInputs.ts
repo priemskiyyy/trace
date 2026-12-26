@@ -1,5 +1,4 @@
 import { createSignal } from "solid-js";
-
 import type { TraceDevtoolsPanelOptions } from "src/types/TraceDevtoolsPanelOptions";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
 import { EventLog } from "src/utils/EventLog";

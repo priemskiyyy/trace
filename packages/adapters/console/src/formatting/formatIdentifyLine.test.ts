@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatIdentifyLine } from "src/formatting/formatIdentifyLine";
+import { expect, test } from "vitest";
 
 test("an identify is summarized by the user it names", () => {
   expect(formatIdentifyLine({ user: { id: "user_42" } })).toBe(

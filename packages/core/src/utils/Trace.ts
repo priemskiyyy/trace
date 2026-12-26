@@ -1,8 +1,8 @@
 import type { ConsentDecision } from "src/types/ConsentDecision";
 import type { DestinationHandle } from "src/types/DestinationHandle";
 import type { DestinationName } from "src/types/DestinationName";
-import type { DestinationStatus } from "src/types/DestinationStatus";
 import type { Destinations } from "src/types/Destinations";
+import type { DestinationStatus } from "src/types/DestinationStatus";
 import type { DropReason } from "src/types/DropReason";
 import type { EventDefinition } from "src/types/EventDefinition";
 import type { EventName } from "src/types/EventName";
@@ -752,8 +752,7 @@ export class Trace<
       return this.#drop(id, name, "invalid", [UNREADABLE_CALL]);
     }
 
-    const to =
-      call.to === undefined || call.to === null ? this.#defaultTo : call.to;
+    const to = call.to ?? this.#defaultTo;
 
     const candidates = resolveRoute({
       configured: this.#names,

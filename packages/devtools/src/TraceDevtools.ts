@@ -1,7 +1,6 @@
 import { TraceError } from "@priemskiyyy/trace";
 import { createComponent } from "solid-js";
 import { render } from "solid-js/web";
-
 import { Devtools } from "src/components/Devtools";
 import type { ObservedTrace } from "src/types/internal/ObservedTrace";
 import type { TraceDevtoolsOptions } from "src/types/TraceDevtoolsOptions";

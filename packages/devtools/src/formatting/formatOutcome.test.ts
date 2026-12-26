@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatOutcome } from "src/formatting/formatOutcome";
+import { expect, test } from "vitest";
 
 test("an outcome names its destination and status, then what its diagnostic adds", () => {
   expect(

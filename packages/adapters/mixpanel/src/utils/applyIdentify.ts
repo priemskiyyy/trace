@@ -1,5 +1,4 @@
 import { TraceError } from "@priemskiyyy/trace";
-
 import type { MixpanelLike } from "src/types/MixpanelLike";
 import { MAX_STRING_LENGTH } from "src/utils/constants/limits";
 

@@ -1,5 +1,4 @@
 import type { TraceDiagnosticEvent, TrackedEvent } from "@priemskiyyy/trace";
-
 import type { RecordedEvent } from "src/types/internal/RecordedEvent";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
 import { describeContext } from "src/utils/describeContext";

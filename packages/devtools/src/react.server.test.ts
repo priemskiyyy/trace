@@ -1,11 +1,10 @@
 import { TraceProvider } from "@priemskiyyy/trace-react";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
-import { expect, test } from "vitest";
-
 import { createTrace } from "src/createTrace.fixture";
 import { TraceDevtools, TraceDevtoolsPanel } from "src/react";
 import { spyOnTrace } from "src/spyOnTrace.fixture";
+import { expect, test } from "vitest";
 
 test("on a server the React wrapper renders only its empty host element and observes nothing", () => {
   const { mock, trace } = createTrace();

@@ -1,9 +1,8 @@
 import type { ConsentDecision } from "@priemskiyyy/trace";
-import type { ComputedRef } from "vue";
-
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { useTrace } from "src/composables/useTrace";
 import type { RegisteredPurpose } from "src/types/Register";
+import type { ComputedRef } from "vue";
 
 /**
  * Observes the decision for each purpose the `consent` option names as a

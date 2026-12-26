@@ -1,6 +1,5 @@
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
 import { TraceStatusBadge } from "src/components/Badge/TraceStatusBadge";
 
 export const Header: React.FunctionComponent = () => (

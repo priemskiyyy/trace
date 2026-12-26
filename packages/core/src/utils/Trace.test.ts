@@ -1,5 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MockSession } from "src/mock/types/MockSession";
 import type { AnalyticsAdapter } from "src/types/AnalyticsAdapter";
@@ -9,6 +7,7 @@ import type { TraceOptions } from "src/types/TraceOptions";
 import type { TraceSchema } from "src/types/TraceSchema";
 import { event } from "src/utils/event";
 import { Trace } from "src/utils/Trace";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

@@ -1,5 +1,4 @@
 import { TraceError } from "@priemskiyyy/trace";
-
 import type { AmpliEventOptions } from "src/types/AmpliEventOptions";
 import type { AmpliLike } from "src/types/AmpliLike";
 import type { IdentityPlugin } from "src/types/IdentityPlugin";

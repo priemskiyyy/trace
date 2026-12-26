@@ -1,5 +1,4 @@
 import type { MappingLoss, TrackedEvent } from "@priemskiyyy/trace";
-
 import { RESERVED_PROPERTIES } from "src/utils/constants/properties";
 import { getNullPaths } from "src/utils/getNullPaths";
 

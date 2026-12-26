@@ -1,5 +1,4 @@
 import { expect, test, vi } from "vitest";
-
 import { isolate } from "./isolate.js";
 
 const collectMicrotasks = () => {

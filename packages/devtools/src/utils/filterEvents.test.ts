@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import type { RecordedEvent } from "src/types/internal/RecordedEvent";
 import { createAcceptedRow } from "src/utils/createAcceptedRow.fixture";
 import { createDiagnosticRow } from "src/utils/createDiagnosticRow.fixture";
 import { filterEvents } from "src/utils/filterEvents";
+import { expect, test } from "vitest";
 
 const events = [
   createDiagnosticRow({

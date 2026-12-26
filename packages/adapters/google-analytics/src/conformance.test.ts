@@ -1,10 +1,9 @@
 import { event } from "@priemskiyyy/trace";
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
-import { afterEach } from "vitest";
-
 import { fakeGtag } from "src/fakeGtag.fixture";
 import { ga4 } from "src/ga4";
 import { googleAnalytics } from "src/googleAnalytics";
+import { afterEach } from "vitest";
 
 const MEASUREMENT = { id: "G-TRACE12345" };
 

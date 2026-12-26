@@ -1,12 +1,11 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import type { Receipt, TrackContext } from "@priemskiyyy/trace";
-import { expect, test, vi } from "vitest";
-
 import { EVENT, GROUP, IDENTIFY, TRAITS } from "src/calls.fixture";
 import { console } from "src/console";
 import type { ConsoleEntry } from "src/types/ConsoleEntry";
 import type { ConsoleWriter } from "src/types/ConsoleWriter";
 import { assertUnreachable } from "src/utils/assertUnreachable";
+import { expect, test, vi } from "vitest";
 
 const TIMESTAMP = 1_767_225_600_000;
 

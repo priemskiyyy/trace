@@ -1,9 +1,8 @@
-import { render } from "svelte/server";
-import { expect, test } from "vitest";
-
 import { createTrace } from "src/createTrace.fixture";
 import { spyOnTrace } from "src/spyOnTrace.fixture";
 import Fixture from "src/svelte.fixture.svelte";
+import { render } from "svelte/server";
+import { expect, test } from "vitest";
 
 test("on a server the Svelte attachment never runs, so its host element stays empty and nothing is observed", () => {
   const { mock, trace } = createTrace();

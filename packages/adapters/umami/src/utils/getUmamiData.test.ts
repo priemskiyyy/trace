@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getUmamiData } from "src/utils/getUmamiData";
+import { expect, test } from "vitest";
 
 const getEntries = (data: Record<string, unknown>, root = "properties") =>
   Object.entries(data).map(([key, value]) => ({

@@ -1,5 +1,4 @@
 import { event } from "@priemskiyyy/trace";
-
 import { checkoutCompletedSchema } from "example-shared/boutique/checkout/checkoutCompletedSchema";
 
 /** Boutique's whole event registry: what every destination in the tour can receive. */

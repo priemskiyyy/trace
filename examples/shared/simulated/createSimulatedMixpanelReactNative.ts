@@ -1,5 +1,4 @@
 import type { MixpanelLike } from "@priemskiyyy/trace-mixpanel-react-native";
-
 import type { ProviderCall } from "example-shared/simulated/types/ProviderCall";
 import { createEventLog } from "example-shared/utils/createEventLog";
 

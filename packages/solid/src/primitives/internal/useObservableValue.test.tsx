@@ -1,8 +1,7 @@
 import type { ObservableValue } from "@priemskiyyy/trace";
 import { createRoot, createSignal } from "solid-js";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { useObservableValue } from "src/primitives/internal/useObservableValue";
+import { afterEach, expect, test, vi } from "vitest";
 
 const disposals: (() => void)[] = [];
 

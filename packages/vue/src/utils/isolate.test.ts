@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { isolate } from "src/utils/isolate";
+import { expect, test, vi } from "vitest";
 
 const collectMicrotasks = () => {
   const tasks: (() => void)[] = [];

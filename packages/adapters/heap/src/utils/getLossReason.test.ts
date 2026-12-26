@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getLossReason } from "src/utils/getLossReason";
+import { expect, test } from "vitest";
 
 test.each([["pro"], [0], [49.5]])(
   "%j is kept as it is, because Heap takes text and numbers, numbers as numeric text",

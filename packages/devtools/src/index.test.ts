@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import * as api from "src/index";
 import * as react from "src/react";
 import * as solid from "src/solid";
 import * as svelte from "src/svelte";
 import * as vue from "src/vue";
+import { expect, test } from "vitest";
 
 test("every entry exports exactly its public runtime names", () => {
   expect(Object.keys(api)).toEqual([

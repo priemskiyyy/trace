@@ -1,5 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AnalyticsAdapter } from "src/types/AnalyticsAdapter";
 import type { AnalyticsSession } from "src/types/AnalyticsSession";
@@ -8,6 +6,7 @@ import type { IdentityTarget } from "src/types/internal/IdentityTarget";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { createLane } from "src/utils/internal/destinations/createLane.fixture";
 import { TraceError } from "src/utils/TraceError";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

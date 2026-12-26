@@ -1,7 +1,6 @@
 import type { TrackedEvent } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { getAmplitudeProperties } from "src/utils/getAmplitudeProperties";
+import { expect, test } from "vitest";
 
 const createEvent = (
   properties: Record<string, unknown>,

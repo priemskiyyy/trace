@@ -2,10 +2,9 @@
 import * as Plausible from "@plausible-analytics/tracker";
 import type { PlausibleRequestPayload } from "@plausible-analytics/tracker";
 import { event, Trace, TraceError } from "@priemskiyyy/trace";
-import { afterEach, beforeAll, expect, onTestFinished, test, vi } from "vitest";
-
 import { plausible } from "src/plausible";
 import type { PlausibleLike } from "src/types/PlausibleLike";
+import { afterEach, beforeAll, expect, onTestFinished, test, vi } from "vitest";
 
 const TIMESTAMP_LOSS = { path: "timestamp", reason: "unsupported" };
 

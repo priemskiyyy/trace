@@ -1,9 +1,8 @@
 import { Receipt } from "@phosphor-icons/react";
-import type React from "react";
-
 import type { BoutiqueRuntime } from "example-shared/boutique/reporting/types/BoutiqueRuntime";
 import { formatAccount } from "example-shared/formatting/formatAccount";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
+import type React from "react";
 import { ReceiptStateBadge } from "src/components/Badge/ReceiptStateBadge";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";

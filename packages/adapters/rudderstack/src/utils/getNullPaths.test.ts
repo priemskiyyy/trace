@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getNullPaths } from "src/utils/getNullPaths";
+import { expect, test } from "vitest";
 
 test("a null value is its own path", () => {
   expect(getNullPaths(null, "properties.coupon")).toStrictEqual([

@@ -1,5 +1,4 @@
 import type { GroupUpdate } from "@priemskiyyy/trace";
-
 import type { AmplitudeAdapterOptions } from "src/types/AmplitudeAdapterOptions";
 import type { AmplitudeLike } from "src/types/AmplitudeLike";
 import { applyPinnedCall } from "src/utils/applyPinnedCall";

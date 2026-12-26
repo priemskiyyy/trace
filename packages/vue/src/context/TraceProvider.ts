@@ -1,7 +1,6 @@
-import { computed, defineComponent, provide } from "vue";
-
 import { TRACE_CONTEXT } from "src/context/TraceContext";
 import type { RegisteredTrace } from "src/types/Register";
+import { computed, defineComponent, provide } from "vue";
 
 /**
  * The props of `TraceProvider`: the Trace it publishes to the components

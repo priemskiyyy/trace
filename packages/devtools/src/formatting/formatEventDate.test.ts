@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatEventDate } from "src/formatting/formatEventDate";
+import { expect, test } from "vitest";
 
 test("an event date is the full ISO timestamp", () => {
   expect(formatEventDate(Date.UTC(2026, 8, 20, 9, 5, 7, 42))).toBe(

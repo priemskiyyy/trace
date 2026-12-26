@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { MappingLoss } from "src/types/MappingLoss";
 import { getUniqueLosses } from "src/utils/internal/intake/getUniqueLosses";
+import { expect, test } from "vitest";
 
 test("each path and reason pair is kept once, where it first appeared, and the same path with another reason is kept", () => {
   const first: MappingLoss = { path: "properties.card", reason: "truncated" };

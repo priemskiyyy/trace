@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isRefusedIdentity } from "src/utils/isRefusedIdentity";
+import { expect, test } from "vitest";
 
 test.each([
   "undefined",

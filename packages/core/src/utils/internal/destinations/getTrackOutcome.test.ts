@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import type { DestinationOutcome } from "src/types/DestinationOutcome";
 import type { MappingLoss } from "src/types/MappingLoss";
 import { getTrackOutcome } from "src/utils/internal/destinations/getTrackOutcome";
 import { TraceError } from "src/utils/TraceError";
+import { expect, test } from "vitest";
 
 const redacted: MappingLoss = {
   path: "properties.card.cvc",

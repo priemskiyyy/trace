@@ -1,5 +1,4 @@
 import type { GtagLike } from "@priemskiyyy/trace-google-analytics";
-
 import type { ProviderCall } from "example-shared/simulated/types/ProviderCall";
 import { createEventLog } from "example-shared/utils/createEventLog";
 

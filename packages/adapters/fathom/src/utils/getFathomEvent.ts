@@ -1,5 +1,4 @@
 import type { MappingLoss, TrackedEvent } from "@priemskiyyy/trace";
-
 import { TIMESTAMP_LOSS, VALUE_LOSS } from "src/utils/constants/losses";
 
 export const getFathomEvent = (

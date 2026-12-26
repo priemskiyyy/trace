@@ -1,9 +1,8 @@
 import type { Receipt } from "@priemskiyyy/trace";
-import type React from "react";
-
 import { RECEIPT_LABELS } from "example-shared/boutique/reporting/constants/labels";
 import type { BoutiqueDestination } from "example-shared/boutique/reporting/types/BoutiqueDestination";
 import { RECEIPT_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { useObservable } from "src/hooks/useObservable";
 

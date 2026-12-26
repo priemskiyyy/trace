@@ -2,7 +2,6 @@ import type {
   AnalyticsLike,
   FirebaseLike,
 } from "@priemskiyyy/trace-firebase-react-native";
-
 import type { ProviderCall } from "example-shared/simulated/types/ProviderCall";
 import { createEventLog } from "example-shared/utils/createEventLog";
 import { createValueStore } from "example-shared/utils/createValueStore";

@@ -1,8 +1,5 @@
 import { Plugs } from "@phosphor-icons/react";
 import { useConsent } from "@priemskiyyy/trace-react";
-import type React from "react";
-import { match } from "ts-pattern";
-
 import type { OrdersBackend } from "example-shared/backend/types/OrdersBackend";
 import { DESTINATION_NAMES } from "example-shared/boutique/reporting/constants/destinations";
 import { MEASUREMENT_DISABLE_FLAG } from "example-shared/boutique/reporting/constants/googleAnalytics";
@@ -10,10 +7,12 @@ import type { BoutiqueDestination } from "example-shared/boutique/reporting/type
 import type { CollectionState } from "example-shared/boutique/reporting/types/CollectionState";
 import { CREW_IDS, CREWS } from "example-shared/boutique/users/constants/crews";
 import type { SimulatedProviders } from "example-shared/simulated/types/SimulatedProviders";
+import type React from "react";
 import { DestinationCard } from "src/components/Destinations/DestinationCard";
 import { Panel } from "src/components/Panel/Panel";
 import { useEventLog } from "src/hooks/useEventLog";
 import { useObservable } from "src/hooks/useObservable";
+import { match } from "ts-pattern";
 
 type DestinationsPanelProps = {
   backend: OrdersBackend;

@@ -3,10 +3,9 @@ import { Http } from "@amplitude/analytics-node/lib/cjs/transports/http";
 import { event, Trace } from "@priemskiyyy/trace";
 import type { TrackedEvent } from "@priemskiyyy/trace";
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { amplitude } from "src/amplitude";
 import { createTrackedEvent, TRACKED_EVENT } from "src/trackedEvent.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 const { id: EVENT_ID, timestamp: TIMESTAMP } = TRACKED_EVENT;
 const VISITOR = "visitor-7";

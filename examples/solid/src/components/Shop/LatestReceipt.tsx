@@ -1,9 +1,8 @@
-import type { Component } from "solid-js";
-import { Show } from "solid-js";
-
 import { DESTINATION_NAMES } from "example-shared/boutique/reporting/constants/destinations";
 import { getReceiptDisplay } from "example-shared/boutique/reporting/getReceiptDisplay";
 import type { TrackedReceipt } from "example-shared/boutique/reporting/types/TrackedReceipt";
+import { Show } from "solid-js";
+import type { Component } from "solid-js";
 import { ToneBadge } from "src/components/Badge/ToneBadge";
 import { DestinationOutcomeRow } from "src/components/Shop/DestinationOutcomeRow";
 import { useObservable } from "src/primitives/useObservable";

@@ -1,7 +1,7 @@
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { event } from "src/utils/event";
 import { Trace } from "src/utils/Trace";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, expect, onTestFinished, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -42,6 +42,8 @@ test("flush waits for the work accepted before it, then for each provider's own 
 test("flush is a barrier: work accepted after the call does not extend it", async () => {
   const mock = createMockAdapter({ hold: true });
   const trace = new Trace({ events, destinations: { product: mock.adapter } });
+
+  onTestFinished(trace.dispose);
 
   trace.start();
   trace.track("App Opened");
@@ -346,6 +348,9 @@ test("events and traits after the call do not extend a flush that waits for an i
   });
 
   const trace = new Trace({ events, destinations: { product: mock.adapter } });
+
+  onTestFinished(trace.dispose);
+
   const answers: unknown[] = [];
 
   const finishStep = async () => {

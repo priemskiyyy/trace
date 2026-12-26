@@ -346,6 +346,7 @@ export default defineConfig({
         test: {
           ...project("packages", "core").test,
           execArgv: ["--expose-gc"],
+          setupFiles: ["packages/core/src/leftTimers.setup.ts"],
         },
       },
       ...bindingProjects,

@@ -479,15 +479,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "4ba457983201f4a0761ec29300f6398a6e58b0a34363b7ee8e7f9de1acb0116e",
+      "fingerprint": "090e87d5b638f6a5df4d64a73052f5652bc0e6c1d09f69df6871623f9bd9fa0f",
       "snapshot": {
-        "CONTRIBUTING.md": "94965b8e62565dfd395e96c3ad54285f1827123d952f8d79c356701e71136605"
+        "CONTRIBUTING.md": "ce41c8a99059222df7f3b02385b91072ac469e8475e41544c78350c69aade9f1"
       },
-      "head": "2f1dd21c65aa091f809f340bead60e6dab261f12",
-      "outcome": "updated",
-      "reason": "write-adapter says what to do after a reset that forgets consent and once the signal aborted",
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
+      "outcome": "no-change",
+      "reason": "Tests and their tools.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 2f1dd21c65aa091f809f340bead60e6dab261f12"
+        "Changed: CONTRIBUTING.md at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
@@ -599,15 +599,15 @@
       ]
     },
     "source:vitest.config.ts": {
-      "fingerprint": "07c5a97be2595ceec07c85d2445a3c66ff4333feb998480cf634e285c4793e08",
+      "fingerprint": "4b71c86908704cc0153a34f8de8941dcec8cd0081599c238048476916ff99e4b",
       "snapshot": {
-        "vitest.config.ts": "e787008969def95e250d50bbe09cfdecd8ad84babd697c420f5372ddee9de37e"
+        "vitest.config.ts": "6cffa26dced965944b7d066713e5070ca48a2979a1dd0c4411d3aef088eec7c7"
       },
-      "head": "9eaf1f2d9339eb2eaa3e2b0b5390091f2ae72d51",
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
       "outcome": "no-change",
-      "reason": "Limits of tests and a tool of the repository.",
+      "reason": "Tests and their tools.",
       "evidence": [
-        "Changed: vitest.config.ts at 9eaf1f2d9339eb2eaa3e2b0b5390091f2ae72d51"
+        "Changed: vitest.config.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     },
     "source:CHANGELOG.md": {
@@ -1703,15 +1703,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "379f44a582e9b8dfb1bb90cfe69ff02663ea50fe6128181de66eed64247f2410",
+      "fingerprint": "84b63433714d414795d16dc0037ca117799caacbbc8c29029ec690e05858496d",
       "snapshot": {
-        "scripts/mutate.mjs": "73486505868a1bd0352b5046ba8d23bb80a089dd4b98aaf4642d874fbda9c53a"
+        "scripts/mutate.mjs": "6a35526ef0bd9b22e95cf169e28a52437e9e99d2b7cf10c319c1c80a392fdd49"
       },
-      "head": "9eaf1f2d9339eb2eaa3e2b0b5390091f2ae72d51",
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
       "outcome": "no-change",
-      "reason": "Limits of tests and a tool of the repository.",
+      "reason": "Tests and their tools.",
       "evidence": [
-        "Changed: scripts/mutate.mjs at 9eaf1f2d9339eb2eaa3e2b0b5390091f2ae72d51"
+        "Changed: scripts/mutate.mjs at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     },
     "source:scripts/packages.mjs": {
@@ -6251,15 +6251,15 @@
       ]
     },
     "source:packages/core/src/utils/consent.test.ts": {
-      "fingerprint": "6162c0f0309b96f503d05ee2730e3708be0548dde17e3404761591b57eb38189",
+      "fingerprint": "8ca32c0d14c7320b5270639d139dcfa5c7eb75fcdf68d2e092ecb5fbcf18422a",
       "snapshot": {
-        "packages/core/src/utils/consent.test.ts": "5a616c5dd4d30cac76362a51b1d75b99742865be0d2b66a419ee7d7f545c6f16"
+        "packages/core/src/utils/consent.test.ts": "7f4bf334972605087d845e32a1fb099f3bcec26436a2d6e4723e5f0d5648cd9d"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Tests and their tools.",
       "evidence": [
-        "Changed: packages/core/src/utils/consent.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/consent.test.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     },
     "source:packages/core/src/utils/containment.test.ts": {
@@ -6287,15 +6287,15 @@
       ]
     },
     "source:packages/core/src/utils/diagnostics.test.ts": {
-      "fingerprint": "85406f5a8b0489b15d119f90a7bbcd2805f775ba965e5b695e4317617ad1d26f",
+      "fingerprint": "9ed5210203b15bff96f49486c61e0fbf9672f80eb86e34c0e7e229b54a77c0c6",
       "snapshot": {
-        "packages/core/src/utils/diagnostics.test.ts": "d49cd2f772937bb84b798bbf900e608f592ee9d36a2d3007d911cad4e0a6b9b7"
+        "packages/core/src/utils/diagnostics.test.ts": "1204eab703422b4c9f99b305bb32dbcb9ae125ddfc958aca3ad724d196d81d59"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Tests and their tools.",
       "evidence": [
-        "Changed: packages/core/src/utils/diagnostics.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/diagnostics.test.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     },
     "source:packages/core/src/utils/edgeMatrix.test.ts": {
@@ -6335,15 +6335,15 @@
       ]
     },
     "source:packages/core/src/utils/flush.test.ts": {
-      "fingerprint": "f830fd7990c9ac42b7c1312f5c4e42f0576d784fa9e53dfe7f8eea47a88ee726",
+      "fingerprint": "567320f00b1dbafbe55db84c628a56aa47587221a7dd0e874cd8dcf8efc89ee6",
       "snapshot": {
-        "packages/core/src/utils/flush.test.ts": "e92845e211aa9932057a81b2bb01783cb2639c8fb2ff92776f09574c1587b87f"
+        "packages/core/src/utils/flush.test.ts": "caff327dbff40110c039adc228ac846319f024443e14a1f1b4e575731d4dd7a4"
       },
-      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
       "outcome": "no-change",
-      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "reason": "Tests and their tools.",
       "evidence": [
-        "Changed: packages/core/src/utils/flush.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+        "Changed: packages/core/src/utils/flush.test.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     },
     "source:packages/core/src/utils/identity.test.ts": {
@@ -6407,15 +6407,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/destinations/LaneBuffer.test.ts": {
-      "fingerprint": "cd26980110be8ba2226239167ff18478c2a961d40e9068327501273419e13b0f",
+      "fingerprint": "5c89fe2d4e43f906210afeedb1288f5b2a8b9863d1aba8b05c63cba0d36f5406",
       "snapshot": {
-        "packages/core/src/utils/internal/destinations/LaneBuffer.test.ts": "20d0339867a409b729f5539b6b71c9a9a372bb53c7b6e6df054d74f7c70203dd"
+        "packages/core/src/utils/internal/destinations/LaneBuffer.test.ts": "857009212d66d4f00e3e52af23c574d749dffe5635afbbd82d65a63938725996"
       },
-      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
       "outcome": "no-change",
-      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "reason": "Tests and their tools.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/destinations/LaneBuffer.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+        "Changed: packages/core/src/utils/internal/destinations/LaneBuffer.test.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     },
     "source:packages/core/src/utils/internal/destinations/callIdentityStep.test.ts": {
@@ -6923,27 +6923,27 @@
       ]
     },
     "source:packages/core/src/utils/privacy.test.ts": {
-      "fingerprint": "b17b47552d6f31d2f27376e606ac10d24b61ef7c6ae5ed7b92be6b829a025305",
+      "fingerprint": "777b774533263dbad6544464045ecf1d2173363779d951dbe5442fd4312710ae",
       "snapshot": {
-        "packages/core/src/utils/privacy.test.ts": "965b67702bac66d2f77310a84e8fcd3e53743c32a60e3e10981deff3d6abdb21"
+        "packages/core/src/utils/privacy.test.ts": "3d1b780e64140eb3013f3f9e263a7053b836a4f12d1489df058a0308ae66f743"
       },
-      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
       "outcome": "no-change",
-      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "reason": "Tests and their tools.",
       "evidence": [
-        "Changed: packages/core/src/utils/privacy.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+        "Changed: packages/core/src/utils/privacy.test.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     },
     "source:packages/core/src/utils/releaseGates.test.ts": {
-      "fingerprint": "d57d384ae421b1200a6207620076f291d12bb53f05cddc5a489abb0edb236767",
+      "fingerprint": "8c37bea8911a64a690215844a76ffa1c88757a3ff475a44912f9e7f949a75ea4",
       "snapshot": {
-        "packages/core/src/utils/releaseGates.test.ts": "b98aa8b294b1e8e66439c52eec45ac8e69dc1f01553f09accd1283c6003686c9"
+        "packages/core/src/utils/releaseGates.test.ts": "bfb24712654a80059ce59003e7750ca273665daba3fc26f2fdc5acb62057eb35"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Tests and their tools.",
       "evidence": [
-        "Changed: packages/core/src/utils/releaseGates.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/releaseGates.test.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     },
     "source:packages/core/src/utils/routing.test.ts": {
@@ -8543,27 +8543,27 @@
       ]
     },
     "source:packages/core/src/laws/World.fixture.ts": {
-      "fingerprint": "7ea037fb0bb3580b6e30d38f80ff0c8d9b4938dbed5859cc0aa33503b231abef",
+      "fingerprint": "0daef8f0c6562289e3af809ce8e112c26c6cedc9d2e12d1e9183d64a4d933c0d",
       "snapshot": {
-        "packages/core/src/laws/World.fixture.ts": "6064141301a688cb48bf341890fe46a47755ab433190b440dab4c3f41be437f4"
+        "packages/core/src/laws/World.fixture.ts": "4061370c8a6a54da129bb7a111c456f8aa70fe157c8edaf3869436a89d96576c"
       },
-      "head": "2f1dd21c65aa091f809f340bead60e6dab261f12",
-      "outcome": "updated",
-      "reason": "write-adapter says what to do after a reset that forgets consent and once the signal aborted",
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
+      "outcome": "no-change",
+      "reason": "Tests and their tools.",
       "evidence": [
-        "Changed: packages/core/src/laws/World.fixture.ts at 2f1dd21c65aa091f809f340bead60e6dab261f12"
+        "Changed: packages/core/src/laws/World.fixture.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     },
     "source:packages/core/src/laws/delivery.oracle.property.test.ts": {
-      "fingerprint": "069ffa990d9e001c98874e26e346af225fcee97a13dc41914f28bc8bd534b33f",
+      "fingerprint": "b0f5bae082e24cb5691cb2d50c94576a11af818df36f1445dfdf9b125ddd74c4",
       "snapshot": {
-        "packages/core/src/laws/delivery.oracle.property.test.ts": "d8687288b5fa3292f2313a3ff6bf177ef2e0218e1d8350b0b13c0318f2572e8b"
+        "packages/core/src/laws/delivery.oracle.property.test.ts": "ed8071d2200a8431ad2bb425f492060cbde1487a77d77c561a42cf93a64afb3b"
       },
-      "head": "2f1dd21c65aa091f809f340bead60e6dab261f12",
-      "outcome": "updated",
-      "reason": "write-adapter says what to do after a reset that forgets consent and once the signal aborted",
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
+      "outcome": "no-change",
+      "reason": "Tests and their tools.",
       "evidence": [
-        "Changed: packages/core/src/laws/delivery.oracle.property.test.ts at 2f1dd21c65aa091f809f340bead60e6dab261f12"
+        "Changed: packages/core/src/laws/delivery.oracle.property.test.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     },
     "source:packages/core/src/laws/foldStory.fixture.ts": {
@@ -8591,15 +8591,15 @@
       ]
     },
     "source:packages/core/src/laws/orders.test.ts": {
-      "fingerprint": "da43aa64163e56855b2505296b16d1257be5d410099399c2876cff756625c1b6",
+      "fingerprint": "eb911ad244c7a4f9724d521fc16fbc0f066bbd9fbc4cc89c1bb56909f01b1550",
       "snapshot": {
-        "packages/core/src/laws/orders.test.ts": "48f2418f89fc0ad8442e79642ad6a8f614d91dd23fe1dffb0d26a68d19b2fe62"
+        "packages/core/src/laws/orders.test.ts": "1bf19a6a450266d8efbf1aebd5a7870ad907b4fd75a95512636d43342aa60d29"
       },
-      "head": "2f1dd21c65aa091f809f340bead60e6dab261f12",
-      "outcome": "updated",
-      "reason": "write-adapter says what to do after a reset that forgets consent and once the signal aborted",
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
+      "outcome": "no-change",
+      "reason": "Tests and their tools.",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.test.ts at 2f1dd21c65aa091f809f340bead60e6dab261f12"
+        "Changed: packages/core/src/laws/orders.test.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     },
     "source:packages/core/src/laws/races.tear.ts": {
@@ -8912,6 +8912,30 @@
       "reason": "write-adapter says what to do after a reset that forgets consent and once the signal aborted",
       "evidence": [
         "Changed: evals/tally/solution/src/fromTally.ts at 2f1dd21c65aa091f809f340bead60e6dab261f12"
+      ]
+    },
+    "source:packages/core/src/leftTimers.setup.ts": {
+      "fingerprint": "5f03da6a69e5e2b7932eee53bc8843bcf63bf3a97f65f135e1b2ec0837f65c94",
+      "snapshot": {
+        "packages/core/src/leftTimers.setup.ts": "01cdbf5f4c14edd8981659ef0458d4ee405dd6aeacd4ce7cafc7850040f2a901"
+      },
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
+      "outcome": "no-change",
+      "reason": "Tests and their tools.",
+      "evidence": [
+        "Changed: packages/core/src/leftTimers.setup.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
+      ]
+    },
+    "source:packages/core/src/utils/internal/destinations/createLane.fixture.ts": {
+      "fingerprint": "502c63812c89489562f3902932ee91834d3a3c537ed3cc2ee34d2015d1e4aa9d",
+      "snapshot": {
+        "packages/core/src/utils/internal/destinations/createLane.fixture.ts": "e6764df6d479d3f9d4ff313541aa74abb9d57845d4fde0a5c9ae1221aefc69c8"
+      },
+      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
+      "outcome": "no-change",
+      "reason": "Tests and their tools.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/destinations/createLane.fixture.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
       ]
     }
   }

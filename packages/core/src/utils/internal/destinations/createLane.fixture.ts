@@ -9,6 +9,7 @@ import type { LaneEntry } from "src/types/internal/LaneEntry";
 import type { MappingLoss } from "src/types/MappingLoss";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { DestinationLane } from "src/utils/internal/destinations/DestinationLane";
+import { onTestFinished } from "vitest";
 
 export const createLane = ({
   mock: mockOptions = {},
@@ -186,6 +187,9 @@ export const createLane = ({
       },
     },
   });
+
+  // A lane still waiting would go on after its time is up, in the middle of a later test.
+  onTestFinished(lane.dispose);
 
   const enqueue = (
     id: string,

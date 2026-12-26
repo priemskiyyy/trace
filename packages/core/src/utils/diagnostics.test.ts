@@ -3,7 +3,7 @@ import type { Receipt } from "src/types/Receipt";
 import type { TraceDiagnosticEvent } from "src/types/TraceDiagnosticEvent";
 import { event } from "src/utils/event";
 import { Trace } from "src/utils/Trace";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, expect, onTestFinished, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -507,6 +507,8 @@ test("a diagnostics listener that tracks on every diagnostic makes one track, dr
     events,
     destinations: { product: createMockAdapter().adapter },
   });
+
+  onTestFinished(trace.dispose);
 
   const heard: { type: string; event: string | null }[] = [];
   const receipts: Receipt[] = [];

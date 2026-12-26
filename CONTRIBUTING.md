@@ -106,6 +106,8 @@ A new test is watched failing once before it is trusted. When the implementation
 
 `packages/core/src/laws` holds what must be true whatever happens, written from the docs and not from the code: every short order of start, events, people and consent, with something done inside of every callback (`orders.test.ts`, deeper with `TRACE_DEPTH`), every short way from one identity to another (`identity.test.ts`), long random stories and secrets (`*.oracle.property.test.ts`), and answers that come late, wrongly or never (`races.tear.ts`, with Bun). When a law fails, play the shortest story by hand and read the documentation first: the model can be wrong too. A change of a promise changes `foldStory.fixture.ts` in the same commit.
 
+A test of the core that leaves a real timer behind is red (`leftTimers.setup.ts`): an open Trace would go on in the middle of a later test, on a slow machine only. Dispose it with `onTestFinished(trace.dispose)`.
+
 `pnpm attack` runs all of it at length, and then the planted mistakes. It is what CI runs each night, and `pnpm attack races` runs only that part.
 
 `pnpm test:mutation` plants the mistakes of `scripts/mutants.mjs`, one at a time, and expects a red test for each. A mistake exists only in what Vitest loads, so no source file changes, not even when the run is stopped. `pnpm test:mutation consent` runs only those that say so or that are in a file with that name. Each `find` fits exactly one place, so a rename has to update it.

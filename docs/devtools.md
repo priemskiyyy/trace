@@ -31,7 +31,7 @@ export const Root = () => (
 | Solid   | `@priemskiyyy/trace-devtools/solid`  | `<TraceDevtools />`                                                         |
 | Svelte  | `@priemskiyyy/trace-devtools/svelte` | `createDevtools()` used as `<div {@attach devtools}>`, Svelte 5.29 or newer |
 
-Each wrapper reads the Trace from its own provider and removes the inspector when it unmounts. On the server the React and Vue wrappers render only an empty host element, the Solid wrapper renders nothing, and a Svelte attachment never runs. Anywhere else:
+Each wrapper reads the Trace from its own provider and removes the inspector when it unmounts. On the server the React and Vue wrappers render only an empty host element, the Solid wrapper renders nothing and joins the end of the body once the page has hydrated, and a Svelte attachment never runs. Anywhere else:
 
 ```ts
 import { TraceDevtools } from "@priemskiyyy/trace-devtools";

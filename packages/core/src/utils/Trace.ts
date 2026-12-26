@@ -193,6 +193,7 @@ export class Trace<
   >();
   #depth = 0;
   #pendingReceipts = 0;
+  #accepting = 0;
   #starting: "NO" | "RUNNING" | "WAITING" = "NO";
   #startAgain = false;
 
@@ -249,6 +250,7 @@ export class Trace<
         now: read.now,
         isOpen: () => this.#consent.isOpen(name),
         currentIdentity: this.#identity.target,
+        isAccepting: () => this.#accepting > 0,
         record: this.#diagnostics.record,
         changed: this.#diagnostics.changed,
         depth,
@@ -837,7 +839,58 @@ export class Trace<
       return assertUnreachable(prepared);
     }
 
-    const time = this.#getTime(call.timestamp);
+    // A listener can change the user while the event is accepted, and the lanes hear of it once each has the event.
+    const before = this.#identity.target();
+
+    this.#accepting += 1;
+
+    try {
+      return this.#accept({
+        id,
+        name,
+        prepared,
+        timestamp: call.timestamp,
+        to,
+        candidates,
+      });
+    } finally {
+      this.#accepting -= 1;
+
+      if (this.#accepting === 0) {
+        this.#settleAccepted(before);
+      }
+    }
+  }
+
+  #settleAccepted(before: IdentityTarget) {
+    const changed = this.#identity.target() !== before;
+
+    for (const { lane } of this.#lanes.values()) {
+      // An event tracked by the routing function of another one is handed over first, and the older one takes the provider back.
+      if (changed) {
+        lane.identityChanged();
+      } else {
+        lane.accepted();
+      }
+    }
+  }
+
+  #accept({
+    id,
+    name,
+    prepared,
+    timestamp,
+    to,
+    candidates,
+  }: {
+    id: string;
+    name: string;
+    prepared: Extract<ReturnType<typeof prepareEvent>, { kind: "PREPARED" }>;
+    timestamp: unknown;
+    to: unknown;
+    candidates: DestinationName<TDestinations>[];
+  }): Receipt<DestinationName<TDestinations>> {
+    const time = this.#getTime(timestamp);
     const identity = this.#identity.target();
 
     const event: TrackedEvent = Object.freeze({

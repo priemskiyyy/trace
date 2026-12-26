@@ -39,6 +39,7 @@ type Options = {
   now: () => number;
   isOpen: () => boolean;
   currentIdentity: () => IdentityTarget;
+  isAccepting?: () => boolean;
   record: (record: DiagnosticRecord) => void;
   changed: () => void;
   depth: { enter: () => void; exit: () => void };
@@ -239,6 +240,12 @@ export class DestinationLane {
     }
 
     this.#requestPass();
+  };
+
+  accepted = () => {
+    if (this.#requestedPass !== null) {
+      this.#pump();
+    }
   };
 
   dropBefore = (generation: number) => {
@@ -512,7 +519,10 @@ export class DestinationLane {
       this.#requestedPass = createDeferred<void>();
     }
 
-    this.#pump();
+    // An event that is being accepted keeps the identity it has already, and goes first.
+    if (this.#options.isAccepting?.() !== true) {
+      this.#pump();
+    }
   }
 
   #endPass() {

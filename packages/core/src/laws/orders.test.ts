@@ -12,7 +12,8 @@ const DEPTH = Number.parseInt(process.env.TRACE_DEPTH ?? "0", 10);
 
 const PATIENCE = { timeout: 600_000 };
 
-const ACTIONS: Action[] = [
+// Two lists, because every order of all of them would take minutes. The random stories mix them.
+const PEOPLE: Action[] = [
   "start",
   "track",
   "ada",
@@ -22,6 +23,17 @@ const ACTIONS: Action[] = [
   "untrait",
   "grant",
   "deny",
+];
+
+const GROUPS: Action[] = [
+  "start",
+  "track",
+  "ada",
+  "bob",
+  "out",
+  "join",
+  "leave",
+  "grant",
 ];
 
 const MOMENTS: Moment[] = [
@@ -35,15 +47,18 @@ const MOMENTS: Moment[] = [
   "provider collection",
 ];
 
-function* listSteps(length: number): Generator<Action[], void, undefined> {
+function* listSteps(
+  actions: Action[],
+  length: number,
+): Generator<Action[], void, undefined> {
   if (length === 0) {
     yield [];
 
     return;
   }
 
-  for (const before of listSteps(length - 1)) {
-    for (const action of ACTIONS) {
+  for (const before of listSteps(actions, length - 1)) {
+    for (const action of actions) {
       yield [...before, action];
     }
   }
@@ -64,14 +79,17 @@ const play = ({ steps, inside }: Story) => {
 const blame = (story: Story, problem: string) =>
   expect.fail(`${problem}\n${JSON.stringify(story)}`);
 
-test(
-  "every order of start, events, people and consent ends as the docs say",
+test.each([
+  { about: "traits", actions: PEOPLE },
+  { about: "groups", actions: GROUPS },
+])(
+  "every order of start, events, people, consent and $about ends as the docs say",
   PATIENCE,
-  () => {
+  ({ actions }) => {
     let count = 0;
 
     for (let length = 1; length <= 5 + DEPTH; length += 1) {
-      for (const steps of listSteps(length)) {
+      for (const steps of listSteps(actions, length)) {
         const story: Story = { steps, inside: null };
         const world = play(story);
         const truth = foldStory(steps);
@@ -97,21 +115,30 @@ test(
     }
 
     // A story that gets lost is lost in silence.
-    expect(count).toBe((9 ** (6 + DEPTH) - 9) / 8);
+    const of = actions.length;
+
+    expect(count).toBe((of ** (6 + DEPTH) - of) / (of - 1));
   },
 );
 
-test(
-  "whatever an application does at every callback, each law holds",
+test.each([
+  { about: "traits", actions: PEOPLE, reactions: PEOPLE },
+  {
+    about: "groups",
+    actions: GROUPS,
+    reactions: ["join", "leave"] satisfies Action[],
+  },
+])(
+  "whatever an application does at every callback, each law holds, with $about",
   PATIENCE,
-  () => {
+  ({ actions, reactions }) => {
     let count = 0;
 
     // One from the beginning, and one where a person is known and everything is open.
     for (const start of [[], ["start", "grant", "ada"]] satisfies Action[][]) {
-      for (const steps of listSteps(3 + DEPTH)) {
+      for (const steps of listSteps(actions, 3 + DEPTH)) {
         for (const moment of MOMENTS) {
-          for (const action of ACTIONS) {
+          for (const action of reactions) {
             const story: Story = {
               steps: [...start, ...steps],
               inside: { moment, action },
@@ -129,6 +156,8 @@ test(
       }
     }
 
-    expect(count).toBe(2 * 9 ** (3 + DEPTH) * MOMENTS.length * ACTIONS.length);
+    expect(count).toBe(
+      2 * actions.length ** (3 + DEPTH) * MOMENTS.length * reactions.length,
+    );
   },
 );

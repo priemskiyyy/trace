@@ -314,6 +314,18 @@ export const mutants = [
     describes: "an equal list told to the provider again with every sign-in",
   },
   {
+    file: "packages/core/src/utils/internal/identity/IdentityState.ts",
+    find: "groups: ended ? Object.freeze({}) : current.groups,",
+    replace: "groups: current.groups,",
+    describes: "the group of the person before, on the events of the next one",
+  },
+  {
+    file: "packages/core/src/utils/internal/identity/planIdentity.ts",
+    find: "if (getNextMembership(held, group) === held) {",
+    replace: "if (group === null || getNextMembership(held, group) === held) {",
+    describes: "a group that was left, and the provider never hears of it",
+  },
+  {
     file: "packages/adapters/ampli/src/ampli.ts",
     find: "            insert_id: event.id,\n",
     replace: "",

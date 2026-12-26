@@ -13,6 +13,8 @@ export type Action =
   | "out"
   | "trait"
   | "untrait"
+  | "join"
+  | "leave"
   | "grant"
   | "deny";
 
@@ -39,6 +41,7 @@ export type Filed = {
   number: number;
   user: string | null;
   plan: unknown;
+  team: string | null;
 };
 
 const EVENTS = { Tapped: event<{ number: number }>() };
@@ -53,14 +56,16 @@ export class World {
   problems: string[] = [];
   filed: Record<Place, Filed[]> = { free: [], gated: [] };
   receipts: Receipt<Place>[] = [];
-  #owners: { user: string | null; plan: unknown }[] = [];
-  #held: Record<Place, { user: string | null; plan: unknown }> = {
-    free: { user: null, plan: undefined },
-    gated: { user: null, plan: undefined },
+  #owners: Omit<Filed, "number">[] = [];
+  #held: Record<Place, Omit<Filed, "number">> = {
+    free: { user: null, plan: undefined, team: null },
+    gated: { user: null, plan: undefined, team: null },
   };
   #user: string | null = null;
   #plan: unknown = undefined;
   #plans = 0;
+  #team: string | null = null;
+  #teams = 0;
   #isGranted = false;
   #isStarted = false;
   #reactions = 0;
@@ -89,7 +94,11 @@ export class World {
     } else if (action === "track") {
       const number = this.#owners.length;
 
-      this.#owners.push({ user: this.#user, plan: this.#plan });
+      this.#owners.push({
+        user: this.#user,
+        plan: this.#plan,
+        team: this.#team,
+      });
       this.receipts[number] = this.#trace.track("Tapped", { number });
     } else if (action === "ada" || action === "bob") {
       this.#signIn(action);
@@ -105,6 +114,13 @@ export class World {
     } else if (action === "untrait") {
       this.#plan = undefined;
       this.#trace.traits({ plan: null });
+    } else if (action === "join") {
+      this.#teams += this.#reactions === 0 ? 1 : 0;
+      this.#team = this.#reactions === 0 ? `t_${this.#teams}` : "said inside";
+      this.#trace.group("team", { id: this.#team });
+    } else if (action === "leave") {
+      this.#team = null;
+      this.#trace.group("team", null);
     } else if (action === "grant") {
       this.#isGranted = true;
       this.#trace.consent.set({ analytics: "granted" });
@@ -152,6 +168,7 @@ export class World {
   #signIn(user: string | null) {
     if (this.#user !== null && this.#user !== user) {
       this.#plan = undefined;
+      this.#team = null;
     }
 
     this.#user = user;
@@ -236,9 +253,14 @@ export class World {
           held.plan = remove.includes("plan") ? undefined : set["plan"];
           hear();
         },
+        group: ({ group }) => {
+          held.team = group.id;
+          hear();
+        },
         reset: () => {
           held.user = null;
           held.plan = undefined;
+          held.team = null;
           hear();
         },
         collection: () => this.#react("provider collection"),
@@ -249,9 +271,9 @@ export class World {
   #file(place: Place, { properties, identity }: TrackedEvent) {
     const number = Number(properties["number"]);
     const owner = this.#owners[number];
-    const { user, plan } = this.#held[place];
+    const { user, plan, team } = this.#held[place];
 
-    this.filed[place].push({ number, user, plan });
+    this.filed[place].push({ number, user, plan, team });
 
     if (owner?.user !== (identity.user?.id ?? null)) {
       this.#blame("an event carries the person who was there");
@@ -263,6 +285,14 @@ export class World {
 
     if (plan !== owner?.plan) {
       this.#blame("an event is filed with the traits of its moment");
+    }
+
+    if (owner?.team !== (identity.groups["team"]?.id ?? null)) {
+      this.#blame("an event carries the group of its moment");
+    }
+
+    if (team !== owner?.team) {
+      this.#blame("an event is filed under the group of its moment");
     }
   }
 
@@ -314,9 +344,9 @@ export class World {
     }
 
     for (const place of places) {
-      const { user, plan } = this.#held[place];
+      const { user, plan, team } = this.#held[place];
 
-      if (user !== this.#user || plan !== this.#plan) {
+      if (user !== this.#user || plan !== this.#plan || team !== this.#team) {
         this.#blame("a provider holds the current person when nothing waits");
       }
     }

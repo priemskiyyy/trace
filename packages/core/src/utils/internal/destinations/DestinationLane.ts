@@ -63,6 +63,8 @@ type Deferred = ReturnType<typeof createDeferred<void>>;
 
 type Pending = {
   entry: LaneEntry;
+  /** The last identity pass that this entry's own steps make superfluous. */
+  covers: number;
   handedOff: Deferred;
   done: Deferred;
 };
@@ -122,8 +124,10 @@ export class DestinationLane {
   #opening = false;
   #retryRequested = false;
   #pumping = false;
-  #requestedPass: Deferred | null = null;
-  #runningPass: Deferred | null = null;
+  #passes = 0;
+  #isPassRequested = false;
+  #covering: number | null = null;
+  #passWaits = new Map<number, Deferred>();
   #switching: Promise<void> | null = null;
   #consented = true;
   #applied: IdentityTarget | null;
@@ -194,6 +198,8 @@ export class DestinationLane {
   enqueue = (entry: LaneEntry) => {
     const pending: Pending = {
       entry,
+      covers:
+        entry.identity === this.#options.currentIdentity() ? this.#passes : 0,
       handedOff: createDeferred<void>(),
       done: createDeferred<void>(),
     };
@@ -243,7 +249,7 @@ export class DestinationLane {
   };
 
   accepted = () => {
-    if (this.#requestedPass !== null) {
+    if (this.#isPassRequested) {
       this.#pump();
     }
   };
@@ -300,11 +306,11 @@ export class DestinationLane {
       ...Array.from(this.#flights, ({ pending }) => pending),
     ];
 
-    const pass = this.#requestedPass ?? this.#runningPass;
+    const pass = this.#isPassRequested ? this.#passes : this.#covering;
 
     const ahead = [
       ...boundary.map(({ handedOff }) => handedOff.promise),
-      ...(pass === null ? [] : [pass.promise]),
+      ...(pass === null ? [] : [this.#waitForPass(pass)]),
     ];
 
     const controller = new AbortController();
@@ -515,9 +521,8 @@ export class DestinationLane {
   }
 
   #requestPass() {
-    if (this.#requestedPass === null) {
-      this.#requestedPass = createDeferred<void>();
-    }
+    this.#passes += 1;
+    this.#isPassRequested = true;
 
     // An event that is being accepted keeps the identity it has already, and goes first.
     if (this.#options.isAccepting?.() !== true) {
@@ -525,9 +530,27 @@ export class DestinationLane {
     }
   }
 
+  #waitForPass(pass: number) {
+    const waiting = this.#passWaits.get(pass) ?? createDeferred<void>();
+
+    this.#passWaits.set(pass, waiting);
+
+    return waiting.promise;
+  }
+
   #endPass() {
-    this.#runningPass?.resolve();
-    this.#runningPass = null;
+    if (this.#covering === null) {
+      return;
+    }
+
+    for (const [pass, waiting] of this.#passWaits) {
+      if (pass <= this.#covering) {
+        this.#passWaits.delete(pass);
+        waiting.resolve();
+      }
+    }
+
+    this.#covering = null;
   }
 
   #pump(first: Pending | null = null) {
@@ -561,13 +584,13 @@ export class DestinationLane {
 
         next = null;
 
-        if (pending === null && this.#requestedPass === null) {
+        if (pending === null && !this.#isPassRequested) {
           return;
         }
 
         if (pending === null) {
-          this.#runningPass = this.#requestedPass;
-          this.#requestedPass = null;
+          this.#covering = this.#passes;
+          this.#isPassRequested = false;
         }
 
         if (!this.#options.isOpen()) {
@@ -668,6 +691,7 @@ export class DestinationLane {
         }
 
         this.#current = null;
+        this.#covering = pending.covers;
 
         if (failed) {
           this.#land(pending, { status: "skipped", reason: "identity-failed" });

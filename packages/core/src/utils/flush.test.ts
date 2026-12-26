@@ -337,3 +337,77 @@ test("the flush result is frozen and keeps a destination named __proto__ as its 
   expect(Object.isFrozen(result.destinations)).toBe(true);
   expect(Object.hasOwn(result.destinations, "__proto__")).toBe(true);
 });
+
+test("events and traits after the call do not extend a flush that waits for an identity update", async () => {
+  const held: (() => void)[] = [];
+
+  const mock = createMockAdapter({
+    onIdentity: () => new Promise<void>((resolve) => held.push(resolve)),
+  });
+
+  const trace = new Trace({ events, destinations: { product: mock.adapter } });
+  const answers: unknown[] = [];
+
+  const finishStep = async () => {
+    held.shift()?.();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  };
+
+  trace.start();
+  trace.user({ id: "ada" });
+  trace.traits({ seats: 1 });
+  trace.flush().then((answer) => answers.push(answer));
+  trace.track("App Opened");
+  trace.traits({ seats: 2 });
+  trace.track("App Opened");
+
+  await finishStep();
+
+  expect(answers).toEqual([]);
+
+  await finishStep();
+
+  // Ada and one seat are applied, and the step for two seats is held.
+  expect(held).toHaveLength(1);
+  expect(answers).toEqual([
+    { drained: true, destinations: { product: { status: "flushed" } } },
+  ]);
+});
+
+test("a flush still waits for the traits set before it when the events behind them are dropped", async () => {
+  const held: (() => void)[] = [];
+
+  const mock = createMockAdapter({
+    onIdentity: () => new Promise<void>((resolve) => held.push(resolve)),
+  });
+
+  const trace = new Trace({ events, destinations: { product: mock.adapter } });
+  const answers: unknown[] = [];
+
+  const finishStep = async () => {
+    held.shift()?.();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  };
+
+  trace.start();
+  trace.user({ id: "ada" });
+  trace.traits({ seats: 1 });
+  trace.flush().then((answer) => answers.push(answer));
+  trace.track("App Opened");
+  trace.user({ id: "bob" });
+
+  // Ada's identify ends, and then bob's reset and identify have to.
+  await finishStep();
+  await finishStep();
+
+  expect(answers).toEqual([]);
+
+  await finishStep();
+
+  expect(mock.sessions[0]?.identity.map(({ kind }) => kind)).toEqual([
+    "identify",
+    "reset",
+    "identify",
+  ]);
+  expect(answers).toHaveLength(1);
+});

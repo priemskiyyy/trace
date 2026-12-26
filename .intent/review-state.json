@@ -1703,15 +1703,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "3d74f785d0cab449a6663c9c8125e7ce22fc24ccac9f5eff706c07aca077a8ed",
+      "fingerprint": "9cf60fcd8e5d2d9cb0143250cd53052ab40344e2175dc21cde0ad1cda4cc3def",
       "snapshot": {
-        "scripts/mutate.mjs": "300bf580d45917d009c91c7e034ff29fc9247e48f9c4058341e06e00b4639df2"
+        "scripts/mutate.mjs": "09fc1942fa58e18c6f977c599612eab323f4a52e8890d63fd92b0bd7cf5355af"
       },
-      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "head": "e5e09968502ad51a658be090f0837da6693426da",
       "outcome": "no-change",
-      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "reason": "A tool of the repository.",
       "evidence": [
-        "Changed: scripts/mutate.mjs at dcc1522539086683f4e048c4dfedea342f7c9f69"
+        "Changed: scripts/mutate.mjs at e5e09968502ad51a658be090f0837da6693426da"
       ]
     },
     "source:scripts/packages.mjs": {

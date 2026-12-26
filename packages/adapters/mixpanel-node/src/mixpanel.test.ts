@@ -517,6 +517,32 @@ test("traits without a user are refused as unsupported and send nothing, because
   expect(fake.calls).toStrictEqual([]);
 });
 
+test.each([
+  { change: "joining", id: "w_1" },
+  { change: "leaving", id: null },
+])(
+  "a user id over 255 characters, which Mixpanel would cut, fails $change a group with DELIVERY_FAILED before any call, and one of 255 is sent",
+  async ({ id }) => {
+    const fake = fakeMixpanel();
+    const session = open(fake);
+    const group = { type: "workspace", id, traits: { plan: "team" } };
+
+    expect(
+      getThrown(() =>
+        session.group?.({ user: { id: "a".repeat(256) }, group }),
+      ),
+    ).toMatchObject({ name: "TraceError", code: "DELIVERY_FAILED" });
+    expect(fake.calls).toEqual([]);
+
+    session.group?.({ user: { id: "a".repeat(255) }, group });
+    await nextMacrotask();
+
+    expect(getMethods(fake)).toContain(
+      id === null ? "people.unset" : "people.set",
+    );
+  },
+);
+
 test("a user id over 255 characters, which Mixpanel would cut, fails traits with DELIVERY_FAILED before any call, so two users sharing the part it keeps never merge", () => {
   const fake = fakeMixpanel();
   const user = { id: "u".repeat(256) };

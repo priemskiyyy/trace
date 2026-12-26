@@ -75,10 +75,10 @@ export const amplitude = <TSdk extends AmplitudeLike>(
         sdk.setUserId(user.id);
       },
       traits: (update) => {
-        applyTraits(options, update);
+        applyTraits({ ...options, uploads }, update);
       },
       group: (update) => {
-        applyGroup(options, update);
+        applyGroup({ ...options, uploads }, update);
       },
       reset: () => {
         sdk.reset();

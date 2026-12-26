@@ -1068,3 +1068,20 @@ test("consent switches Amplitude's own opt-out, so Amplitude collects nothing wh
     "Event No Properties",
   ]);
 });
+
+test("a refused upload of a sign-in and its traits makes the flush failed, though no event was tracked", async () => {
+  const { wrapper, plugin } = await load(async () => answer(413));
+  const trace = createTrace(wrapper, plugin);
+
+  trace.start();
+  trace.user({ id: "user_42", traits: { plan: "pro" } });
+
+  const first = await trace.flush({ timeout: 5_000 });
+  const second = await trace.flush({ timeout: 5_000 });
+
+  expect(first.destinations.product).toEqual({
+    status: "failed",
+    error: expect.objectContaining({ code: "DELIVERY_FAILED" }),
+  });
+  expect(second.destinations.product).toEqual({ status: "flushed" });
+});

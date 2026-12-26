@@ -6,7 +6,9 @@ import { applyCollection } from "src/utils/applyCollection";
 import { applyGroup } from "src/utils/applyGroup";
 import { applyIdentify } from "src/utils/applyIdentify";
 import { IDENTITY_EVENTS } from "src/utils/constants/events";
+import { createFlush } from "src/utils/createFlush";
 import { getPostHogProperties } from "src/utils/getPostHogProperties";
+import { isOptedOut } from "src/utils/isOptedOut";
 
 /**
  * Sends each event to PostHog as one `capture` with its timestamp and its id
@@ -41,6 +43,8 @@ export const posthog = <TSdk extends PostHogLike>({
     }
 
     let collection: boolean | null = null;
+
+    const flush = createFlush(sdk);
 
     // posthog-react-native loads its storage after it is created, so every call waits for it, in the order Trace makes them.
     return {
@@ -81,11 +85,20 @@ export const posthog = <TSdk extends PostHogLike>({
       },
       reset: async () => {
         await sdk.ready();
+
+        const wasOptedOut = isOptedOut(sdk);
+
         sdk.reset();
 
-        // posthog-react-native's reset returns consent to its configured default.
+        // posthog-react-native's reset returns consent to its configured default, whoever made the choice.
         if (collection !== null) {
           await applyCollection(sdk, collection);
+
+          return;
+        }
+
+        if (wasOptedOut !== null && isOptedOut(sdk) !== wasOptedOut) {
+          await applyCollection(sdk, !wasOptedOut);
         }
       },
       collection: async (enabled) => {
@@ -95,9 +108,8 @@ export const posthog = <TSdk extends PostHogLike>({
       },
       flush: async () => {
         await sdk.ready();
-        await sdk.flush();
 
-        return { status: "flushed" };
+        return flush();
       },
     };
   },

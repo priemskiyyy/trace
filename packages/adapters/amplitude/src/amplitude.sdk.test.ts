@@ -128,6 +128,15 @@ const createAmplitude = async ({
   return { sdk, uploaded, plugin, requests };
 };
 
+const getUploadedTypes = (requests: unknown[]) =>
+  requests.flatMap((request) => {
+    const { events }: { events: { event_type: string }[] } = JSON.parse(
+      JSON.stringify(request),
+    );
+
+    return events.map(({ event_type: type }) => type);
+  });
+
 const flush = { timeout: 5_000, signal: new AbortController().signal };
 
 const SUBMITTED = {
@@ -760,3 +769,42 @@ test("through Trace, the real SDK uploads a string over 1,024 characters whole f
     uploaded.map(({ event_properties }) => event_properties),
   ).toStrictEqual([{ note }]);
 });
+
+test.each([
+  {
+    change: "a trait",
+    sent: ["$identify"],
+    act: (trace: { traits: (traits: Record<string, unknown>) => void }) =>
+      trace.traits({ plan: "pro" }),
+  },
+  {
+    change: "a group and its traits",
+    sent: ["$groupidentify", "$identify"],
+    act: (trace: {
+      group: (type: string, group: { id: string; traits: object }) => void;
+    }) => trace.group("workspace", { id: "w_1", traits: { plan: "team" } }),
+  },
+])(
+  "a flush answers failed when Amplitude refuses the upload of $change, and the next one starts afresh",
+  async ({ sent, act }) => {
+    const { sdk, plugin, requests } = await createAmplitude({ code: 413 });
+
+    const trace = new Trace({
+      events: { "App Opened": event() },
+      destinations: { product: amplitude({ sdk, Identify, plugin }) },
+    });
+
+    trace.start();
+    act(trace);
+
+    const first = await trace.flush({ timeout: 5_000 });
+    const second = await trace.flush({ timeout: 5_000 });
+
+    expect(getUploadedTypes(requests).sort()).toEqual(sent);
+    expect(first.destinations.product).toEqual({
+      status: "failed",
+      error: expect.objectContaining({ code: "DELIVERY_FAILED" }),
+    });
+    expect(second.destinations.product).toEqual({ status: "flushed" });
+  },
+);

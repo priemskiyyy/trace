@@ -3,6 +3,7 @@ import { TraceError } from "@priemskiyyy/trace";
 import { fakeAmplitude } from "src/fakeAmplitude.fixture";
 import { identityPlugin } from "src/identityPlugin";
 import { applyGroup } from "src/utils/applyGroup";
+import { createUploads } from "src/utils/createUploads";
 import { expect, test } from "vitest";
 
 const setUp = () => {
@@ -11,7 +12,10 @@ const setUp = () => {
 
   fake.sdk.add(plugin);
 
-  return { fake, options: { sdk: fake.sdk, Identify, plugin } };
+  return {
+    fake,
+    options: { sdk: fake.sdk, Identify, plugin, uploads: createUploads() },
+  };
 };
 
 const getThrown = (call: () => unknown) => {

@@ -256,6 +256,7 @@ export const fakePostHog = ({
         record(options?.captureEventName ?? "$opt_in", {});
       }
     },
+    has_opted_out_capturing: () => state.optedOut,
     opt_out_capturing: () => {
       calls.opt_out_capturing += 1;
       setOptedOut(true);

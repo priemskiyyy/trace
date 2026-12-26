@@ -49,7 +49,7 @@ const getGroups = (value: unknown): Groups => {
  * `group` adds the membership to `$groups` and queues `$groupidentify` when
  * the membership is new or has properties. Under `personProfiles: "never"`
  * those four do nothing. `register` merges into the super properties, whose
- * `$groups` `getPersistedProperty("props")` reads, and `reset` starts a new
+ * `$groups` `getPersistedProperty("props")` reads, as `"queue"` reads what waits, and `reset` starts a new
  * anonymous person and forgets the super properties and the opt-in choice,
  * which falls back to `defaultOptIn`. `optIn`, `optOut`, `register` and
  * `flush` answer promises a test can hold, each rejecting with the error
@@ -93,6 +93,7 @@ export const fakePostHog = ({
   const queue: QueuedEvent[] = [];
   const sent: QueuedEvent[] = [];
   const held: (() => void)[] = [];
+  const flushListeners = new Set<(messages: unknown) => void>();
 
   let isLoaded = false;
   let anonymousCount = 0;
@@ -188,6 +189,9 @@ export const fakePostHog = ({
 
   const sdk = {
     isDisabled: disabled,
+    get optedOut() {
+      return state.optedOut ?? !defaultOptIn;
+    },
     ready: async () => {
       record("ready");
       await loading;
@@ -275,6 +279,13 @@ export const fakePostHog = ({
     getPersistedProperty: (key: string) => {
       record("getPersistedProperty", key);
 
+      if (isLoaded && key === "queue") {
+        return Object.assign(
+          queue.map((message) => ({ message })),
+          { $groups: {} },
+        );
+      }
+
       if (!isLoaded || key !== "props" || state.groups === null) {
         return undefined;
       }
@@ -319,7 +330,21 @@ export const fakePostHog = ({
       record("flush");
       await loading;
       await answer("flush");
-      sent.push(...queue.splice(0));
+
+      const messages = queue.splice(0);
+
+      sent.push(...messages);
+
+      for (const listener of flushListeners) {
+        listener(messages);
+      }
+    },
+    on: (_type: "flush", listener: (messages: unknown) => void) => {
+      flushListeners.add(listener);
+
+      return () => {
+        flushListeners.delete(listener);
+      };
     },
     shutdown: async () => {
       record("shutdown");

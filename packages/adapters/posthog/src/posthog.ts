@@ -9,6 +9,7 @@ import { applyTraits } from "src/utils/applyTraits";
 import { COOKIELESS_MODES } from "src/utils/constants/configuration";
 import { IDENTITY_EVENTS } from "src/utils/constants/events";
 import { getPostHogProperties } from "src/utils/getPostHogProperties";
+import { isOptedOut } from "src/utils/isOptedOut";
 
 /**
  * Sends each event to PostHog as one `capture` with its timestamp and its id
@@ -91,11 +92,19 @@ export const posthog = <TSdk extends PostHogLike>({
         applyGroup(sdk, update);
       },
       reset: () => {
+        const wasOptedOut = isOptedOut(sdk);
+
         sdk.reset();
 
-        // PostHog's reset returns consent to the configured default.
+        // PostHog's reset returns consent to the configured default, whoever made the choice.
         if (collection !== null) {
           applyCollection(sdk, collection);
+
+          return;
+        }
+
+        if (wasOptedOut !== null && isOptedOut(sdk) !== wasOptedOut) {
+          applyCollection(sdk, !wasOptedOut);
         }
       },
       collection: (enabled) => {

@@ -75,19 +75,23 @@ export const ampli = <TSdk extends AmpliLike>({
       },
       // Amplitude answers these calls after their upload; the SDK already holds the change when they return.
       identify: ({ user }) => {
-        sdk.identify(
+        const { promise } = sdk.identify(
           user.id,
           undefined,
           getPinnedOptions(plugin, sdk.client, user),
         );
+
+        uploads.add(promise);
       },
       traits: (update) => {
         const { identify, refused } = createIdentify(Identify, update);
 
-        sdk.client.identify(
+        const { promise } = sdk.client.identify(
           identify,
           getPinnedOptions(plugin, sdk.client, update.user),
         );
+
+        uploads.add(promise);
 
         if (refused.length > 0) {
           throw new TraceError({

@@ -166,6 +166,8 @@ export const startAnalytics = (session: { user: { id: string } } | null) => {
 ```
 
 - Trace starts each page load from what your application sets, and never resets a provider at startup on its own. A plain page load, or a sign-in restored at startup, never resets.
+- Reset there too when somebody else is signed in than at the last launch, if the application can tell. Trace knows only the new user, and a provider that still holds the previous one can merge the two.
+- A browser SDK shares its user between all tabs, and each tab has its own Trace. Tell the others about a sign-in or sign-out, for example with a `BroadcastChannel` that calls `trace.user(...)`.
 - Reset before `trace.start()`, so Trace applies consent after the reset. PostHog's reset returns consent to its configured default.
 - A reset starts a new anonymous id. When your application can tell an ended session from a visitor who never signed in, reset only for the ended session.
 - A sign-out or switch made before a destination opens resets that provider once, when it opens.

@@ -157,7 +157,7 @@ document.addEventListener("visibilitychange", async () => {
 ```
 
 - `track` answers `submitted` with `sdk-call-returned` once Amplitude took the call. The upload happens later.
-- `trace.flush()` calls Amplitude's `flush()` and waits for the upload of every event this destination handed over.
+- `trace.flush()` calls Amplitude's `flush()` and waits for the upload of every event, trait and group this destination handed over.
 - It answers `flushed` when Amplitude accepted all of them. It answers `failed` with `TraceError` `DELIVERY_FAILED` when any upload since the last answered flush got a non-2xx status or rejected.
 
 ### Turn Amplitude's own collection on with consent

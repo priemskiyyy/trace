@@ -978,3 +978,40 @@ test("Trace never initializes or cleans up the client", async () => {
     ]),
   );
 });
+
+test("traits and a group at Segment's 32 KB limit are sent, and one byte more is left out whole as UNSUPPORTED, because a refused call takes its whole batch along", async () => {
+  const fake = fakeSegment();
+  const session = open(fake, { group: { type: "workspace" } });
+  const user = { id: "ada" };
+
+  const traitsOf = (size: number) => ({
+    bio: "x".repeat(size - JSON.stringify({ traits: { bio: "" } }).length),
+  });
+
+  const groupOf = (size: number) => ({
+    type: "workspace",
+    id: "w_1",
+    traits: {
+      bio: "x".repeat(
+        size - JSON.stringify({ groupId: "w_1", traits: { bio: "" } }).length,
+      ),
+    },
+  });
+
+  await session.traits?.({ user, set: traitsOf(32_768), remove: [] });
+  await session.group?.({ user, group: groupOf(32_768) });
+
+  expect(getMethods(fake)).toEqual(["identify", "group"]);
+
+  for (const run of [
+    () => session.traits?.({ user, set: traitsOf(32_769), remove: [] }),
+    () => session.group?.({ user, group: groupOf(32_769) }),
+  ]) {
+    expect(getThrown(run)).toMatchObject({
+      name: "TraceError",
+      code: "UNSUPPORTED",
+    });
+  }
+
+  expect(getMethods(fake)).toEqual(["identify", "group"]);
+});

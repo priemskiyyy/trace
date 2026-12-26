@@ -164,6 +164,13 @@ export const mixpanel = <TSdk extends MixpanelLike>({
           });
         }
 
+        if (user !== null && user.id.length > MAX_STRING_LENGTH) {
+          throw new TraceError({
+            code: "DELIVERY_FAILED",
+            message: `Mixpanel keeps the first ${MAX_STRING_LENGTH} characters of a distinct id, so this user would share an identity with any id that starts the same.`,
+          });
+        }
+
         if (id === null || id.length > MAX_STRING_LENGTH) {
           if (user !== null) {
             requests.queue((callback) => {

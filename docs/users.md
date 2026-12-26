@@ -77,7 +77,13 @@ const startAnalytics = (session: { user: { id: string } } | null) => {
 startAnalytics(await restoreSession());
 ```
 
+The same holds when somebody else is signed in than last time, for example because the account changed while the application was closed. Trace knows only the new user, so a provider that still holds the previous one can merge the two, or file the first events under the previous user's groups. When your application can tell that the user changed, reset the SDK before `trace.start()` in that case too.
+
 Resetting before `start()` lets Trace apply consent after the reset, which matters for PostHog, whose reset returns consent to its configured default. A reset also starts a new anonymous id, so an application that can tell an ended session from a visitor who never signed in resets only for the first.
+
+## Several tabs
+
+A browser SDK keeps one user for the whole browser, in storage that every tab shares, while each tab has a Trace of its own. When somebody signs in or out in one tab, Mixpanel and Segment take the new user from that storage in the other tabs as well, and Trace there does not hear of it: an event tracked in the old tab is filed under the new user. Tell each tab's Trace about the change, for example with a `storage` listener or a `BroadcastChannel` that calls `trace.user(...)`, as you would tell the rest of the page.
 
 ## Traits
 

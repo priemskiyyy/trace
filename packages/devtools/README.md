@@ -39,7 +39,7 @@ The other bindings have a wrapper of their own, each reading the Trace from its 
 | Solid   | `@priemskiyyy/trace-devtools/solid`  | `<TraceDevtools />`                                                                              |
 | Svelte  | `@priemskiyyy/trace-devtools/svelte` | `const devtools = createDevtools();` then `<div {@attach devtools}></div>`, Svelte 5.29 or newer |
 
-Every wrapper follows a provider that is given another Trace and removes the inspector when it unmounts. On the server the React and Vue wrappers render only their empty host element, the Solid wrapper renders nothing, and a Svelte attachment never runs.
+Every wrapper follows a provider that is given another Trace and removes the inspector when it unmounts. On the server the React and Vue wrappers render only their empty host element, the Solid wrapper renders nothing and joins the end of the body once the page has hydrated, and a Svelte attachment never runs.
 
 Anywhere else:
 

@@ -34,7 +34,10 @@ export const useObservableValue = <TValue>(
 
     // A listener of its own, so a callback that throws cannot disturb the snapshot.
     const current = source;
-    const release = current.subscribe(() => onChange(current.get()));
+
+    const release = current.subscribe(() =>
+      untrack(() => onChange(current.get())),
+    );
 
     // The listener attaches after mount, so it catches up once from the value read when the utility was called (the client's, even while hydrating).
     if (

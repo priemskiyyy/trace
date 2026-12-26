@@ -26,15 +26,17 @@ export const useObservableValue = <TValue>(
     createEffect((previous?: ObservableValue<TValue>) => {
       const current = source();
 
-      setSnapshot(() => current.get());
       onCleanup(current.subscribe(() => setSnapshot(() => current.get())));
+      setSnapshot(() => current.get());
 
       if (typeof onChange !== "function") {
         return current;
       }
 
       // A listener of its own, so a callback that throws cannot disturb the snapshot.
-      onCleanup(current.subscribe(() => onChange(current.get())));
+      onCleanup(
+        current.subscribe(() => untrack(() => onChange(current.get()))),
+      );
 
       // The listener attaches at mount, so it catches up once from the value read when the primitive was called (the client's, even while hydrating).
       if (

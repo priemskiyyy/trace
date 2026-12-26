@@ -160,11 +160,11 @@
       ]
     },
     "skill:packages/core/skills/trace-runtime/SKILL.md": {
-      "fingerprint": "f894ac477eedffbecb933924fc4762d95e6750a39fea639c82d548a8355d5eb2",
+      "fingerprint": "ecda10dfeafa79eab569b59d6e082fa606c421961401f35d37a42ebaa7fd10ad",
       "snapshot": {
         "docs/configuration.md": "5f9d364d031c39760cef1004524eeec6ed5e37871454c1e249ef5f99c810529f",
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
-        "docs/devtools.md": "08683d824e256396b5e9e97ce90eef2d26983d830a614a9e7dd2993620292671",
+        "docs/devtools.md": "0c73b4f84c17db42b4167ffc72378b568bb4cbf7b69e577442faf7faa2267bb8",
         "docs/flush.md": "2409bcbb98d27d01c7abb33e0b82743d495d1edcde368dc5184abffd3155948e",
         "docs/mental-model.md": "e1fcb42c91a9a517cb2bf90fd36a463971040cc6d33a6a93879f73bc84021128",
         "docs/native-access.md": "bfb3bd99cd81d2fc86692c7f150d4b95e6fa5d71a1a25d17f02dd02896e6a683",
@@ -183,11 +183,11 @@
         "packages/core/src/types/TraceOptions.ts": "214dba807f85098d28f2cc279795e1d32408e4b061da5bf596032ad28e65e77c",
         "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
-      "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: docs/flush.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: docs/devtools.md at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "skill:packages/core/skills/track-on-server/SKILL.md": {
@@ -230,24 +230,24 @@
       ]
     },
     "skill:packages/devtools/skills/trace-devtools/SKILL.md": {
-      "fingerprint": "47795f1fc3f71647d05bfee0d28067557a69d4dece58c60c9a35ed00b0ce4f0c",
+      "fingerprint": "1b732808febfa3d723b19e5b1dbc7e969bee3bcb3db17f699c7d5490631c17c3",
       "snapshot": {
-        "docs/devtools.md": "08683d824e256396b5e9e97ce90eef2d26983d830a614a9e7dd2993620292671",
+        "docs/devtools.md": "0c73b4f84c17db42b4167ffc72378b568bb4cbf7b69e577442faf7faa2267bb8",
         "docs/troubleshooting.md": "720841333f1bbf90850096b28cf26e7478928c9cfdba9df7cb7aa58cb2b3050d",
         "packages/devtools/skills/trace-devtools/SKILL.md": "39cdf3d42692887d58c5eb50c2df2bcebbeba569550086a4af8d16909ce92b04",
         "packages/devtools/src/TraceDevtools.ts": "601f3b3629b8419d92c4d459c988e6d808337e9e847cd0bde1e938cdf73f6a5c",
         "packages/devtools/src/TraceDevtoolsPanel.ts": "8adbfe8d7ad7540d340ead764b01584418790bc26e98270201c24c944ef2acbb",
         "packages/devtools/src/react.tsx": "550723caa6fffe380fa1fec32746ac8a99f28eda80c0ea3d3b8a885d0c53a68d",
-        "packages/devtools/src/solid.ts": "44d5373b29e63aabdbc74f577fe89acaf00626ba83d2d8bc23436746925a8a38",
+        "packages/devtools/src/solid.ts": "286e0bb317efe5434d20d7408d4b0752c348ea96f1d2a67728a0ccf1d0093041",
         "packages/devtools/src/svelte.ts": "694bf70471476f282c804bab1bcc3877c4f1fe1ed02adc2a9bc7ae6d8d982818",
         "packages/devtools/src/traceDevtoolsPlugin.ts": "021d29d001c7c6df8297c7d8acf859551b72ac1dd96ff202dfbff10b956b25c6",
         "packages/devtools/src/vue.ts": "6ffa27d72774039a594c3a13a4c0c9df3d49dd4995465a284475410bde40010d"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: packages/devtools/src/TraceDevtools.ts, packages/devtools/src/TraceDevtoolsPanel.ts, packages/devtools/src/react.tsx, packages/devtools/src/solid.ts, packages/devtools/src/svelte.ts, packages/devtools/src/vue.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: docs/devtools.md, packages/devtools/src/solid.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "skill:packages/react/skills/react-tracking/SKILL.md": {
@@ -311,27 +311,27 @@
       ]
     },
     "skill:packages/vue/skills/vue-tracking/SKILL.md": {
-      "fingerprint": "841e064faa4713e081e608c4a682a16fdc7e15f93058a38963dcdddd7b1545ec",
+      "fingerprint": "0974999d808b5320dd7184f0417f1d2ba2ae4fe009cb7082101abd9f6b77496b",
       "snapshot": {
         "docs/server-rendering.md": "280daf96e5abc8c0853091004be84d5828c651b790a29f768ff78f91373f3ca9",
         "docs/vue.md": "90e78c6960b60b816a6e2444284d5151adc2bc057b1e5b02b1ffb78f3e5e5a80",
         "packages/vue/skills/vue-tracking/SKILL.md": "4dea9d99cf9ec3ecbe1c9dc3249fea493282f425a9ea112fc7ba3d9e4a8c42f4",
-        "packages/vue/src/composables/internal/useObservableValue.ts": "9ae580ec6bfb5be18817d80271c5c06e9ccb01dab5b0ea8eb6f8a13276e328ea",
+        "packages/vue/src/composables/internal/useObservableValue.ts": "963e472fc4fb43b2b8b1af1ac39c7beb947f659bddf8cac523d4512264f36723",
         "packages/vue/src/composables/useConsent.ts": "382209166feab518379ab5bb0a015022e88e97f3f69b6039aa75b3c47af20235",
         "packages/vue/src/composables/useDestinationStatus.ts": "5b44f7b9026733ebea5b58c1b32467e4cba1fd5e0dbc493bf0299ebcd625ae83",
         "packages/vue/src/composables/useTrace.ts": "26dcc8e47da4641d4f5791504919e5a0556f1eef81f1ad0fb75e4feef7141c04",
         "packages/vue/src/context/TraceProvider.ts": "fcf954c5797835ff369944d08749ac6aeb1e73896028ae760fa8abf835f3336a",
         "packages/vue/src/index.ts": "70dc6c48ab22602afb3a13f2f27b45cb759847c20cda1c89cdd4690fdd24ad27"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: packages/vue/src/composables/internal/useObservableValue.ts, packages/vue/src/composables/useConsent.ts, packages/vue/src/composables/useDestinationStatus.ts, packages/vue/src/composables/useTrace.ts, packages/vue/src/context/TraceProvider.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/vue/src/composables/internal/useObservableValue.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "6fdc71a8170e8f74df34631bfc41032dccab062626eb456551be632c0a8d8b7d",
+      "fingerprint": "8affeb6152411d00c185c354386b7e61b6f224fa77165e00ca458ec1fb36f8fa",
       "snapshot": {
         "_artifacts/domain_map.yaml": "aa6572e0c43016948a583b498d56564b847364162fe4d96cd11f9f0a8e98b880",
         "_artifacts/skill_spec.md": "7f0506234e162640a6141716cb7d72474bc4f1cea9765a57d9b48f3aaa5768a5",
@@ -342,7 +342,7 @@
         "docs/configuration.md": "5f9d364d031c39760cef1004524eeec6ed5e37871454c1e249ef5f99c810529f",
         "docs/consent.md": "d2638ba096c16b1e46c9cfaf148e5f29417b39557e15d41cbb8188611842c2d9",
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
-        "docs/devtools.md": "08683d824e256396b5e9e97ce90eef2d26983d830a614a9e7dd2993620292671",
+        "docs/devtools.md": "0c73b4f84c17db42b4167ffc72378b568bb4cbf7b69e577442faf7faa2267bb8",
         "docs/events.md": "704788f7078315c9e9bae1bb08bb51b088719e6e1bb33161451e6be11c1bafef",
         "docs/flush.md": "2409bcbb98d27d01c7abb33e0b82743d495d1edcde368dc5184abffd3155948e",
         "docs/groups.md": "6f61a93321eb85493ca1f83eadd16cdb8de8b48e3324b04afe7a614383496aa0",
@@ -427,7 +427,7 @@
         "packages/devtools/src/TraceDevtools.ts": "601f3b3629b8419d92c4d459c988e6d808337e9e847cd0bde1e938cdf73f6a5c",
         "packages/devtools/src/TraceDevtoolsPanel.ts": "8adbfe8d7ad7540d340ead764b01584418790bc26e98270201c24c944ef2acbb",
         "packages/devtools/src/react.tsx": "550723caa6fffe380fa1fec32746ac8a99f28eda80c0ea3d3b8a885d0c53a68d",
-        "packages/devtools/src/solid.ts": "44d5373b29e63aabdbc74f577fe89acaf00626ba83d2d8bc23436746925a8a38",
+        "packages/devtools/src/solid.ts": "286e0bb317efe5434d20d7408d4b0752c348ea96f1d2a67728a0ccf1d0093041",
         "packages/devtools/src/svelte.ts": "694bf70471476f282c804bab1bcc3877c4f1fe1ed02adc2a9bc7ae6d8d982818",
         "packages/devtools/src/traceDevtoolsPlugin.ts": "021d29d001c7c6df8297c7d8acf859551b72ac1dd96ff202dfbff10b956b25c6",
         "packages/devtools/src/vue.ts": "6ffa27d72774039a594c3a13a4c0c9df3d49dd4995465a284475410bde40010d",
@@ -452,18 +452,18 @@
         "packages/svelte/src/utilities/useDestinationStatus.ts": "b1ac10ba7d26194c2fe517e4edb29252ff150db073cc8cd5bf1a93df2883ff2b",
         "packages/svelte/src/utilities/useTrace.ts": "310d10ee3fd6f948bdeb8ddac99af4af0280d1e7b55121c4734895673d8e449d",
         "packages/vue/skills/vue-tracking/SKILL.md": "4dea9d99cf9ec3ecbe1c9dc3249fea493282f425a9ea112fc7ba3d9e4a8c42f4",
-        "packages/vue/src/composables/internal/useObservableValue.ts": "9ae580ec6bfb5be18817d80271c5c06e9ccb01dab5b0ea8eb6f8a13276e328ea",
+        "packages/vue/src/composables/internal/useObservableValue.ts": "963e472fc4fb43b2b8b1af1ac39c7beb947f659bddf8cac523d4512264f36723",
         "packages/vue/src/composables/useConsent.ts": "382209166feab518379ab5bb0a015022e88e97f3f69b6039aa75b3c47af20235",
         "packages/vue/src/composables/useDestinationStatus.ts": "5b44f7b9026733ebea5b58c1b32467e4cba1fd5e0dbc493bf0299ebcd625ae83",
         "packages/vue/src/composables/useTrace.ts": "26dcc8e47da4641d4f5791504919e5a0556f1eef81f1ad0fb75e4feef7141c04",
         "packages/vue/src/context/TraceProvider.ts": "fcf954c5797835ff369944d08749ac6aeb1e73896028ae760fa8abf835f3336a",
         "packages/vue/src/index.ts": "70dc6c48ab22602afb3a13f2f27b45cb759847c20cda1c89cdd4690fdd24ad27"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
-      "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: docs/flush.md, docs/users.md, packages/adapters/amplitude/README.md, packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md, packages/adapters/amplitude/src/amplitude.ts, packages/adapters/posthog/README.md, packages/adapters/posthog/src/posthog.ts, packages/core/skills/identify-users/SKILL.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: docs/devtools.md, packages/devtools/src/solid.ts, packages/vue/src/composables/internal/useObservableValue.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "source:docs/api.md": {
@@ -683,15 +683,15 @@
       ]
     },
     "source:packages/devtools/README.md": {
-      "fingerprint": "3c3b757d282def9d3968c7b814ecaee761f1755ad5b26561f20beed0507fcc65",
+      "fingerprint": "423e12317ecac7b4a0c5678257e1092fccdc0d9d8d57fee909a1e4408bf11f7d",
       "snapshot": {
-        "packages/devtools/README.md": "5ba12dc5c6ae050166efd84b9330d7057bac20586a7dcf86bb6a7ed0a0018d98"
+        "packages/devtools/README.md": "a95a3aea5133178f23c06abb75ea340aaa9d7b525aa502373692e194a802b460"
       },
-      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: packages/devtools/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
+        "Changed: packages/devtools/README.md at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "source:packages/react/README.md": {
@@ -1679,15 +1679,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "f14af4798e86b8bd4419272c34d86e49ab9d23892b1b566739d181f9d4780c7a",
+      "fingerprint": "b44211068e41154d2c03dcad91b83e4c94fe951732fcc34cb71a52eb11afd452",
       "snapshot": {
-        "scripts/mutants.mjs": "894fdeacb8a6f8ebf9c3ae2f0504275283b9d740b6452124168c9693cadb91dd"
+        "scripts/mutants.mjs": "b1674f82e1db07d385c822bfb4457d2add6e43c85b10bbc9ee8f1b2e0dca0740"
       },
-      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
       "outcome": "no-change",
-      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+        "Changed: scripts/mutants.mjs at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1703,15 +1703,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "2a1538bc379b75a37b3e9da44b7be1fec27eb62cf5e35ca7ce0cd5056acb095e",
+      "fingerprint": "9cf60fcd8e5d2d9cb0143250cd53052ab40344e2175dc21cde0ad1cda4cc3def",
       "snapshot": {
-        "scripts/mutate.mjs": "044e590fefb7a65f45bcd9409d7922841216ca26d4bf94a76b5ef2508ca94bec"
+        "scripts/mutate.mjs": "09fc1942fa58e18c6f977c599612eab323f4a52e8890d63fd92b0bd7cf5355af"
       },
-      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
+      "head": "e5e09968502ad51a658be090f0837da6693426da",
       "outcome": "no-change",
-      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "reason": "A tool of the repository.",
       "evidence": [
-        "Changed: scripts/mutate.mjs at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+        "Changed: scripts/mutate.mjs at e5e09968502ad51a658be090f0837da6693426da"
       ]
     },
     "source:scripts/packages.mjs": {
@@ -6959,15 +6959,15 @@
       ]
     },
     "source:packages/devtools/src/TraceDevtools.test.ts": {
-      "fingerprint": "6e95946243fd2ba9c420042c1b67d60c04b0bb290ccfaf40dbf79980c2c56a38",
+      "fingerprint": "3d397cd6b562d30ecb7b9f2de3aa095389a095957c2b6e75d1d1328d469ba8b5",
       "snapshot": {
-        "packages/devtools/src/TraceDevtools.test.ts": "eab506223335dfd993db44952276589d110149a7aa9b847a67a4c5dc5ec25b9b"
+        "packages/devtools/src/TraceDevtools.test.ts": "a801a173e0a13922cf5a083381e5c1101364e6931a7083a84c46217cf0d3f9cd"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: packages/devtools/src/TraceDevtools.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/devtools/src/TraceDevtools.test.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "source:packages/devtools/src/TraceDevtoolsPanel.test.ts": {
@@ -6995,15 +6995,15 @@
       ]
     },
     "source:packages/devtools/src/components/Devtools.tsx": {
-      "fingerprint": "10771d2aa22c96a19402577818adf51803537f71cdd9052c713ed45898114553",
+      "fingerprint": "74a2f3be13b878a7c4dda78f83260ef521eb3a2701b02346002bbd4c070014dc",
       "snapshot": {
-        "packages/devtools/src/components/Devtools.tsx": "e3e90a36d10f75fda52556c9c02092b8ffaa995c0f51393e6efa8e9dd94b256e"
+        "packages/devtools/src/components/Devtools.tsx": "d862c40ac3c677ea64fccd7bef5b5dfe43681e3b070ad5f51b0f311556bf4a9c"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: packages/devtools/src/components/Devtools.tsx at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/devtools/src/components/Devtools.tsx at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "source:packages/devtools/src/components/EmbeddedDevtools.tsx": {
@@ -7247,15 +7247,15 @@
       ]
     },
     "source:packages/devtools/src/hooks/useResize.ts": {
-      "fingerprint": "6a74698697725da0cf438e67cc91ac3240bc605f26f5102cb707841b791e267d",
+      "fingerprint": "4c72650980c97f0223f6e5014601229a8f07880ef63a29b729bf1a7d95c4f7c7",
       "snapshot": {
-        "packages/devtools/src/hooks/useResize.ts": "857ad97fe5d3e8bc9f7e65083d0cefe18f25f3b96f1af21399e93182c8fd9aef"
+        "packages/devtools/src/hooks/useResize.ts": "def6d797146ae18d5e23e2e8b54d34e847c343eea1aeb79f3fe7bf85abd088ec"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: packages/devtools/src/hooks/useResize.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/devtools/src/hooks/useResize.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "source:packages/devtools/src/hooks/useStoredValue.test.ts": {
@@ -7379,15 +7379,15 @@
       ]
     },
     "source:packages/devtools/src/traceDevtoolsPlugin.test.ts": {
-      "fingerprint": "9c4f7bce10c3b848c64ead8944347b0d250603bb1e713be6be1a7edbbbb44d6d",
+      "fingerprint": "b5535e6f89a1fddc8698a5147ffef15efc686353232caaf697ead95e1d4e0f0b",
       "snapshot": {
-        "packages/devtools/src/traceDevtoolsPlugin.test.ts": "1110cfaba2be4bafb5ba9dec27dc7327f6652f03e78f7c03029cb00281c5c7a6"
+        "packages/devtools/src/traceDevtoolsPlugin.test.ts": "4f7b8c4e08ad1649b9d00ce54cb58abbcfd66d7775d95a015f7f67aa8cb8504e"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: packages/devtools/src/traceDevtoolsPlugin.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/devtools/src/traceDevtoolsPlugin.test.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "source:packages/devtools/src/types/internal/EventOutcome.ts": {
@@ -7439,15 +7439,15 @@
       ]
     },
     "source:packages/devtools/src/utils/EventLog.ts": {
-      "fingerprint": "dc9403514b7c61a22e771739085b0697b1ca4ddb482dd6cdc6f9ebb8703c1d94",
+      "fingerprint": "1acb460ecc8a0ffaaba39fdd844bf795e56de4ecc4d7f0c3d9451ede6b9c0f79",
       "snapshot": {
-        "packages/devtools/src/utils/EventLog.ts": "0ca9b84c97fe242c058938036de06c5ce953eb7d8e0f0a8ff0477c332b82cfe5"
+        "packages/devtools/src/utils/EventLog.ts": "57a73310c1962e0d9f299838cec967ae87398e314c53f5c8306a4b2474e56b15"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: packages/devtools/src/utils/EventLog.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/devtools/src/utils/EventLog.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "source:packages/devtools/src/utils/assertUnreachable.test.ts": {
@@ -7847,15 +7847,15 @@
       ]
     },
     "source:packages/solid/src/primitives/internal/useObservableValue.ts": {
-      "fingerprint": "e0ca8501b681ae2d579c917ce6c417cdf0110c209fb382c93c8e5c4811f092ef",
+      "fingerprint": "f15bdb8ea7a8c7a67175a697fa2d80c4580ee5e01cd5741e204412b8aac79efb",
       "snapshot": {
-        "packages/solid/src/primitives/internal/useObservableValue.ts": "21d16dd22478f03c4507ea88b96b1302fde49a1eaeecab789fb7a01d0e125008"
+        "packages/solid/src/primitives/internal/useObservableValue.ts": "de8cc575932741e4d02424b17fa1c6f1f398435638902f642063fc80900f6e69"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: packages/solid/src/primitives/internal/useObservableValue.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/solid/src/primitives/internal/useObservableValue.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "source:packages/solid/src/primitives/primitives.test.tsx": {
@@ -8351,27 +8351,27 @@
       ]
     },
     "source:packages/adapters/posthog-react-native/src/posthog.sdk.test.ts": {
-      "fingerprint": "c475ec568be44afff73c2046de9f70130c4d093e2281c347c7b97b8828da9646",
+      "fingerprint": "c4e6abc0c34d6d9ff5a57bd5164b18c5c50151fdbcc3debdfd916a3a424fe5c0",
       "snapshot": {
-        "packages/adapters/posthog-react-native/src/posthog.sdk.test.ts": "ced2ab3a3e07f4e9968e83d71830115305d208292de5f0d8c136acb310324aae"
+        "packages/adapters/posthog-react-native/src/posthog.sdk.test.ts": "d62c528b836a47a22a4f46a0ab87e0cc535f2965ae340fd3bd7cd160a1a8579e"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
-      "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: packages/adapters/posthog-react-native/src/posthog.sdk.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/posthog-react-native/src/posthog.sdk.test.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "source:packages/adapters/posthog-react-native/src/realPostHog.fixture.ts": {
-      "fingerprint": "9b7dc4af2269ff51e3300adcce9dd3bca824d51563897d0a48a65ed596d22c5b",
+      "fingerprint": "4ec3086a789db7a7a44adbcc468d0a664d1b39bef8d497c2ef7c4a7a36ef1bcd",
       "snapshot": {
-        "packages/adapters/posthog-react-native/src/realPostHog.fixture.ts": "31094e9bc461d574774939d214e8113dc874753b08b6ae9a8e005be73e63362d"
+        "packages/adapters/posthog-react-native/src/realPostHog.fixture.ts": "7e6a126f6ab27a4ffa958691e786c7da40927ccea211bc992c4b60d7d91e01ce"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
-      "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: packages/adapters/posthog-react-native/src/realPostHog.fixture.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/posthog-react-native/src/realPostHog.fixture.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "source:packages/adapters/posthog-react-native/src/utils/constants/storage.ts": {
@@ -8387,15 +8387,15 @@
       ]
     },
     "source:packages/adapters/posthog-react-native/src/utils/createFlush.ts": {
-      "fingerprint": "792ee3a422cd1b708c553d1fab8b4bc8f028375875bbd66f4b07fa173fda80b1",
+      "fingerprint": "3e94ca0bc2d5ed5794c2783e32dce8815f792fbf17c091bbd538bf43de917747",
       "snapshot": {
-        "packages/adapters/posthog-react-native/src/utils/createFlush.ts": "6fa9713ca319017620edeafaa1039f53e676f7a011d760fe0d921dc1d68de6e4"
+        "packages/adapters/posthog-react-native/src/utils/createFlush.ts": "ac261ee9b21ac1f9514a9b655a25608869557f22c2352b66060ffb89d6aea9a4"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
-      "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
       "evidence": [
-        "Changed: packages/adapters/posthog-react-native/src/utils/createFlush.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/posthog-react-native/src/utils/createFlush.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     },
     "source:packages/adapters/posthog-react-native/src/utils/isOptedOut.ts": {
@@ -8648,6 +8648,138 @@
       "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
       "evidence": [
         "Changed: scripts/tear.mjs at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+      ]
+    },
+    "source:packages/adapters/posthog-react-native/src/utils/constants/errors.ts": {
+      "fingerprint": "3a45db05628fdd8204d57d80b99da10789a82d9d9f83b1597c0c5d0d2469373d",
+      "snapshot": {
+        "packages/adapters/posthog-react-native/src/utils/constants/errors.ts": "120205655f8cf1cac21458e71f225beb3ea389da2d094273db7e223f2265b077"
+      },
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "evidence": [
+        "Changed: packages/adapters/posthog-react-native/src/utils/constants/errors.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
+      ]
+    },
+    "source:packages/devtools/src/solidHydration.test.ts": {
+      "fingerprint": "b08433c9115aa5434a008a8bc1a4201da4ef40e0cbb2cf3c4e0a787f3eca0c89",
+      "snapshot": {
+        "packages/devtools/src/solidHydration.test.ts": "3caf6a106a85ad4dd8171135dfddf50312bef4e7c39a3242e4c4b5921f654668"
+      },
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "evidence": [
+        "Changed: packages/devtools/src/solidHydration.test.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
+      ]
+    },
+    "source:packages/devtools/src/types/internal/PluginPanel.ts": {
+      "fingerprint": "a396955eadbf1a3193c2eec8723f91e4215df8e3a101487f50b6b1ae557ca55c",
+      "snapshot": {
+        "packages/devtools/src/types/internal/PluginPanel.ts": "62153d90ea7d1512df9199b6ee3ac616e9635906d251fb50f52e579fe47f7ef6"
+      },
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "evidence": [
+        "Changed: packages/devtools/src/types/internal/PluginPanel.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
+      ]
+    },
+    "source:packages/devtools/src/unseenErrors.test.ts": {
+      "fingerprint": "a8faa0025e1a98405ec8d252e0af5b09c2f6e8ba1f594709bc287a5d4ebb08cf",
+      "snapshot": {
+        "packages/devtools/src/unseenErrors.test.ts": "e5429674ffa5e264384e3d1c485cfe3dc51aeda29973bbcf8598e5407402f0a4"
+      },
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "evidence": [
+        "Changed: packages/devtools/src/unseenErrors.test.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
+      ]
+    },
+    "source:packages/devtools/src/utils/getPluginPanel.ts": {
+      "fingerprint": "2e818fb2871fa0896a69df7bf87f10ff720458963961ff245fdb57897dad3ad6",
+      "snapshot": {
+        "packages/devtools/src/utils/getPluginPanel.ts": "8ba6dbbd52244f8b7516ee55e93c709c8fec0468fc70de80e739e7f3026da433"
+      },
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "evidence": [
+        "Changed: packages/devtools/src/utils/getPluginPanel.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
+      ]
+    },
+    "source:packages/devtools/src/utils/initialDevtoolsState.ts": {
+      "fingerprint": "22429132cc0f160a196f44d96facd2260418931ea7eeef49ab500bfd7ae7d7ca",
+      "snapshot": {
+        "packages/devtools/src/utils/initialDevtoolsState.ts": "11bc627279d75ebf7e4080433e5794f3f3c4778a7b73a2313f07b1432aaa2428"
+      },
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "evidence": [
+        "Changed: packages/devtools/src/utils/initialDevtoolsState.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
+      ]
+    },
+    "source:packages/solid/src/primitives/reactions.test.tsx": {
+      "fingerprint": "a356d7eb53f320d61b3f0cc057c4b9c292a77a685d798d92fc48be0e86e09c41",
+      "snapshot": {
+        "packages/solid/src/primitives/reactions.test.tsx": "7c13521b4d046fe82f6e88bec40402c1b71428924f53312d19dc4accf574c085"
+      },
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "evidence": [
+        "Changed: packages/solid/src/primitives/reactions.test.tsx at dcc1522539086683f4e048c4dfedea342f7c9f69"
+      ]
+    },
+    "source:packages/svelte/src/utilities/internal/reactions.svelte.test.ts": {
+      "fingerprint": "460be48f207dc969afcb02623a85e1ec31d64a487a5be5f9f84274f7f50df591",
+      "snapshot": {
+        "packages/svelte/src/utilities/internal/reactions.svelte.test.ts": "f2a039a9b4853e0d786984788b12f62358e08ee2606111809d6aefa25c1e8641"
+      },
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/internal/reactions.svelte.test.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
+      ]
+    },
+    "source:packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": {
+      "fingerprint": "810fcec840f3e44a04a404a4eeea90aa3d34476f6bb0e429a5123092c5f1e173",
+      "snapshot": {
+        "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "90e842d9c0a66654ad6a82e3d241ab8e62cc15c97d7686ed5b06c7e33238d52f"
+      },
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/internal/useObservableValue.svelte.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
+      ]
+    },
+    "source:packages/vue/src/composables/reactions.test.ts": {
+      "fingerprint": "c5f8b0943e28c69388bfbd614267935f1f9eb4c84fdc83746676001e09abbfa5",
+      "snapshot": {
+        "packages/vue/src/composables/reactions.test.ts": "e949f875522f4e8db9a92c2a321e9715ef944f37814a424441ef833f9af436c1"
+      },
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "evidence": [
+        "Changed: packages/vue/src/composables/reactions.test.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
+      ]
+    },
+    "source:packages/vue/src/utils/runUntracked.ts": {
+      "fingerprint": "ad1aa8125845c5d5b04165972a25a13c1eb46460b801b73238f8f2105eafdbec",
+      "snapshot": {
+        "packages/vue/src/utils/runUntracked.ts": "e0239913015f05a223f48fd52f3bf70a5440b0fdcb79dcef1173bcf24d7a5888"
+      },
+      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "outcome": "no-change",
+      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "evidence": [
+        "Changed: packages/vue/src/utils/runUntracked.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
       ]
     }
   }

@@ -19,8 +19,20 @@ export class EventLog {
   #limit = DEFAULT_MAX_EVENTS;
   #next = 0;
   #scheduled = false;
+  #latestError = 0;
+  #seen = 0;
 
   get = () => this.#events;
+
+  /** The last error that was recorded, also when its row is gone. */
+  latestError = () => this.#latestError;
+
+  /** The last entry that was there when somebody looked. */
+  seen = () => this.#seen;
+
+  look = () => {
+    this.#seen = this.#next;
+  };
 
   setLimit = (limit: number) => {
     this.#limit = clampLimit(limit);
@@ -73,6 +85,10 @@ export class EventLog {
   }
 
   #record(entry: RecordedEvent) {
+    if (entry.kind === "ERROR") {
+      this.#latestError = entry.id;
+    }
+
     this.#events = [entry, ...this.#events].slice(0, this.#limit);
     this.#notify();
   }

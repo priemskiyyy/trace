@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { availableParallelism, tmpdir } from "node:os";
 import path from "node:path";
+import { performance } from "node:perf_hooks";
 import { clearTimeout, setTimeout } from "node:timers";
 import { mutants } from "./mutants.mjs";
 import { workspace } from "./packages.mjs";
@@ -9,8 +10,11 @@ import { workspace } from "./packages.mjs";
 // `pnpm test:mutation sentry` runs only the mistakes that say so, or that are in a file with that name.
 const [, , wanted = ""] = process.argv;
 
-// Long enough for all tests of a package on a slow machine. Tests that hang on a mistake have noticed it.
-const PATIENCE = 60_000;
+// How long all tests of a package may take before any mistake is planted, also on a slow machine.
+const BASELINE_PATIENCE = 300_000;
+
+// Tests that hang on a mistake have noticed it. On a slow machine a run is slow without hanging, so the first run of its package says what is too long.
+const getPatience = (took) => Math.max(60_000, took * 3);
 
 for (const { file, find, describes } of mutants) {
   const places =
@@ -42,9 +46,14 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => process.exit(1));
 }
 
-const countFailures = (report) => {
+const readFailures = (report) => {
   try {
-    return JSON.parse(readFileSync(report, "utf8")).numFailedTests;
+    return JSON.parse(readFileSync(report, "utf8")).testResults.flatMap(
+      ({ assertionResults }) =>
+        assertionResults
+          .filter(({ status }) => status === "failed")
+          .map(({ fullName }) => fullName),
+    );
   } catch {
     return null;
   }
@@ -61,7 +70,7 @@ const getProject = (file) => {
 const WITHOUT_LAWS = ["--exclude", "**/laws/**"];
 const LAWS = ["laws/orders", "laws/identity"];
 
-const run = (project, number, chosen = []) =>
+const run = (project, number, patience, chosen = []) =>
   new Promise((resolve) => {
     const report = path.join(
       reports,
@@ -89,7 +98,8 @@ const run = (project, number, chosen = []) =>
         ...chosen,
         "--maxWorkers",
         "1",
-        "--no-isolate",
+        // The devtools' queries take thirty times as long when all files share one page.
+        ...(project === "devtools*" ? [] : ["--no-isolate"]),
       ],
       {
         cwd: workspace,
@@ -101,17 +111,23 @@ const run = (project, number, chosen = []) =>
 
     running.add(child.pid);
 
+    const started = performance.now();
     let hangs = false;
 
     const timer = setTimeout(() => {
       hangs = true;
       process.kill(-child.pid, "SIGKILL");
-    }, PATIENCE);
+    }, patience);
 
     child.on("close", (code) => {
       clearTimeout(timer);
       running.delete(child.pid);
-      resolve({ code, hangs, failures: countFailures(report) });
+      resolve({
+        code,
+        hangs,
+        took: performance.now() - started,
+        failed: readFailures(report),
+      });
     });
   });
 
@@ -141,20 +157,45 @@ const runAll = async (items, task) => {
   return answers;
 };
 
-const baselines = await runAll(projects, (project) => run(project, undefined));
+const baselines = await runAll(projects, (project) =>
+  run(project, undefined, BASELINE_PATIENCE),
+);
 
-const red = projects.filter((_, index) => {
-  const { code, failures } = baselines[index];
+const describeProblem = ({ code, hangs, failed }) => {
+  if (hangs) {
+    return `too slow, not done after ${BASELINE_PATIENCE / 1000} seconds`;
+  }
 
-  return code !== 0 || failures !== 0;
+  if (failed === null) {
+    return `no report, Vitest ended with ${code}`;
+  }
+
+  if (failed.length > 0) {
+    return `red: ${failed.join(", ")}`;
+  }
+
+  return code === 0 ? null : `Vitest ended with ${code}, and no test is red`;
+};
+
+const problems = projects.flatMap((project, index) => {
+  const problem = describeProblem(baselines[index]);
+
+  return problem === null ? [] : [`${project}: ${problem}`];
 });
 
-if (red.length > 0) {
+if (problems.length > 0) {
   console.error(
-    `These tests are red before any mistake is planted: ${red.join(", ")}. A mutation run against them proves nothing. Without \`pnpm build\` the bindings are always red.`,
+    `Before any mistake is planted:\n  ${problems.join("\n  ")}\nA mutation run against them proves nothing. Without \`pnpm build\` the bindings are always red.`,
   );
   process.exit(1);
 }
+
+const patiences = new Map(
+  projects.map((project, index) => [
+    project,
+    getPatience(baselines[index].took),
+  ]),
+);
 
 console.log(`Baseline green. Planting ${count} mistakes.\n`);
 
@@ -162,11 +203,12 @@ const survivors = [];
 
 await runAll(waiting, async ([number, { file, describes }]) => {
   const project = getProject(file);
-  const quick = await run(project, `${number}`, WITHOUT_LAWS);
+  const patience = patiences.get(project);
+  const quick = await run(project, `${number}`, patience, WITHOUT_LAWS);
 
-  const { hangs, failures } =
-    project === "core*" && !quick.hangs && quick.failures === 0
-      ? await run(project, `${number}`, LAWS)
+  const { hangs, failed } =
+    project === "core*" && !quick.hangs && quick.failed?.length === 0
+      ? await run(project, `${number}`, patience, LAWS)
       : quick;
 
   if (hangs) {
@@ -176,7 +218,7 @@ await runAll(waiting, async ([number, { file, describes }]) => {
   }
 
   // A run also fails when the mistake does not compile, and then no test has noticed it.
-  if (failures > 0) {
+  if (failed !== null && failed.length > 0) {
     console.log(`caught   ${describes}`);
 
     return;

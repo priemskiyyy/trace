@@ -714,6 +714,26 @@ test("the resize handle follows a drag away from its edge until it is released",
   devtools.unmount();
 });
 
+test("a drag that the browser takes over ends, and the handle no longer follows the pointer", () => {
+  const { trace } = create();
+
+  const { devtools, view, panel } = mountDevtools({
+    trace,
+    initialIsOpen: true,
+  });
+
+  const handle = view().getByRole("separator", { name: "Resize devtools" });
+
+  handle.setPointerCapture = () => {};
+
+  fireEvent.pointerDown(handle, { pointerId: 7, clientX: 900, clientY: 500 });
+  fireEvent.pointerCancel(handle, { pointerId: 7 });
+  fireEvent.pointerMove(handle, { pointerId: 8, clientX: 900, clientY: 450 });
+
+  expect(panel().style.height).toBe("420px");
+  devtools.unmount();
+});
+
 test("setTrace follows another Trace, history survives a remount, and mounting twice throws", async () => {
   const original = create();
   const replacement = create();

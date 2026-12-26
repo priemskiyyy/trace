@@ -1,5 +1,6 @@
 import type { ObservableValue } from "@priemskiyyy/trace";
 import { isolate } from "src/utils/isolate";
+import { runUntracked } from "src/utils/runUntracked";
 import { computed, onMounted, onWatcherCleanup, shallowRef, watch } from "vue";
 import type { ComputedRef, ShallowRef } from "vue";
 
@@ -18,19 +19,22 @@ export const useObservableValue = <TValue>(
     watch(
       observable,
       (current, previous) => {
-        snapshot.value = current.get();
+        // Subscribed first, because a synchronous watcher of the snapshot can change the value while it is written.
         onWatcherCleanup(
           current.subscribe(() => {
             snapshot.value = current.get();
           }),
         );
+        snapshot.value = current.get();
 
         if (typeof onChange !== "function") {
           return;
         }
 
         // A listener of its own, so a callback that throws cannot disturb the snapshot.
-        onWatcherCleanup(current.subscribe(() => onChange(current.get())));
+        onWatcherCleanup(
+          current.subscribe(() => runUntracked(() => onChange(current.get()))),
+        );
 
         // The listener attaches at mount, so it catches up once from the value setup read (the client's, even while hydrating).
         if (

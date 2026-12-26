@@ -9,7 +9,8 @@ export type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
 
 /**
  * Mounts the inspector for the nearest `TraceProvider` and follows its Trace.
- * It renders nothing on the server and removes the inspector on cleanup.
+ * It renders nothing on the server, joins the end of the body in a page that
+ * hydrates, and removes the inspector on cleanup.
  *
  * @example
  * ```tsx
@@ -39,7 +40,15 @@ export const TraceDevtools = (props: TraceDevtoolsProps) => {
   createEffect(() =>
     devtools.setMaxEvents(props.maxEvents ?? DEFAULT_MAX_EVENTS),
   );
-  onMount(() => devtools.mount(host));
+  onMount(() => {
+    // Solid keeps the server's markup while it hydrates, and drops a node that the server never rendered.
+    if (host.parentNode === null) {
+      document.body.append(host);
+      onCleanup(() => host.remove());
+    }
+
+    devtools.mount(host);
+  });
   onCleanup(devtools.unmount);
 
   return host;

@@ -1,10 +1,14 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { FlushResult } from "@priemskiyyy/trace";
 import type { PostHogLike } from "src/types/PostHogLike";
+import { NETWORK_ERROR_NAME } from "src/utils/constants/errors";
 import { QUEUE_KEY } from "src/utils/constants/storage";
 
 type TellingPostHog = PostHogLike & {
-  on: (type: "flush", listener: (messages: unknown) => void) => () => void;
+  on: (
+    type: "flush" | "error",
+    listener: (told: unknown) => void,
+  ) => () => void;
 };
 
 const isTelling = (sdk: PostHogLike): sdk is TellingPostHog =>
@@ -40,10 +44,16 @@ const getQueuedIds = (sdk: PostHogLike) => {
   );
 };
 
+// What the network cost stays in the queue, and is sent again.
+const isRefusal = (error: unknown) =>
+  !(error instanceof Error) || error.name !== NETWORK_ERROR_NAME;
+
 /**
  * Flushes the client, and answers for every event it had queued. An upload the
  * client began itself is waited for without its error, and what PostHog
- * refuses leaves the queue, so an empty queue proves nothing.
+ * refuses leaves the queue, so an empty queue proves nothing. An upload that
+ * ends with an error does not tell which of its batches PostHog accepted
+ * before, so an event nobody heard of is refused only when a refusal was told.
  */
 export const createFlush =
   (sdk: PostHogLike) => async (): Promise<FlushResult> => {
@@ -56,7 +66,13 @@ export const createFlush =
 
     const waiting = new Set(getQueuedIds(sdk));
 
-    const stop = sdk.on("flush", (messages) => {
+    let isRefused = false;
+
+    const stopErrors = sdk.on("error", (error) => {
+      isRefused = isRefused || isRefusal(error);
+    });
+
+    const stopFlushes = sdk.on("flush", (messages) => {
       if (!Array.isArray(messages)) {
         return;
       }
@@ -69,10 +85,11 @@ export const createFlush =
     try {
       await sdk.flush();
     } finally {
-      stop();
+      stopErrors();
+      stopFlushes();
     }
 
-    if (waiting.size === 0) {
+    if (!isRefused || waiting.size === 0) {
       return { status: "flushed" };
     }
 
@@ -80,7 +97,8 @@ export const createFlush =
       status: "failed",
       error: new TraceError({
         code: "DELIVERY_FAILED",
-        message: `PostHog did not accept ${waiting.size} of the events the client had queued.`,
+        message:
+          "PostHog refused at least one upload of the events the client had queued.",
       }),
     };
   };

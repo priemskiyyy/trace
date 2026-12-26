@@ -36,7 +36,10 @@ export const Devtools = (props: DevtoolsProps) => {
   );
 
   const [state, setState] = createSignal(
-    initialDevtoolsState(preferences().isOpen ?? props.initialIsOpen),
+    initialDevtoolsState(
+      preferences().isOpen ?? props.initialIsOpen,
+      props.log.seen(),
+    ),
   );
 
   const snapshot = useObservableValue(() => props.trace().diagnostics);
@@ -68,9 +71,10 @@ export const Devtools = (props: DevtoolsProps) => {
       return false;
     }
 
-    return events().some(
-      (event) => event.kind === "ERROR" && event.id > current.closedAfter,
-    );
+    // Read for its changes. The row of the error itself may be pushed out before anybody looks.
+    events();
+
+    return props.log.latestError() > current.closedAfter;
   });
 
   const dispatch = (action: DevtoolsAction) => {
@@ -118,7 +122,8 @@ export const Devtools = (props: DevtoolsProps) => {
   };
 
   const handleClose = () => {
-    dispatch({ kind: "CLOSE", after: events()[0]?.id ?? 0 });
+    props.log.look();
+    dispatch({ kind: "CLOSE", after: props.log.seen() });
   };
 
   useRecording({

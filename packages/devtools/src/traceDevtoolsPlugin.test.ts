@@ -158,3 +158,19 @@ test("a plugin created again for the same Trace keeps one inspector in the pane,
   ).toEqual(["destination ready", "trace started"]);
   shell.unmount();
 });
+
+test("a plugin created again for the same Trace with another maxEvents applies it", async () => {
+  const { trace } = createTrace();
+  const pane = document.body.appendChild(document.createElement("div"));
+
+  traceDevtoolsPlugin({ trace }).render(pane, { theme: "light" });
+  traceDevtoolsPlugin({ trace, maxEvents: 1 }).render(pane, { theme: "light" });
+  trace.start();
+  trace.track("App Opened");
+  await new Promise((resolve) => setTimeout(resolve, 0));
+
+  const root = pane.firstElementChild?.shadowRoot;
+
+  expect(root?.querySelectorAll("details")).toHaveLength(1);
+  traceDevtoolsPlugin({ trace }).destroy();
+});

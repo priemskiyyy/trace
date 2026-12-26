@@ -56,7 +56,8 @@ const readFailures = (report) => {
         assertionResults
           .filter(({ status }) => status === "failed")
           .map(({ fullName, failureMessages }) => ({
-            fullName,
+            // The first line says what was expected, and the rest is the way there.
+            said: `${fullName} (${(failureMessages[0] ?? "").split("\n")[0]})`,
             isOutOfTime: failureMessages.every((message) =>
               OUT_OF_TIME.test(message),
             ),
@@ -182,7 +183,7 @@ const describeProblem = ({ code, hangs, failed }) => {
   }
 
   if (failed.length > 0) {
-    return `red: ${failed.map(({ fullName }) => fullName).join(", ")}`;
+    return `red: ${failed.map(({ said }) => said).join(", ")}`;
   }
 
   return code === 0 ? null : `Vitest ended with ${code}, and no test is red`;

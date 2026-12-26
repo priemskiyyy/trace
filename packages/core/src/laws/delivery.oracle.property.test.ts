@@ -121,6 +121,7 @@ oracleProperty({
     observe("problems", world.problems);
     observe("filed", world.filed);
     observe("receipts", world.describeReceipts());
+    world.close();
   },
   check: (_steps, trace, truth) => {
     const seen = new Map(

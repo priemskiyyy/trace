@@ -143,6 +143,12 @@ export class World {
     this.#checkCaughtUp();
   };
 
+  /** After everything was read, because what still waits is dropped. */
+  close = () => {
+    this.#inside = null;
+    this.#trace.dispose();
+  };
+
   describeReceipts = () =>
     this.receipts.map((receipt) => {
       const status = receipt.status.get();

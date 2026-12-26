@@ -12,7 +12,14 @@ import { event } from "src/utils/event";
 import { isSensitiveKey } from "src/utils/isSensitiveKey";
 import { Trace } from "src/utils/Trace";
 import { TraceError } from "src/utils/TraceError";
-import { afterEach, expect, expectTypeOf, test, vi } from "vitest";
+import {
+  afterEach,
+  expect,
+  expectTypeOf,
+  onTestFinished,
+  test,
+  vi,
+} from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -458,6 +465,8 @@ test("release gate 5: one destination's failure never affects another", async ()
 test("release gate 6: flush has a deterministic boundary", async () => {
   const mock = createMockAdapter({ hold: true });
   const trace = new Trace({ events, destinations: { product: mock.adapter } });
+
+  onTestFinished(trace.dispose);
 
   trace.start();
 

@@ -8,7 +8,7 @@ import type { StandardSchema } from "src/types/StandardSchema";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { event } from "src/utils/event";
 import { Trace } from "src/utils/Trace";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 const events = {
   "App Opened": event(),
@@ -138,6 +138,8 @@ test("while a destination is closed its events are dropped for it at acceptance 
     },
     consent: { product: ["analytics"] },
   });
+
+  onTestFinished(trace.dispose);
 
   const receipt = trace.track("App Opened");
 

@@ -4,7 +4,7 @@ import type { TrackedEvent } from "src/types/TrackedEvent";
 import { event } from "src/utils/event";
 import { isSensitiveKey } from "src/utils/isSensitiveKey";
 import { Trace } from "src/utils/Trace";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 const events = {
   "App Opened": event(),
@@ -395,6 +395,8 @@ test("redact is asked for every key with its dotted path", () => {
     defaults: { context: { app: { version: "2.4.0" } } },
     privacy: { redact },
   });
+
+  onTestFinished(trace.dispose);
 
   trace.user({ id: "ada", traits: { plan: "pro" } });
   trace.group("workspace", { id: "w_1", traits: { size: 3 } });

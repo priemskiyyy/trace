@@ -1,5 +1,5 @@
 import { LaneBuffer } from "src/utils/internal/destinations/LaneBuffer";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, expect, onTestFinished, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -17,6 +17,11 @@ const create = (
     drop: (entry, reason) => {
       dropped.push({ entry, reason });
     },
+  });
+
+  // What is left would expire in the middle of a later test.
+  onTestFinished(() => {
+    buffer.remove(() => true);
   });
 
   return { buffer, dropped };

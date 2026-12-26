@@ -111,6 +111,8 @@ test.each([
             truth.receipts,
           );
         }
+
+        world.close();
       }
     }
 
@@ -146,7 +148,10 @@ test.each([
 
             count += 1;
 
-            const [problem] = play(story).problems;
+            const world = play(story);
+            const [problem] = world.problems;
+
+            world.close();
 
             if (problem !== undefined) {
               blame(story, problem);

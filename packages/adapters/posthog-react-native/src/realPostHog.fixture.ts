@@ -25,7 +25,12 @@ export const createRealPostHog = ({
 }: {
   answer?: () => Promise<number>;
   storage?: Map<string, string>;
-  options?: { defaultOptIn?: boolean };
+  options?: {
+    defaultOptIn?: boolean;
+    flushAt?: number;
+    maxBatchSize?: number;
+    fetchRetryCount?: number;
+  };
 } = {}) => {
   const entry = requireHere.resolve("posthog-react-native");
   const requireClient = createRequire(entry);

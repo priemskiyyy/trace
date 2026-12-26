@@ -118,3 +118,69 @@ test("a flush answers flushed when PostHog accepts what was queued in an upload 
     destinations: { research: { status: "flushed" } },
   });
 });
+
+test.each([
+  {
+    ending: "a dead network, after which the rest is sent again",
+    second: () => Promise.reject(new TypeError("Network request failed")),
+    status: "flushed",
+    kept: [1, 2, 3, 4, 5],
+  },
+  {
+    ending: "a refusal",
+    second: () => Promise.resolve(400),
+    status: "failed",
+    kept: [1, 2, 5],
+  },
+])(
+  "a flush over an upload whose first batch was accepted and whose second met $ending answers $status",
+  async ({ second, status, kept }) => {
+    let accept = () => {};
+
+    const answers = [
+      () =>
+        new Promise<number>((resolve) => {
+          accept = () => resolve(200);
+        }),
+      second,
+    ];
+
+    const stored: unknown[] = [];
+
+    const { sdk, batches } = createRealPostHog({
+      answer: async () => {
+        const batch = batches.at(-1) ?? [];
+        const code = await (answers.shift() ?? (() => Promise.resolve(200)))();
+
+        if (code === 200) {
+          stored.push(...batch.map(({ properties }) => properties["value"]));
+        }
+
+        return code;
+      },
+      options: { flushAt: 2, maxBatchSize: 2, fetchRetryCount: 0 },
+    });
+
+    const trace = createTrace(sdk);
+
+    trace.start();
+    await sdk.ready();
+
+    // At the second event the client begins an upload, and finds all five when it reads its queue.
+    for (const value of [1, 2, 3, 4, 5]) {
+      sdk.capture("Checkout Started", { value });
+    }
+
+    await vi.waitFor(() => expect(batches).toHaveLength(1));
+
+    const flushing = trace.flush({ timeout: 1_500 });
+
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    accept();
+
+    await expect(flushing).resolves.toMatchObject({
+      destinations: { research: { status } },
+    });
+    expect(stored).toEqual(kept);
+  },
+);

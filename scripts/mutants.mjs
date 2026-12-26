@@ -625,6 +625,13 @@ export const mutants = [
       "segment-react-native: a group so large that Segment refuses its whole batch",
   },
   {
+    file: "packages/adapters/posthog-react-native/src/utils/createFlush.ts",
+    find: "!isRefused || waiting.size === 0",
+    replace: "waiting.size === 0",
+    describes:
+      "posthog-react-native: a flush that fails although every event arrived",
+  },
+  {
     file: "packages/react/src/hooks/internal/useObservableValue.ts",
     find: "if (!Object.is(value.get(), since)) {",
     replace: "if (false) {",

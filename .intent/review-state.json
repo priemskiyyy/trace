@@ -90,38 +90,38 @@
       ]
     },
     "skill:packages/core/skills/gate-consent/SKILL.md": {
-      "fingerprint": "a37cec538bf5693ad8f5ec75e6c6e5e0c248446acd54425f5a7dae319c8bd24b",
+      "fingerprint": "16c6bbd68d67417c5498cbd9a659d3b7929cb043152578303bf4dc5c147e0998",
       "snapshot": {
         "docs/consent.md": "d2638ba096c16b1e46c9cfaf148e5f29417b39557e15d41cbb8188611842c2d9",
         "docs/servers.md": "634cfacbb5af8c3c5d17ead4d24a4de49f8eaee12be4a15a9c5c67db152e97e6",
         "packages/core/skills/gate-consent/SKILL.md": "489f49e257998a0cf4cde76bd534b1edde216415de32f7313d3069d76f970bec",
         "packages/core/src/types/TraceConsent.ts": "0b916639fd3edc28f5758824898fc1226ea819cacabb400e6f8adc3b45972eee",
-        "packages/core/src/utils/Trace.ts": "56254228e5cd32f82f72300c6e2bf08b0b5ffeae5cded9444527b4a4a329cbfc",
+        "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740",
         "packages/core/src/utils/internal/consent/ConsentState.ts": "de75c4d8a6a6120341a27843f1e420fa20a8fa06d05cc9d68c0480b2eb40d6c4"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/src/utils/Trace.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/Trace.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     },
     "skill:packages/core/skills/identify-users/SKILL.md": {
-      "fingerprint": "0a12719e07137d1b7c67312c6760c59a749eeb56611f0a061086e67a9a10a033",
+      "fingerprint": "4f3e6949f1fac7ffe0dd5a6f2a7df661b18fa42fab6f6202aa41c5ffa6076398",
       "snapshot": {
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
         "docs/groups.md": "6f61a93321eb85493ca1f83eadd16cdb8de8b48e3324b04afe7a614383496aa0",
         "docs/privacy.md": "f1b45ba47dc85d968728f2a36e8b2c919d0764d25c4e3cfd946db1d58c65e99c",
         "docs/users.md": "755e8c821ef0f48a77d51c0d138b4acd130a6e8aa28d538c94e833bfc07694fd",
         "packages/core/skills/identify-users/SKILL.md": "93094d7fe37653739bdd7497a470528195b663eccddb686e37e2e6c8238792dd",
-        "packages/core/src/utils/Trace.ts": "56254228e5cd32f82f72300c6e2bf08b0b5ffeae5cded9444527b4a4a329cbfc",
+        "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740",
         "packages/core/src/utils/internal/identity/planIdentity.ts": "66440b45f8ae4091658983197d43e9179395f9f9e0776f8569ee4385d29450ff"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/src/utils/Trace.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/Trace.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     },
     "skill:packages/core/skills/migrate-to-trace/SKILL.md": {
@@ -160,12 +160,12 @@
       ]
     },
     "skill:packages/core/skills/trace-runtime/SKILL.md": {
-      "fingerprint": "e5dec44411bac04c2708ec571123c735a45f252690ceaffe84c385b66367d8e6",
+      "fingerprint": "542c2228667899dbb1c91bc663d8c11eb0dd131bf879a6657197d9def92b3f0f",
       "snapshot": {
         "docs/configuration.md": "5f9d364d031c39760cef1004524eeec6ed5e37871454c1e249ef5f99c810529f",
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
         "docs/devtools.md": "08683d824e256396b5e9e97ce90eef2d26983d830a614a9e7dd2993620292671",
-        "docs/flush.md": "8f0af3852e59e1df095003964141c760861f2cf73e5f25eab3aac62560fc955d",
+        "docs/flush.md": "9389a8677cd1c695698be8661f8bad15f16848163d05c8650325deee267d7a01",
         "docs/mental-model.md": "e1fcb42c91a9a517cb2bf90fd36a463971040cc6d33a6a93879f73bc84021128",
         "docs/native-access.md": "bfb3bd99cd81d2fc86692c7f150d4b95e6fa5d71a1a25d17f02dd02896e6a683",
         "docs/receipts.md": "8dc526374f01f0d2509b53c4bc376afeae342e42264c2d991ecff8b9aedef399",
@@ -181,32 +181,32 @@
         "packages/core/src/types/Receipt.ts": "f2b473406c457dec9508ab29652514dc5ec06ac22da189b64884b5565832084f",
         "packages/core/src/types/ReceiptStatus.ts": "4ebf0c1f42f13cf09320f0067ebcca4ff1638313cb538aa594d26fab77943e34",
         "packages/core/src/types/TraceOptions.ts": "214dba807f85098d28f2cc279795e1d32408e4b061da5bf596032ad28e65e77c",
-        "packages/core/src/utils/Trace.ts": "56254228e5cd32f82f72300c6e2bf08b0b5ffeae5cded9444527b4a4a329cbfc"
+        "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/src/utils/Trace.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: docs/flush.md, packages/core/src/utils/Trace.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     },
     "skill:packages/core/skills/track-on-server/SKILL.md": {
-      "fingerprint": "4892ae8f6720d6e653f6aa98e0fff3e857aff064e5c95a6d1c0a5c7a7d0cb319",
+      "fingerprint": "ed7a5aa5c274a6b8927fd346a0bc21c3ee2a56e445f71ceb7c823a2776ce76e6",
       "snapshot": {
-        "docs/flush.md": "8f0af3852e59e1df095003964141c760861f2cf73e5f25eab3aac62560fc955d",
+        "docs/flush.md": "9389a8677cd1c695698be8661f8bad15f16848163d05c8650325deee267d7a01",
         "docs/server-rendering.md": "280daf96e5abc8c0853091004be84d5828c651b790a29f768ff78f91373f3ca9",
         "docs/servers.md": "634cfacbb5af8c3c5d17ead4d24a4de49f8eaee12be4a15a9c5c67db152e97e6",
         "packages/adapters/amplitude-node/README.md": "f6e27dbb04fbee3807f9578ba81e87164d9828b7215df500bab0b2c8e4494871",
         "packages/adapters/mixpanel-node/README.md": "72a860c3cc8b406f58e7f479e147873aada2941bda1b7e0a10ea7180bc9c464d",
         "packages/adapters/posthog-node/src/types/PostHogAdapterOptions.ts": "562b1a17d8d5d299d93dc228ce355886517c9b949479906ac6011596bbbc7afb",
         "packages/core/skills/track-on-server/SKILL.md": "90379a280a7e96b1a25b4ad2bf6687949ae9071b812f70333de2f48a0d296b71",
-        "packages/core/src/utils/Trace.ts": "56254228e5cd32f82f72300c6e2bf08b0b5ffeae5cded9444527b4a4a329cbfc"
+        "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/src/utils/Trace.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: docs/flush.md, packages/core/src/utils/Trace.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
@@ -331,7 +331,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "75ca8c7d31f844bd5f61e9665e9f3c1674f3961456812c629874b9b787cb7753",
+      "fingerprint": "8866eb99280477ec6f3318e8a8139c91109be2126c2b3ce794300117562e6c61",
       "snapshot": {
         "_artifacts/domain_map.yaml": "aa6572e0c43016948a583b498d56564b847364162fe4d96cd11f9f0a8e98b880",
         "_artifacts/skill_spec.md": "7f0506234e162640a6141716cb7d72474bc4f1cea9765a57d9b48f3aaa5768a5",
@@ -344,7 +344,7 @@
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
         "docs/devtools.md": "08683d824e256396b5e9e97ce90eef2d26983d830a614a9e7dd2993620292671",
         "docs/events.md": "704788f7078315c9e9bae1bb08bb51b088719e6e1bb33161451e6be11c1bafef",
-        "docs/flush.md": "8f0af3852e59e1df095003964141c760861f2cf73e5f25eab3aac62560fc955d",
+        "docs/flush.md": "9389a8677cd1c695698be8661f8bad15f16848163d05c8650325deee267d7a01",
         "docs/groups.md": "6f61a93321eb85493ca1f83eadd16cdb8de8b48e3324b04afe7a614383496aa0",
         "docs/http-backend.md": "ec7a63b60957c0697900e5901ef7f84e6a0475096eb708928acb928fa4a830f3",
         "docs/mental-model.md": "e1fcb42c91a9a517cb2bf90fd36a463971040cc6d33a6a93879f73bc84021128",
@@ -418,7 +418,7 @@
         "packages/core/src/types/TrackContext.ts": "7dbbab5234b4dbab964694be5af4f2d2c5a59eb79ebe48ddadbe653abd92948b",
         "packages/core/src/types/TrackResult.ts": "2bb99469e71a0aced727763eecf94529be6ba9a1814902056321bf50458bf19e",
         "packages/core/src/types/TrackedEventOf.ts": "1d540e054ac552b90488496f7b58b290ce2bfcc8a3094b8e1a6abd4afb6bdaa9",
-        "packages/core/src/utils/Trace.ts": "56254228e5cd32f82f72300c6e2bf08b0b5ffeae5cded9444527b4a4a329cbfc",
+        "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740",
         "packages/core/src/utils/event.ts": "0982e7531910ac69d1f420374d1efac001bc5c4b920a833defc70ae38adb3666",
         "packages/core/src/utils/internal/consent/ConsentState.ts": "de75c4d8a6a6120341a27843f1e420fa20a8fa06d05cc9d68c0480b2eb40d6c4",
         "packages/core/src/utils/internal/identity/planIdentity.ts": "66440b45f8ae4091658983197d43e9179395f9f9e0776f8569ee4385d29450ff",
@@ -459,11 +459,11 @@
         "packages/vue/src/context/TraceProvider.ts": "fcf954c5797835ff369944d08749ac6aeb1e73896028ae760fa8abf835f3336a",
         "packages/vue/src/index.ts": "70dc6c48ab22602afb3a13f2f27b45cb759847c20cda1c89cdd4690fdd24ad27"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
-        "Changed: packages/adapters/amplitude/src/amplitude.ts, packages/adapters/console/src/console.ts, packages/adapters/google-analytics/src/ga4.ts, packages/adapters/google-analytics/src/googleAnalytics.ts, packages/adapters/http/src/http.ts, packages/adapters/posthog/src/posthog.ts, packages/core/src/testing/testAnalyticsAdapter.ts, packages/core/src/utils/Trace.ts, packages/devtools/src/TraceDevtools.ts, packages/devtools/src/TraceDevtoolsPanel.ts, packages/devtools/src/react.tsx, packages/devtools/src/solid.ts, packages/devtools/src/svelte.ts, packages/devtools/src/vue.ts, packages/react/src/context/TraceProvider.tsx, packages/react/src/hooks/internal/useObservableValue.ts, packages/react/src/hooks/useConsent.ts, packages/react/src/hooks/useDestinationStatus.ts, packages/react/src/hooks/useTrace.ts, packages/solid/src/context/TraceProvider.ts, packages/solid/src/primitives/useConsent.ts, packages/solid/src/primitives/useDestinationStatus.ts, packages/solid/src/primitives/useTrace.ts, packages/vue/src/composables/internal/useObservableValue.ts, packages/vue/src/composables/useConsent.ts, packages/vue/src/composables/useDestinationStatus.ts, packages/vue/src/composables/useTrace.ts, packages/vue/src/context/TraceProvider.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: docs/flush.md, packages/core/src/utils/Trace.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     },
     "source:docs/api.md": {
@@ -6275,15 +6275,15 @@
       ]
     },
     "source:packages/core/src/utils/delivery.test.ts": {
-      "fingerprint": "e11792791862b78df36353ed9fabd3a912ac7ee44523c2724319cb2f54ddae4c",
+      "fingerprint": "fee89a07a8c00603d84f69de2316b0d285116015053d9545306ce3d74ece37fb",
       "snapshot": {
-        "packages/core/src/utils/delivery.test.ts": "f72321a5990845f37431a05735e5020f4ec2266fbb876b2b9468f11167d07bb6"
+        "packages/core/src/utils/delivery.test.ts": "93889794db67c7c62cb6744fb61b76a686864766f5acf1df131c96d355eed024"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/src/utils/delivery.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/delivery.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     },
     "source:packages/core/src/utils/diagnostics.test.ts": {
@@ -6335,27 +6335,27 @@
       ]
     },
     "source:packages/core/src/utils/flush.test.ts": {
-      "fingerprint": "be9a369df89ea8e5e5c44ba4c16aa69c85aabac47b12deddb67aa38dacdafad9",
+      "fingerprint": "f830fd7990c9ac42b7c1312f5c4e42f0576d784fa9e53dfe7f8eea47a88ee726",
       "snapshot": {
-        "packages/core/src/utils/flush.test.ts": "278851e0275e7d58d2f518540471c01351675a82b084dfa1199f2dcd9503305f"
+        "packages/core/src/utils/flush.test.ts": "e92845e211aa9932057a81b2bb01783cb2639c8fb2ff92776f09574c1587b87f"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/src/utils/flush.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/flush.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     },
     "source:packages/core/src/utils/identity.test.ts": {
-      "fingerprint": "481b7412a67d959ddfd12deb8291b5f455222b818973d601d6c66645bddb6439",
+      "fingerprint": "d748b8d1581035d07e7505dbfdda6d0b92488afd62acc19eaa907a4ae280bfbc",
       "snapshot": {
-        "packages/core/src/utils/identity.test.ts": "72e48c3c62fccd2c03e70ffbbc8ba31ee20d7c07ea558d28203ff13fdda874eb"
+        "packages/core/src/utils/identity.test.ts": "d21e873c5424a43325eaeae7819043090acc1282b7ef9639213f43e71e38241a"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/src/utils/identity.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/identity.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     },
     "source:packages/core/src/utils/internal/consent/ConsentState.test.ts": {
@@ -6407,15 +6407,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/destinations/LaneBuffer.test.ts": {
-      "fingerprint": "60db14e68c0a4cc96eea4f64c2fc42b8f6d3c212fae672d770485c749c328b18",
+      "fingerprint": "cd26980110be8ba2226239167ff18478c2a961d40e9068327501273419e13b0f",
       "snapshot": {
-        "packages/core/src/utils/internal/destinations/LaneBuffer.test.ts": "799a9de7d588f611fb07302f843ce0d48b85e8f44407f42541e48cee2cee57fb"
+        "packages/core/src/utils/internal/destinations/LaneBuffer.test.ts": "20d0339867a409b729f5539b6b71c9a9a372bb53c7b6e6df054d74f7c70203dd"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/destinations/LaneBuffer.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/internal/destinations/LaneBuffer.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     },
     "source:packages/core/src/utils/internal/destinations/callIdentityStep.test.ts": {
@@ -6851,15 +6851,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/privacy/sanitizeValue.ts": {
-      "fingerprint": "cccf48574e6dc3e48c9df15f8b7bd845650ae95589147dd71c0c93de064ab81a",
+      "fingerprint": "5493aa84cd9c1d5eebde4b770b52ddf81e7d69e2aa894dd305ba22903642aa02",
       "snapshot": {
-        "packages/core/src/utils/internal/privacy/sanitizeValue.ts": "f6b1bc5e24a2edb3ccdd084d1ac09c9eb3df82bcd8ba4e043ce11b48c72f1322"
+        "packages/core/src/utils/internal/privacy/sanitizeValue.ts": "ced80696d26086dca7e1a3fab4e15057a5656d2c5a08ba1f8278d3d8e22d78db"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/privacy/sanitizeValue.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/internal/privacy/sanitizeValue.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     },
     "source:packages/core/src/utils/internal/routing/resolveRoute.test.ts": {
@@ -6923,15 +6923,15 @@
       ]
     },
     "source:packages/core/src/utils/privacy.test.ts": {
-      "fingerprint": "4b526ba1fd7f2fe08284ae41c35ce21886615cba11ace1997b68ce5adc448de2",
+      "fingerprint": "b17b47552d6f31d2f27376e606ac10d24b61ef7c6ae5ed7b92be6b829a025305",
       "snapshot": {
-        "packages/core/src/utils/privacy.test.ts": "37e613cd837840f017ffb87e203ed890941382591c3b3dbb20df601bd7bf6fd5"
+        "packages/core/src/utils/privacy.test.ts": "965b67702bac66d2f77310a84e8fcd3e53743c32a60e3e10981deff3d6abdb21"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/src/utils/privacy.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/privacy.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     },
     "source:packages/core/src/utils/releaseGates.test.ts": {
@@ -6947,15 +6947,15 @@
       ]
     },
     "source:packages/core/src/utils/routing.test.ts": {
-      "fingerprint": "507dcf3bfcf86cc2e28621053343a8321ed1cb0c11cffd2cd6f4ab23e1edbccb",
+      "fingerprint": "c57711c0852c00d18eb25822a24fb9c39beb975fa069b991fd3428b8601bf951",
       "snapshot": {
-        "packages/core/src/utils/routing.test.ts": "2233871771e897c1292369ab7c3edc8df631023bb10d8185dc4f95c7b73c278a"
+        "packages/core/src/utils/routing.test.ts": "aa3a545b011b1b361a32794e30a29eacb265cf13dc97f823eb30ce7c76afab96"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
       "evidence": [
-        "Changed: packages/core/src/utils/routing.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/routing.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     },
     "source:packages/devtools/src/TraceDevtools.test.ts": {
@@ -8132,6 +8132,138 @@
       "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
       "evidence": [
         "Changed: scripts/verify-docs.mjs at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+      ]
+    },
+    "source:docs/internals/architecture.md": {
+      "fingerprint": "2792c2edee4c65232fd31483dee360857fbd827d5e1773127494be75e6c2669b",
+      "snapshot": {
+        "docs/internals/architecture.md": "87e56df2e61dcb82570c8432febd85eb514c3a683ab37c0ff92a6abc39e8bf75"
+      },
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "outcome": "no-change",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "evidence": [
+        "Changed: docs/internals/architecture.md at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+      ]
+    },
+    "source:packages/core/src/utils/acceptance.test.ts": {
+      "fingerprint": "a57aba239e1afd621cf569f3ff7749406f493811316db7199d4569be8de4b58a",
+      "snapshot": {
+        "packages/core/src/utils/acceptance.test.ts": "27acadd32580831dfb57798dd8ba8bcac13ad3f853cbe2557fbcd6053b1f22ef"
+      },
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "outcome": "no-change",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/core/src/utils/acceptance.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+      ]
+    },
+    "source:packages/core/src/utils/common/isEqual.test.ts": {
+      "fingerprint": "c0b5ed1f40056ef5deb386389117bb7ce212fbdfc7485d54de6d3ee13b0699f9",
+      "snapshot": {
+        "packages/core/src/utils/common/isEqual.test.ts": "0aa90ad90004de5356f8e22e290045f12510f789bffff035b6bdac43d42f54d1"
+      },
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "outcome": "no-change",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/core/src/utils/common/isEqual.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+      ]
+    },
+    "source:packages/core/src/utils/common/isEqual.ts": {
+      "fingerprint": "8ae71b1e2d71f7dfc408a5e3eeebe98c198365062819d5f64faa37bcdb280944",
+      "snapshot": {
+        "packages/core/src/utils/common/isEqual.ts": "35c3699c0371d943a975664af80d0e19e8792f79048f9358607a478ed2f21658"
+      },
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "outcome": "no-change",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/core/src/utils/common/isEqual.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+      ]
+    },
+    "source:packages/core/src/utils/internal/destinations/DestinationLane.ts": {
+      "fingerprint": "c02dc299470a5dbb295c0c46715b1ec2596e8c2746aed76a9f17ab1dea0daec1",
+      "snapshot": {
+        "packages/core/src/utils/internal/destinations/DestinationLane.ts": "28baa30a2ab71aed8660a9c8a0b4fec1df14c570b53329878be8a0e2e71f29d7"
+      },
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "outcome": "no-change",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/destinations/DestinationLane.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+      ]
+    },
+    "source:packages/core/src/utils/internal/destinations/LaneBuffer.ts": {
+      "fingerprint": "414a109efe9b87ab7d6d1a1716364d6d79cc6a5126bd0aba65dbebb43e10fe4e",
+      "snapshot": {
+        "packages/core/src/utils/internal/destinations/LaneBuffer.ts": "91b7352b155d60da04efad93ece7dd1e950df7967f397f1cb68fbeeda5be077e"
+      },
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "outcome": "no-change",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/destinations/LaneBuffer.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+      ]
+    },
+    "source:packages/core/src/utils/internal/diagnostics/Diagnostics.ts": {
+      "fingerprint": "8eb8a532d6752721d2792a7e51a46c567820418110287fb3d2a402a561d16f11",
+      "snapshot": {
+        "packages/core/src/utils/internal/diagnostics/Diagnostics.ts": "3a43d2c9ba4304724bd5cc9f7f2842af35ce44a624a968bceb24b2f68c36ccf2"
+      },
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "outcome": "no-change",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/diagnostics/Diagnostics.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+      ]
+    },
+    "source:packages/core/src/utils/internal/identity/getChangedEntries.ts": {
+      "fingerprint": "74f7bcc0dba4e761653e24a8e77d19561bf25525af671a2959d3c90ce1e8797a",
+      "snapshot": {
+        "packages/core/src/utils/internal/identity/getChangedEntries.ts": "1185e675633050488f47cb4d70143a0e3d9e96eaa462986dece7d6168a6b1a8c"
+      },
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "outcome": "no-change",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/identity/getChangedEntries.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+      ]
+    },
+    "source:packages/core/src/utils/internal/intake/boundLayer.ts": {
+      "fingerprint": "d733d31bd1484b6a645df37039839db15c9fccb6ed113f1134d967bb473bc2b1",
+      "snapshot": {
+        "packages/core/src/utils/internal/intake/boundLayer.ts": "127c8b8b2d6dfa36d341fdc90edd6236c94f143b8f28049972aa8ddd32c4d768"
+      },
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "outcome": "no-change",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/intake/boundLayer.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+      ]
+    },
+    "source:packages/core/src/utils/internal/intake/prepareLayer.ts": {
+      "fingerprint": "2e53091e38c478b313c4c90fd6146acacbfe11aeae5fb566db13a085ac0d928d",
+      "snapshot": {
+        "packages/core/src/utils/internal/intake/prepareLayer.ts": "589b208f89869315d938c78ccf2fc920e14b1d45ce4876d39df0e6bd3f02818a"
+      },
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "outcome": "no-change",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/intake/prepareLayer.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+      ]
+    },
+    "source:packages/core/src/utils/start.test.ts": {
+      "fingerprint": "47b4087cc78f4f2dfd037eb91417fa9ed1ce60fcbdc72682850fbec3395f686d",
+      "snapshot": {
+        "packages/core/src/utils/start.test.ts": "fedc0c4830397836ff9b9eaaed1a0961c65aa63350e9b03f5455b6ed17f1af67"
+      },
+      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "outcome": "no-change",
+      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "evidence": [
+        "Changed: packages/core/src/utils/start.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
       ]
     }
   }

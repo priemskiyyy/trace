@@ -11,6 +11,15 @@ import { validateWithSchema } from "src/utils/internal/schema/validateWithSchema
 
 const GETTER = Symbol("getter");
 
+// A proxy's traps may throw.
+const readDescriptors = (input: object) => {
+  try {
+    return Object.entries(Object.getOwnPropertyDescriptors(input));
+  } catch {
+    return null;
+  }
+};
+
 export const prepareLayer = (
   input: unknown,
   {
@@ -34,11 +43,15 @@ export const prepareLayer = (
     return { layer, refused: [root] };
   }
 
+  const descriptors = readDescriptors(input);
+
+  if (descriptors === null) {
+    return { layer, refused: [root] };
+  }
+
   const accepted: [string, unknown][] = [];
 
-  for (const [key, descriptor] of Object.entries(
-    Object.getOwnPropertyDescriptors(input),
-  )) {
+  for (const [key, descriptor] of descriptors) {
     const value: unknown = "get" in descriptor ? GETTER : descriptor.value;
 
     if (!descriptor.enumerable || value === undefined) {

@@ -720,3 +720,34 @@ test("an event keeps the identity and context it had when it was accepted, whate
     identity: { user: { id: "ada" }, traits: { plan: "free" } },
   });
 });
+
+test("an event past maxAge is dropped when the destination opens before its timer ran, as after a suspended device", () => {
+  vi.useFakeTimers();
+
+  let time = 0;
+
+  const mock = createMockAdapter();
+
+  const trace = new Trace({
+    events,
+    destinations: { product: mock.adapter },
+    buffer: { maxAge: 1_000 },
+    now: () => time,
+  });
+
+  const late = trace.track("App Opened");
+
+  time = 3_600_000;
+
+  const fresh = trace.track("App Opened");
+
+  trace.start();
+
+  expect(late.status.get()).toMatchObject({
+    outcomes: { product: { status: "dropped", reason: "buffer-expired" } },
+  });
+  expect(fresh.status.get()).toMatchObject({
+    outcomes: { product: SUBMITTED },
+  });
+  expect(mock.sessions[0]?.events).toHaveLength(1);
+});

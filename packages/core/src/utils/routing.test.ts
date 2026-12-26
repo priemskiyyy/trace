@@ -265,3 +265,20 @@ test("a routing function that routes only to closed destinations drops the event
 
   expect(getRoute(trace.track("App Opened"))).toBe("consent");
 });
+
+test("an event's own to that is a function is no list, so the event goes nowhere and the function never runs", () => {
+  const { destinations, counts } = trio();
+  const trace = new Trace({ events, destinations });
+  const choose = vi.fn(() => ["product"]);
+
+  trace.start();
+
+  const receipt = trace.track("App Opened", undefined, {
+    // @ts-expect-error A JavaScript caller can hand over a routing function.
+    to: choose,
+  });
+
+  expect(getRoute(receipt)).toBe("not-routed");
+  expect(counts()).toEqual({ product: 0, research: 0, backend: 0 });
+  expect(choose.mock.calls).toEqual([]);
+});

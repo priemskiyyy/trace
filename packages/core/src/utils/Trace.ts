@@ -193,6 +193,9 @@ export class Trace<
   >();
   #depth = 0;
   #pendingReceipts = 0;
+  #accepting = 0;
+  #starting: "NO" | "RUNNING" | "WAITING" = "NO";
+  #startAgain = false;
 
   constructor(
     options: TraceOptions<TEvents, TDestinations, TSchema, TPurpose>,
@@ -212,6 +215,7 @@ export class Trace<
     this.#diagnostics = new Diagnostics({
       read: this.#readSnapshot,
       now: read.now,
+      delivered: this.#handleDelivered,
     });
 
     const { api } = this.#diagnostics;
@@ -246,6 +250,7 @@ export class Trace<
         now: read.now,
         isOpen: () => this.#consent.isOpen(name),
         currentIdentity: this.#identity.target,
+        isAccepting: () => this.#accepting > 0,
         record: this.#diagnostics.record,
         changed: this.#diagnostics.changed,
         depth,
@@ -348,16 +353,30 @@ export class Trace<
       return;
     }
 
+    if (this.#starting !== "NO") {
+      this.#startAgain = true;
+
+      return;
+    }
+
+    this.#starting = "RUNNING";
+
     if (this.#status.get() === IDLE_TRACE_STATUS) {
       this.#status.set(STARTED_TRACE_STATUS);
       this.#record("runtime", DIAGNOSTIC_TYPES.TRACE_STARTED, null);
+      this.#diagnostics.changed();
     }
 
-    for (const { lane } of this.#lanes.values()) {
-      lane.start();
+    this.#startLanes();
+
+    // The failures are heard after `start` returns, and a listener that answers each with another start would never end.
+    if (this.#diagnostics.isRecording()) {
+      this.#starting = "WAITING";
+
+      return;
     }
 
-    this.#diagnostics.changed();
+    this.#settleStart();
   };
 
   /**
@@ -701,6 +720,29 @@ export class Trace<
     });
   };
 
+  #startLanes() {
+    for (const { lane } of this.#lanes.values()) {
+      lane.start();
+    }
+  }
+
+  #handleDelivered = () => {
+    if (this.#starting === "WAITING") {
+      this.#settleStart();
+    }
+  };
+
+  #settleStart() {
+    this.#starting = "RUNNING";
+
+    if (this.#startAgain) {
+      this.#startLanes();
+    }
+
+    this.#starting = "NO";
+    this.#startAgain = false;
+  }
+
   #isDisposed() {
     return this.#status.get() === DISPOSED_TRACE_STATUS;
   }
@@ -752,7 +794,9 @@ export class Trace<
       return this.#drop(id, name, "invalid", [UNREADABLE_CALL]);
     }
 
-    const to = call.to ?? this.#defaultTo;
+    // Only `defaults.to` routes by a function; an event's own is a list.
+    const to =
+      typeof call.to === "function" ? null : (call.to ?? this.#defaultTo);
 
     const candidates = resolveRoute({
       configured: this.#names,
@@ -797,7 +841,58 @@ export class Trace<
       return assertUnreachable(prepared);
     }
 
-    const time = this.#getTime(call.timestamp);
+    // A listener can change the user while the event is accepted, and the lanes hear of it once each has the event.
+    const before = this.#identity.target();
+
+    this.#accepting += 1;
+
+    try {
+      return this.#accept({
+        id,
+        name,
+        prepared,
+        timestamp: call.timestamp,
+        to,
+        candidates,
+      });
+    } finally {
+      this.#accepting -= 1;
+
+      if (this.#accepting === 0) {
+        this.#settleAccepted(before);
+      }
+    }
+  }
+
+  #settleAccepted(before: IdentityTarget) {
+    const changed = this.#identity.target() !== before;
+
+    for (const { lane } of this.#lanes.values()) {
+      // An event tracked by the routing function of another one is handed over first, and the older one takes the provider back.
+      if (changed) {
+        lane.identityChanged();
+      } else {
+        lane.accepted();
+      }
+    }
+  }
+
+  #accept({
+    id,
+    name,
+    prepared,
+    timestamp,
+    to,
+    candidates,
+  }: {
+    id: string;
+    name: string;
+    prepared: Extract<ReturnType<typeof prepareEvent>, { kind: "PREPARED" }>;
+    timestamp: unknown;
+    to: unknown;
+    candidates: DestinationName<TDestinations>[];
+  }): Receipt<DestinationName<TDestinations>> {
+    const time = this.#getTime(timestamp);
     const identity = this.#identity.target();
 
     const event: TrackedEvent = Object.freeze({

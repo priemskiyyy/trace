@@ -694,3 +694,101 @@ test("a trait that grows past the total size is left as it was and reported, and
     { kind: "traits", user: null, set: { b: "y".repeat(10) }, remove: [] },
   ]);
 });
+
+test("keys given as undefined never push a real property out, at any depth", () => {
+  const mock = createMockAdapter();
+  const trace = new Trace({ events, destinations: { product: mock.adapter } });
+
+  const absent = Object.fromEntries(
+    Array.from({ length: 50 }, (_, index) => [`filter${index}`, undefined]),
+  );
+
+  trace.start();
+  trace.track("Card Added", {
+    ...absent,
+    brand: "visa",
+    card: { ...absent, last: "4242" },
+  });
+
+  expect(mock.sessions[0]?.events[0]?.properties).toEqual({
+    brand: "visa",
+    card: { last: "4242" },
+  });
+});
+
+test.each([
+  { bound: "breadth", limits: { breadth: 3 }, value: "on" },
+  { bound: "total size", limits: { totalSize: 60 }, value: "x".repeat(30) },
+])(
+  "traits whose keys are whole numbers stay within the $bound, and take no other trait's place",
+  async ({ limits, value }) => {
+    const mock = createMockAdapter();
+
+    const trace = new Trace({
+      events,
+      destinations: { product: mock.adapter },
+      privacy: { limits },
+    });
+
+    trace.start();
+    trace.traits({ plan: "pro", seats: 1, role: "admin" });
+    trace.traits({ 101: value });
+    trace.traits({ 102: value });
+
+    await expect(trace.track("App Opened").settled).resolves.toMatchObject({
+      outcomes: {
+        product: submittedWith([{ path: "traits", reason: "truncated" }]),
+      },
+    });
+    expect(mock.sessions[0]?.events[0]?.identity.traits).toEqual({
+      plan: "pro",
+      seats: 1,
+      role: "admin",
+    });
+  },
+);
+
+test("group traits whose keys are whole numbers stay within the breadth", () => {
+  const mock = createMockAdapter();
+
+  const trace = new Trace({
+    events,
+    destinations: { product: mock.adapter },
+    privacy: { limits: { breadth: 2 } },
+  });
+
+  trace.start();
+  trace.group("workspace", { id: "w_1", traits: { plan: "team", seats: 2 } });
+  trace.group("workspace", { id: "w_1", traits: { 7: "on" } });
+  trace.track("App Opened");
+
+  expect(mock.sessions[0]?.events[0]?.identity.groups["workspace"]).toEqual({
+    id: "w_1",
+    traits: { plan: "team", seats: 2 },
+  });
+});
+
+test("a call's context that cannot be read is an invalid loss, and the event is still delivered", async () => {
+  const mock = createMockAdapter();
+  const trace = new Trace({ events, destinations: { product: mock.adapter } });
+
+  const context = new Proxy(
+    {},
+    {
+      ownKeys: () => {
+        throw new Error("Not today.");
+      },
+    },
+  );
+
+  trace.start();
+
+  await expect(
+    trace.track("App Opened", undefined, { context }).settled,
+  ).resolves.toEqual({
+    state: "settled",
+    outcomes: {
+      product: submittedWith([{ path: "context", reason: "invalid" }]),
+    },
+  });
+});

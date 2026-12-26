@@ -14,7 +14,7 @@ trace.start();
 
 Until a destination is ready, its events wait in a buffer, so an event tracked during startup is not lost. Opening is synchronous: each adapter checks that its SDK is ready and answers a session over it, or throws.
 
-Calling `start()` again is safe. It retries only the destinations whose start failed, and a call made while a destination is opening retries it once that attempt ends. A start fails because the provider SDK is not initialized yet, with a `TraceError` whose code is `NOT_INITIALIZED`, or because it is configured in a way the adapter cannot honor, with `UNSUPPORTED`, never because of the network. So initialize the SDK, then call `start()` again:
+Calling `start()` again is safe. It retries only the destinations whose start failed, and a call made while the destinations are opening, or by a listener that hears one fail, retries what failed once when that attempt ends, so a listener that answers every failure with another `start()` never loops. A start fails because the provider SDK is not initialized yet, with a `TraceError` whose code is `NOT_INITIALIZED`, or because it is configured in a way the adapter cannot honor, with `UNSUPPORTED`, never because of the network. So initialize the SDK, then call `start()` again:
 
 ```ts
 import posthogJs from "posthog-js";

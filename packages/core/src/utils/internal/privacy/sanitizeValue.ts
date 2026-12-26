@@ -128,6 +128,10 @@ const readObjectDescriptors = (value: object, limit: number) => {
         continue;
       }
 
+      if (!("get" in descriptor) && descriptor.value === undefined) {
+        continue;
+      }
+
       if (entries.length >= limit) {
         return { entries, truncated: true };
       }

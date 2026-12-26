@@ -82,7 +82,9 @@ const mergeDeepRight = (held: unknown, next: unknown): unknown => {
 
   const merged = new Map<string, unknown>(Object.entries(held));
 
-  for (const [key, value] of Object.entries(next)) {
+  const entries: [string, unknown][] = Object.entries(next);
+
+  for (const [key, value] of entries) {
     merged.set(
       key,
       merged.has(key) ? mergeDeepRight(merged.get(key), value) : value,

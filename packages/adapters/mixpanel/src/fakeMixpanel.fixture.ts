@@ -60,8 +60,10 @@ const truncate = (value: unknown): unknown => {
   }
 
   if (typeof value === "object" && value !== null) {
+    const entries: [string, unknown][] = Object.entries(value);
+
     return Object.fromEntries(
-      Object.entries(value).map(([key, item]) => [key, truncate(item)]),
+      entries.map(([key, item]) => [key, truncate(item)]),
     );
   }
 

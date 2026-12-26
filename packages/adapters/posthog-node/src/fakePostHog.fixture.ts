@@ -173,6 +173,7 @@ export const fakePostHog = () => {
       calls.push(["groupIdentify", message]);
 
       const { groupType, groupKey } = message;
+      const properties: Record<string, unknown> = message.properties ?? {};
 
       enqueue({
         distinct_id: message.distinctId || `$${groupType}_${groupKey}`,
@@ -180,7 +181,7 @@ export const fakePostHog = () => {
         properties: {
           $group_type: groupType,
           $group_key: groupKey,
-          $group_set: message.properties ?? {},
+          $group_set: properties,
           ...LIBRARY,
         },
         timestamp: null,

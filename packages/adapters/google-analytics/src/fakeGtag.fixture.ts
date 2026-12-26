@@ -67,7 +67,11 @@ export const fakeGtag = () => {
       return;
     }
 
-    for (const [key, value] of Object.entries(parameters.user_properties)) {
+    const properties: [string, unknown][] = Object.entries(
+      parameters.user_properties,
+    );
+
+    for (const [key, value] of properties) {
       if (value === null) {
         delete state.properties[key];
 

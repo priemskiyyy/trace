@@ -767,3 +767,28 @@ test("group traits whose keys are whole numbers stay within the breadth", () => 
     traits: { plan: "team", seats: 2 },
   });
 });
+
+test("a call's context that cannot be read is an invalid loss, and the event is still delivered", async () => {
+  const mock = createMockAdapter();
+  const trace = new Trace({ events, destinations: { product: mock.adapter } });
+
+  const context = new Proxy(
+    {},
+    {
+      ownKeys: () => {
+        throw new Error("Not today.");
+      },
+    },
+  );
+
+  trace.start();
+
+  await expect(
+    trace.track("App Opened", undefined, { context }).settled,
+  ).resolves.toEqual({
+    state: "settled",
+    outcomes: {
+      product: submittedWith([{ path: "context", reason: "invalid" }]),
+    },
+  });
+});

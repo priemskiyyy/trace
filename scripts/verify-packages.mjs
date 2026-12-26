@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
@@ -14,6 +14,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import ts from "typescript";
 
 const workspace = fileURLToPath(new URL("..", import.meta.url));
@@ -24,6 +25,17 @@ const consumer = mkdtempSync(path.join(tmpdir(), "trace-consumer-"));
 const rootPackage = JSON.parse(
   readFileSync(path.join(workspace, "package.json"), "utf8"),
 );
+
+const secondCompiler = JSON.parse(
+  readFileSync(path.join(workspace, "tools/typescript-7/package.json"), "utf8"),
+);
+
+// Whoever uses Trace may still have the last TypeScript 5 that it was built with, or already 7.
+const COMPILERS = {
+  "typescript-5": "5.8.3",
+  "typescript-6": rootPackage.devDependencies.typescript,
+  "typescript-7": secondCompiler.devDependencies.typescript,
+};
 
 const run = (command, args, cwd = consumer) => {
   const result = spawnSync(command, args, {
@@ -198,8 +210,8 @@ try {
     name: "trace-package-consumer",
     private: true,
     type: "module",
-    dependencies: Object.fromEntries(
-      [
+    dependencies: Object.fromEntries([
+      ...[
         "react",
         "react-dom",
         "@types/react",
@@ -210,7 +222,11 @@ try {
         "typescript",
         "vitest",
       ].map((name) => [name, rootPackage.devDependencies[name]]),
-    ),
+      ...Object.entries(COMPILERS).map(([name, version]) => [
+        name,
+        `npm:typescript@${version}`,
+      ]),
+    ]),
   });
   process.stdout.write(
     "Installing packed packages in an isolated consumer...\n",
@@ -730,25 +746,41 @@ testAnalyticsAdapter({ name: "mock", createAdapter: () => createMockAdapter().ad
     ["ESNext", "Bundler"],
     ["NodeNext", "NodeNext"],
   ]) {
-    run("pnpm", [
-      "exec",
-      "tsc",
-      "--strict",
-      "--noUncheckedIndexedAccess",
-      "--exactOptionalPropertyTypes",
-      "--module",
-      module,
-      "--moduleResolution",
-      resolution,
-      "--target",
-      "ES2022",
-      "--jsx",
-      "react-jsx",
-      "--skipLibCheck",
-      "--noEmit",
-      "contracts.tsx",
-      "contracts.frameworks.ts",
-    ]);
+    // Most applications leave exactOptionalPropertyTypes off, and it changes what a type accepts.
+    await Promise.all(
+      Object.keys(COMPILERS).flatMap((compiler) =>
+        ["true", "false"].map((isExact) =>
+          promisify(execFile)(
+            "node",
+            [
+              `node_modules/${compiler}/bin/tsc`,
+              "--strict",
+              "--noUncheckedIndexedAccess",
+              "--exactOptionalPropertyTypes",
+              isExact,
+              "--module",
+              module,
+              "--moduleResolution",
+              resolution,
+              "--target",
+              "ES2022",
+              "--jsx",
+              "react-jsx",
+              "--skipLibCheck",
+              "--noEmit",
+              "contracts.tsx",
+              "contracts.frameworks.ts",
+            ],
+            { cwd: consumer },
+          ).catch((error) => {
+            throw new Error(
+              `The contracts do not compile on ${compiler} with ${resolution} and exactOptionalPropertyTypes ${isExact}:\n${error.stdout}`,
+              { cause: error },
+            );
+          }),
+        ),
+      ),
+    );
 
     // `--skipLibCheck` above keeps the pass fast; this program checks the
     // packages' own emitted declarations at `skipLibCheck: false`, without

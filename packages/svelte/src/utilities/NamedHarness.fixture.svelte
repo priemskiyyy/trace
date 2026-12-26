@@ -8,6 +8,6 @@
   const props: Props = $props();
 </script>
 
-<TraceProvider trace={props.trace}
-  ><Named name={props.name} count={props.count} /></TraceProvider
->
+<TraceProvider trace={props.trace}>
+  <Named name={props.name} count={props.count} />
+</TraceProvider>

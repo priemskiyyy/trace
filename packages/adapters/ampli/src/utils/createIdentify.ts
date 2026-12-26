@@ -48,9 +48,9 @@ export const createIdentify = <TIdentify extends AmplitudeIdentifyLike>(
     const kept: [string, unknown][] = [];
     const stripped: string[] = [];
 
-    for (const entry of Object.entries(value)) {
-      const [key, nested]: [string, unknown] = entry;
+    const entries: [string, unknown][] = Object.entries(value);
 
+    for (const [key, nested] of entries) {
       const mapped = getValue(
         nested,
         `${path}.${key}`,

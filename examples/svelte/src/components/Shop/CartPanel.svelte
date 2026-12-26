@@ -65,9 +65,9 @@
         >
           <span>{line.product.name} × {line.quantity}</span>
           <div class="flex items-center gap-2">
-            <span class="font-mono"
-              >{formatMoney(line.product.price * line.quantity)}</span
-            >
+            <span class="font-mono">
+              {formatMoney(line.product.price * line.quantity)}
+            </span>
             <button
               type="button"
               aria-label={`Remove ${line.product.name}`}

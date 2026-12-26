@@ -1,136 +1,205 @@
-import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import { packages, workspace } from "./packages.mjs";
 
-// ESLint's `no-explicit-any` sees only the written keyword, so a binding that
-// infers `any` from an untyped library call (Object.entries, a bare `new
-// Map()`, a lib callback) never shows up there, and the type-aware
-// `no-unsafe-*` rules need a type-checked config this repository does not
-// run. This walks every package's own program instead, over its own
-// tsconfig.json, and fails on a variable, parameter or property binding with
-// no type annotation whose resolved type is `any`.
+// ESLint sees only the written keyword. This fails on every name, written type and answer of a function that TypeScript inferred as `any`.
+// Tests and laws are left out: they hand Trace what its types forbid, and JSON.parse is the way to have such a value without a cast.
 
-const workspace = fileURLToPath(new URL("..", import.meta.url));
+const findings = [];
+let count = 0;
 
-const packageDirs = ["packages", "packages/adapters"].flatMap((group) => {
-  const base = path.join(workspace, group);
+// How many type arguments of these are ours. The rest is up to Vue: a component without props takes a Record<string, any>.
+const OWN_ARGUMENTS = { Ref: 1, DefineSetupFnComponent: 0 };
 
-  if (!existsSync(base)) {
-    return [];
-  }
+// What a framework types as any, and nobody here can change. Each entry has to be found, so none outlives its reason.
+const FOREIGN = [
+  // Iterable<T> brings an any along for what its iterator returns and takes. Naming them needs TypeScript 5.6, and this type is public.
+  "packages/core/src/types/StandardSchema.ts: issues: Iterable<{",
+  "packages/core/src/types/StandardSchema.ts: Iterable<{",
+  "packages/core/src/types/StandardSchema.ts: path?: Iterable<PropertyKey | { key: PropertyKey }> | undefined;",
+  "packages/core/src/types/StandardSchema.ts: Iterable<PropertyKey | { key: PropertyKey }> | undefined",
+  "packages/core/src/types/StandardSchema.ts: Iterable<PropertyKey | { key: PropertyKey }>",
+  "packages/core/src/utils/internal/schema/validateWithSchema.ts: path = []",
+];
 
-  return readdirSync(base)
-    .filter((name) => existsSync(path.join(base, name, "package.json")))
-    .map((name) => path.join(base, name));
-});
+const unusedForeign = new Set(FOREIGN);
 
-// `.test.`, `.fixture.` and `.contracts.` are the one family of files
-// verify-packages.mjs also keeps out of a published tarball: none of them
-// ship, and a fixture's fake SDK or a contract's deliberately wrong value can
-// legitimately need a loose type to construct the case it proves.
-const isTestFile = (fileName) =>
-  /\.(test|sdk\.test|fixture|contracts)\.tsx?$/.test(fileName);
+// The packages share their libraries, and reading those again for each one takes most of the time.
+const installed = new Map();
 
-// A real generated Ampli wrapper, kept byte for byte as a fixture and
-// excluded from ESLint the same way.
-const isGeneratedFixture = (fileName) =>
-  fileName.endsWith("ampli-v2-generated.ts");
+const isForeign = (symbol) =>
+  symbol?.declarations?.[0]
+    ?.getSourceFile()
+    .fileName.includes("/node_modules/") ?? false;
 
-const describeBinding = (node) => {
-  if (ts.isParameter(node)) {
-    return "parameter";
-  }
+const takeOwn = (symbol, parts) => parts.slice(0, OWN_ARGUMENTS[symbol.name]);
 
-  if (ts.isPropertyDeclaration(node) || ts.isPropertySignature(node)) {
-    return "property";
-  }
+// Vitest types its matchers, such as `expect.any(Number)`, as any.
+const isMatcher = (node) =>
+  node.initializer?.getText().startsWith("expect.") ?? false;
 
-  return "variable";
-};
-
-// `getTypeAtLocation` on a declaration whose name is a binding pattern (a
-// destructure) resolves to `any` itself, regardless of what it destructures;
-// the pattern's own elements are each their own binding and are checked on
-// their own turn, so only a plain identifier name is checked here.
-const isCheckableBinding = (node) =>
+const isName = (node) =>
   (ts.isParameter(node) ||
     ts.isVariableDeclaration(node) ||
     ts.isPropertyDeclaration(node) ||
     ts.isPropertySignature(node) ||
+    ts.isPropertyAssignment(node) ||
+    ts.isShorthandPropertyAssignment(node) ||
     ts.isBindingElement(node)) &&
-  ts.isIdentifier(node.name);
+  ts.isIdentifier(node.name) &&
+  !isMatcher(node);
 
-const findings = [];
+// The parts of a template and of a heritage clause are type nodes too, but no types of their own.
+const isWrittenType = (node) =>
+  ts.isTypeNode(node) &&
+  !ts.isExpressionWithTypeArguments(node) &&
+  !ts.isTemplateLiteralTypeSpan(node);
 
-for (const packageDir of packageDirs) {
-  const configPath = ts.findConfigFile(
-    packageDir,
-    ts.sys.fileExists,
-    "tsconfig.json",
+for (const { directory } of packages) {
+  const root = path.join(workspace, directory);
+
+  const { config } = ts.readConfigFile(
+    path.join(root, "tsconfig.json"),
+    ts.sys.readFile,
   );
 
-  if (configPath === undefined) {
-    continue;
-  }
-
-  const configFile = ts.readConfigFile(configPath, ts.sys.readFile);
-
-  const parsed = ts.parseJsonConfigFileContent(
-    configFile.config,
+  const { fileNames, options } = ts.parseJsonConfigFileContent(
+    config,
     ts.sys,
-    packageDir,
+    root,
   );
 
-  // A Svelte template cannot be parsed by the plain compiler API; its .ts
-  // siblings under the same package are still checked.
-  const fileNames = parsed.fileNames.filter(
-    (fileName) => fileName.endsWith(".ts") || fileName.endsWith(".tsx"),
-  );
+  const host = ts.createCompilerHost(options);
+  const readSource = host.getSourceFile;
 
-  const program = ts.createProgram({
-    rootNames: fileNames,
-    options: { ...parsed.options, noEmit: true },
-  });
+  host.getSourceFile = (fileName, ...rest) => {
+    // Only what is installed: every package has a `src` of its own, and reads it with its own options.
+    if (!fileName.includes("/node_modules/")) {
+      return readSource(fileName, ...rest);
+    }
 
+    if (!installed.has(fileName)) {
+      installed.set(fileName, readSource(fileName, ...rest));
+    }
+
+    return installed.get(fileName);
+  };
+
+  const program = ts.createProgram({ rootNames: fileNames, options, host });
   const checker = program.getTypeChecker();
-  const srcDir = `${path.join(packageDir, "src")}${path.sep}`;
 
-  for (const sourceFile of program.getSourceFiles()) {
-    if (
-      !sourceFile.fileName.startsWith(srcDir) ||
-      isTestFile(sourceFile.fileName) ||
-      isGeneratedFixture(sourceFile.fileName)
-    ) {
+  const holdsAny = (type, seen = new Set()) => {
+    if (type.flags & ts.TypeFlags.Any) {
+      return true;
+    }
+
+    if (seen.has(type)) {
+      return false;
+    }
+
+    seen.add(type);
+
+    // What is inside `ReactNode` is up to React.
+    if (isForeign(type.aliasSymbol)) {
+      return takeOwn(type.aliasSymbol, type.aliasTypeArguments ?? []).some(
+        (part) => holdsAny(part, seen),
+      );
+    }
+
+    const isReference = type.objectFlags & ts.ObjectFlags.Reference;
+    const typeArguments = isReference ? checker.getTypeArguments(type) : [];
+
+    return [
+      ...(type.isUnionOrIntersection() ? type.types : []),
+      ...(type.aliasTypeArguments ?? []),
+      ...(isForeign(type.symbol)
+        ? takeOwn(type.symbol, typeArguments)
+        : typeArguments),
+    ].some((part) => holdsAny(part, seen));
+  };
+
+  const getAnswers = (node) => {
+    const signature = checker.getSignatureFromDeclaration(node);
+
+    if (signature === undefined) {
+      return [];
+    }
+
+    return [checker.getReturnTypeOfSignature(signature)];
+  };
+
+  const getTypes = (node) => {
+    if (isName(node)) {
+      return [checker.getTypeAtLocation(node)];
+    }
+
+    if (ts.isFunctionLike(node)) {
+      return getAnswers(node);
+    }
+
+    if (isWrittenType(node)) {
+      return [checker.getTypeFromTypeNode(node)];
+    }
+
+    return [];
+  };
+
+  for (const source of program.getSourceFiles()) {
+    const isOwn = source.fileName.startsWith(path.join(root, "src"));
+
+    // A contract is wrong on purpose.
+    if (!isOwn || /\.contracts\.tsx?$/.test(source.fileName)) {
+      continue;
+    }
+
+    // What Ampli generates, kept byte for byte.
+    if (source.fileName.endsWith("/ampli-v2-generated.ts")) {
+      continue;
+    }
+
+    if (/\.test\.tsx?$|\/src\/laws\//.test(source.fileName)) {
       continue;
     }
 
     const visit = (node) => {
-      if (isCheckableBinding(node) && node.type === undefined) {
-        const type = checker.getTypeAtLocation(node);
+      const types = getTypes(node);
 
-        if ((type.flags & ts.TypeFlags.Any) !== 0) {
-          const { line } = sourceFile.getLineAndCharacterOfPosition(
-            node.getStart(sourceFile),
-          );
+      if (types.length > 0) {
+        count += 1;
+      }
 
-          findings.push(
-            `${path.relative(workspace, sourceFile.fileName)}:${line + 1} ${describeBinding(node)} "${node.name.getText(sourceFile)}" infers any`,
-          );
+      if (types.some((type) => holdsAny(type))) {
+        const { line } = source.getLineAndCharacterOfPosition(
+          node.getStart(source),
+        );
+
+        const file = path.relative(workspace, source.fileName);
+        const [text] = node.getText(source).split("\n");
+        const foreign = `${file}: ${text}`;
+
+        if (FOREIGN.includes(foreign)) {
+          unusedForeign.delete(foreign);
+        } else {
+          findings.push(`${file}:${line + 1}: any in "${text}"`);
         }
       }
 
       ts.forEachChild(node, visit);
     };
 
-    visit(sourceFile);
+    visit(source);
   }
 }
 
+findings.push(
+  ...[...unusedForeign].map(
+    (entry) => `Not found any more, take it off the list: ${entry}`,
+  ),
+);
+
 if (findings.length > 0) {
-  process.stderr.write(`${findings.join("\n")}\n`);
-  process.stderr.write(`${findings.length} binding(s) infer any.\n`);
+  console.error(findings.join("\n"));
   process.exit(1);
 }
 
-console.log(`No inferred any in ${packageDirs.length} packages' src.`);
+console.log(`None of ${count} names, types and answers is any.`);

@@ -5,7 +5,9 @@ const deepFreeze = <TValue>(value: TValue): TValue => {
     return value;
   }
 
-  for (const nested of Object.values(value)) {
+  const values: unknown[] = Object.values(value);
+
+  for (const nested of values) {
     deepFreeze(nested);
   }
 

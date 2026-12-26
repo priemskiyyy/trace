@@ -71,6 +71,8 @@ type Validators = Map<string, StandardSchema<unknown, unknown>>;
 
 type Subscribe = (listener: () => void) => () => void;
 
+const createLayer = (): Layer => new Map();
+
 const UNREADABLE_CALL = Object.freeze({
   path: "options",
   message: "The track options could not be read.",
@@ -183,7 +185,7 @@ export class Trace<
   #listeners = new Set<{ listener: unknown }>();
   #releases = new Set<() => void>();
   #context: Layer;
-  #unscoped: PreparedLayer = { layer: new Map(), refused: [] };
+  #unscoped: PreparedLayer = { layer: createLayer(), refused: [] };
   #traitLosses = new Map<string, MappingLoss[]>();
   #groupLosses = new Map<
     string,
@@ -888,7 +890,7 @@ export class Trace<
 
       try {
         isolate(
-          () => listener(event),
+          (): unknown => listener(event),
           () =>
             this.#record("event", DIAGNOSTIC_TYPES.LISTENER_FAILED, event.id),
         );
@@ -1036,7 +1038,7 @@ export class Trace<
 
     const bounded = boundLayer({
       held: held?.id === group.id ? held.traits : {},
-      layer: group.traits?.layer ?? new Map(),
+      layer: group.traits?.layer ?? createLayer(),
       root: path,
       limits: this.#policy.limits,
     });

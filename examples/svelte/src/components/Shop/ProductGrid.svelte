@@ -15,7 +15,7 @@
 
 <ul aria-label="Products" class="grid gap-3 sm:grid-cols-3">
   {#each PRODUCT_IDS as productId (productId)}
-    {@const product = PRODUCTS[productId]}
+    {const product = $derived(PRODUCTS[productId])}
     <li
       aria-label={product.name}
       class="flex flex-col gap-2 p-4 {CARD_CLASS_NAME}"

@@ -1,204 +1,169 @@
-// Mutation checks require a green baseline and restore every changed file.
-import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { spawn } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { availableParallelism, tmpdir } from "node:os";
+import path from "node:path";
+import { clearTimeout, setTimeout } from "node:timers";
+import { mutants } from "./mutants.mjs";
+import { workspace } from "./packages.mjs";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
+// `pnpm test:mutation sentry` runs only the mistakes that say so, or that are in a file with that name.
+const [, , wanted = ""] = process.argv;
 
-const MUTANTS = [
-  {
-    file: "packages/core/src/utils/internal/consent/ConsentState.ts",
-    find: 'const applied = isConsentDecision(decision) ? decision : "denied";',
-    replace:
-      'const applied = isConsentDecision(decision) ? decision : "granted";',
-    describes: "an unreadable consent decision failing open",
-  },
-  {
-    file: "packages/core/src/utils/internal/consent/ConsentState.ts",
-    find: 'return purposes.every((purpose) => this.#decisions[purpose] === "granted");',
-    replace:
-      'return purposes.some((purpose) => this.#decisions[purpose] === "granted");',
-    describes: "one granted purpose opening a destination that needs several",
-  },
-  {
-    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
-    find: "if (entry.event.identity.generation < this.#floor) {",
-    replace: "if (entry.event.identity.generation < 0) {",
-    describes: "a signed-out user's event accepted after the switch",
-  },
-  {
-    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
-    find: "({ entry }) => entry.event.identity.generation < generation,",
-    replace: "({ entry }) => entry.event.identity.generation < 0,",
-    describes: "the previous user's buffered events surviving a switch",
-  },
-  {
-    file: "packages/core/src/utils/internal/destinations/getStepFailure.ts",
-    find: 'return step.kind === "reset" ? "unsupported" : null;',
-    replace: "return null;",
-    describes: "a reset the provider could not perform treated as done",
-  },
-  {
-    file: "packages/core/src/utils/internal/privacy/sanitizeValue.ts",
-    find: "if (walk.policy.redact(key, path)) {",
-    replace: "if (false) {",
-    describes: "a redacted key delivered (release gate 11)",
-  },
-  {
-    file: "packages/core/src/utils/internal/privacy/sanitizeValue.ts",
-    find: "if (UNSAFE_PROPERTY_KEYS.includes(key)) {",
-    replace: "if (false) {",
-    describes: "a __proto__ key copied into published data",
-  },
-  {
-    file: "packages/core/src/utils/constants/privacy.ts",
-    find: "credential|bearer|jwt",
-    replace: "credential|jwt",
-    describes: "a bearer token no longer redacted by default",
-  },
-  {
-    file: "packages/core/src/utils/internal/destinations/getTrackOutcome.ts",
-    find: "if (!isTrackEvidence(evidence)) {",
-    replace: "if (false) {",
-    describes:
-      "invented evidence accepted, so a receipt claims more than the provider proved",
-  },
-  {
-    file: "packages/core/src/utils/internal/dispatch/createReceipt.ts",
-    find: 'if (current.state !== "pending" || current.outcomes[name] !== null) {',
-    replace: 'if (current.state !== "pending") {',
-    describes: "a destination landing twice",
-  },
-  {
-    file: "packages/core/src/utils/internal/identity/IdentityState.ts",
-    find: "const ended = current.user !== null;",
-    replace: "const ended = false;",
-    describes: "a user switch keeping the previous user's traits and groups",
-  },
-  {
-    file: "packages/core/src/utils/internal/identity/planIdentity.ts",
-    find: "if (gap === 0 || gap === 1) {",
-    replace: "if (gap === 0) {",
-    describes:
-      "an anonymous visitor's sign-in resetting the provider, detaching its history",
-  },
-  {
-    file: "packages/core/src/utils/internal/routing/resolveRoute.ts",
-    find: "return configured.filter((name) => names.includes(name));",
-    replace: "return [...configured];",
-    describes: "a per-call to ignored",
-  },
-  {
-    file: "packages/core/src/utils/internal/destinations/LaneBuffer.ts",
-    find: "this.#waiting.length > this.#options.capacity",
-    replace: "this.#waiting.length > this.#options.capacity + 1",
-    describes: "a buffer holding one more than its capacity",
-  },
-];
+// Long enough for all tests of a package on a slow machine. Tests that hang on a mistake have noticed it.
+const PATIENCE = 60_000;
 
-// The package manager prints its own banner to stdout before the reporter
-// does, so the report starts at the first brace rather than at the first byte.
-const countFailures = (text) => {
-  const start = text.indexOf('{"numTotalTestSuites"');
+for (const { file, find, describes } of mutants) {
+  const places =
+    readFileSync(path.join(workspace, file), "utf8").split(find).length - 1;
 
-  if (start === -1) {
-    return -1;
-  }
-
-  try {
-    return JSON.parse(text.slice(start)).numFailedTests ?? -1;
-  } catch {
-    return -1;
-  }
-};
-
-const projectOf = (file) => {
-  const adapter = /packages\/adapters\/([^/]+)\//.exec(file);
-
-  return adapter === null ? "core" : adapter[1];
-};
-
-const failingTests = (project) => {
-  try {
-    return countFailures(
-      execFileSync(
-        "node_modules/.bin/vitest",
-        ["run", "--project", project, "--reporter", "json"],
-        { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
-      ),
+  if (places !== 1) {
+    console.error(
+      `"${describes}" fits ${places} places in ${file}. It has to fit one:\n${find}`,
     );
-  } catch (error) {
-    // A non-zero exit is the normal case for a caught mutant, so the report on
-    // stdout still decides. Only an unparseable report is a runner failure.
-    return countFailures(String(error.stdout ?? ""));
+    process.exit(1);
+  }
+}
+
+// Vitest writes its report into one file for all runs unless it is told otherwise.
+const reports = mkdtempSync(path.join(tmpdir(), "trace-mutants-"));
+
+const running = new Set();
+
+// Each run is a process group of its own, so one that hangs would outlive this script.
+process.on("exit", () => {
+  for (const pid of running) {
+    process.kill(-pid, "SIGKILL");
+  }
+
+  rmSync(reports, { recursive: true, force: true });
+});
+
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, () => process.exit(1));
+}
+
+const countFailures = (report) => {
+  try {
+    return JSON.parse(readFileSync(report, "utf8")).numFailedTests;
+  } catch {
+    return null;
   }
 };
 
-const baseline = failingTests("core");
+// A mistake runs the tests of the package it is in. `vue*` is Vue and its server render, and `datadog*` would be three adapters.
+const getProject = (file) => {
+  const [, group, adapter] = file.split("/");
 
-if (baseline !== 0) {
+  return group === "adapters" ? adapter : `${group}*`;
+};
+
+const run = (project, number) =>
+  new Promise((resolve) => {
+    const report = path.join(
+      reports,
+      `${project.replace("*", "")}-${number}.json`,
+    );
+
+    const child = spawn(
+      "node_modules/.bin/vitest",
+      [
+        "run",
+        "--config",
+        "scripts/mutate.config.mjs",
+        "--project",
+        project,
+        "--reporter",
+        "json",
+        "--outputFile",
+        report,
+        // What a random story notices today, it can miss tomorrow. A mistake counts only when a fixed test sees it.
+        "--exclude",
+        "**/*.oracle.property.test.ts",
+        "--maxWorkers",
+        "1",
+        "--no-isolate",
+      ],
+      {
+        cwd: workspace,
+        env: { ...process.env, TRACE_MUTANT: number },
+        stdio: "ignore",
+        detached: true,
+      },
+    );
+
+    running.add(child.pid);
+
+    let hangs = false;
+
+    const timer = setTimeout(() => {
+      hangs = true;
+      process.kill(-child.pid, "SIGKILL");
+    }, PATIENCE);
+
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      running.delete(child.pid);
+      resolve({ code, hangs, failures: countFailures(report) });
+    });
+  });
+
+const waiting = [...mutants.entries()].filter(([, { file, describes }]) =>
+  `${file}: ${describes}`.includes(wanted),
+);
+
+const count = waiting.length;
+
+const projects = [...new Set(waiting.map(([, { file }]) => getProject(file)))];
+
+const baselines = await Promise.all(
+  projects.map((project) => run(project, undefined)),
+);
+
+const red = projects.filter((_, index) => {
+  const { code, failures } = baselines[index];
+
+  return code !== 0 || failures !== 0;
+});
+
+if (red.length > 0) {
   console.error(
-    `The baseline is not green (${baseline} failing). A mutation run against a ` +
-      `red baseline proves nothing. Fix the suite first.`,
+    `These tests are red before any mistake is planted: ${red.join(", ")}. A mutation run against them proves nothing. Without \`pnpm build\` the bindings are always red.`,
   );
   process.exit(1);
 }
 
-for (const project of new Set(
-  MUTANTS.map((mutant) => projectOf(mutant.file)),
-)) {
-  if (project === "core") {
-    continue;
-  }
+console.log(`Baseline green. Planting ${count} mistakes.\n`);
 
-  if (failingTests(project) !== 0) {
-    console.error(`The ${project} baseline is not green. Fix the suite first.`);
-    process.exit(1);
-  }
-}
-
-console.log("Baseline green. Running mutants.\n");
-
-let caught = 0;
 const survivors = [];
 
-for (const mutant of MUTANTS) {
-  const path = new URL(mutant.file, `file://${root}`);
-  const original = readFileSync(path, "utf8");
+const work = async () => {
+  for (let next = waiting.shift(); next; next = waiting.shift()) {
+    const [number, { file, describes }] = next;
+    const { hangs, failures } = await run(getProject(file), `${number}`);
 
-  if (!original.includes(mutant.find)) {
-    console.error(
-      `Mutant is stale, its target text is gone: ${mutant.describes}`,
-    );
-    process.exit(1);
-  }
-
-  try {
-    writeFileSync(path, original.replace(mutant.find, mutant.replace));
-
-    const failed = failingTests(projectOf(mutant.file));
-
-    if (failed > 0) {
-      caught += 1;
-      console.log(`caught   ${mutant.describes} (${failed} tests went red)`);
+    if (hangs) {
+      console.log(`caught   ${describes} (the tests hang)`);
       continue;
     }
 
-    survivors.push(mutant.describes);
-    console.log(`SURVIVED ${mutant.describes}`);
-  } finally {
-    writeFileSync(path, original);
-  }
-}
+    // A run also fails when the mistake does not compile, and then no test has noticed it.
+    if (failures > 0) {
+      console.log(`caught   ${describes} (${failures} tests went red)`);
+      continue;
+    }
 
-console.log(`\n${caught} of ${MUTANTS.length} mutants caught.`);
+    survivors.push(describes);
+    console.log(`SURVIVED ${describes}`);
+  }
+};
+
+await Promise.all(Array.from({ length: availableParallelism() }, work));
+
+console.log(`\n${count - survivors.length} of ${count} mutants caught.`);
 
 if (survivors.length > 0) {
-  console.error("\nSurvivors, each either a missing test or dead code:");
-
-  for (const survivor of survivors) {
-    console.error(`  ${survivor}`);
-  }
-
+  console.error(
+    `\nSurvivors, each a missing test or dead code:\n  ${survivors.join("\n  ")}`,
+  );
   process.exit(1);
 }

@@ -68,6 +68,9 @@ jobs:
       - name: Typecheck every documented example
         run: pnpm verify:snippets
 
+      - name: Validate the agent skills
+        run: pnpm lint:skills
+
       - name: Check documentation config types
         run: pnpm lint:docs
 

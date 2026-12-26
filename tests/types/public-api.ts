@@ -555,7 +555,7 @@ expectTypeOf<NativeOf<{ product: typeof product }>>().toEqualTypeOf<{
 }>();
 
 expectTypeOf(createMockAdapter).parameters.toEqualTypeOf<
-  [options?: MockAdapterOptions]
+  [options?: MockAdapterOptions | undefined]
 >();
 expectTypeOf(createMockAdapter()).toEqualTypeOf<{
   adapter: AnalyticsAdapter<MockSession>;

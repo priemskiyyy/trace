@@ -29,7 +29,7 @@
   const consent = useConsent(untrack(() => props.onConsent));
 </script>
 
-<span
-  >{status.current.state}/{destination.current.state}/{consent.current
-    .analytics}/{consent.current.advertising}</span
->
+<span>
+  {status.current.state}/{destination.current.state}/{consent.current
+    .analytics}/{consent.current.advertising}
+</span>

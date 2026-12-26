@@ -16,9 +16,9 @@
 
 <div class="flex flex-col gap-3">
   <div class="flex flex-wrap items-center justify-between gap-2">
-    <span class="text-sm text-zinc-500 dark:text-zinc-400"
-      >{tracked.action}</span
-    >
+    <span class="text-sm text-zinc-500 dark:text-zinc-400">
+      {tracked.action}
+    </span>
     <ToneBadge tone={display.tone}>{display.label}</ToneBadge>
   </div>
   {#if display.reason !== null}

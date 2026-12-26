@@ -89,7 +89,8 @@ const run = (project, number, chosen = []) =>
         ...chosen,
         "--maxWorkers",
         "1",
-        "--no-isolate",
+        // The devtools' queries take thirty times as long when all files share one page.
+        ...(project === "devtools*" ? [] : ["--no-isolate"]),
       ],
       {
         cwd: workspace,

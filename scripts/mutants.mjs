@@ -624,4 +624,80 @@ export const mutants = [
     describes:
       "segment-react-native: a group so large that Segment refuses its whole batch",
   },
+  {
+    file: "packages/react/src/hooks/internal/useObservableValue.ts",
+    find: "if (!Object.is(value.get(), since)) {",
+    replace: "if (false) {",
+    describes: "react: an onChange that misses what changed before it listened",
+  },
+  {
+    file: "packages/react/src/hooks/internal/useObservableValue.ts",
+    find: "      release();\n",
+    replace: "",
+    describes: "react: a listener that outlives its component",
+  },
+  {
+    file: "packages/vue/src/composables/internal/useObservableValue.ts",
+    find: "() => runUntracked(() => onChange(current.get()))",
+    replace: "() => onChange(current.get())",
+    describes:
+      "vue: what an onChange reads made a dependency of the effect that changed it",
+  },
+  {
+    file: "packages/vue/src/composables/internal/useObservableValue.ts",
+    find: "return computed(() => snapshot.value);",
+    replace: "return computed(() => observable().get());",
+    describes: "vue: a value the server never rendered while the page hydrates",
+  },
+  {
+    file: "packages/solid/src/primitives/internal/useObservableValue.ts",
+    find: "current.subscribe(() => untrack(() => onChange(current.get()))),",
+    replace: "current.subscribe(() => onChange(current.get())),",
+    describes:
+      "solid: what an onChange reads made a dependency of the effect that changed it",
+  },
+  {
+    file: "packages/solid/src/primitives/internal/useObservableValue.ts",
+    find: "onCleanup(current.subscribe(() => setSnapshot(() => current.get())));",
+    replace: "current.subscribe(() => setSnapshot(() => current.get()));",
+    describes: "solid: a listener that outlives its component",
+  },
+  {
+    file: "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts",
+    find: "      untrack(() => onChange(current.get())),",
+    replace: "      onChange(current.get()),",
+    describes:
+      "svelte: what an onChange reads made a dependency of the effect that changed it",
+  },
+  {
+    file: "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts",
+    find: "    isFirstRun = false;\n",
+    replace: "",
+    describes:
+      "svelte: an onChange called for another Trace although nothing changed",
+  },
+  {
+    file: "packages/devtools/src/utils/EventLog.ts",
+    find: "this.#latestError = entry.id;",
+    replace: "",
+    describes: "devtools: a launcher that stays calm after an error",
+  },
+  {
+    file: "packages/devtools/src/solid.ts",
+    find: "document.body.append(host);",
+    replace: "",
+    describes: "devtools: a Solid wrapper lost while the page hydrates",
+  },
+  {
+    file: "packages/devtools/src/utils/getPluginPanel.ts",
+    find: "existing.setMaxEvents(options.maxEvents ?? DEFAULT_MAX_EVENTS);",
+    replace: "",
+    describes: "devtools: a plugin made again that keeps its old limit",
+  },
+  {
+    file: "packages/devtools/src/hooks/useResize.ts",
+    find: 'handle.addEventListener("pointercancel", handleDragEnd);',
+    replace: "",
+    describes: "devtools: a panel that keeps following a cancelled drag",
+  },
 ];

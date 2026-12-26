@@ -1,8 +1,7 @@
 import { Identify } from "@amplitude/analytics-browser";
 import { TraceError } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { createIdentify } from "src/utils/createIdentify";
+import { expect, test } from "vitest";
 
 test("an update is an unset for each removed key and a set for each value, and refuses nothing", () => {
   const { identify, refusal } = createIdentify(

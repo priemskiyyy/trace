@@ -1,11 +1,6 @@
 import { Trace, event } from "@priemskiyyy/trace";
 import type { Destinations, TraceSchema } from "@priemskiyyy/trace";
 import { createMockAdapter } from "@priemskiyyy/trace/mock";
-import { afterEach, expect, test, vi } from "vitest";
-import { createSSRApp, defineComponent, h, nextTick } from "vue";
-import type { Component } from "vue";
-import { renderToString } from "vue/server-renderer";
-
 import { useConsent } from "src/composables/useConsent";
 import { useDestinationStatus } from "src/composables/useDestinationStatus";
 import { useTraceStatus } from "src/composables/useTraceStatus";
@@ -15,6 +10,10 @@ import type {
   RegisteredPurpose,
   RegisteredTrace,
 } from "src/types/Register";
+import { afterEach, expect, test, vi } from "vitest";
+import type { Component } from "vue";
+import { createSSRApp, defineComponent, h, nextTick } from "vue";
+import { renderToString } from "vue/server-renderer";
 
 afterEach(() => {
   document.body.replaceChildren();

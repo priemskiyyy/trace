@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isOwnedName } from "src/utils/isOwnedName";
+import { expect, test } from "vitest";
 
 test("the names Mixpanel reserves for itself are owned", () => {
   expect(

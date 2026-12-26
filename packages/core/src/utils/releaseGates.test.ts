@@ -1,7 +1,4 @@
 import { readFileSync } from "node:fs";
-
-import { afterEach, expect, expectTypeOf, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MockIdentityCall } from "src/mock/types/MockIdentityCall";
 import type { AnalyticsAdapter } from "src/types/AnalyticsAdapter";
@@ -15,6 +12,7 @@ import { event } from "src/utils/event";
 import { isSensitiveKey } from "src/utils/isSensitiveKey";
 import { Trace } from "src/utils/Trace";
 import { TraceError } from "src/utils/TraceError";
+import { afterEach, expect, expectTypeOf, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

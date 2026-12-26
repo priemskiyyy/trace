@@ -1,6 +1,5 @@
 import type { TraceStatus } from "@priemskiyyy/trace";
 import type { Accessor } from "solid-js";
-
 import { useObservableValue } from "src/primitives/internal/useObservableValue";
 import { useTrace } from "src/primitives/useTrace";
 

@@ -1,9 +1,6 @@
 import type { Receipt } from "@priemskiyyy/trace";
 import { TraceDevtools } from "@priemskiyyy/trace-devtools/react";
 import { TraceProvider } from "@priemskiyyy/trace-react";
-import type React from "react";
-import { useState } from "react";
-
 import type { OrdersBackend } from "example-shared/backend/types/OrdersBackend";
 import { createCart } from "example-shared/boutique/cart/createCart";
 import type { ProductId } from "example-shared/boutique/catalog/types/ProductId";
@@ -15,6 +12,8 @@ import type { BoutiqueRuntime } from "example-shared/boutique/reporting/types/Bo
 import type { AccountId } from "example-shared/boutique/users/types/AccountId";
 import type { CrewId } from "example-shared/boutique/users/types/CrewId";
 import type { SimulatedProviders } from "example-shared/simulated/types/SimulatedProviders";
+import { useState } from "react";
+import type React from "react";
 import { BoutiqueApp } from "src/components/Boutique/BoutiqueApp";
 import { DestinationsPanel } from "src/components/Destinations/DestinationsPanel";
 import { Footer } from "src/components/Footer/Footer";

@@ -1,8 +1,7 @@
 import { TraceError } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { fakePostHog } from "src/fakePostHog.fixture";
 import { applyIdentify } from "src/utils/applyIdentify";
+import { expect, test } from "vitest";
 
 const getThrown = (call: () => unknown) => {
   try {

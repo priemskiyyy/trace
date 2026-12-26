@@ -1,5 +1,3 @@
-import type { Component } from "solid-js";
-
 import {
   PRODUCTS,
   PRODUCT_IDS,
@@ -8,6 +6,7 @@ import type { ProductId } from "example-shared/boutique/catalog/types/ProductId"
 import { formatMoney } from "example-shared/formatting/formatMoney";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type { Component } from "solid-js";
 
 type ProductGridProps = { onAddPress: (productId: ProductId) => void };
 

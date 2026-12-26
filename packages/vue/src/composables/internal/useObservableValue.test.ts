@@ -1,10 +1,9 @@
 import type { ObservableValue } from "@priemskiyyy/trace";
 import { mount } from "@vue/test-utils";
+import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { afterEach, expect, test, vi } from "vitest";
 import { defineComponent, h, nextTick, onBeforeMount, shallowRef } from "vue";
 import type { RenderFunction } from "vue";
-
-import { useObservableValue } from "src/composables/internal/useObservableValue";
 
 const views = new Set<{ unmount: () => void }>();
 

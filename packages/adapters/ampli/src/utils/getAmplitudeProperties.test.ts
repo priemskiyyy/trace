@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createTrackedEvent } from "src/trackedEvent.fixture";
 import { getAmplitudeProperties } from "src/utils/getAmplitudeProperties";
+import { expect, test } from "vitest";
 
 const nest = (layers: number, leaf: unknown): unknown =>
   layers === 0 ? leaf : { next: nest(layers - 1, leaf) };

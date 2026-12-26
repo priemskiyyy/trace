@@ -1,11 +1,10 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { Receipt } from "src/types/Receipt";
 import type { TrackedEvent } from "src/types/TrackedEvent";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { event } from "src/utils/event";
 import { Trace } from "src/utils/Trace";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -19,7 +18,7 @@ const events = {
 const nextMacrotask = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 const collectMicrotasks = () => {
-  const tasks: Array<() => void> = [];
+  const tasks: (() => void)[] = [];
 
   vi.spyOn(globalThis, "queueMicrotask").mockImplementation((task) => {
     tasks.push(task);

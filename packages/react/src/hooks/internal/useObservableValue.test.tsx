@@ -2,9 +2,8 @@
 import type { ObservableValue } from "@priemskiyyy/trace";
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { StrictMode, useLayoutEffect } from "react";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { useObservableValue } from "src/hooks/internal/useObservableValue";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 

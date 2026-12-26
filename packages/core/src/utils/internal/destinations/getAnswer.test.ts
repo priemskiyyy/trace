@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getAnswer } from "src/utils/internal/destinations/getAnswer";
+import { expect, test } from "vitest";
 
 test("a value that is not a thenable is the result itself, whatever it is", () => {
   const submitted = { status: "submitted", evidence: "sdk-call-returned" };

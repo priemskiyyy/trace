@@ -1,8 +1,7 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { FlushResult } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { createUploads } from "src/utils/createUploads";
+import { expect, test } from "vitest";
 
 type Uploads = ReturnType<typeof createUploads>;
 

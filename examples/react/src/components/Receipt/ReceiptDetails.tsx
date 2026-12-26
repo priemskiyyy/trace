@@ -1,5 +1,3 @@
-import type React from "react";
-
 import { DESTINATION_NAMES } from "example-shared/boutique/reporting/constants/destinations";
 import { DROP_MEANINGS } from "example-shared/boutique/reporting/constants/labels";
 import { getOutcomeLosses } from "example-shared/boutique/reporting/getOutcomeLosses";
@@ -7,6 +5,7 @@ import { getReceiptDisplay } from "example-shared/boutique/reporting/getReceiptD
 import { getRemovedFields } from "example-shared/boutique/reporting/getRemovedFields";
 import type { TrackedReceipt } from "example-shared/boutique/reporting/types/TrackedReceipt";
 import { formatLoss } from "example-shared/formatting/formatLoss";
+import type React from "react";
 import { DestinationOutcomeRow } from "src/components/Receipt/DestinationOutcomeRow";
 import { RemovedFields } from "src/components/Receipt/RemovedFields";
 import { useObservable } from "src/hooks/useObservable";

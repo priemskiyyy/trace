@@ -1,7 +1,6 @@
 import type { TraceSnapshot } from "@priemskiyyy/trace";
 import { Show } from "solid-js";
 import type { ParentProps } from "solid-js";
-
 import { TraceIcon } from "src/components/TraceIcon";
 import { formatConsent } from "src/formatting/formatConsent";
 import { formatCounters } from "src/formatting/formatCounters";

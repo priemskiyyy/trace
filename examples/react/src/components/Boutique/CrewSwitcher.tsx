@@ -1,9 +1,8 @@
-import type React from "react";
-
 import { CREW_IDS, CREWS } from "example-shared/boutique/users/constants/crews";
 import type { CrewId } from "example-shared/boutique/users/types/CrewId";
 import { PILL_CLASS_NAME } from "example-shared/ui/styles/pillStyles";
 import { segmentStyles } from "example-shared/ui/styles/segmentStyles";
+import type React from "react";
 
 type CrewSwitcherProps = {
   crew: CrewId | null;

@@ -1,8 +1,6 @@
 import { Eye, Plus } from "@phosphor-icons/react";
 import type { Receipt } from "@priemskiyyy/trace";
 import { useTrace } from "@priemskiyyy/trace-react";
-import type React from "react";
-
 import {
   PRODUCT_IDS,
   PRODUCTS,
@@ -11,6 +9,7 @@ import type { ProductId } from "example-shared/boutique/catalog/types/ProductId"
 import type { BoutiqueDestination } from "example-shared/boutique/reporting/types/BoutiqueDestination";
 import { formatMoney } from "example-shared/formatting/formatMoney";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 
 type ProductListProps = {
   onAddPress: (productId: ProductId) => void;

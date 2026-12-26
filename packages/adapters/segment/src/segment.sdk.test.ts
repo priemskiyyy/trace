@@ -2,10 +2,9 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
 import { Analytics, AnalyticsBrowser } from "@segment/analytics-next";
-import { expect, test, vi } from "vitest";
-
 import { segment } from "src/segment";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
+import { expect, test, vi } from "vitest";
 
 type Request = { path: string; body: unknown };
 

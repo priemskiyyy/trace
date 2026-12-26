@@ -1,6 +1,5 @@
-import { vi } from "vitest";
-
 import type { ObservedTrace } from "src/types/internal/ObservedTrace";
+import { vi } from "vitest";
 
 type Subscription = "diagnostics" | "diagnostics.events" | "events";
 

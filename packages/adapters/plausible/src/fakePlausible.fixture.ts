@@ -42,7 +42,7 @@ export const fakePlausible = ({
   };
 
   const requests: SentRequest[] = [];
-  const answers: Array<() => void> = [];
+  const answers: (() => void)[] = [];
 
   const calls: { init: number; track: [name: string, options: Options][] } = {
     init: 0,

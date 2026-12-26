@@ -1,5 +1,4 @@
 import type { GroupUpdate } from "@priemskiyyy/trace";
-
 import type { PostHogLike } from "src/types/PostHogLike";
 import { SUPER_PROPERTIES_KEY } from "src/utils/constants/properties";
 

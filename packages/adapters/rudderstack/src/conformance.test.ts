@@ -1,5 +1,4 @@
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
-
 import { fakeRudderStack } from "src/fakeRudderStack.fixture";
 import { rudderstack } from "src/rudderstack";
 

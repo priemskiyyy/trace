@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { TraceError } from "src/utils/TraceError";
+import { expect, test } from "vitest";
 
 test("an error Trace creates carries its code, and names itself", () => {
   const error = new TraceError({

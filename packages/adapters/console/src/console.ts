@@ -1,5 +1,4 @@
 import type { AnalyticsAdapter } from "@priemskiyyy/trace";
-
 import { formatGroupLine } from "src/formatting/formatGroupLine";
 import { formatIdentifyLine } from "src/formatting/formatIdentifyLine";
 import { formatTrackLine } from "src/formatting/formatTrackLine";

@@ -1,8 +1,7 @@
 import type { ObservableValue } from "@priemskiyyy/trace";
+import { isolate } from "src/utils/isolate";
 import { computed, onMounted, onWatcherCleanup, shallowRef, watch } from "vue";
 import type { ComputedRef, ShallowRef } from "vue";
-
-import { isolate } from "src/utils/isolate";
 
 export const useObservableValue = <TValue>(
   observable: () => ObservableValue<TValue>,

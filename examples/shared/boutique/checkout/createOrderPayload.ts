@@ -1,7 +1,6 @@
 import type { z } from "zod";
-
-import type { Cart } from "example-shared/boutique/cart/types/Cart";
 import { getCartTotal } from "example-shared/boutique/cart/getCartTotal";
+import type { Cart } from "example-shared/boutique/cart/types/Cart";
 import type { checkoutCompletedSchema } from "example-shared/boutique/checkout/checkoutCompletedSchema";
 import { LONG_GIFT_NOTE } from "example-shared/boutique/checkout/constants/giftNote";
 

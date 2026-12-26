@@ -4,7 +4,6 @@ import type {
   EventProperties,
   TrackedEvent,
 } from "@priemskiyyy/trace";
-
 import type { Ga4Event } from "src/types/Ga4Event";
 import type { Ga4EventMap } from "src/types/Ga4EventMap";
 

@@ -1,5 +1,4 @@
 import type { AnalyticsAdapter } from "@priemskiyyy/trace";
-
 import type { VercelAdapterOptions } from "src/types/VercelAdapterOptions";
 import type { VercelLike } from "src/types/VercelLike";
 import {

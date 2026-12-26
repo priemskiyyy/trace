@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MockIdentityCall } from "src/mock/types/MockIdentityCall";
 import type { MockTrack } from "src/mock/types/MockTrack";
@@ -8,6 +6,7 @@ import type { TrackContext } from "src/types/TrackContext";
 import type { TrackedEvent } from "src/types/TrackedEvent";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { TraceError } from "src/utils/TraceError";
+import { expect, test } from "vitest";
 
 const event: TrackedEvent = {
   id: "event-1",

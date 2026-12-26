@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { fakePostHog } from "src/fakePostHog.fixture";
 import { applyCollection } from "src/utils/applyCollection";
+import { expect, test } from "vitest";
 
 test("collection on opts in without the $opt_in event posthog-js would capture", () => {
   const fake = fakePostHog({ config: { opt_out_capturing_by_default: true } });

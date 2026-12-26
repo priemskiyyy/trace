@@ -3,12 +3,11 @@ import type { TrackResult } from "@priemskiyyy/trace";
 import { createMockAdapter } from "@priemskiyyy/trace/mock";
 import type { MockAdapterOptions } from "@priemskiyyy/trace/mock";
 import { fireEvent, within } from "@testing-library/dom";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { spyOnTrace } from "src/spyOnTrace.fixture";
 import { styles } from "src/styles";
 import { TraceDevtools } from "src/TraceDevtools";
 import type { TraceDevtoolsOptions } from "src/types/TraceDevtoolsOptions";
+import { afterEach, expect, test, vi } from "vitest";
 
 const SECRET = "sk_live_12345";
 const PREFERENCES_KEY = "@priemskiyyy/trace-devtools";

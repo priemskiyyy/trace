@@ -1,7 +1,6 @@
 import { ArrowCounterClockwise, Storefront } from "@phosphor-icons/react";
-import type React from "react";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { TraceStatusBadge } from "src/components/Badge/TraceStatusBadge";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { SectionNav } from "src/components/Section/SectionNav";

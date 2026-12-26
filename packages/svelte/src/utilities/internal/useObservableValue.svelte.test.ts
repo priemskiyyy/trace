@@ -1,7 +1,6 @@
 import type { ObservableValue } from "@priemskiyyy/trace";
 import { flushSync } from "svelte";
 import { afterEach, expect, test, vi } from "vitest";
-
 import { useObservableValue } from "./useObservableValue.svelte.js";
 
 const cleanups: (() => void)[] = [];

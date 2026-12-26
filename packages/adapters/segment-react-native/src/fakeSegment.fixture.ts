@@ -77,8 +77,8 @@ export const fakeSegment = ({
   const calls: FakeCall[] = [];
   const queue: FakeSegmentEvent[] = [];
   const sent: FakeSegmentEvent[] = [];
-  const held: Array<() => void> = [];
-  const pending: Array<() => void> = [];
+  const held: (() => void)[] = [];
+  const pending: (() => void)[] = [];
   const listeners = new Set<(running: boolean) => void>();
 
   let anonymousCount = 1;

@@ -1,5 +1,4 @@
 import type { MappingLoss } from "@priemskiyyy/trace";
-
 import type { Ga4Event } from "src/types/Ga4Event";
 import {
   MAX_EVENT_PARAMETERS,

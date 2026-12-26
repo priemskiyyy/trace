@@ -1,6 +1,5 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { TraitsUpdate } from "@priemskiyyy/trace";
-
 import type { PostHogLike } from "src/types/PostHogLike";
 import { assertPersonProfiles } from "src/utils/assertPersonProfiles";
 import { getKeptProperties } from "src/utils/getKeptProperties";

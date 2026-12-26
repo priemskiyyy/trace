@@ -1,10 +1,9 @@
 import { fireEvent, waitFor, within } from "@testing-library/dom";
-import { createApp } from "vue";
-import { afterEach, expect, test } from "vitest";
-
 import { startBoutique } from "example-shared/boutique/reporting/startBoutique";
 import type { BoutiqueRuntime } from "example-shared/boutique/reporting/types/BoutiqueRuntime";
 import Application from "src/Application.vue";
+import { afterEach, expect, test } from "vitest";
+import { createApp } from "vue";
 
 const runtimes: BoutiqueRuntime[] = [];
 const disposals: (() => void)[] = [];

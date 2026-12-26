@@ -1,6 +1,5 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { AnalyticsAdapter } from "@priemskiyyy/trace";
-
 import type { HeapAdapterOptions } from "src/types/HeapAdapterOptions";
 import type { HeapLike } from "src/types/HeapLike";
 import { MAX_EVENT_NAME_LENGTH } from "src/utils/constants/limits";

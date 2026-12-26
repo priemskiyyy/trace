@@ -1,14 +1,13 @@
 import { TanStackDevtoolsCore } from "@tanstack/devtools";
 import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
 import { waitFor } from "@testing-library/dom";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { createTrace } from "src/createTrace.fixture";
 import { getDevtoolsHost } from "src/getDevtoolsHost.fixture";
 import { setShellTheme } from "src/setShellTheme.fixture";
 import { spyOnTrace } from "src/spyOnTrace.fixture";
 import { traceDevtoolsPlugin } from "src/traceDevtoolsPlugin";
 import { waitForPluginPane } from "src/waitForPluginPane.fixture";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 beforeEach(() => {
   vi.stubGlobal(

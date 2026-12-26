@@ -1,8 +1,7 @@
 import { ShieldCheck } from "@phosphor-icons/react";
 import type { MappingLoss } from "@priemskiyyy/trace";
-import type React from "react";
-
 import { formatLoss } from "example-shared/formatting/formatLoss";
+import type React from "react";
 
 type RemovedFieldsProps = { removed: MappingLoss[] };
 

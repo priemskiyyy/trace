@@ -1,5 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MockIdentityCall } from "src/mock/types/MockIdentityCall";
 import type { DestinationOutcome } from "src/types/DestinationOutcome";
@@ -8,6 +6,7 @@ import { createDeferred } from "src/utils/common/createDeferred";
 import { event } from "src/utils/event";
 import { Trace } from "src/utils/Trace";
 import { TraceError } from "src/utils/TraceError";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

@@ -1,5 +1,4 @@
 import type { Identify, Types } from "@amplitude/analytics-browser";
-
 import type { IdentityPlugin } from "src/types/IdentityPlugin";
 
 type Upload = {

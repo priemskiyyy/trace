@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { fakeGtag } from "src/fakeGtag.fixture";
 import { createConfigUpdate } from "src/utils/createConfigUpdate";
+import { expect, test } from "vitest";
 
 test("creating the update sends nothing", () => {
   const fake = fakeGtag();

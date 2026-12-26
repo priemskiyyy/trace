@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { unrefTimer } from "src/utils/internal/destinations/unrefTimer";
+import { expect, test } from "vitest";
 
 test("a Node timer is unreferenced, so the process can still exit", () => {
   const timer = setTimeout(() => {}, 1_000);

@@ -1,5 +1,4 @@
 import type { DestinationStatus } from "@priemskiyyy/trace";
-
 import { useObservableValue } from "src/hooks/internal/useObservableValue";
 import { useTrace } from "src/hooks/useTrace";
 import type { RegisteredDestinationName } from "src/types/Register";

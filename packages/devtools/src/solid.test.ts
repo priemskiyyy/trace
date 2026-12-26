@@ -1,13 +1,12 @@
 import { TraceProvider } from "@priemskiyyy/trace-solid";
 import type { RegisteredTrace } from "@priemskiyyy/trace-solid";
-import { fireEvent, within } from "@testing-library/dom";
 import { cleanup, render } from "@solidjs/testing-library";
+import { fireEvent, within } from "@testing-library/dom";
 import { createComponent, createSignal } from "solid-js";
-import { afterEach, expect, test } from "vitest";
-
 import { createTrace } from "src/createTrace.fixture";
 import { TraceDevtools } from "src/solid";
 import { spyOnTrace } from "src/spyOnTrace.fixture";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   cleanup();

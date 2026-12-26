@@ -1,10 +1,9 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import type { TrackContext, TrackedEvent } from "@priemskiyyy/trace";
-import { expect, onTestFinished, test } from "vitest";
-
 import { fakeFathom } from "src/fakeFathom.fixture";
 import { fathom } from "src/fathom";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
+import { expect, onTestFinished, test } from "vitest";
 
 const TIMESTAMP = 1_767_225_600_000;
 

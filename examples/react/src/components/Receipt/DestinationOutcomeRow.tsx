@@ -3,13 +3,12 @@ import type {
   DestinationOutcome,
   MappingLoss,
 } from "@priemskiyyy/trace";
-import type React from "react";
-
 import { DESTINATION_GUIDES } from "example-shared/boutique/reporting/constants/destinations";
 import { explainOutcome } from "example-shared/boutique/reporting/explainOutcome";
 import { getOutcomeStatus } from "example-shared/boutique/reporting/getOutcomeStatus";
 import type { BoutiqueDestination } from "example-shared/boutique/reporting/types/BoutiqueDestination";
 import { formatLoss } from "example-shared/formatting/formatLoss";
+import type React from "react";
 import { OutcomeBadge } from "src/components/Badge/OutcomeBadge";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { DESTINATION_ICONS } from "src/utils/constants/icons";

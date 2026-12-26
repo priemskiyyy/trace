@@ -1,5 +1,3 @@
-import { describe, expect, test } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MockIdentityCall } from "src/mock/types/MockIdentityCall";
 import type { AnalyticsConformanceOptions } from "src/testing/types/AnalyticsConformanceOptions";
@@ -12,6 +10,7 @@ import { event } from "src/utils/event";
 import { getTrackOutcome } from "src/utils/internal/destinations/getTrackOutcome";
 import { Trace } from "src/utils/Trace";
 import { TraceError } from "src/utils/TraceError";
+import { describe, expect, test } from "vitest";
 
 const IDENTITY_STEPS = [
   "identify",

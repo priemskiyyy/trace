@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import type { Layer } from "src/types/internal/Layer";
 import type { MappingLoss } from "src/types/MappingLoss";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
 import { boundLayer } from "src/utils/internal/intake/boundLayer";
+import { expect, test } from "vitest";
 
 const entry = (value: unknown, losses: MappingLoss[] = []) => ({
   value,

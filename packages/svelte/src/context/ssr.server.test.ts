@@ -9,7 +9,6 @@ import type {
 import { createMockAdapter } from "@priemskiyyy/trace/mock";
 import { render } from "svelte/server";
 import { expect, test, vi } from "vitest";
-
 import type { RegisteredEvents, RegisteredPurpose } from "../types/Register.js";
 import CallHarness from "../utilities/CallHarness.fixture.svelte";
 import { spyOnTrace } from "../utilities/spyOnTrace.fixture.js";

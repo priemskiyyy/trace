@@ -1,5 +1,4 @@
 import type { DestinationOutcome, DropReason } from "@priemskiyyy/trace";
-
 import type { BoutiqueDestination } from "example-shared/boutique/reporting/types/BoutiqueDestination";
 import type { Tone } from "example-shared/ui/types/Tone";
 

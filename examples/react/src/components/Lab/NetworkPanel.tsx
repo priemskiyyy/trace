@@ -1,12 +1,11 @@
 import { Eraser, Terminal } from "@phosphor-icons/react";
-import type React from "react";
-
 import type { OrdersBackend } from "example-shared/backend/types/OrdersBackend";
 import { REQUEST_LABELS } from "example-shared/boutique/reporting/constants/labels";
 import { formatDuration } from "example-shared/formatting/formatDuration";
 import { formatShortId } from "example-shared/formatting/formatShortId";
 import { REQUEST_TONES } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";

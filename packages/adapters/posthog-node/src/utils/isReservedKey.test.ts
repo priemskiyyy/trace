@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isReservedKey } from "src/utils/isReservedKey";
+import { expect, test } from "vitest";
 
 test.each([
   "distinct_id",

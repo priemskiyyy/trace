@@ -1,6 +1,5 @@
 import { TraceError } from "@priemskiyyy/trace";
 import { useContext } from "react";
-
 import { TraceContext } from "src/context/TraceContext";
 import type { RegisteredTrace } from "src/types/Register";
 

@@ -1,8 +1,5 @@
 import type { Receipt } from "@priemskiyyy/trace";
 import { useTrace } from "@priemskiyyy/trace-solid";
-import type { Component } from "solid-js";
-import { Show } from "solid-js";
-
 import { getCartItemCount } from "example-shared/boutique/cart/getCartItemCount";
 import { getCartTotal } from "example-shared/boutique/cart/getCartTotal";
 import type { CartStore } from "example-shared/boutique/cart/types/CartStore";
@@ -11,6 +8,8 @@ import type { BoutiqueDestination } from "example-shared/boutique/reporting/type
 import { formatItemCount } from "example-shared/formatting/formatItemCount";
 import { formatMoney } from "example-shared/formatting/formatMoney";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import { Show } from "solid-js";
+import type { Component } from "solid-js";
 import { BasePanel } from "src/components/BasePanel/BasePanel";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { useObservable } from "src/primitives/useObservable";

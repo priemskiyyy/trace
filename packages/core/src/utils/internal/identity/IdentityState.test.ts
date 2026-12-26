@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { IdentityState } from "src/utils/internal/identity/IdentityState";
+import { expect, test } from "vitest";
 
 const isDeepFrozen = (value: unknown): boolean =>
   typeof value !== "object" ||

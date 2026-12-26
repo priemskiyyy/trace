@@ -1,10 +1,9 @@
 import { runInNewContext } from "node:vm";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import type { EventDefinition } from "src/types/EventDefinition";
 import type { StandardSchema } from "src/types/StandardSchema";
 import { event } from "src/utils/event";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const asyncSchema: StandardSchema<{ value: number }> = {
   "~standard": {

@@ -1,5 +1,4 @@
 import type { Accessor } from "solid-js";
-
 import type { EventFilterControls } from "src/types/internal/EventFilterControls";
 import type { RecordedEvent } from "src/types/internal/RecordedEvent";
 

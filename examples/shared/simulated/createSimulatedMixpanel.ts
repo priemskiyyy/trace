@@ -1,5 +1,4 @@
 import type { MixpanelLike } from "@priemskiyyy/trace-mixpanel";
-
 import type { ProviderCall } from "example-shared/simulated/types/ProviderCall";
 import { createEventLog } from "example-shared/utils/createEventLog";
 import { createValueStore } from "example-shared/utils/createValueStore";

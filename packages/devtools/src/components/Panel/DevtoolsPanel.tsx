@@ -1,5 +1,4 @@
 import type { TraceSnapshot } from "@priemskiyyy/trace";
-
 import { PanelBody } from "src/components/Panel/PanelBody";
 import { PanelControls } from "src/components/Panel/PanelControls";
 import { PanelHeader } from "src/components/Panel/PanelHeader";

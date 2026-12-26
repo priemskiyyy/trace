@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getFlushTimeout } from "src/utils/internal/options/getFlushTimeout";
+import { expect, test } from "vitest";
 
 test("a timeout is kept within 0 and the longest timer, and NaN counts as 0", () => {
   expect(

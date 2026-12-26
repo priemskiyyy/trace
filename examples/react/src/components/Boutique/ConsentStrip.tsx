@@ -1,13 +1,12 @@
 import { ShieldCheck } from "@phosphor-icons/react";
 import { useConsent, useTrace } from "@priemskiyyy/trace-react";
-import type React from "react";
-
 import {
   CONSENT_LABELS,
   CONSENT_MEANINGS,
 } from "example-shared/boutique/reporting/constants/labels";
 import { CONSENT_TONES } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 
 /** Boutique's consent banner while the question is open, then the answer and a way to ask again. */

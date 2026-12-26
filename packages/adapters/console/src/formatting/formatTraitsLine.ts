@@ -1,5 +1,4 @@
 import type { TraitsUpdate } from "@priemskiyyy/trace";
-
 import { LINE_PREFIX } from "src/utils/constants/lines";
 
 export const formatTraitsLine = ({ user, set, remove }: TraitsUpdate) => {

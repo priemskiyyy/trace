@@ -1,7 +1,6 @@
+import { startBoutique } from "example-shared/boutique/reporting/startBoutique";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-
-import { startBoutique } from "example-shared/boutique/reporting/startBoutique";
 import { Application } from "src/Application";
 import "src/styles.css";
 

@@ -1,5 +1,4 @@
 import { waitFor } from "@testing-library/dom";
-
 import { getDevtoolsHost } from "src/getDevtoolsHost.fixture";
 
 // The shell loads its panes in a dynamic import, which takes longer than waitFor's default second on a cold transform.

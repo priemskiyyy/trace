@@ -46,7 +46,7 @@ export const fakeMixpanel = ({ hold = false }: { hold?: boolean } = {}) => {
 
   const calls: FakeCall[] = [];
   const events: Payload[] = [];
-  const held: Array<() => void> = [];
+  const held: (() => void)[] = [];
 
   const record = (method: string, ...args: unknown[]) => {
     calls.push({ method, args });

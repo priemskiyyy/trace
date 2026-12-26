@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getLayerValues } from "src/utils/internal/intake/getLayerValues";
+import { expect, test } from "vitest";
 
 test("the values of a layer are the keys that carry one, nulls included", () => {
   const values = getLayerValues(

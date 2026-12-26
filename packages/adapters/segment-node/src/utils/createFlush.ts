@@ -1,5 +1,4 @@
 import type { FlushResult } from "@priemskiyyy/trace";
-
 import type { SegmentLike } from "src/types/SegmentLike";
 
 export const createFlush = (sdk: SegmentLike) => {

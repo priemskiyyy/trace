@@ -1,8 +1,6 @@
 import type { ConsentDecision } from "@priemskiyyy/trace";
 import { useDestinationStatus } from "@priemskiyyy/trace-react";
 import clsx from "clsx";
-import type React from "react";
-
 import { DESTINATION_GUIDES } from "example-shared/boutique/reporting/constants/destinations";
 import {
   COLLECTION_LABELS,
@@ -17,6 +15,7 @@ import {
   DESTINATION_STATUS_TONES,
 } from "example-shared/ui/constants/tones";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { DESTINATION_ICONS } from "src/utils/constants/icons";

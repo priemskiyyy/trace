@@ -1,6 +1,5 @@
 import type { DestinationOutcome } from "@priemskiyyy/trace";
 import { match, P } from "ts-pattern";
-
 import type { OutcomeStatus } from "example-shared/boutique/reporting/types/OutcomeStatus";
 
 /** One destination's answer as a status: `undefined` was never routed there, `null` is still out. */

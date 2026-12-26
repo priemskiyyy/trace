@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { createEventsServer } from "src/createEventsServer";
+import { expect, test } from "vitest";
 
 const listen = async () => {
   const host = createEventsServer();

@@ -1,14 +1,13 @@
 import type { Receipt } from "@priemskiyyy/trace";
 import clsx from "clsx";
-import type React from "react";
-
-import type { ProductId } from "example-shared/boutique/catalog/types/ProductId";
 import type { CartStore } from "example-shared/boutique/cart/types/CartStore";
+import type { ProductId } from "example-shared/boutique/catalog/types/ProductId";
 import type { BoutiqueDestination } from "example-shared/boutique/reporting/types/BoutiqueDestination";
 import { ACCOUNTS } from "example-shared/boutique/users/constants/accounts";
 import type { AccountId } from "example-shared/boutique/users/types/AccountId";
 import type { CrewId } from "example-shared/boutique/users/types/CrewId";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type React from "react";
 import { AccountSwitcher } from "src/components/Boutique/AccountSwitcher";
 import { CartSummary } from "src/components/Boutique/CartSummary";
 import { ConsentStrip } from "src/components/Boutique/ConsentStrip";

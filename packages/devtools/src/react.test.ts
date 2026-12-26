@@ -5,8 +5,6 @@ import type { TanStackDevtoolsReactPlugin } from "@tanstack/react-devtools";
 import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { act, cleanup, render } from "@testing-library/react";
 import { StrictMode, createElement } from "react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { createTrace } from "src/createTrace.fixture";
 import { getDevtoolsHost } from "src/getDevtoolsHost.fixture";
 import {
@@ -19,6 +17,7 @@ import { spyOnTrace } from "src/spyOnTrace.fixture";
 import type { TraceDevtoolsPanelProps } from "src/types/TraceDevtoolsPanelProps";
 import type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
 import { waitForPluginPane } from "src/waitForPluginPane.fixture";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 beforeEach(() => {
   vi.stubGlobal(

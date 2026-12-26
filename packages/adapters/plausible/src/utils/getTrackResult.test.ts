@@ -1,8 +1,7 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { MappingLoss } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { getTrackResult } from "src/utils/getTrackResult";
+import { expect, test } from "vitest";
 
 const LOSSES: MappingLoss[] = [{ path: "timestamp", reason: "unsupported" }];
 

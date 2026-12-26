@@ -1,6 +1,5 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { AnalyticsAdapter, AnalyticsSession } from "@priemskiyyy/trace";
-
 import type { SegmentAdapterOptions } from "src/types/SegmentAdapterOptions";
 import type { SegmentLike } from "src/types/SegmentLike";
 import { MAX_EVENT_SIZE } from "src/utils/constants/limits";

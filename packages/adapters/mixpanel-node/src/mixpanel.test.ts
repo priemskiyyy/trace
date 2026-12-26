@@ -1,10 +1,9 @@
 import { event, Trace, TraceError } from "@priemskiyyy/trace";
 import type { TraceDiagnosticEvent, TrackContext } from "@priemskiyyy/trace";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { fakeMixpanel } from "src/fakeMixpanel.fixture";
 import { mixpanel } from "src/mixpanel";
 import { createTrackedEvent, TRACKED_EVENT } from "src/trackedEvent.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 type FakeMixpanel = ReturnType<typeof fakeMixpanel>;
 

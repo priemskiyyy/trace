@@ -3,7 +3,6 @@ import type {
   DestinationStatus,
   TraceStatus,
 } from "@priemskiyyy/trace";
-
 import { useConsent } from "src/primitives/useConsent";
 import { useDestinationStatus } from "src/primitives/useDestinationStatus";
 import { useTraceStatus } from "src/primitives/useTraceStatus";

@@ -1,10 +1,9 @@
 import { event, Trace, TraceError } from "@priemskiyyy/trace";
 import type { TrackContext } from "@priemskiyyy/trace";
-import { afterEach, expect, onTestFinished, test, vi } from "vitest";
-
 import { fakePlausible } from "src/fakePlausible.fixture";
 import { plausible } from "src/plausible";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
+import { afterEach, expect, onTestFinished, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

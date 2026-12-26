@@ -1,10 +1,9 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import type { TraceDiagnosticEvent, TrackContext } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { fakePostHog } from "src/fakePostHog.fixture";
 import { posthog } from "src/posthog";
 import { createTrackedEvent, TRACKED_EVENT } from "src/trackedEvent.fixture";
+import { expect, test } from "vitest";
 
 type FakePostHog = ReturnType<typeof fakePostHog>;
 

@@ -4,6 +4,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
 
+const getTargetFile = (route) => {
+  if (route === "" || route.endsWith("/")) {
+    return `${route}index.html`;
+  }
+
+  return path.extname(route) === "" ? `${route}.html` : route;
+};
+
 const root = fileURLToPath(new URL("../", import.meta.url));
 const relative = (file) => path.relative(root, file);
 
@@ -267,12 +275,7 @@ for (const file of files) {
 
     const route = decodeURIComponent(target.pathname.slice(base.length));
 
-    const targetFile =
-      route.endsWith("/") || route === ""
-        ? `${route}index.html`
-        : path.extname(route)
-          ? route
-          : `${route}.html`;
+    const targetFile = getTargetFile(route);
 
     assert.ok(
       existsSync(path.join(output, targetFile)),

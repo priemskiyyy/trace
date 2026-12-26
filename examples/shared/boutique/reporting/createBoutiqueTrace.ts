@@ -7,7 +7,6 @@ import { mixpanel } from "@priemskiyyy/trace-mixpanel";
 import { posthog } from "@priemskiyyy/trace-posthog";
 import { segment } from "@priemskiyyy/trace-segment";
 import { z } from "zod";
-
 import type { OrdersBackend } from "example-shared/backend/types/OrdersBackend";
 import { getProduct } from "example-shared/boutique/catalog/getProduct";
 import { events } from "example-shared/boutique/events";

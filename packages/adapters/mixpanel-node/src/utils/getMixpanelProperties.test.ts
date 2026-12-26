@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createTrackedEvent, TRACKED_EVENT } from "src/trackedEvent.fixture";
 import { getMixpanelProperties } from "src/utils/getMixpanelProperties";
+import { expect, test } from "vitest";
 
 const { id: EVENT_ID, timestamp: TIMESTAMP } = TRACKED_EVENT;
 const VISITOR = "visitor-7";

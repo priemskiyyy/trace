@@ -1,12 +1,11 @@
 import { fireEvent } from "@testing-library/dom";
-import { afterEach, expect, test } from "vitest";
-
 import { createTrace } from "src/createTrace.fixture";
 import { getDevtoolsHost } from "src/getDevtoolsHost.fixture";
 import { spyOnTrace } from "src/spyOnTrace.fixture";
 import { embeddedStyles, styles } from "src/styles";
 import { TraceDevtoolsPanel } from "src/TraceDevtoolsPanel";
 import { PREFERENCES_KEY } from "src/utils/constants/preferences";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();

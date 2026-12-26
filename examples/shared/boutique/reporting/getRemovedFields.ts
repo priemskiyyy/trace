@@ -1,5 +1,4 @@
 import type { DestinationOutcome } from "@priemskiyyy/trace";
-
 import type { BoutiqueDestination } from "example-shared/boutique/reporting/types/BoutiqueDestination";
 
 /**

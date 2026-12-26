@@ -1,10 +1,9 @@
 import { event, Trace, TraceError } from "@priemskiyyy/trace";
 import type { TraceDiagnosticEvent, TrackContext } from "@priemskiyyy/trace";
-import { expect, onTestFinished, test } from "vitest";
-
 import { fakeHeap } from "src/fakeHeap.fixture";
 import { heap } from "src/heap";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
+import { expect, onTestFinished, test } from "vitest";
 
 type FakeHeap = ReturnType<typeof fakeHeap>;
 

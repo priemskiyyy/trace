@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { createAcceptedRow } from "src/utils/createAcceptedRow.fixture";
 import { createDiagnosticRow } from "src/utils/createDiagnosticRow.fixture";
 import { getEventDelivery } from "src/utils/getEventDelivery";
+import { expect, test } from "vitest";
 
 const accepted = createAcceptedRow({
   id: 2,

@@ -1,5 +1,4 @@
 import type { MappingLoss } from "@priemskiyyy/trace";
-
 import {
   MAX_OBJECT_PROPERTIES,
   MAX_TEXT_LENGTH,

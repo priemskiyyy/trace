@@ -1,6 +1,5 @@
 import type { ReceiptStatus } from "@priemskiyyy/trace";
 import { match } from "ts-pattern";
-
 import { RECEIPT_LABELS } from "example-shared/boutique/reporting/constants/labels";
 import type { BoutiqueDestination } from "example-shared/boutique/reporting/types/BoutiqueDestination";
 import type { ReceiptDisplay } from "example-shared/boutique/reporting/types/ReceiptDisplay";

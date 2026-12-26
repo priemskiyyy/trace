@@ -6,7 +6,6 @@ import type { ProductId } from "example-shared/boutique/catalog/types/ProductId"
 import type React from "react";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-
 import { ConsentBanner } from "src/components/Consent/ConsentBanner";
 import { Header } from "src/components/Header/Header";
 import { CartPanel } from "src/components/Shop/CartPanel";

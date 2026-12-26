@@ -1,11 +1,10 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import * as FirebaseAnalytics from "firebase/analytics";
 import { deleteApp, initializeApp } from "firebase/app";
-import { afterAll, expect, onTestFinished, test, vi } from "vitest";
-
 import { firebase } from "src/firebase";
 import { ga4 } from "src/ga4";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
+import { afterAll, expect, onTestFinished, test, vi } from "vitest";
 
 type Command = {
   command: string;

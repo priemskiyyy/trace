@@ -1,7 +1,6 @@
-import { mount, unmount } from "svelte";
-
 import { startBoutique } from "example-shared/boutique/reporting/startBoutique";
 import Application from "src/Application.svelte";
+import { mount, unmount } from "svelte";
 import "src/styles.css";
 
 const target = document.getElementById("root");

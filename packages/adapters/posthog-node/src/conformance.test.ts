@@ -1,5 +1,4 @@
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
-
 import { fakePostHog } from "src/fakePostHog.fixture";
 import { posthog } from "src/posthog";
 

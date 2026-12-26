@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { assertUnreachable } from "src/utils/assertUnreachable";
+import { expect, test } from "vitest";
 
 type Position = "bottom" | "right";
 

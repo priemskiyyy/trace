@@ -1,5 +1,4 @@
 import type { MappingLoss, TrackedEvent } from "@priemskiyyy/trace";
-
 import { getCutLosses } from "src/utils/getCutLosses";
 import { isReservedKey } from "src/utils/isReservedKey";
 

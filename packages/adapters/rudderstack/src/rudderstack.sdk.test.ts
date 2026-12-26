@@ -2,10 +2,9 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
 import { RudderAnalytics } from "@rudderstack/analytics-js/bundled";
-import { expect, test, vi } from "vitest";
-
 import { rudderstack } from "src/rudderstack";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
+import { expect, test, vi } from "vitest";
 
 type Request = { path: string; body: unknown };
 

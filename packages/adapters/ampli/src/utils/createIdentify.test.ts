@@ -1,7 +1,6 @@
 import { Identify } from "@amplitude/analytics-browser";
-import { expect, test } from "vitest";
-
 import { createIdentify } from "src/utils/createIdentify";
+import { expect, test } from "vitest";
 
 const nest = (layers: number, leaf: unknown): unknown =>
   layers === 0 ? leaf : { next: nest(layers - 1, leaf) };

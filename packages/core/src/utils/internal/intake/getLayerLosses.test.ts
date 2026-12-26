@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getLayerLosses } from "src/utils/internal/intake/getLayerLosses";
+import { expect, test } from "vitest";
 
 test("the losses of a layer are every key's losses, in the layer's order", () => {
   expect(

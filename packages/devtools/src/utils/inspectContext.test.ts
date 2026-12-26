@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { inspectContext } from "src/utils/inspectContext";
+import { expect, test } from "vitest";
 
 const range = (length: number) => Array.from({ length }, (_, index) => index);
 

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getEventParameters } from "src/utils/getEventParameters";
+import { expect, test } from "vitest";
 
 const getParameters = (count: number) =>
   Object.fromEntries(

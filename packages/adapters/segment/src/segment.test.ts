@@ -1,12 +1,11 @@
 import { event, Trace } from "@priemskiyyy/trace";
 import type { TraceDiagnosticEvent } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { fakeSegment } from "src/fakeSegment.fixture";
 import { segment } from "src/segment";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
 import { MAX_EVENT_SIZE } from "src/utils/constants/limits";
 import { watchUnhandledRejections } from "src/watchUnhandledRejections.fixture";
+import { expect, test } from "vitest";
 
 type FakeSegment = ReturnType<typeof fakeSegment>;
 

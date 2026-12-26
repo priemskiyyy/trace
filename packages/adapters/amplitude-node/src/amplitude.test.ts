@@ -5,11 +5,10 @@ import type {
   TrackContext,
   TrackedEvent,
 } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { amplitude } from "src/amplitude";
 import { fakeAmplitude } from "src/fakeAmplitude.fixture";
 import { createTrackedEvent, TRACKED_EVENT } from "src/trackedEvent.fixture";
+import { expect, test } from "vitest";
 
 type FakeAmplitude = ReturnType<typeof fakeAmplitude>;
 

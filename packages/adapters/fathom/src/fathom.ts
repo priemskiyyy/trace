@@ -1,5 +1,4 @@
 import type { AnalyticsAdapter } from "@priemskiyyy/trace";
-
 import type { FathomAdapterOptions } from "src/types/FathomAdapterOptions";
 import type { FathomLike } from "src/types/FathomLike";
 import { getFathomEvent } from "src/utils/getFathomEvent";

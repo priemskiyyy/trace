@@ -3,7 +3,6 @@ import type { Destinations, TraceSchema } from "@priemskiyyy/trace";
 import { createMockAdapter } from "@priemskiyyy/trace/mock";
 import { flushSync, hydrate, unmount } from "svelte";
 import { afterEach, expect, test, vi } from "vitest";
-
 import type { RegisteredEvents, RegisteredPurpose } from "../types/Register.js";
 import ViewHarness from "../utilities/ViewHarness.fixture.svelte";
 import { VIEW_MARKUP } from "./serverMarkup.fixture.js";

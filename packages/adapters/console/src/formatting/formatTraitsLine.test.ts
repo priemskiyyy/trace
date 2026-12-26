@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatTraitsLine } from "src/formatting/formatTraitsLine";
+import { expect, test } from "vitest";
 
 test.each([
   {

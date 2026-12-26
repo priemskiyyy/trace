@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getUsableId } from "src/utils/internal/identity/getUsableId";
+import { expect, test } from "vitest";
 
 test("a string with a character that is not white space is usable as it is", () => {
   expect(getUsableId("ada")).toBe("ada");

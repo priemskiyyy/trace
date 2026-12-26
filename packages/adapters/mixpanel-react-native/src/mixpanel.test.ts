@@ -1,10 +1,9 @@
 import { event, Trace, TraceError } from "@priemskiyyy/trace";
 import type { TraceDiagnosticEvent, TrackContext } from "@priemskiyyy/trace";
-import { expect, onTestFinished, test } from "vitest";
-
 import { fakeMixpanel } from "src/fakeMixpanel.fixture";
 import { mixpanel } from "src/mixpanel";
 import { createTrackedEvent, TRACKED_EVENT } from "src/trackedEvent.fixture";
+import { expect, onTestFinished, test } from "vitest";
 
 const { id: EVENT_ID, timestamp: NOW } = TRACKED_EVENT;
 const DAY = 24 * 60 * 60 * 1000;

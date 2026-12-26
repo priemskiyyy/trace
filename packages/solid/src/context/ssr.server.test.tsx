@@ -8,8 +8,6 @@ import type {
 } from "@priemskiyyy/trace";
 import { createMockAdapter } from "@priemskiyyy/trace/mock";
 import { renderToString } from "solid-js/web";
-import { expect, test, vi } from "vitest";
-
 import { VIEW_MARKUP } from "src/context/serverMarkup.fixture";
 import { TraceProvider } from "src/context/TraceProvider";
 import { View } from "src/context/View.fixture";
@@ -18,6 +16,7 @@ import { useConsent } from "src/primitives/useConsent";
 import { useDestinationStatus } from "src/primitives/useDestinationStatus";
 import { useTraceStatus } from "src/primitives/useTraceStatus";
 import type { RegisteredEvents, RegisteredPurpose } from "src/types/Register";
+import { expect, test, vi } from "vitest";
 
 const create = () => {
   const mock = createMockAdapter();

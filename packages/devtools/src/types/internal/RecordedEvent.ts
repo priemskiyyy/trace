@@ -1,5 +1,4 @@
 import type { TraceDiagnosticEvent } from "@priemskiyyy/trace";
-
 import type { ContextLoss } from "src/types/internal/ContextLoss";
 import type { RecordedEventKind } from "src/types/internal/RecordedEventKind";
 

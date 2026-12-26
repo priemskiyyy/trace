@@ -1,6 +1,5 @@
 import type { DestinationOutcome } from "@priemskiyyy/trace";
 import { expect, test } from "vitest";
-
 import { formatOutcome } from "example-shared/formatting/formatOutcome";
 
 test("submitted names its evidence and the provider's reference, and never claims delivery", () => {

@@ -1,5 +1,6 @@
-import { TraceDevtools as Devtools } from "@priemskiyyy/trace-devtools";
 import { useTrace } from "@priemskiyyy/trace-vue";
+import type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
+import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
 import {
   defineComponent,
   h,
@@ -8,9 +9,7 @@ import {
   shallowRef,
   watch,
 } from "vue";
-
-import type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
-import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
+import { TraceDevtools as Devtools } from "@priemskiyyy/trace-devtools";
 
 export type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
 

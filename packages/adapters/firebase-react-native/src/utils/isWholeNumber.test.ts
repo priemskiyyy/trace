@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isWholeNumber } from "src/utils/isWholeNumber";
+import { expect, test } from "vitest";
 
 test("a whole number a signed 64-bit integer holds is whole", () => {
   expect(

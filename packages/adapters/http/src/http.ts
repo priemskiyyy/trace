@@ -1,5 +1,4 @@
 import type { AnalyticsAdapter } from "@priemskiyyy/trace";
-
 import type { HttpAdapterOptions } from "src/types/HttpAdapterOptions";
 
 /**

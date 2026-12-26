@@ -1,5 +1,4 @@
 import { TraceError } from "@priemskiyyy/trace";
-
 import type { AmplitudeAdapterOptions } from "src/types/AmplitudeAdapterOptions";
 import type { AmplitudeEventOptions } from "src/types/AmplitudeEventOptions";
 import type { AmplitudeLike } from "src/types/AmplitudeLike";

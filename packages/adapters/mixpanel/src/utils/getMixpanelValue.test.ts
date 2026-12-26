@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getMixpanelValue } from "src/utils/getMixpanelValue";
+import { expect, test } from "vitest";
 
 const range = (count: number) =>
   Array.from({ length: count }, (_, index) => index);

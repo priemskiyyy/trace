@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { devtoolsReducer } from "src/utils/devtoolsReducer";
+import { expect, test } from "vitest";
 
 test("opening and closing move focus and remember the newest event shown before closing", () => {
   const opened = devtoolsReducer(

@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { createProcessingBarrier } from "src/utils/createProcessingBarrier";
+import { expect, test, vi } from "vitest";
 
 const WITHDRAWN = expect.objectContaining({
   name: "TraceError",

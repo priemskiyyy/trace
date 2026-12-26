@@ -3,7 +3,6 @@ import type {
   AmplitudeLike,
   IdentityPlugin,
 } from "@priemskiyyy/trace-amplitude";
-
 import type { ProviderCall } from "example-shared/simulated/types/ProviderCall";
 import { createEventLog } from "example-shared/utils/createEventLog";
 import { createValueStore } from "example-shared/utils/createValueStore";

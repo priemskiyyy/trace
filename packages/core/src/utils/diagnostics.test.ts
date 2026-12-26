@@ -1,10 +1,9 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { Receipt } from "src/types/Receipt";
 import type { TraceDiagnosticEvent } from "src/types/TraceDiagnosticEvent";
 import { event } from "src/utils/event";
 import { Trace } from "src/utils/Trace";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -478,7 +477,7 @@ test("a track dropped as reentrant inside an events listener or an adapter call 
   });
 
   const trace = new Trace({ events, destinations: { product: mock.adapter } });
-  const dropped: Array<{ event: string | null; context: unknown }> = [];
+  const dropped: { event: string | null; context: unknown }[] = [];
 
   trace.diagnostics.events.subscribe(({ type, event: tracked, context }) => {
     if (type === "event dropped") {
@@ -509,7 +508,7 @@ test("a diagnostics listener that tracks on every diagnostic makes one track, dr
     destinations: { product: createMockAdapter().adapter },
   });
 
-  const heard: Array<{ type: string; event: string | null }> = [];
+  const heard: { type: string; event: string | null }[] = [];
   const receipts: Receipt[] = [];
 
   trace.diagnostics.events.subscribe(({ type, event: tracked }) => {

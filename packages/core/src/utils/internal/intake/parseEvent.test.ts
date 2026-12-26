@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import type { EventDefinition } from "src/types/EventDefinition";
 import { event } from "src/utils/event";
 import { parseEvent } from "src/utils/internal/intake/parseEvent";
+import { expect, test } from "vitest";
 
 const searchPerformed: EventDefinition<unknown, unknown> = event<{
   query: string;

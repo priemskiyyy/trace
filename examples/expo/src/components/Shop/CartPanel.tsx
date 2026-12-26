@@ -7,7 +7,6 @@ import { createOrderPayload } from "example-shared/boutique/checkout/createOrder
 import { formatMoney } from "example-shared/formatting/formatMoney";
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
 import { Button } from "src/components/Button/Button";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";

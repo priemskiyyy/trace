@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSentSize } from "src/utils/getSentSize";
+import { expect, test } from "vitest";
 
 test("the size is the UTF-8 bytes of the JSON mixpanel-react-native sends", () => {
   expect(getSentSize({ city: "Zürich", visits: 3 })).toBe(29);

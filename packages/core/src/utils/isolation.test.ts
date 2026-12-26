@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MockIdentityCall } from "src/mock/types/MockIdentityCall";
 import type { Receipt } from "src/types/Receipt";
@@ -9,6 +7,7 @@ import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { event } from "src/utils/event";
 import { Trace } from "src/utils/Trace";
 import { TraceError } from "src/utils/TraceError";
+import { expect, test } from "vitest";
 
 type Identity = TrackedEvent["identity"];
 

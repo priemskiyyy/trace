@@ -1,5 +1,4 @@
 import type { TraceStatus } from "@priemskiyyy/trace";
-
 import { TraceIcon } from "src/components/TraceIcon";
 import { useAutoFocus } from "src/hooks/useAutoFocus";
 

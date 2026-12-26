@@ -1,10 +1,9 @@
 import { createInstance, Identify, Types } from "@amplitude/analytics-browser";
 import { event, Trace, TraceError } from "@priemskiyyy/trace";
 import type { TrackContext, TrackedEvent } from "@priemskiyyy/trace";
-import { expect, onTestFinished, test, vi } from "vitest";
-
 import { amplitude } from "src/amplitude";
 import { identityPlugin } from "src/identityPlugin";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 const ADA_EVENT_ID = "0b5f6c9e-8f1a-4c2d-9a3b-2f6e1d4c7a88";
 const TIMESTAMP = 1_767_225_600_000;

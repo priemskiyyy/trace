@@ -4,10 +4,9 @@ import type {
   TrackContext,
   TrackedEvent,
 } from "@priemskiyyy/trace";
-import { expect, onTestFinished, test } from "vitest";
-
 import { fakePostHog } from "src/fakePostHog.fixture";
 import { posthog } from "src/posthog";
+import { expect, onTestFinished, test } from "vitest";
 
 const EVENT_ID = "0b5f6c9e-8f1a-4c2d-9a3b-2f6e1d4c7a88";
 const TIMESTAMP = 1_767_225_600_000;

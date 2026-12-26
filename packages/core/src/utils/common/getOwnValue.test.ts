@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getOwnValue } from "src/utils/common/getOwnValue";
+import { expect, test } from "vitest";
 
 test("an own value is read, even under a prototype key's name, and an absent or inherited key reads as undefined", () => {
   const record: Record<string, unknown> = { plan: "pro", role: null };

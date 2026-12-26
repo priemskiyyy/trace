@@ -1,5 +1,4 @@
 import { For, createMemo } from "solid-js";
-
 import { useTimeline } from "src/components/Timeline/useTimeline";
 import { formatEventKind } from "src/formatting/formatEventKind";
 import type { RecordedEventKind } from "src/types/internal/RecordedEventKind";

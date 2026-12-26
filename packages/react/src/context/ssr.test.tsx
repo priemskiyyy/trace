@@ -12,14 +12,13 @@ import { act } from "@testing-library/react";
 import { StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { expect, test, vi } from "vitest";
-
 import { TraceProvider } from "src/context/TraceProvider";
 import { spyOnTrace } from "src/hooks/spyOnTrace.fixture";
 import { useConsent } from "src/hooks/useConsent";
 import { useDestinationStatus } from "src/hooks/useDestinationStatus";
 import { useTraceStatus } from "src/hooks/useTraceStatus";
 import type { RegisteredEvents, RegisteredPurpose } from "src/types/Register";
+import { expect, test, vi } from "vitest";
 
 const create = () => {
   const mock = createMockAdapter();

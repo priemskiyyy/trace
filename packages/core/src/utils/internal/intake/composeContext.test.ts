@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import type { Layer } from "src/types/internal/Layer";
 import type { MappingLoss } from "src/types/MappingLoss";
 import { composeContext } from "src/utils/internal/intake/composeContext";
+import { expect, test } from "vitest";
 
 const entry = (value: unknown, losses: MappingLoss[] = []) => ({
   value,

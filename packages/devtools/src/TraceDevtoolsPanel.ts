@@ -1,6 +1,5 @@
 import { createComponent } from "solid-js";
 import { render } from "solid-js/web";
-
 import { EmbeddedDevtools } from "src/components/EmbeddedDevtools";
 import type { ObservedTrace } from "src/types/internal/ObservedTrace";
 import type { TraceDevtoolsPanelOptions } from "src/types/TraceDevtoolsPanelOptions";

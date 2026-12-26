@@ -1,11 +1,10 @@
 import { runInNewContext } from "node:vm";
-import { expect, test, vi } from "vitest";
-
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import type { MappingLoss } from "src/types/MappingLoss";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
 import { sanitizeValue } from "src/utils/internal/privacy/sanitizeValue";
 import { isSensitiveKey } from "src/utils/isSensitiveKey";
+import { expect, test, vi } from "vitest";
 
 const policy = (
   redact: PrivacyPolicy["redact"] = () => false,

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getChangedEntries } from "src/utils/internal/identity/getChangedEntries";
+import { expect, test } from "vitest";
 
 test("an entry is changed when its key is not held or its value differs, and an equal one is left out", () => {
   expect(

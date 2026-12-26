@@ -3,9 +3,8 @@ import { event, Trace, TraceError } from "@priemskiyyy/trace";
 import type { TrackContext, TrackedEvent } from "@priemskiyyy/trace";
 import { PostHog } from "posthog-js";
 import type { CaptureResult, PostHogConfig } from "posthog-js";
-import { beforeEach, expect, onTestFinished, test, vi } from "vitest";
-
 import { posthog } from "src/posthog";
+import { beforeEach, expect, onTestFinished, test, vi } from "vitest";
 
 const EVENT_ID = "0b5f6c9e-8f1a-4c2d-9a3b-2f6e1d4c7a88";
 const TIMESTAMP = 1_767_225_600_000;

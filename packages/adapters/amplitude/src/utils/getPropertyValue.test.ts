@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getPropertyValue } from "src/utils/getPropertyValue";
+import { expect, test } from "vitest";
 
 const nest = (objects: number, leaf: unknown) =>
   Array.from({ length: objects }).reduce<unknown>(

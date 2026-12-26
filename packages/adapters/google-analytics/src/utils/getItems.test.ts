@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getItems } from "src/utils/getItems";
+import { expect, test } from "vitest";
 
 const getCustom = (count: number) =>
   Object.fromEntries(

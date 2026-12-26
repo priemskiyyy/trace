@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import type { DestinationFlushResult } from "src/types/DestinationFlushResult";
 import { getFlushResult } from "src/utils/internal/destinations/getFlushResult";
 import { TraceError } from "src/utils/TraceError";
+import { expect, test } from "vitest";
 
 const failure = new Error("upload failed");
 

@@ -1,5 +1,3 @@
-import type React from "react";
-
 import {
   ACCOUNT_IDS,
   ACCOUNTS,
@@ -7,6 +5,7 @@ import {
 import type { AccountId } from "example-shared/boutique/users/types/AccountId";
 import { PILL_CLASS_NAME } from "example-shared/ui/styles/pillStyles";
 import { segmentStyles } from "example-shared/ui/styles/segmentStyles";
+import type React from "react";
 
 type AccountSwitcherProps = {
   account: AccountId | null;

@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { ConsentDecision } from "src/types/ConsentDecision";
 import { ConsentState } from "src/utils/internal/consent/ConsentState";
+import { expect, test } from "vitest";
 
 test("every declared purpose starts unknown, which keeps a destination that needs one closed", () => {
   const consent = new ConsentState({

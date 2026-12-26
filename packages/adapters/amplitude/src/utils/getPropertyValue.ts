@@ -1,5 +1,4 @@
 import type { MappingLoss } from "@priemskiyyy/trace";
-
 import { MAX_DEPTH, MAX_PROPERTY_LENGTH } from "src/utils/constants/limits";
 
 export const getPropertyValue = (

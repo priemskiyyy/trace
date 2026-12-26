@@ -1,6 +1,5 @@
-import type { ParentComponent } from "solid-js";
-
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type { ParentComponent } from "solid-js";
 
 type BasePanelProps = { title: string; shows: string };
 

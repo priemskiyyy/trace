@@ -1,7 +1,6 @@
 import type { TrackedEvent } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { formatTrackLine } from "src/formatting/formatTrackLine";
+import { expect, test } from "vitest";
 
 const event = (
   name: string,

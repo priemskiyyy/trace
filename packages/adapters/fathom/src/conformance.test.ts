@@ -1,5 +1,4 @@
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
-
 import { fakeFathom } from "src/fakeFathom.fixture";
 import { fathom } from "src/fathom";
 

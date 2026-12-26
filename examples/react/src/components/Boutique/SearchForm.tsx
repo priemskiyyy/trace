@@ -2,12 +2,11 @@ import { MagnifyingGlass } from "@phosphor-icons/react";
 import type { Receipt } from "@priemskiyyy/trace";
 import { useTrace } from "@priemskiyyy/trace-react";
 import clsx from "clsx";
-import type React from "react";
-import { useState } from "react";
-
 import type { BoutiqueDestination } from "example-shared/boutique/reporting/types/BoutiqueDestination";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { FIELD_CLASS_NAME } from "example-shared/ui/styles/fieldStyles";
+import { useState } from "react";
+import type React from "react";
 
 const SUGGESTIONS = ["boots", "scarf", "gift"];
 

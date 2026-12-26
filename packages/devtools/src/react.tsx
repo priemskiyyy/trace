@@ -1,16 +1,15 @@
-import {
-  TraceDevtools as Devtools,
-  TraceDevtoolsPanel as DevtoolsPanel,
-} from "@priemskiyyy/trace-devtools";
 import { useTrace } from "@priemskiyyy/trace-react";
 import { createElement, useCallback, useEffect, useState } from "react";
-
 import type { TraceDevtoolsPanelOptions } from "src/types/TraceDevtoolsPanelOptions";
 import type { TraceDevtoolsPanelProps } from "src/types/TraceDevtoolsPanelProps";
 import type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
 import type { TraceDevtoolsTheme } from "src/types/TraceDevtoolsTheme";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
 import { getPluginPanel } from "src/utils/getPluginPanel";
+import {
+  TraceDevtools as Devtools,
+  TraceDevtoolsPanel as DevtoolsPanel,
+} from "@priemskiyyy/trace-devtools";
 
 export type { TraceDevtoolsPanelProps } from "src/types/TraceDevtoolsPanelProps";
 export type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";

@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createTrackedEvent } from "src/trackedEvent.fixture";
 import { getEventLosses } from "src/utils/getEventLosses";
+import { expect, test } from "vitest";
 
 test("an event whose properties and context Heap keeps as they are loses only its timestamp", () => {
   expect(

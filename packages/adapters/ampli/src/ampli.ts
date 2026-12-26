@@ -1,6 +1,5 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { AnalyticsAdapter } from "@priemskiyyy/trace";
-
 import type { AmpliAdapterOptions } from "src/types/AmpliAdapterOptions";
 import type { AmpliLike } from "src/types/AmpliLike";
 import { createIdentify } from "src/utils/createIdentify";

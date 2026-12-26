@@ -1,7 +1,6 @@
 import type { TrackedEvent } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { describeTrackedEvent } from "src/utils/describeTrackedEvent";
+import { expect, test } from "vitest";
 
 const SECRET = "sk_live_12345";
 

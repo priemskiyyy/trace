@@ -2,7 +2,6 @@ import type {
   TraceDiagnosticEvent,
   TraceDiagnosticType,
 } from "@priemskiyyy/trace";
-
 import type { RecordedEventKind } from "src/types/internal/RecordedEventKind";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 

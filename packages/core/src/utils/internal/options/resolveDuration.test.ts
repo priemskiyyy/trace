@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { resolveDuration } from "src/utils/internal/options/resolveDuration";
+import { expect, test } from "vitest";
 
 test("a duration left undefined takes its default", () => {
   expect(resolveDuration("timeout", undefined, 5_000)).toBe(5_000);

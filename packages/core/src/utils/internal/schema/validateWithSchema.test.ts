@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { StandardSchema } from "src/types/StandardSchema";
 import { validateWithSchema } from "src/utils/internal/schema/validateWithSchema";
+import { expect, test } from "vitest";
 
 const schemaOf = <TOutput>(
   validate: StandardSchema<unknown, TOutput>["~standard"]["validate"],

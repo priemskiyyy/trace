@@ -1,6 +1,5 @@
 import { createEffect, onCleanup } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import type { ObservedTrace } from "src/types/internal/ObservedTrace";
 import type { EventLog } from "src/utils/EventLog";
 

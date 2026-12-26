@@ -1,5 +1,4 @@
 import type { TrackedEvent } from "@priemskiyyy/trace";
-
 import type { Ga4Event } from "src/types/Ga4Event";
 
 /**

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getAmplitudeIdentity } from "src/utils/getAmplitudeIdentity";
+import { expect, test } from "vitest";
 
 test("a user and a visitor id travel together, so Amplitude links the visitor's device to the user", () => {
   expect(getAmplitudeIdentity({ id: "user-ada" }, "visitor-7")).toStrictEqual({

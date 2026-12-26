@@ -4,10 +4,9 @@ import type { TrackContext, TrackedEvent } from "@priemskiyyy/trace";
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
 import mixpanelBrowser from "mixpanel-browser";
 import type { BeforeSendHookPayload, Config } from "mixpanel-browser";
-import { afterEach, beforeAll, expect, test, vi } from "vitest";
-
 import { mixpanel } from "src/mixpanel";
 import { createTrackedEvent, TRACKED_EVENT } from "src/trackedEvent.fixture";
+import { afterEach, beforeAll, expect, test, vi } from "vitest";
 
 type Request = { endpoint: string; data: unknown };
 

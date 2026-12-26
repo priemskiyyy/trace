@@ -2,10 +2,9 @@ import type {
   TraceDiagnosticEvent,
   TraceDiagnosticType,
 } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import type { RecordedEventKind } from "src/types/internal/RecordedEventKind";
 import { getEventKind } from "src/utils/getEventKind";
+import { expect, test } from "vitest";
 
 const CLOSED_LIST: [
   TraceDiagnosticType,

@@ -1,10 +1,9 @@
 import { Identify } from "@amplitude/analytics-browser";
 import { TraceError } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { fakeAmplitude } from "src/fakeAmplitude.fixture";
 import { identityPlugin } from "src/identityPlugin";
 import { applyGroup } from "src/utils/applyGroup";
+import { expect, test } from "vitest";
 
 const setUp = () => {
   const fake = fakeAmplitude();

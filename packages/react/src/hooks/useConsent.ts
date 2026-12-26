@@ -1,6 +1,5 @@
 import type { ConsentDecision } from "@priemskiyyy/trace";
 import { useMemo } from "react";
-
 import { useObservableValue } from "src/hooks/internal/useObservableValue";
 import { useTrace } from "src/hooks/useTrace";
 import type { RegisteredPurpose } from "src/types/Register";

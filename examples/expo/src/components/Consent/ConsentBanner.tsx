@@ -1,7 +1,6 @@
 import { useConsent, useTrace } from "@priemskiyyy/trace-react";
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
 import { Button } from "src/components/Button/Button";
 
 export const ConsentBanner: React.FunctionComponent = () => {

@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import type { Layer } from "src/types/internal/Layer";
 import type { MappingLoss } from "src/types/MappingLoss";
 import { keepLosses } from "src/utils/internal/intake/keepLosses";
+import { expect, test } from "vitest";
 
 test("each key keeps the losses it arrived with last, a key that arrives without any forgets its own, and other keys are left alone", () => {
   const redacted: MappingLoss[] = [

@@ -3,10 +3,6 @@ import type { Destinations, TraceSchema } from "@priemskiyyy/trace";
 import { createMockAdapter } from "@priemskiyyy/trace/mock";
 import type { MockAdapterOptions } from "@priemskiyyy/trace/mock";
 import { mount } from "@vue/test-utils";
-import { afterEach, expect, test, vi } from "vitest";
-import { defineComponent, h, nextTick, onMounted, shallowRef } from "vue";
-import type { Component } from "vue";
-
 import { spyOnTrace } from "src/composables/spyOnTrace.fixture";
 import { useConsent } from "src/composables/useConsent";
 import { useDestinationStatus } from "src/composables/useDestinationStatus";
@@ -18,6 +14,9 @@ import type {
   RegisteredPurpose,
   RegisteredTrace,
 } from "src/types/Register";
+import { afterEach, expect, test, vi } from "vitest";
+import type { Component } from "vue";
+import { defineComponent, h, nextTick, onMounted, shallowRef } from "vue";
 
 const views = new Set<{ unmount: () => void }>();
 

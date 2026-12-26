@@ -1,5 +1,4 @@
 import type { TraitsUpdate } from "@priemskiyyy/trace";
-
 import type { AmplitudeIdentifyLike } from "src/types/AmplitudeIdentifyLike";
 import {
   MAX_DEPTH,

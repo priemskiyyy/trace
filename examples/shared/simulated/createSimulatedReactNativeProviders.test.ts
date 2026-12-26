@@ -1,5 +1,4 @@
 import { afterEach, expect, test, vi } from "vitest";
-
 import { createSimulatedReactNativeProviders } from "example-shared/simulated/createSimulatedReactNativeProviders";
 
 afterEach(() => {

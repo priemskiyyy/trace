@@ -1,9 +1,8 @@
 import { TraceError } from "@priemskiyyy/trace";
-import { inject } from "vue";
-import type { ComputedRef } from "vue";
-
 import { TRACE_CONTEXT } from "src/context/TraceContext";
 import type { RegisteredTrace } from "src/types/Register";
+import { inject } from "vue";
+import type { ComputedRef } from "vue";
 
 /**
  * Returns the nearest provider's Trace as a computed ref, starting and

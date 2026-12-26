@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-
 import { getCartTotal } from "example-shared/boutique/cart/getCartTotal";
 import { getProduct } from "example-shared/boutique/catalog/getProduct";
 

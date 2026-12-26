@@ -2,9 +2,8 @@ import type {
   TraceDiagnosticEvent,
   TraceDiagnosticType,
 } from "@priemskiyyy/trace";
-import { expect, test } from "vitest";
-
 import { describeContext } from "src/utils/describeContext";
+import { expect, test } from "vitest";
 
 const event = (
   type: TraceDiagnosticType,

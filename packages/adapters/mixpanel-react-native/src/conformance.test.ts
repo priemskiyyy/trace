@@ -1,5 +1,4 @@
 import { testAnalyticsAdapter } from "@priemskiyyy/trace/testing";
-
 import { fakeMixpanel } from "src/fakeMixpanel.fixture";
 import { mixpanel } from "src/mixpanel";
 

@@ -1,10 +1,9 @@
-import { expect, test, vi } from "vitest";
-
 import type { Layer } from "src/types/internal/Layer";
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
 import { prepareEvent } from "src/utils/internal/intake/prepareEvent";
 import { isSensitiveKey } from "src/utils/isSensitiveKey";
+import { expect, test, vi } from "vitest";
 
 const POLICY: PrivacyPolicy = {
   redact: isSensitiveKey,

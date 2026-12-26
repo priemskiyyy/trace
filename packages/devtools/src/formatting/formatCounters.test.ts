@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatCounters } from "src/formatting/formatCounters";
+import { expect, test } from "vitest";
 
 test("the header counts the identity generation, names the user and counts the pending receipts", () => {
   expect(

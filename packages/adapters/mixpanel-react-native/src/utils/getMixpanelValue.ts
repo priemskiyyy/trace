@@ -1,5 +1,4 @@
 import type { MappingLoss } from "@priemskiyyy/trace";
-
 import {
   MAX_LIST_ITEMS,
   MAX_NAME_LENGTH,

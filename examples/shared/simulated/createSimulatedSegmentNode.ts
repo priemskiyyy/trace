@@ -2,7 +2,6 @@ import type {
   SegmentIdentity,
   SegmentLike,
 } from "@priemskiyyy/trace-segment-node";
-
 import type { ProviderCall } from "example-shared/simulated/types/ProviderCall";
 import { createEventLog } from "example-shared/utils/createEventLog";
 

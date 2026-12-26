@@ -1,6 +1,5 @@
 import { TraceError } from "@priemskiyyy/trace";
 import type { EventDefinition } from "@priemskiyyy/trace";
-
 import type { AmpliEventClass } from "src/types/AmpliEventClass";
 import type { AmpliEvents } from "src/types/AmpliEvents";
 

@@ -14,7 +14,6 @@ import {
   XCircle,
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
-
 import type { BoutiqueDestination } from "example-shared/boutique/reporting/types/BoutiqueDestination";
 import type { OutcomeStatus } from "example-shared/boutique/reporting/types/OutcomeStatus";
 

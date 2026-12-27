@@ -43,11 +43,15 @@ const open = (
 
 const createTrace = (
   fake: FakeRudderStack,
-  options: { group?: { type: string } } = {},
+  {
+    heldUser = "keep",
+    ...options
+  }: { group?: { type: string }; heldUser?: "keep" | "reset" } = {},
 ) =>
   new Trace({
     events: { "App Opened": event() },
     destinations: { rudderstack: rudderstack({ sdk: fake.sdk, ...options }) },
+    heldUser,
   });
 
 const getThrown = (run: () => unknown) => {
@@ -450,6 +454,48 @@ test("reset clears RudderStack's user, traits and group, and its anonymous id to
   });
 });
 
+test("heldUser names the user RudderStack restored or was given, and nobody after a reset or for a new visitor", () => {
+  const fake = fakeRudderStack();
+  const session = open(fake);
+
+  expect(session.heldUser?.()).toBe(null);
+
+  fake.state.userId = "zoe";
+
+  expect(session.heldUser?.()).toBe("zoe");
+
+  session.identify?.({ user: { id: "ada" } });
+
+  expect(session.heldUser?.()).toBe("ada");
+
+  session.reset?.();
+
+  expect(session.heldUser?.()).toBe(null);
+});
+
+test("heldUser names nobody until RudderStack has loaded, which reads its storage only then", () => {
+  const fake = fakeRudderStack({ loaded: false });
+  const session = open(fake);
+
+  fake.state.userId = "zoe";
+
+  expect(session.heldUser?.()).toBe(null);
+
+  fake.sdk.load("write-key", "https://dataplane.example.test");
+
+  expect(session.heldUser?.()).toBe("zoe");
+});
+
+test("heldUser names nobody over an SDK object without getUserId", () => {
+  const fake = fakeRudderStack();
+  const session = open(fake);
+
+  fake.state.userId = "zoe";
+  Reflect.deleteProperty(fake.sdk, "getUserId");
+
+  expect(session.heldUser?.()).toBe(null);
+});
+
 test("the session has no collection, no flush and no dispose, because RudderStack offers no reversible switch or queue to drive", () => {
   const session = open();
 
@@ -562,6 +608,25 @@ test("through a Trace, a user switch resets RudderStack and its anonymous id bef
     { type: "identify", userId: "bob", context: { traits: {} } },
     { type: "track", userId: "bob", anonymousId: "anonymous-2" },
   ]);
+});
+
+test('through a Trace, with heldUser: "reset", a user RudderStack restored is reset with their anonymous id before somebody else is identified', async () => {
+  const fake = fakeRudderStack();
+
+  fake.state.userId = "zoe";
+
+  const trace = createTrace(fake, { heldUser: "reset" });
+
+  trace.start();
+  trace.user({ id: "ada" });
+  await trace.track("App Opened").settled;
+
+  expect(getMethods(fake)).toStrictEqual(["reset", "identify", "track"]);
+  expect(fake.events.at(-1)).toMatchObject({
+    userId: "ada",
+    anonymousId: "anonymous-2",
+  });
+  trace.dispose();
 });
 
 test("through a Trace, traits set while anonymous stay with the user who signs in", async () => {

@@ -46,7 +46,8 @@ const getCut = (value: unknown, maxLength: number): unknown => {
  * the event's name and uuid included.
  * A `uuid` that is not a UUID is replaced. `register` replaces
  * `$groups` whole, and `getGroups` answers the memberships held, which a test
- * can seed as posthog-js restores them from its storage. `reset` starts a new
+ * can seed as posthog-js restores them from its storage, and so it can seed
+ * the user, whom `get_property("$user_id")` answers. `reset` starts a new
  * anonymous person, clears the memberships and returns consent to the
  * configured default. `identify`
  * ignores the ids posthog-js refuses; under `cookieless_mode: "always"` opting
@@ -64,12 +65,14 @@ export const fakePostHog = ({
 }: { loaded?: boolean; config?: FakeConfig } = {}) => {
   const state: {
     distinctId: string;
+    userId: string | undefined;
     groups: Record<string, unknown>;
     groupProperties: Record<string, Properties>;
     optedOut: boolean;
     filtered: boolean;
   } = {
     distinctId: "anonymous-1",
+    userId: undefined,
     groups: {},
     groupProperties: {},
     optedOut: config.opt_out_capturing_by_default === true,
@@ -204,6 +207,7 @@ export const fakePostHog = ({
         !REFUSED_IDS.includes(id.toLowerCase())
       ) {
         state.distinctId = id;
+        state.userId = id;
       }
     },
     setPersonProperties: (properties?: Properties) => {
@@ -236,10 +240,13 @@ export const fakePostHog = ({
       state.groups = { ...properties.$groups };
     },
     getGroups: () => ({ ...state.groups }),
+    get_property: (name: string) =>
+      name === "$user_id" ? state.userId : undefined,
     reset: () => {
       calls.reset += 1;
       anonymous += 1;
       state.distinctId = `anonymous-${anonymous}`;
+      state.userId = undefined;
       state.groups = {};
       state.optedOut = sdk.config.opt_out_capturing_by_default === true;
     },

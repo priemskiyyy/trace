@@ -211,6 +211,7 @@ export const fakeAmpli = ({ loaded = true }: { loaded?: boolean } = {}) => {
       return upload({ event_type: "$identify" }, options);
     },
     getDeviceId: () => state.deviceId,
+    getUserId: () => state.userId,
     add: (plugin: IdentityPlugin) => {
       calls.client.add.push(plugin.name);
       plugins.push(plugin);

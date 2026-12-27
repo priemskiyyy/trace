@@ -15,7 +15,7 @@ import { fakeAmpli } from "src/fakeAmpli.fixture";
 import { fromAmpli } from "src/fromAmpli";
 import { identityPlugin } from "src/identityPlugin";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, expect, onTestFinished, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -456,6 +456,46 @@ test("a null nested in a trait is stripped, a trait holding a part Amplitude ref
   ]);
 });
 
+test("heldUser names the user the client restored or was given, and nobody after a reset or on a fresh install", () => {
+  const { fake, session } = open();
+
+  expect(session.heldUser?.()).toBe(null);
+
+  fake.state.userId = "zoe";
+
+  expect(session.heldUser?.()).toBe("zoe");
+
+  session.identify?.({ user: { id: "ada" } });
+
+  expect(session.heldUser?.()).toBe("ada");
+
+  session.reset?.();
+
+  expect(session.heldUser?.()).toBe(null);
+});
+
+test('through Trace, with heldUser: "reset", a user the client kept from an earlier launch gets a new device before somebody else is identified', async () => {
+  const fake = fakeAmpli();
+
+  fake.state.userId = "zoe";
+
+  const trace = new Trace({
+    events,
+    destinations: { product: createAdapter(fake) },
+    heldUser: "reset",
+    now: () => TIMESTAMP,
+  });
+
+  onTestFinished(trace.dispose);
+  trace.start();
+  trace.user({ id: "ada" });
+  await fake.drained();
+
+  expect(fake.processed).toStrictEqual([
+    { event_type: "$identify", user_id: "ada", device_id: "device-2" },
+  ]);
+});
+
 test("reset clears the user on the client and starts a new device", () => {
   const { fake, session } = open();
 
@@ -493,6 +533,7 @@ test("the generated wrapper has no group call, so a session offers none", () => 
     "identify",
     "traits",
     "reset",
+    "heldUser",
     "collection",
     "flush",
   ]);

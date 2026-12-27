@@ -790,4 +790,62 @@ export const mutants = [
     replace: '  return "keep";',
     describes: "a misspelled heldUser taken for the default",
   },
+  {
+    file: "packages/adapters/amplitude/src/amplitude.ts",
+    find: "heldUser: () => sdk.getUserId?.() ?? null,",
+    replace: "heldUser: () => sdk.getDeviceId() ?? null,",
+    describes: "amplitude: the device id answered as the user it holds",
+  },
+  {
+    file: "packages/adapters/ampli/src/ampli.ts",
+    find: "heldUser: () => sdk.client.getUserId?.() ?? null,",
+    replace: "heldUser: () => null,",
+    describes: "ampli: the user Amplitude restored kept to itself",
+  },
+  {
+    file: "packages/adapters/posthog/src/posthog.ts",
+    find: 'sdk.get_property?.("$user_id")',
+    replace: 'sdk.get_property?.("distinct_id")',
+    describes: "posthog: an anonymous person answered as the user it holds",
+  },
+  {
+    file: "packages/adapters/posthog-react-native/src/posthog.ts",
+    find: "return held === anonymous ? null : held;",
+    replace: "return held;",
+    describes:
+      "posthog-react-native: an anonymous person answered as the user it holds",
+  },
+  {
+    file: "packages/adapters/posthog-react-native/src/posthog.ts",
+    find: "      heldUser: async () => {\n        await sdk.ready();\n",
+    replace: "      heldUser: async () => {\n",
+    describes:
+      "posthog-react-native: the held user read before the client has loaded its storage",
+  },
+  {
+    file: "packages/adapters/mixpanel/src/utils/getHeldUser.ts",
+    find: 'return "before_identify" in hooks ? null : held;',
+    replace: "return held;",
+    describes:
+      "mixpanel: an id a before_identify hook rewrote answered as the user, so every launch resets",
+  },
+  {
+    file: "packages/adapters/segment/src/segment.ts",
+    find: "heldUser: () => sdk.user?.().id() ?? null,",
+    replace: "heldUser: () => null,",
+    describes: "segment: the user analytics-next restored kept to itself",
+  },
+  {
+    file: "packages/adapters/segment-react-native/src/segment.ts",
+    find: "heldUser: () => sdk.userInfo?.get().userId ?? null,",
+    replace: "heldUser: () => null,",
+    describes:
+      "segment-react-native: the user the client restored kept to itself",
+  },
+  {
+    file: "packages/adapters/rudderstack/src/rudderstack.ts",
+    find: "heldUser: () => sdk.getUserId?.() || null,",
+    replace: "heldUser: () => sdk.getUserId?.() ?? null,",
+    describes: "rudderstack: an empty id answered as the user it holds",
+  },
 ];

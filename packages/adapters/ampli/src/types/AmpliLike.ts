@@ -30,6 +30,8 @@ export type AmpliLike = {
     ): { promise: Promise<unknown> };
     /** The device Amplitude files the next call under, `undefined` until its init has finished. */
     getDeviceId: () => string | undefined;
+    /** The user Amplitude holds, one it restored from an earlier launch included, and `undefined` for an anonymous visitor. */
+    getUserId?: () => string | undefined;
     /** Clears the user id and starts a new device id. */
     reset: () => void;
     setOptOut: (optOut: boolean) => void;

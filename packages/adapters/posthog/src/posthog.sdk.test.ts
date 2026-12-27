@@ -251,6 +251,34 @@ test("leaving one group keeps the memberships the real SDK restored from an earl
   expect(sdk.getGroups()).toStrictEqual({ project: "p1" });
 });
 
+test("the real SDK names the person it stored in an earlier page load, never an anonymous one, and forgets them at a reset", () => {
+  const load = () => {
+    const { sdk } = createPostHog({
+      persistence: "localStorage",
+      persistence_name: "held-user",
+      bootstrap: {},
+    });
+
+    return { sdk, session: posthog({ sdk }).open() };
+  };
+
+  const before = load();
+
+  expect(before.session.heldUser?.()).toBe(null);
+
+  before.session.identify?.({ user: { id: "zoe" } });
+
+  const { sdk, session } = load();
+
+  expect(sdk.get_distinct_id()).toBe("zoe");
+  expect(session.heldUser?.()).toBe("zoe");
+
+  session.reset?.();
+
+  expect(sdk.get_distinct_id()).not.toBe("zoe");
+  expect(session.heldUser?.()).toBe(null);
+});
+
 test("the real SDK's receipt names the event by the uuid posthog-js sends, a new one once it has cut the event's uuid past properties_string_max_length", () => {
   const { sdk, events } = createPostHog({ properties_string_max_length: 20 });
   const session = posthog({ sdk }).open();

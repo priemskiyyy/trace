@@ -83,6 +83,7 @@ export const amplitude = <TSdk extends AmplitudeLike>(
       reset: () => {
         sdk.reset();
       },
+      heldUser: () => sdk.getUserId?.() ?? null,
       collection: (enabled) => {
         sdk.setOptOut(!enabled);
       },

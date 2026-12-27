@@ -34,7 +34,8 @@ type FakeSegmentEvent =
  * listeners, as the real one does when `init` ends and when a plugin that
  * paused it resumes. `reset` forgets the user and the traits and starts a
  * new anonymous id a microtask after the call, even while calls are held, as
- * the real one writes its store only after it has read it. `enabled.set`
+ * the real one writes its store only after it has read it. `userInfo.get`
+ * answers whom it holds. `enabled.set`
  * takes effect a microtask after the call, as the real store applies it, and
  * while `enabled` is `false` the client drops `track`, `identify` and `group`
  * at the call. Every call answers a promise that settles on a later microtask
@@ -152,6 +153,9 @@ export const fakeSegment = ({
           listeners.delete(callback);
         };
       },
+    },
+    userInfo: {
+      get: () => ({ userId: state.userId, anonymousId: state.anonymousId }),
     },
     enabled: {
       set: (value: boolean | ((enabled: boolean) => boolean)) => {

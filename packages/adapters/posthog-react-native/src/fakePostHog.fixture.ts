@@ -39,7 +39,8 @@ const getGroups = (value: unknown): Groups => {
  * recording every call with its arguments in order. `state` is what its
  * storage holds. Like the real client it loads that storage after it is
  * created: until `finishLoading()`, `ready()` waits, `getPersistedProperty`
- * reads nothing and every other call waits in call order, as `wrap` makes
+ * reads nothing, `getDistinctId` and `getAnonymousId` answer an empty text and
+ * every other call waits in call order, as `wrap` makes
  * them. `capture` answers nothing and queues the event under the person the
  * client holds, over its `$groups`, unless it is opted out; a `$groups`
  * property registers memberships, `$session_id` is the client's own, and a
@@ -276,6 +277,8 @@ export const fakePostHog = ({
         }
       });
     },
+    getDistinctId: () => (isLoaded ? getDistinctId() : ""),
+    getAnonymousId: () => (isLoaded ? (state.anonymousId ?? "") : ""),
     getPersistedProperty: (key: string) => {
       record("getPersistedProperty", key);
 

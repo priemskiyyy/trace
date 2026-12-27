@@ -50,6 +50,8 @@ export type SegmentLike = {
   group(id: string, traits?: Record<string, unknown>): Promise<void>;
   /** Forgets the user and the traits and starts a new anonymous id, settling once it has. */
   reset: () => Promise<void>;
+  /** Whom the client holds, restored from its storage by the time it is ready; an anonymous user has no `userId`. */
+  userInfo?: { get: () => { userId?: string | undefined } };
   /** Stops the client from queueing any event while it is `false`, a setting it keeps across launches. */
   enabled: { set: (enabled: boolean) => boolean | Promise<boolean> };
   /** Uploads the queue and settles after the attempt, keeping what failed for a retry; it never rejects. */

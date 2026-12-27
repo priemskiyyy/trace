@@ -101,6 +101,18 @@ export const posthog = <TSdk extends PostHogLike>({
           await applyCollection(sdk, !wasOptedOut);
         }
       },
+      heldUser: async () => {
+        await sdk.ready();
+
+        const held = sdk.getDistinctId?.();
+        const anonymous = sdk.getAnonymousId?.();
+
+        if (held === undefined || anonymous === undefined) {
+          return null;
+        }
+
+        return held === anonymous ? null : held;
+      },
       collection: async (enabled) => {
         collection = enabled;
         await sdk.ready();

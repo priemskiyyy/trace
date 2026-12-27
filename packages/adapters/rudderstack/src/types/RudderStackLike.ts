@@ -31,6 +31,8 @@ export type RudderStackLike = {
     id: string,
     traits: Record<string, unknown> | null | undefined,
   ): unknown;
+  /** The user it holds, one from an earlier page load included, an empty text while it holds nobody, and nothing until it has loaded. */
+  getUserId?: () => string | null | undefined;
   /** Clears what `entries` marks true, and by default everything but the anonymous id. */
   reset: (options: {
     entries: {

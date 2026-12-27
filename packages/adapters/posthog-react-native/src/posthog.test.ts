@@ -32,7 +32,10 @@ const open = (fake: FakePostHog = fakePostHog()) =>
 
 const createTrace = (
   fake: FakePostHog,
-  options: { consent?: { product: ["analytics"] } } = {},
+  options: {
+    consent?: { product: ["analytics"] };
+    heldUser?: "keep" | "reset";
+  } = {},
 ) => {
   const trace = new Trace({
     events,
@@ -413,6 +416,70 @@ test("an id PostHog refuses, or one it would shorten, rejects the identify and n
     }),
   );
   expect(getMethods(fake)).toStrictEqual(["ready", "ready"]);
+});
+
+test("heldUser waits for the client's storage, then names the user it held, and nobody after a reset", async () => {
+  const fake = fakePostHog({ loaded: false });
+  const session = open(fake);
+
+  fake.state.anonymousId = "anonymous-0";
+  fake.state.distinctId = "zoe";
+
+  const answers: unknown[] = [];
+
+  const asking = Promise.resolve(session.heldUser?.()).then((held) => {
+    answers.push(held);
+  });
+
+  await new Promise((resolve) => setTimeout(resolve, 0));
+
+  expect(answers).toStrictEqual([]);
+
+  fake.finishLoading();
+  await asking;
+
+  expect(answers).toStrictEqual(["zoe"]);
+
+  await session.reset?.();
+
+  expect(await session.heldUser?.()).toBe(null);
+});
+
+test.each(["getDistinctId", "getAnonymousId"])(
+  "heldUser names nobody over a client without %s, because only both together tell a user from a visitor",
+  async (name) => {
+    const fake = fakePostHog();
+    const session = open(fake);
+
+    fake.state.distinctId = "zoe";
+    Reflect.deleteProperty(fake.sdk, name);
+
+    expect(await session.heldUser?.()).toBe(null);
+  },
+);
+
+test('through Trace, with heldUser: "reset", a user the storage still held is reset before somebody else is identified, and no event overtakes it', async () => {
+  const fake = fakePostHog({ loaded: false });
+
+  fake.state.anonymousId = "anonymous-0";
+  fake.state.distinctId = "zoe";
+  fake.state.groups = { company: "zoe's" };
+
+  const trace = createTrace(fake, { heldUser: "reset" });
+
+  trace.start();
+  trace.user({ id: "ada" });
+
+  const receipt = trace.track("Note Added", { note: "hello" });
+
+  fake.finishLoading();
+  await receipt.settled;
+
+  expect(getNotes(fake)).toStrictEqual([["hello", "ada"]]);
+  expect(getMethods(fake).filter((method) => method !== "ready")).toStrictEqual(
+    ["reset", "identify", "capture"],
+  );
+  expect(fake.queue.at(-1)?.properties).not.toHaveProperty("$groups");
 });
 
 test("a membership is PostHog's group, and leaving one registers the memberships the client holds without it", async () => {

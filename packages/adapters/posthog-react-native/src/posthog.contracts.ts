@@ -11,6 +11,8 @@ import type { PostHogLike } from "src/types/PostHogLike";
 type ModelledMember =
   | "isDisabled"
   | "ready"
+  | "getDistinctId"
+  | "getAnonymousId"
   | "capture"
   | "identify"
   | "setPersonProperties"
@@ -34,6 +36,12 @@ declare const nodeClient: PostHogNode;
 export const sdk: PostHogLike = client;
 export const instance: PostHogLike = new PostHog("phc_project_api_key");
 
+expectTypeOf<NonNullable<PostHogLike["getDistinctId"]>>().toEqualTypeOf<
+  PostHog["getDistinctId"]
+>();
+expectTypeOf<NonNullable<PostHogLike["getAnonymousId"]>>().toEqualTypeOf<
+  PostHog["getAnonymousId"]
+>();
 expectTypeOf<FakeSdk>().toExtend<PostHogLike>();
 expectTypeOf<keyof FakeSdk>().toExtend<keyof PostHog>();
 expectTypeOf<FakeSdk>().toExtend<Pick<PostHog, ModelledMember>>();

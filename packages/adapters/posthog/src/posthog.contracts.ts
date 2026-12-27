@@ -17,6 +17,7 @@ type ModelledMember =
   | "unsetPersonProperties"
   | "group"
   | "getGroups"
+  | "get_property"
   | "register"
   | "reset"
   | "opt_in_capturing"
@@ -30,6 +31,9 @@ declare const nodeClient: PostHogNode;
 export const sdk: PostHogLike = posthogJs;
 export const instance: PostHogLike = new PostHog();
 
+expectTypeOf<PostHog["get_property"]>().toExtend<
+  NonNullable<PostHogLike["get_property"]>
+>();
 expectTypeOf<FakeSdk>().toExtend<PostHogLike>();
 expectTypeOf<FakeSdk>().toExtend<Pick<PostHog, ModelledMember>>();
 expectTypeOf<FakeSdk["config"]>().toExtend<

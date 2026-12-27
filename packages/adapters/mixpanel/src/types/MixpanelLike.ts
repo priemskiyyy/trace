@@ -32,6 +32,10 @@ export type MixpanelLike = {
   track: (name: string, properties: Record<string, unknown>) => unknown;
   /** Answers -1 when Mixpanel refuses the id: one that starts with `$device:`, or one a `before_identify` hook answers `undefined` for. */
   identify: (id: string) => -1 | undefined;
+  /** Under `$user_id`, the id the last `identify` kept, one from an earlier page load included, and nothing for a visitor who never signed in. */
+  get_property?: (name: string) => unknown;
+  /** Under `hooks`, the hooks `init` was given. */
+  get_config?: (name: "hooks") => unknown;
   people: {
     set: (properties: Record<string, unknown>) => void;
     unset: (names: string[]) => void;

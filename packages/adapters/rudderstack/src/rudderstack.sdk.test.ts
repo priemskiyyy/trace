@@ -101,6 +101,10 @@ rudderstack({ sdk: rudderanalytics })
   .open()
   .track(createTrackedEvent({ name: "Before Load" }), context);
 
+const heldBeforeLoad = rudderstack({ sdk: rudderanalytics })
+  .open()
+  .heldUser?.();
+
 rudderanalytics.load("trace-test-write-key", "https://dataplane.example.test", {
   getSourceConfig: () => ({
     source: {
@@ -314,6 +318,23 @@ test("a new group's call carries only its own traits, though the real SDK would 
     { groupId: "w_1", traits: { tier: "enterprise" } },
     { groupId: "w_2", traits: { seats: 3 } },
   ]);
+});
+
+test("the real SDK names the user it holds, never an anonymous one, nobody before it has loaded and nobody after a reset", () => {
+  const session = rudderstack({ sdk: rudderanalytics }).open();
+
+  session.reset?.();
+
+  expect(heldBeforeLoad).toBe(null);
+  expect(session.heldUser?.()).toBe(null);
+
+  session.identify?.({ user: { id: "zoe" } });
+
+  expect(session.heldUser?.()).toBe("zoe");
+
+  session.reset?.();
+
+  expect(session.heldUser?.()).toBe(null);
 });
 
 test("through a Trace, a user switch resets the real SDK and its anonymous id before the next user, so each event keeps its user", async () => {

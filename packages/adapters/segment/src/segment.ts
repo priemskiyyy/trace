@@ -78,6 +78,7 @@ export const segment = <TSdk extends SegmentLike>({
       reset: () => {
         sdk.reset();
       },
+      heldUser: () => sdk.user?.().id() ?? null,
     };
 
     if (group === undefined) {

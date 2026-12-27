@@ -84,6 +84,7 @@ export const rudderstack = <TSdk extends RudderStackLike>({
       reset: () => {
         sdk.reset(RESET_OPTIONS);
       },
+      heldUser: () => sdk.getUserId?.() || null,
     };
 
     if (group === undefined) {

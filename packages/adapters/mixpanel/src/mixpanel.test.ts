@@ -54,13 +54,19 @@ const createTrace = (
   {
     gated = false,
     now = () => NOW,
-  }: { gated?: boolean; now?: () => number } = {},
+    heldUser = "keep",
+  }: {
+    gated?: boolean;
+    now?: () => number;
+    heldUser?: "keep" | "reset";
+  } = {},
 ) =>
   new Trace({
     events: EVENTS,
     destinations: { product: mixpanel({ sdk: fake.sdk }) },
     consent: gated ? { product: ["analytics"] } : {},
     now,
+    heldUser,
   });
 
 const getThrown = (task: () => unknown) => {
@@ -860,6 +866,46 @@ test("reset leaves Mixpanel holding nobody: a new device, no user, no super prop
   expect(fake.state.queued).toEqual({ set: {}, unset: [] });
 });
 
+test("heldUser names the user Mixpanel restored or was given, and nobody after a reset or for a new visitor", () => {
+  const { session: visitor } = openSession(fakeMixpanel());
+  const { session } = openSession(fakeMixpanel({ storedUser: "zoe" }));
+
+  expect(visitor.heldUser?.()).toBe(null);
+  expect(session.heldUser?.()).toBe("zoe");
+
+  session.identify?.({ user: { id: "ada" } });
+
+  expect(session.heldUser?.()).toBe("ada");
+
+  session.reset?.();
+
+  expect(session.heldUser?.()).toBe(null);
+});
+
+test("heldUser names nobody while a before_identify hook is configured, because Mixpanel keeps the id the hook answers and not the user's", () => {
+  const { fake, session } = openSession(
+    fakeMixpanel({
+      config: { hooks: { before_identify: (id) => `hashed-${id}` } },
+    }),
+  );
+
+  session.identify?.({ user: { id: "ada" } });
+
+  expect(fake.state.persisted.$user_id).toBe("hashed-ada");
+  expect(session.heldUser?.()).toBe(null);
+});
+
+test.each(["get_property", "get_config"])(
+  "heldUser names nobody over an SDK object without %s",
+  (name) => {
+    const { fake, session } = openSession(fakeMixpanel({ storedUser: "zoe" }));
+
+    Reflect.deleteProperty(fake.sdk, name);
+
+    expect(session.heldUser?.()).toBe(null);
+  },
+);
+
 test("closing collection opts out without deleting the profile, while Mixpanel stops storing identifiers and drops what it held unsent", () => {
   const { fake, session } = openSession(fakeMixpanel({ storedUser: "ada" }));
 
@@ -1076,6 +1122,26 @@ test("through a Trace, signing out resets Mixpanel, so the next event is anonymo
     },
   ]);
   expect(fake.events.at(-1)?.properties.distinct_id).toBe("$device:device-2");
+  trace.dispose();
+});
+
+test('through a Trace, with heldUser: "reset", a user Mixpanel restored from its cookie gets a new device before somebody else is identified', async () => {
+  const fake = fakeMixpanel({ storedUser: "zoe" });
+  const trace = createTrace(fake, { heldUser: "reset" });
+
+  trace.start();
+  trace.user({ id: "ada" });
+  await trace.track("Checkout Started", {}).settled;
+
+  expect(fake.calls.map(({ method }) => method)).toEqual([
+    "reset",
+    "identify",
+    "track",
+  ]);
+  expect(fake.events.at(-1)?.properties).toMatchObject({
+    distinct_id: "ada",
+    $device_id: "device-2",
+  });
   trace.dispose();
 });
 

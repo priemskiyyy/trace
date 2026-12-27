@@ -105,6 +105,7 @@ The adapter sends the properties as they are, and heap.js drops, joins or cuts w
 - There are no groups. Heap's browser API documents none.
 - `reset` calls `resetIdentity()`, which starts a new anonymous user. Trace resets before it identifies a different user and when the user signs out, so an event of one user is never filed under the next.
 - Heap keeps its identity in a cookie across page loads. When your application signs a user out while no Trace runs, such as on another page or on the server, call `window.heap.resetIdentity()` at that boundary yourself.
+- There is no `heldUser`, so [`heldUser: "reset"`](https://github.com/priemskiyyy/trace/blob/main/docs/users.md#when-somebody-else-is-signed-in) has nothing to do here: heap.js itself starts a new user when it is given another identity than the one it kept.
 
 ## Consent
 

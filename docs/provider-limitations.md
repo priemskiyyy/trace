@@ -49,6 +49,7 @@ A destination whose SDK is not ready yet fails to start with a `TraceError` whos
 - **The `$` and `mp_` prefixes, `time`, `distinct_id`, `token`, `ip`, `alias` and `bucket` are reserved**, `omitted`, so an event can neither move to another person nor change its own time.
 - **A user id, group type or group id over 255 characters is never sent**: `identify` fails outright, and a group step throws `UNSUPPORTED`, because Mixpanel would cut it and merge two profiles that share the kept prefix.
 - **The React Native package needs `TextEncoder`** (Hermes, React Native 0.74 or later) and should run in native mode, not JavaScript mode, where accounts switch on one device.
+- **The React Native package cannot say whom Mixpanel still holds from an earlier launch**, so `heldUser: "reset"` resets nobody there; `init` with a `before_identify` hook has the same effect in the browser.
 - **The server package has no `identify` and no `reset`.** Every call and every update names its own `$user_id`.
 
 ## Segment and RudderStack

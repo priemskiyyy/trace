@@ -184,3 +184,23 @@ test.each([
     expect(stored).toEqual(kept);
   },
 );
+
+test("the real client names the user its storage kept from an earlier launch, never an anonymous one, and forgets them at a reset", async () => {
+  const storage = new Map<string, string>();
+  const before = posthog({ sdk: createRealPostHog({ storage }).sdk }).open();
+
+  expect(await before.heldUser?.()).toBe(null);
+
+  await before.identify?.({ user: { id: "zoe" } });
+
+  expect(await before.heldUser?.()).toBe("zoe");
+
+  const { sdk } = createRealPostHog({ storage });
+  const session = posthog({ sdk }).open();
+
+  expect(await session.heldUser?.()).toBe("zoe");
+
+  await session.reset?.();
+
+  expect(await session.heldUser?.()).toBe(null);
+});

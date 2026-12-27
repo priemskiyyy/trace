@@ -185,6 +185,8 @@ Each event is one `track` call: Segment's carries `{ timestamp, messageId }`, Ru
 
 `identify(user.id)` (RudderStack: `identify(user.id, {})`, so an empty update does not wipe traits it holds) moves the SDK's user; traits are `identify(traits)` with `null` removing a value. Segment and RudderStack each keep one group with no type of their own: without `group: { type }` the session has no `group` method at all, and a membership of any other type, and leaving it, are reported as unsupported steps. RudderStack clears its own group before joining a new one, so an earlier group's traits never bleed into the next. `reset()` clears the user, traits, group and the anonymous id (RudderStack needs `{ entries: { anonymousId: true } }` to match this, since its own default keeps it).
 
+In the browser and on React Native, the session says whom Segment or RudderStack still holds from an earlier page load or launch, so with [`heldUser: "reset"`](../users.md#when-somebody-else-is-signed-in) that user is reset before somebody else is identified. RudderStack answers only once it has loaded, so start Trace from `rudderanalytics.ready(...)` when you use it.
+
 ## Consent
 
 analytics-next and analytics-node have no switch after they load, so these sessions have no `collection`; Trace's own gating still holds, because it never hands Segment an event while consent is closed. Load analytics-next only once consent allows it, or with `disableClientPersistence: true` to store no identifier until then. Segment on React Native does have a switch, `client.enabled.set(...)`, which Trace flips as purposes change. RudderStack's `preConsent` mode buffers what it collects until your banner calls `consent()`; there is no way back into it, so this session has no `collection` either.

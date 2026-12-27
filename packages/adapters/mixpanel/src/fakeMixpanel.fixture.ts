@@ -24,7 +24,10 @@ type Persisted = { distinct_id: string; $device_id: string } & Properties;
 type FakeConfig = {
   batch_requests?: boolean;
   opt_out_tracking_by_default?: boolean;
-  hooks?: { before_send_events?: (payload: Payload) => Payload | null };
+  hooks?: {
+    before_identify?: (id: string) => string | null;
+    before_send_events?: (payload: Payload) => Payload | null;
+  };
 };
 
 const EVENT_DEFAULTS = Object.freeze({
@@ -83,8 +86,9 @@ const truncate = (value: unknown): unknown => {
  * people and group updates drop the names the SDK writes itself
  * (`$distinct_id`, `$token`, `$device_id`, `$user_id`,
  * `$had_persisted_distinct_id`, `$group_key`, `$group_id`) without a word.
- * `identify` refuses a `$device:` id with -1 and tracks `$identify` whenever
- * the id changes. `set_group` registers a super property and sets it on the
+ * `identify` runs the `before_identify` hook, refuses a `$device:` id with -1,
+ * keeps any other under `$user_id`, which `get_property` reads, and tracks
+ * `$identify` whenever the id changes. `set_group` registers a super property and sets it on the
  * profile, and `remove_group` leaves a stray `group_key` super property.
  * `reset` forgets the user, the super properties and the queue. Opting out
  * deletes the profile and stops storing identifiers unless told otherwise, and
@@ -126,7 +130,7 @@ export const fakeMixpanel = ({
     requestFails: boolean;
   } = {
     token: "fake-token",
-    config: { batch_requests: true, ...config },
+    config: { batch_requests: true, hooks: {}, ...config },
     persisted:
       storedUser === undefined
         ? createDevice()
@@ -265,9 +269,16 @@ export const fakeMixpanel = ({
 
       return capture(name, properties);
     },
-    identify: (id: string) => {
-      record("identify", id);
+    identify: (given: string) => {
+      record("identify", given);
       assertLoaded();
+
+      const hook = state.config.hooks?.before_identify;
+      const id = hook === undefined ? given : hook(given);
+
+      if (id === null) {
+        return -1;
+      }
 
       const previous = state.persisted.distinct_id;
 
@@ -299,6 +310,16 @@ export const fakeMixpanel = ({
       }
 
       return undefined;
+    },
+    get_property: (name: string) => {
+      assertLoaded();
+
+      return state.persisted[name];
+    },
+    get_config: (name: "hooks") => {
+      assertLoaded();
+
+      return state.config[name];
     },
     register: (properties: Properties) => {
       record("register", properties);

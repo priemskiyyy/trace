@@ -29,6 +29,8 @@ export type SegmentLike = {
   identify: (idOrTraits: string | Record<string, unknown>) => Promise<unknown>;
   /** Keeps one group: a new id replaces the group and its traits. */
   group: (id: string, traits: Record<string, unknown>) => Promise<unknown>;
+  /** Its `id` answers the user it holds, one from an earlier page load included, and `null` for a visitor who never signed in. */
+  user?: () => { id: () => string | null | undefined };
   /** Forgets the user, the anonymous id, the traits and the group. */
   reset: () => unknown;
 };

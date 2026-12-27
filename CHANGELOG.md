@@ -75,11 +75,19 @@
 - Wrappers under `./react`, `./vue`, `./solid` and `./svelte` that read the Trace from their provider.
 - Requires `@priemskiyyy/trace` 0.1 and Svelte 5.29 where the Svelte wrapper is used.
 
+## @priemskiyyy/trace-ampli Unreleased
+
+- Says whom Amplitude still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in).
+
 ## @priemskiyyy/trace-ampli 0.1.0 - 2026-10-30
 
 - First release. `fromAmpli` declares events from the Ampli wrapper Amplitude generated from your tracking plan, so canonical names, required and optional properties, literal unions and generated constants are never redefined.
 - You pass in the `ampli` object your application loaded; the package imports no SDK.
 - Requires `@priemskiyyy/trace` 0.1.
+
+## @priemskiyyy/trace-amplitude Unreleased
+
+- Says whom Amplitude still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in), in the browser and on React Native.
 
 ## @priemskiyyy/trace-amplitude 0.1.1 - 2026-12-14
 
@@ -95,6 +103,10 @@
 - First release, for `@amplitude/analytics-node`. A server builds one Trace per request or job over the shared SDK; each event is one `track` call for its user and the visitor's device, with its time and its id as `insert_id`, and traits and groups become `identify`, `setGroup` and `groupIdentify` calls for the same ids.
 - Requires `@priemskiyyy/trace` 0.1.
 
+## @priemskiyyy/trace-posthog Unreleased
+
+- Says whom posthog-js still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in). An anonymous person is nobody.
+
 ## @priemskiyyy/trace-posthog 0.1.1 - 2026-12-14
 
 - Ships the `posthog-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
@@ -109,10 +121,18 @@
 - First release, for posthog-node. A server builds one Trace per request or job over the shared client; each event is one `capture` for its user or the visitor's anonymous id, with its memberships as groups, its time and its id as `uuid`, and a sign-in merges the visitor into the user.
 - Requires `@priemskiyyy/trace` 0.1.
 
+## @priemskiyyy/trace-posthog-react-native Unreleased
+
+- Says whom the client still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in), once its storage is loaded. An anonymous person is nobody.
+
 ## @priemskiyyy/trace-posthog-react-native 0.1.0 - 2026-10-30
 
 - First release, for posthog-react-native. Maps each event as `@priemskiyyy/trace-posthog` does, waiting until the client has loaded its storage before it captures.
 - Requires `@priemskiyyy/trace` 0.1.
+
+## @priemskiyyy/trace-mixpanel Unreleased
+
+- Says whom Mixpanel still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in). Answers nobody while `init` has a `before_identify` hook, which hands Mixpanel another id than yours.
 
 ## @priemskiyyy/trace-mixpanel 0.1.0 - 2026-10-30
 
@@ -129,6 +149,10 @@
 - First release, for mixpanel-react-native. Each event is one `track` call carrying its time and its id, and the user, their traits and their group memberships become Mixpanel's own identify, profile and group calls.
 - Requires `@priemskiyyy/trace` 0.1.
 
+## @priemskiyyy/trace-segment Unreleased
+
+- Says whom analytics-next still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in).
+
 ## @priemskiyyy/trace-segment 0.1.0 - 2026-10-30
 
 - First release, for analytics-next in the browser. Each event is one `track` call carrying its time and its id as the message id, and the user, their traits and one group type become Segment's own `identify` and `group` calls.
@@ -139,10 +163,18 @@
 - First release, for `@segment/analytics-node`. A server builds one Trace per request or job over the shared client; each event is one `track` call for its user and the visitor's anonymous id, carrying its time and its id as the message id.
 - Requires `@priemskiyyy/trace` 0.1.
 
+## @priemskiyyy/trace-segment-react-native Unreleased
+
+- Says whom the client still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in).
+
 ## @priemskiyyy/trace-segment-react-native 0.1.0 - 2026-10-30
 
 - First release, for analytics-react-native. Each event is one `track` call whose enrichment sets its time and its id as the message id, and the user, their traits and one group type become Segment's own `identify` and `group` calls.
 - Requires `@priemskiyyy/trace` 0.1.
+
+## @priemskiyyy/trace-rudderstack Unreleased
+
+- Says whom RudderStack still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in), once it has loaded.
 
 ## @priemskiyyy/trace-rudderstack 0.1.0 - 2026-10-30
 

@@ -39,6 +39,14 @@ expectTypeOf(
 export const getDistinctId =
   trace.destination("product").native?.get_distinct_id;
 
+expectTypeOf<Mixpanel["get_property"]>().toExtend<
+  NonNullable<MixpanelLike["get_property"]>
+>();
+expectTypeOf<Mixpanel["get_config"]>().toExtend<
+  NonNullable<MixpanelLike["get_config"]>
+>();
+expectTypeOf<FakeSdk["get_property"]>().toExtend<Mixpanel["get_property"]>();
+expectTypeOf<FakeSdk["get_config"]>().toExtend<Mixpanel["get_config"]>();
 expectTypeOf<FakeSdk["track"]>().toExtend<Mixpanel["track"]>();
 expectTypeOf<FakeSdk["identify"]>().toExtend<Mixpanel["identify"]>();
 expectTypeOf<FakeSdk["register"]>().toExtend<Mixpanel["register"]>();

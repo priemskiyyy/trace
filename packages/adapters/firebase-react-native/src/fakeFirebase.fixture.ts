@@ -42,15 +42,22 @@ const RESERVED_EVENT_NAMES = Object.freeze([
  * not text; any other answer is a promise that settles once the native SDK
  * ran the call, on a later microtask or, for a method `hold` names, when the
  * test releases it, and rejects with the error `state.failures` holds for its
- * method. With `state.missing`, a native call throws at once, as without the
- * native module.
+ * method. `state.userProperties` holds what the calls have set and not yet
+ * nulled, which the native SDK keeps when the application is launched again.
+ * With `state.missing`, a native call throws at once, as without the native
+ * module.
  *
  * It proves which calls the adapter makes, in which order and with which
  * arguments. It does not model the native SDKs, their queue or their uploads,
  * nor what GA4 keeps; the contracts pin its members to the real SDK's.
  */
 export const fakeFirebase = ({ hold = [] }: { hold?: string[] } = {}) => {
-  const state: { failures: Record<string, Error>; missing: boolean } = {
+  const state: {
+    userProperties: Map<string, string>;
+    failures: Record<string, Error>;
+    missing: boolean;
+  } = {
+    userProperties: new Map<string, string>(),
     failures: {},
     missing: false,
   };
@@ -135,7 +142,17 @@ export const fakeFirebase = ({ hold = [] }: { hold?: string[] } = {}) => {
         }
       }
 
-      return answer("setUserProperties");
+      return answer("setUserProperties").then(() => {
+        for (const [key, value] of Object.entries(properties)) {
+          if (typeof value === "string") {
+            state.userProperties.set(key, value);
+
+            continue;
+          }
+
+          state.userProperties.delete(key);
+        }
+      });
     },
     setAnalyticsCollectionEnabled: (
       instance: FakeAnalytics,

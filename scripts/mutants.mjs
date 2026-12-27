@@ -848,4 +848,18 @@ export const mutants = [
     replace: "heldUser: () => sdk.getUserId?.() ?? null,",
     describes: "rudderstack: an empty id answered as the user it holds",
   },
+  {
+    file: "packages/adapters/firebase-react-native/src/firebase.ts",
+    find: "const names = [...declared, ...written];",
+    replace: "const names = [...written];",
+    describes:
+      "firebase-react-native: a user property of an earlier launch left for the next user",
+  },
+  {
+    file: "packages/adapters/firebase-react-native/src/utils/readUserProperties.ts",
+    find: "if (!isUserPropertyName(name)) {",
+    replace: "if (false) {",
+    describes:
+      "firebase-react-native: a misspelled user property silently never cleared",
+  },
 ];

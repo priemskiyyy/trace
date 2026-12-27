@@ -195,6 +195,10 @@
 - First release, for Firebase Analytics on the web. Maps each event to a GA4 event as `@priemskiyyy/trace-google-analytics` does, and holds every user change until Firebase has processed the events tracked before it.
 - Requires `@priemskiyyy/trace` 0.1.
 
+## @priemskiyyy/trace-firebase-react-native Unreleased
+
+- New option `userProperties`, the names of the user properties your application sets. A reset clears them too, because the native SDK keeps user properties across launches and the adapter knows only those it set in this one. A name Firebase could not have kept throws a `TraceError` with the code `INVALID_CONFIGURATION`.
+
 ## @priemskiyyy/trace-firebase-react-native 0.1.0 - 2026-10-30
 
 - First release, for React Native Firebase's modular analytics API. Maps each event to a GA4 event as `@priemskiyyy/trace-firebase` does, and answers once the native SDK has taken each event.

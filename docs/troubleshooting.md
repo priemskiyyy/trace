@@ -82,7 +82,7 @@ Misconfiguration is the one thing Trace throws for, so you find it at startup:
 Trace has no destination named "reserach".
 ```
 
-Every such error is a `TraceError` with the code `INVALID_CONFIGURATION`, and its message names what is wrong: `events` that is not a plain object, `destinations` that is not an object of adapters, `consent` or `defaults.to` naming a destination you never configured, a `consent` entry that is not a list of purpose strings, a `redact` that is not a function, a count or duration outside its bounds, a `heldUser` other than `"keep"` or `"reset"`, or a `schema` that is present and not an object. See [what the constructor refuses](configuration.md#what-the-constructor-refuses). The bindings throw the same error when a hook is used outside its provider, and the devtools do when `mount()` is called twice.
+Every such error is a `TraceError` with the code `INVALID_CONFIGURATION`, and its message names what is wrong: `events` that is not a plain object, `destinations` that is not an object of adapters, `consent` or `defaults.to` naming a destination you never configured, a `consent` entry that is not a list of purpose strings, a `redact` that is not a function, a count or duration outside its bounds, a `heldUser` other than `"keep"` or `"reset"`, or a `schema` that is present and not an object. See [what the constructor refuses](configuration.md#what-the-constructor-refuses). The bindings throw the same error when a hook is used outside its provider, `firebase()` on React Native for a name in `userProperties` that Firebase cannot keep, and the devtools do when `mount()` is called twice.
 
 ## Status says `ready`, but nothing arrives
 

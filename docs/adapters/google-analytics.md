@@ -157,6 +157,27 @@ Each event becomes one GA4 event through `gtag("event", name, parameters)` or `l
 
 `identify` calls `setUserId` (through `gtag("config", id, { update: true, user_id })` for the gtag package); `traits` calls `setUserProperties`, `null` clearing a value. A user id over 256 characters, or a user property GA4 would ignore rather than cut (a reserved name, a nested value, text over 36 characters), is reported as an unsupported step and never sent, because GA4 ignores such a change rather than keeping part of it. There are no groups: GA4 has none. `reset` clears the user id and nulls every user property this adapter set since the last reset.
 
+React Native Firebase keeps user properties across launches, and the adapter knows only those it set in this one. Name every user property your application ever sets in `userProperties`, and each reset clears those too:
+
+```ts
+import { event } from "@priemskiyyy/trace";
+import { firebase, ga4 } from "@priemskiyyy/trace-firebase-react-native";
+import * as FirebaseAnalytics from "@react-native-firebase/analytics";
+
+const events = { signup_completed: event() };
+
+export const product = firebase({
+  sdk: FirebaseAnalytics,
+  analytics: FirebaseAnalytics.getAnalytics(),
+  map: ga4(events, {
+    signup_completed: () => ({ name: "sign_up", parameters: {} }),
+  }),
+  userProperties: ["plan", "seats"],
+});
+```
+
+A name Firebase could never have kept, too long, with a character it refuses or one Google reserves, throws a `TraceError` with the code `INVALID_CONFIGURATION`. In a browser, gtag.js holds user properties for the page only, so neither web package has the option. None of the three answers a [held user](../users.md#when-somebody-else-is-signed-in).
+
 ## Consent
 
 `collection` flips gtag.js's own `ga-disable-<measurement id>` switch on `window`, the same way in all three packages. Set `window["ga-disable-<measurement id>"] = true` before the Google tag snippet's first call (or before `getAnalytics(app)`, or in `firebase.json` on React Native) so nothing collects before Trace starts. Trace never calls `gtag("consent", ...)` or `setConsent`: Google's consent mode belongs to your consent platform, not to Trace.

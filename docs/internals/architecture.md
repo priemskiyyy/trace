@@ -81,7 +81,7 @@ An adapter is a plain `{ name, open }`, and `open` returns a session: `native` a
 12. A `track` that awaits anything account-dependent compares `context.currentGeneration()` with the event's generation.
 13. Members of `<Name>Like` use property syntax.
 14. Time comes from `context.now()`, never from the wall clock.
-15. What the types enforce is not checked again at runtime.
+15. What the types enforce is not checked again at runtime. A name in Firebase's `userProperties` is checked, because no type can say which ones Firebase keeps.
 
 Each adapter package has one entry point and this layout:
 

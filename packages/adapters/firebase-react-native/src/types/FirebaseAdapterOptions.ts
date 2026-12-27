@@ -17,4 +17,15 @@ export type FirebaseAdapterOptions<TAnalytics extends AnalyticsLike> = {
   analytics: TAnalytics;
   /** The GA4 event each Trace event becomes; `ga4()` builds it from the registry. */
   map: Ga4EventMap;
+  /**
+   * The user properties your application sets, which every reset clears: Firebase
+   * keeps them across launches, and the adapter knows only what it sent in this
+   * one.
+   *
+   * @example
+   * ```ts
+   * firebase({ sdk, analytics, map, userProperties: ["plan", "seats"] });
+   * ```
+   */
+  userProperties?: string[];
 };

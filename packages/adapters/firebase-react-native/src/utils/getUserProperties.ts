@@ -1,12 +1,6 @@
 import type { TraitsUpdate } from "@priemskiyyy/trace";
 import { MAX_USER_PROPERTY_VALUE_LENGTH } from "src/utils/constants/limits";
-import {
-  RESERVED_USER_PROPERTY_NAMES,
-  USER_PROPERTY_NAME,
-} from "src/utils/constants/names";
-
-const isUserPropertyName = (name: string) =>
-  USER_PROPERTY_NAME.test(name) && !RESERVED_USER_PROPERTY_NAMES.includes(name);
+import { isUserPropertyName } from "src/utils/isUserPropertyName";
 
 export const getUserProperties = ({ set, remove }: TraitsUpdate) => {
   const properties: Record<string, string | null> = {};

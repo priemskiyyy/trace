@@ -1,6 +1,7 @@
 import { differs, oracleProperty, pass } from "@tanstack/oracles";
 import fc from "fast-check";
 import { foldStory } from "src/laws/foldStory.fixture";
+import { LAUNCHES } from "src/laws/launches.fixture";
 import { World } from "src/laws/World.fixture";
 import type { Action } from "src/laws/World.fixture";
 
@@ -10,6 +11,7 @@ import type { Action } from "src/laws/World.fixture";
  *   track, ada, track, out, start     // -> both waited, and the sign-out dropped both
  *   grant, track, deny, start         // -> `free` gets it, and `gated` never does
  *   track, track, track, start        // -> two fit, and the oldest is dropped
+ *   ada, track (zoe is left)          // -> `free` forgets zoe first, where Trace is told to
  *
  * How the oracle knows: `foldStory` walks through the story once and keeps lists.
  *
@@ -19,6 +21,8 @@ const LAWS = {
   filed:
     "each destination files every event it may have, once, in order, under the person who was there, with their traits and in their group",
   receipts: "every receipt says what became of its event at each destination",
+  launches:
+    "whomever an earlier launch left with a provider, nobody who signs in inherits from a stranger Trace was told to reset, and a Trace that was not told to does what it always did",
 };
 
 const HISTORY_LENGTH = 40;
@@ -42,7 +46,7 @@ const append =
 oracleProperty({
   id: "trace/delivery",
   law: {
-    statement: `${LAWS.filed}. ${LAWS.receipts}.`,
+    statement: `${LAWS.filed}. ${LAWS.receipts}. ${LAWS.launches}.`,
     authority:
       "docs/consent.md, docs/users.md, docs/flush.md, docs/receipts.md",
     limits: "Every provider answers at once.",
@@ -104,24 +108,45 @@ oracleProperty({
     ],
   },
   resolve: (steps) => steps,
-  model: foldStory,
+  model: (steps) => ({
+    ...foldStory(steps),
+    launches: LAUNCHES.map(({ launch }) => foldStory(steps, launch).filed),
+  }),
   reached: (_steps, _trace, { receipts }) => {
     const text = receipts.join("\n");
 
     return STATES.filter((state) => text.includes(state));
   },
   driver: (steps, observe) => {
-    const world = new World({ inside: null });
+    const [world, ...relaunched] = [
+      new World({ inside: null }),
+      ...LAUNCHES.map(({ launch }) => new World({ inside: null, launch })),
+    ];
 
-    for (const step of steps) {
-      world.step(step);
+    const worlds = [world, ...relaunched];
+
+    for (const each of worlds) {
+      for (const step of steps) {
+        each.step(step);
+      }
+
+      each.end();
     }
 
-    world.end();
-    observe("problems", world.problems);
+    observe(
+      "problems",
+      worlds.flatMap(({ problems }) => problems),
+    );
     observe("filed", world.filed);
     observe("receipts", world.describeReceipts());
-    world.close();
+    observe(
+      "launches",
+      relaunched.map(({ filed }) => filed),
+    );
+
+    for (const each of worlds) {
+      each.close();
+    }
   },
   check: (_steps, trace, truth) => {
     const seen = new Map(
@@ -141,6 +166,12 @@ oracleProperty({
         LAWS.receipts,
         seen.get("receipts") ?? "nothing",
         truth.receipts,
+      ) ??
+      differs(
+        "launches",
+        LAWS.launches,
+        seen.get("launches") ?? "nothing",
+        truth.launches,
       ) ??
       pass
     );
@@ -168,6 +199,20 @@ oracleProperty({
         [...trace].map((observation) =>
           observation.checkpoint === "receipts"
             ? { ...observation, value: ["free=submitted"] }
+            : observation,
+        ),
+    },
+    {
+      name: "an event goes out while the provider still holds the stranger",
+      law: LAWS.launches,
+      history: { constructed: "ada leaves before the start" },
+      corrupt: (trace) =>
+        [...trace].map((observation) =>
+          observation.checkpoint === "launches"
+            ? {
+                ...observation,
+                value: [{ free: [{ number: 1, user: "zoe" }], gated: [] }],
+              }
             : observation,
         ),
     },

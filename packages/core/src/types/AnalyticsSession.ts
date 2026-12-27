@@ -37,6 +37,8 @@ export type AnalyticsSession<TNative = unknown> = {
   group?: (update: GroupUpdate) => void | Promise<void>;
   /** Forgets the provider's user. Leave it out when the provider cannot, because a reset that throws is a failure. */
   reset?: () => void | Promise<void>;
+  /** The id of the user the SDK still holds, also from an earlier launch, or `null` when it holds nobody or cannot tell. Leave it out unless the SDK tells a user from an anonymous id for certain. */
+  heldUser?: () => string | null | Promise<string | null>;
   /** Turns the provider's own collection off and on as consent changes, only where that switch is reversible. */
   collection?: (enabled: boolean) => void | Promise<void>;
   /** Waits for the provider's own queue. Leave it out when the provider has none. */

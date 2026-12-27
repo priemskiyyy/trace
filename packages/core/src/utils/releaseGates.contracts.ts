@@ -17,6 +17,7 @@ expectTypeOf<keyof AnalyticsSession>().toEqualTypeOf<
   | "traits"
   | "group"
   | "reset"
+  | "heldUser"
   | "collection"
   | "flush"
   | "dispose"

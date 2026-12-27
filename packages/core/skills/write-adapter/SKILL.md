@@ -251,8 +251,8 @@ testAnalyticsAdapter({
   - names itself, opens on demand and keeps its native handle;
   - answers an event without throwing or changing it;
   - answers `submitted` with one of the three evidence values;
-  - completes or refuses identify, traits and group;
-  - always completes a present `reset`;
+  - completes or refuses identify, traits and group, and always completes a present `reset`;
+  - names in `heldUser`, where present, the user an `identify` completed for, and nobody before it or after a `reset`;
   - toggles `collection` both ways;
   - answers a flush with `flushed`, `timeout` or `failed`;
   - completes `dispose`;

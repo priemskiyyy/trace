@@ -95,7 +95,7 @@ declare class TraceError extends Error {
 | Type                                                      | Definition                                                                                                                                       |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `AnalyticsAdapter<TNative>`                               | `{ name: string; open: () => AnalyticsSession<TNative> }`, the adapter contract                                                                  |
-| `AnalyticsSession<TNative>`                               | `{ native; track; identify?; traits?; group?; reset?; collection?; flush?; dispose? }`                                                           |
+| `AnalyticsSession<TNative>`                               | `{ native; track; identify?; traits?; group?; reset?; heldUser?; collection?; flush?; dispose? }`                                                |
 | `ConsentDecision`                                         | `"unknown" \| "granted" \| "denied"`                                                                                                             |
 | `Destinations`                                            | `Record<string, AnalyticsAdapter>`, the shape of the `destinations` option                                                                       |
 | `DestinationName<TDestinations>`                          | The configured destination names, typed from `TDestinations`                                                                                     |

@@ -28,6 +28,7 @@ type Options<TDestinations extends Destinations> = {
   privacy?: TracePrivacy | undefined;
   buffer?: { capacity?: unknown; maxAge?: unknown } | undefined;
   timeout?: unknown;
+  heldUser?: unknown;
   now?: unknown;
 };
 
@@ -235,6 +236,18 @@ const readContext = (context: unknown, policy: PrivacyPolicy): Layer => {
   return composeContext([layer]);
 };
 
+const readHeldUser = (heldUser: unknown): "keep" | "reset" => {
+  if (heldUser === undefined || heldUser === "keep") {
+    return "keep";
+  }
+
+  if (heldUser === "reset") {
+    return heldUser;
+  }
+
+  throw createInvalid('heldUser must be "keep" or "reset".');
+};
+
 const getClock = (now: unknown) => () => {
   if (typeof now !== "function") {
     return Date.now();
@@ -346,6 +359,7 @@ const readAll = <TDestinations extends Destinations>(
       ),
     },
     timeout: resolveDuration("timeout", options.timeout, DEFAULT_TIMEOUT),
+    heldUser: readHeldUser(options.heldUser),
     now: getClock(options.now),
   };
 };

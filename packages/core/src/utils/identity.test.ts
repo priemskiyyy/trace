@@ -38,6 +38,20 @@ const create = () => {
   return { mock, trace, identity, tracked };
 };
 
+const createHolding = (id: string) => {
+  const { adapter, sessions } = createMockAdapter();
+  const heldUser = vi.fn(() => id);
+
+  return {
+    adapter: {
+      name: adapter.name,
+      open: () => ({ ...adapter.open(), heldUser }),
+    },
+    identity: () => sessions[0]?.identity ?? [],
+    heldUser,
+  };
+};
+
 test("signing in from anonymous starts a generation and keeps the traits and groups set while anonymous", () => {
   const { trace, identity, tracked } = create();
 
@@ -121,6 +135,47 @@ test("signing out starts a clean anonymous generation and resets the provider", 
     groups: {},
   });
   expect(identity().at(-1)).toEqual({ kind: "reset" });
+});
+
+test('with heldUser: "reset", a sign-in resets each provider that still holds somebody else, tells it again what the visitor said, and leaves the others alone', () => {
+  const stranger = createHolding("zoe");
+  const same = createHolding("ada");
+
+  const trace = new Trace({
+    events,
+    destinations: { stranger: stranger.adapter, same: same.adapter },
+    heldUser: "reset",
+  });
+
+  trace.start();
+  trace.traits({ plan: "free" });
+  trace.user({ id: "ada" });
+
+  const said: MockIdentityCall[] = [
+    { kind: "traits", user: null, set: { plan: "free" }, remove: [] },
+  ];
+
+  expect(stranger.identity()).toEqual<MockIdentityCall[]>([
+    ...said,
+    { kind: "reset" },
+    { kind: "identify", user: { id: "ada" } },
+    { kind: "traits", user: { id: "ada" }, set: { plan: "free" }, remove: [] },
+  ]);
+  expect(same.identity()).toEqual<MockIdentityCall[]>([
+    ...said,
+    { kind: "identify", user: { id: "ada" } },
+  ]);
+});
+
+test("a Trace that was not told to never asks a provider whom it holds, and identifies over them", () => {
+  const { adapter, identity, heldUser } = createHolding("zoe");
+  const trace = new Trace({ events, destinations: { product: adapter } });
+
+  trace.start();
+  trace.user({ id: "ada" });
+
+  expect(heldUser).not.toHaveBeenCalled();
+  expect(identity()).toEqual([{ kind: "identify", user: { id: "ada" } }]);
 });
 
 test("signing out while anonymous changes nothing, so anonymous ids never rotate", () => {

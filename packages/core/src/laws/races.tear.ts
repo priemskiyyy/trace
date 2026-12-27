@@ -13,7 +13,7 @@ import { Trace } from "src/utils/Trace";
 
 /*
  * Who answers first. A provider answers late, never or with an error, to an event, an identity step,
- * a switch of its collection and a flush, and in between the person changes, consent is taken back,
+ * the question whom it still holds, a switch of its collection and a flush, and in between the person changes, consent is taken back,
  * the buffer is full, time runs out and everything ends.
  *
  * Tear picks the order, and shortens what fails. What it checks is what stays true whatever the order
@@ -26,6 +26,7 @@ type How = "accepts" | "rejects";
 type Act =
   | { op: "start" }
   | { op: "repair" }
+  | { op: "relaunch"; left: "mallory" | null }
   | { op: "person"; id: string | null }
   | { op: "trait" }
   | { op: "track" }
@@ -36,7 +37,7 @@ type Act =
   | { op: "dispose" };
 
 type Question = {
-  about: "track" | "identity" | "collection" | "flush";
+  about: "track" | "identity" | "held" | "collection" | "flush";
   since: number;
   answer: (how: How) => void;
 };
@@ -101,6 +102,12 @@ const createApp = () => {
     isKnown: boolean;
   } = { person: null, plan: null, isKnown: true };
 
+  /** Mallory, whom an earlier launch left with the provider: whether Trace could know of her. */
+  let stranger: "unasked" | "named" | "unnamed" | null = null;
+  let canName = false;
+  let askedAt: number | null = null;
+  let isOpened = false;
+
   const blame = (law: string) => {
     if (!problems.includes(law)) {
       problems.push(law);
@@ -153,6 +160,13 @@ const createApp = () => {
     const isReset = next.person === null && next.plan === null;
     const isKnown = held.isKnown || isReset;
 
+    if (isReset) {
+      collected.add(
+        stranger === "named" ? "a stranger was reset" : "a provider was reset",
+      );
+      stranger = null;
+    }
+
     held = { ...next, isKnown: false };
 
     const mine = held;
@@ -166,10 +180,46 @@ const createApp = () => {
     }
   };
 
+  const nameHeldUser = async () => {
+    checkCall();
+
+    if (askedAt !== null) {
+      blame("a provider is asked once whom it holds");
+    }
+
+    askedAt = time.now;
+
+    const since = askedAt;
+    const { person: heldPerson } = held;
+
+    try {
+      await ask("held", undefined);
+    } catch (error) {
+      stranger = stranger === null ? null : "unnamed";
+
+      throw error;
+    }
+
+    if (stranger !== null) {
+      stranger = time.now - since < TIMEOUT ? "named" : "unnamed";
+    }
+
+    return heldPerson;
+  };
+
   const file = ({ id, identity }: TrackedEvent) => {
     checkCall();
 
     filed.push(id);
+
+    // Trace has given up on the answer.
+    if (
+      stranger === "unasked" &&
+      askedAt !== null &&
+      time.now - askedAt >= TIMEOUT
+    ) {
+      stranger = "unnamed";
+    }
 
     const owner = tracked.find(({ receipt }) => receipt.id === id) ?? current;
 
@@ -185,9 +235,17 @@ const createApp = () => {
 
     if (!held.isKnown) {
       blame("nothing is filed while nobody knows whom the provider holds");
+    } else if (stranger === "named") {
+      blame("a stranger the provider named is reset before anything is filed");
+    } else if (stranger === "unasked" && owner.person !== null) {
+      blame(
+        "a provider is asked before somebody is identified over a stranger",
+      );
+    } else if (stranger !== null && owner.person === null) {
+      collected.add("an event was filed under a stranger");
     } else if (held.person !== owner.person) {
       blame("an event is filed under the person who was there");
-    } else if (held.plan !== owner.plan) {
+    } else if (stranger === null && held.plan !== owner.plan) {
       blame("an event is filed with the traits of its moment");
     }
 
@@ -203,6 +261,8 @@ const createApp = () => {
         throw new Error("not set up yet");
       }
 
+      isOpened = true;
+
       return {
         native: null,
         track: (next) => {
@@ -217,6 +277,7 @@ const createApp = () => {
             plan: remove.includes("plan") ? null : (set["plan"] ?? held.plan),
           }),
         reset: () => hearStep({ person: null, plan: null }),
+        ...(canName ? { heldUser: nameHeldUser } : {}),
         collection: async () => {
           const mine = { since: time.now, isSettled: false };
 
@@ -239,6 +300,7 @@ const createApp = () => {
     consent: { product: ["analytics"] },
     buffer: { capacity: 3, maxAge: MAX_AGE },
     timeout: TIMEOUT,
+    heldUser: "reset",
     now: () => time.now,
   });
 
@@ -269,6 +331,12 @@ const createApp = () => {
       trace.start();
     } else if (act.op === "repair") {
       isRepaired = true;
+    } else if (act.op === "relaunch") {
+      if (!isOpened) {
+        canName = true;
+        held = { person: act.left, plan: act.left, isKnown: true };
+        stranger = act.left === null ? null : "unasked";
+      }
     } else if (act.op === "person") {
       if (!isDisposed && person !== act.id) {
         plan = person === null ? plan : null;
@@ -380,6 +448,8 @@ const application = host<App, Act, null, ReturnType<App["observe"]>>({
 const CHOICES: Choice<Act>[] = [
   choice<Act>({ op: "start" }, 12),
   choice<Act>({ op: "repair" }, 8),
+  choice<Act>({ op: "relaunch", left: "mallory" }, 8),
+  choice<Act>({ op: "relaunch", left: null }, 1),
   choice<Act>({ op: "person", id: "ada" }, 6),
   choice<Act>({ op: "person", id: "bob" }, 5),
   choice<Act>({ op: "person", id: null }, 4),
@@ -403,7 +473,7 @@ const CHOICES: Choice<Act>[] = [
 export default test<Act, undefined, { application: typeof application }>({
   id: "who-answers-first",
   description:
-    "Late, wrong and missing answers to events, identity steps, collection switches and flushes, while people and consent change: nobody gets the event of another, nothing goes out without consent, a receipt ends once, and a flush ends in time and says what is true.",
+    "Late, wrong and missing answers to events, identity steps, collection switches, flushes and the question whom a provider still holds, while people and consent change: nobody gets the event of another, nothing goes out without consent, a receipt ends once, and a flush ends in time and says what is true.",
   maxSteps: 50,
   hosts: { application },
   cover: {
@@ -412,6 +482,7 @@ export default test<Act, undefined, { application: typeof application }>({
     "buffer-overflow": 3,
     '"consent"': 3,
     timeout: 5,
+    "a stranger was reset": 3,
     "a flush was drained": 3,
     "a flush ran out of time": 3,
   },

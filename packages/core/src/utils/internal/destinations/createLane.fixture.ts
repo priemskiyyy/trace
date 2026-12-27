@@ -18,6 +18,7 @@ export const createLane = ({
   capacity = 10,
   maxAge = 60_000,
   timeout = 5_000,
+  heldUser = "keep",
   consent = true,
   identity = { generation: 0, user: null, traits: {}, groups: {} },
   now = () => Date.now(),
@@ -30,6 +31,7 @@ export const createLane = ({
   capacity?: number;
   maxAge?: number;
   timeout?: number;
+  heldUser?: "keep" | "reset";
   consent?: boolean;
   identity?: IdentityTarget;
   now?: () => number;
@@ -82,6 +84,16 @@ export const createLane = ({
           return track(event, context);
         },
       };
+
+      if (typeof session.heldUser === "function") {
+        const askHeldUser = session.heldUser.bind(session);
+
+        wrapped.heldUser = () => {
+          called("heldUser");
+
+          return askHeldUser();
+        };
+      }
 
       if (typeof session.identify === "function") {
         const identify = session.identify.bind(session);
@@ -163,6 +175,7 @@ export const createLane = ({
     gated,
     buffer: { capacity, maxAge },
     timeout,
+    heldUser,
     now,
     isOpen: () => open,
     currentIdentity: () => current,

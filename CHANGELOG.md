@@ -1,5 +1,10 @@
 # Changelog
 
+## @priemskiyyy/trace Unreleased
+
+- New option `heldUser`, `"keep"` by default. With `"reset"`, before the first user is identified, Trace asks each destination's SDK whom it still holds from an earlier page load or launch, and resets that SDK first when it is somebody else. The same user, nobody, and every Trace without the option get the steps they always got. With nobody signed in nothing is reset. See [users](docs/users.md#when-somebody-else-is-signed-in).
+- An adapter's session may have `heldUser()`, which answers the id of the user its SDK holds, or `null`. Adapters without it stay valid, and `testAnalyticsAdapter` checks it where it is present.
+
 ## @priemskiyyy/trace 0.1.1 - 2026-12-14
 
 - Ships the `declare-events`, `trace-runtime`, `identify-users`, `gate-consent`, `track-on-server`, `test-tracking`, `write-adapter` and `migrate-to-trace` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.

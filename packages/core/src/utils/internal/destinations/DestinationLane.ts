@@ -28,6 +28,7 @@ import { getStepFailure } from "src/utils/internal/destinations/getStepFailure";
 import { getTrackOutcome } from "src/utils/internal/destinations/getTrackOutcome";
 import { LaneBuffer } from "src/utils/internal/destinations/LaneBuffer";
 import { unrefTimer } from "src/utils/internal/destinations/unrefTimer";
+import { getUsableId } from "src/utils/internal/identity/getUsableId";
 import { planIdentity } from "src/utils/internal/identity/planIdentity";
 
 type Options = {
@@ -36,6 +37,7 @@ type Options = {
   gated: boolean;
   buffer: { capacity: number; maxAge: number };
   timeout: number;
+  heldUser: "keep" | "reset";
   now: () => number;
   isOpen: () => boolean;
   currentIdentity: () => IdentityTarget;
@@ -131,6 +133,7 @@ export class DestinationLane {
   #switching: Promise<void> | null = null;
   #consented = true;
   #applied: IdentityTarget | null;
+  #isHeldUserAsked = false;
   #timeouts = 0;
   #floor = 0;
   #currentGeneration = () => this.#options.currentIdentity().generation;
@@ -593,15 +596,45 @@ export class DestinationLane {
           this.#isPassRequested = false;
         }
 
+        this.#current = pending;
+
+        const event = pending === null ? null : pending.entry.event.id;
+        const asked = this.#askHeldUser(open.session);
+
+        if (asked !== null) {
+          if (asked.kind === "PENDING" && pending !== null) {
+            this.#options.changed();
+          }
+
+          const answer =
+            asked.kind === "PENDING"
+              ? await this.#awaitStep(asked.promise)
+              : asked;
+
+          if (this.#switching !== null) {
+            await this.#waitForSwitch();
+          }
+
+          if (this.#state.get() !== open) {
+            return;
+          }
+
+          this.#learnHeldUser(answer, event);
+
+          if (this.#current !== pending) {
+            continue;
+          }
+        }
+
         if (!this.#options.isOpen()) {
+          this.#current = null;
+
           if (pending !== null) {
             this.#land(pending, { status: "dropped", reason: "consent" });
           }
 
           continue;
         }
-
-        this.#current = pending;
 
         const target =
           pending === null
@@ -614,7 +647,6 @@ export class DestinationLane {
           open.methods,
         );
 
-        const event = pending === null ? null : pending.entry.event.id;
         const stalled = this.#timeouts >= STALL_TIMEOUTS && steps.length > 0;
 
         let done = 0;
@@ -709,6 +741,43 @@ export class DestinationLane {
       }
     } finally {
       this.#pumping = false;
+    }
+  }
+
+  #askHeldUser(session: AnalyticsSession) {
+    const { heldUser, isOpen, currentIdentity } = this.#options;
+
+    if (
+      heldUser === "keep" ||
+      this.#isHeldUserAsked ||
+      typeof session.reset !== "function" ||
+      currentIdentity().user === null ||
+      !isOpen()
+    ) {
+      return null;
+    }
+
+    this.#isHeldUserAsked = true;
+
+    return this.#call(() => session.heldUser?.());
+  }
+
+  #learnHeldUser(answer: StepAnswer, event: string | null) {
+    if (answer.kind !== "RESULT") {
+      this.#record("identity", DIAGNOSTIC_TYPES.IDENTITY_STEP_FAILED, event, {
+        step: "heldUser",
+        reason: answer.kind === "TIMEOUT" ? "timeout" : "error",
+      });
+
+      return;
+    }
+
+    const held = getUsableId(answer.value);
+    const { user } = this.#options.currentIdentity();
+
+    if (held !== null && user !== null && held !== user.id) {
+      // Unknown, so the next plan starts with a reset.
+      this.#applied = null;
     }
   }
 

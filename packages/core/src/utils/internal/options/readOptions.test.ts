@@ -22,6 +22,7 @@ test("every option left out takes its default", () => {
 
   expect(read.buffer).toEqual({ capacity: 100, maxAge: 30_000 });
   expect(read.timeout).toBe(5_000);
+  expect(read.heldUser).toBe("keep");
   expect(read.policy).toEqual({
     redact: isSensitiveKey,
     limits: { depth: 6, breadth: 50, stringLength: 2_000, totalSize: 200_000 },
@@ -58,11 +59,13 @@ test("an option given as undefined keeps its default, however deeply it sits", (
     },
     buffer: { capacity: undefined, maxAge: undefined },
     timeout: undefined,
+    heldUser: undefined,
     now: undefined,
   });
 
   expect(read.buffer).toEqual({ capacity: 100, maxAge: 30_000 });
   expect(read.timeout).toBe(5_000);
+  expect(read.heldUser).toBe("keep");
   expect(read.policy).toEqual({
     redact: isSensitiveKey,
     limits: { depth: 6, breadth: 50, stringLength: 2_000, totalSize: 200_000 },
@@ -82,6 +85,7 @@ test("options that are given are kept", () => {
     privacy: { redact, limits: { depth: 2, totalSize: 10 } },
     buffer: { capacity: 0, maxAge: 1 },
     timeout: 0,
+    heldUser: "reset",
     now,
   });
 
@@ -91,6 +95,11 @@ test("options that are given are kept", () => {
   });
   expect(read.buffer).toEqual({ capacity: 0, maxAge: 1 });
   expect(read.timeout).toBe(0);
+  expect(read.heldUser).toBe("reset");
+  expect(
+    readOptions({ events: {}, destinations: { product }, heldUser: "keep" })
+      .heldUser,
+  ).toBe("keep");
   expect(read.now()).toBe(42);
 });
 

@@ -247,6 +247,7 @@ export class Trace<
         gated,
         buffer: read.buffer,
         timeout: read.timeout,
+        heldUser: read.heldUser,
         now: read.now,
         isOpen: () => this.#consent.isOpen(name),
         currentIdentity: this.#identity.target,

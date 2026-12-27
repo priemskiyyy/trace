@@ -719,4 +719,75 @@ export const mutants = [
     replace: "",
     describes: "devtools: a panel that keeps following a cancelled drag",
   },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: 'heldUser === "keep" ||',
+    replace: "false ||",
+    describes: 'an SDK asked whom it holds without heldUser: "reset"',
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "      this.#isHeldUserAsked ||\n",
+    replace: "",
+    describes: "an SDK asked again whom it holds before every event",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: '      typeof session.reset !== "function" ||\n',
+    replace: "",
+    describes: "an SDK asked whom it holds though it could not be reset",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "      currentIdentity().user === null ||\n",
+    replace: "",
+    describes: "an SDK asked whom it holds while nobody is signed in",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "      currentIdentity().user === null ||\n      !isOpen()\n",
+    replace: "      currentIdentity().user === null\n",
+    describes: "an SDK asked whom it holds before consent",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "held !== null && user !== null && held !== user.id",
+    replace: "held !== null && user !== null",
+    describes: "the user the SDK already holds reset at every launch",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "      // Unknown, so the next plan starts with a reset.\n      this.#applied = null;\n",
+    replace: "",
+    describes: "another user identified over the one the SDK still holds",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: '      this.#record("identity", DIAGNOSTIC_TYPES.IDENTITY_STEP_FAILED, event, {\n        step: "heldUser",',
+    replace:
+      '      this.#record("identity", DIAGNOSTIC_TYPES.IDENTITY_STEP_FAILED, event, {\n        step: "identify",',
+    describes:
+      "a question the SDK could not answer reported as a failed identify",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "          if (this.#current !== pending) {\n            continue;\n          }\n        }\n\n        if (!this.#options.isOpen()) {",
+    replace: "        }\n\n        if (!this.#options.isOpen()) {",
+    describes:
+      "a reset nobody needed once an event is dropped while the SDK is asked whom it holds",
+  },
+  {
+    file: "packages/core/src/utils/internal/options/readOptions.ts",
+    find: 'if (heldUser === undefined || heldUser === "keep") {\n    return "keep";',
+    replace:
+      'if (heldUser === undefined || heldUser === "keep") {\n    return heldUser ?? "reset";',
+    describes:
+      "an application that never chose heldUser losing the user its SDK holds",
+  },
+  {
+    file: "packages/core/src/utils/internal/options/readOptions.ts",
+    find: '  throw createInvalid(\'heldUser must be "keep" or "reset".\');',
+    replace: '  return "keep";',
+    describes: "a misspelled heldUser taken for the default",
+  },
 ];

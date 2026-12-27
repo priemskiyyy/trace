@@ -209,6 +209,18 @@ const refusals: [string, RefusedOptions, string][] = [
     "timeout must be a whole number of milliseconds from 0 to 2147483647.",
   ],
   [
+    "a heldUser that is neither of its two words",
+    // @ts-expect-error A JavaScript caller can pass any word.
+    { heldUser: "forget" },
+    'heldUser must be "keep" or "reset".',
+  ],
+  [
+    "a heldUser left null",
+    // @ts-expect-error A JavaScript caller can pass null.
+    { heldUser: null },
+    'heldUser must be "keep" or "reset".',
+  ],
+  [
     "defaults.context that is not an object",
     // @ts-expect-error A JavaScript caller can pass a context that is not an object.
     { defaults: { context: "2.4.0" } },
@@ -779,6 +791,7 @@ test("every option, and each adapter's name and open, is read once, so no getter
     "options.defaults",
     "options.destinations",
     "options.events",
+    "options.heldUser",
     "options.now",
     "options.privacy",
     "options.schema",

@@ -226,6 +226,30 @@ export const testAnalyticsAdapter = ({
       });
     });
 
+    test("heldUser, where there is one, names the user an identify completed for, and nobody before it or after a reset", async ({
+      skip,
+    }) => {
+      await withSession(createAdapter(), async (session) => {
+        if (typeof session.heldUser !== "function") {
+          return skip("the session has no heldUser");
+        }
+
+        expect(await session.heldUser()).toBeNull();
+
+        for (const call of captureFixtures().identity) {
+          const answer = await getIdentityAnswer(() => replay(session, call));
+
+          if (call.kind === "identify") {
+            expect(await session.heldUser()).toBe(
+              answer === "completed" ? call.user.id : null,
+            );
+          }
+        }
+
+        expect(await session.heldUser()).toBeNull();
+      });
+    });
+
     test("collection, where there is one, turns off and on again", async ({
       skip,
     }) => {

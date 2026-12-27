@@ -23,6 +23,8 @@ export type AmplitudeLike = {
   ) => { promise: Promise<{ code: number }> };
   /** The device Amplitude holds now, `undefined` until its `init` has given it one. */
   getDeviceId: () => string | undefined;
+  /** The user Amplitude holds, one it restored from an earlier launch included, and `undefined` for an anonymous visitor. */
+  getUserId?: () => string | undefined;
   setUserId: (userId: string) => unknown;
   // A method, so that the SDK's own Identify type is accepted in place of the two calls named here.
   /** Sends user properties, and moves Amplitude to the user and device its options name. */

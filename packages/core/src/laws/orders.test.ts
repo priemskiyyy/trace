@@ -1,6 +1,7 @@
 import { foldStory } from "src/laws/foldStory.fixture";
+import { LAUNCHES } from "src/laws/launches.fixture";
 import { World } from "src/laws/World.fixture";
-import type { Action, Moment, Story } from "src/laws/World.fixture";
+import type { Action, Launch, Moment, Story } from "src/laws/World.fixture";
 import { expect, test } from "vitest";
 
 /*
@@ -64,8 +65,10 @@ function* listSteps(
   }
 }
 
-const play = ({ steps, inside }: Story) => {
-  const world = new World({ inside });
+const play = ({ steps, inside }: Story, launch?: Launch) => {
+  const world = new World(
+    launch === undefined ? { inside } : { inside, launch },
+  );
 
   for (const step of steps) {
     world.step(step);
@@ -79,6 +82,31 @@ const play = ({ steps, inside }: Story) => {
 const blame = (story: Story, problem: string) =>
   expect.fail(`${problem}\n${JSON.stringify(story)}`);
 
+const compare = (steps: Action[], launch?: Launch) => {
+  const story: Story = { steps, inside: null };
+  const world = play(story, launch);
+  const truth = foldStory(steps, launch);
+  const [problem] = world.problems;
+
+  if (problem !== undefined) {
+    blame(story, problem);
+  }
+
+  if (JSON.stringify(world.filed) !== JSON.stringify(truth.filed)) {
+    expect(world.filed, JSON.stringify(steps)).toEqual(truth.filed);
+  }
+
+  if (world.describeReceipts().join() !== truth.receipts.join()) {
+    expect(world.describeReceipts(), JSON.stringify(steps)).toEqual(
+      truth.receipts,
+    );
+  }
+
+  world.close();
+
+  return world;
+};
+
 test.each([
   { about: "traits", actions: PEOPLE },
   { about: "groups", actions: GROUPS },
@@ -90,29 +118,8 @@ test.each([
 
     for (let length = 1; length <= 5 + DEPTH; length += 1) {
       for (const steps of listSteps(actions, length)) {
-        const story: Story = { steps, inside: null };
-        const world = play(story);
-        const truth = foldStory(steps);
-
+        compare(steps);
         count += 1;
-
-        const [problem] = world.problems;
-
-        if (problem !== undefined) {
-          blame(story, problem);
-        }
-
-        if (JSON.stringify(world.filed) !== JSON.stringify(truth.filed)) {
-          expect(world.filed, JSON.stringify(steps)).toEqual(truth.filed);
-        }
-
-        if (world.describeReceipts().join() !== truth.receipts.join()) {
-          expect(world.describeReceipts(), JSON.stringify(steps)).toEqual(
-            truth.receipts,
-          );
-        }
-
-        world.close();
       }
     }
 
@@ -164,5 +171,76 @@ test.each([
     expect(count).toBe(
       2 * actions.length ** (3 + DEPTH) * MOMENTS.length * reactions.length,
     );
+  },
+);
+
+test.each(
+  LAUNCHES.flatMap(({ about, launch }) => [
+    { about, launch, actions: PEOPLE, others: "traits" },
+    { about, launch, actions: GROUPS, others: "groups" },
+  ]),
+)(
+  "every order with $others ends as the docs say when an earlier launch left $about",
+  PATIENCE,
+  ({ launch, actions }) => {
+    let count = 0;
+
+    for (let length = 1; length <= 4 + DEPTH; length += 1) {
+      for (const steps of listSteps(actions, length)) {
+        const world = compare(steps, launch);
+        const isAsked = Object.values(world.asked).some((asked) => asked > 0);
+
+        count += 1;
+
+        expect(Math.max(...Object.values(world.asked))).toBeLessThanOrEqual(1);
+
+        if (launch.heldUser === "keep" || launch.left === null) {
+          const fresh = play({ steps, inside: null });
+
+          fresh.close();
+          expect(world.heard, JSON.stringify(steps)).toEqual(fresh.heard);
+        }
+
+        if (launch.heldUser === "keep") {
+          expect(isAsked, JSON.stringify(steps)).toBe(false);
+        }
+      }
+    }
+
+    const of = actions.length;
+
+    expect(count).toBe((of ** (5 + DEPTH) - of) / (of - 1));
+  },
+);
+
+test.each(LAUNCHES)(
+  "whatever an application does at every callback, each law holds when an earlier launch left $about",
+  PATIENCE,
+  ({ launch }) => {
+    let count = 0;
+
+    for (const steps of listSteps(PEOPLE, 3 + DEPTH)) {
+      for (const moment of MOMENTS) {
+        for (const action of ["ada", "bob", "out", "deny"] satisfies Action[]) {
+          const story: Story = {
+            steps: ["start", ...steps],
+            inside: { moment, action },
+          };
+
+          count += 1;
+
+          const world = play(story, launch);
+          const [problem] = world.problems;
+
+          world.close();
+
+          if (problem !== undefined) {
+            blame(story, problem);
+          }
+        }
+      }
+    }
+
+    expect(count).toBe(PEOPLE.length ** (3 + DEPTH) * MOMENTS.length * 4);
   },
 );

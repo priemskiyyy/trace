@@ -3,37 +3,41 @@
   "baseline": "e5e2012a496b5480599cdc7ee281bae5de13d651",
   "items": {
     "skill:packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": {
-      "fingerprint": "689a858c2ac2493906e50ab2615a07fa132de0f17925a8c0789aa4b9c1a91348",
+      "fingerprint": "07a9e7602af204188e8a7ae66601c00d95dbec70d232eaeb79ee2375ef634cea",
       "snapshot": {
-        "docs/adapters/amplitude.md": "08f3f5deec5bdac1164da88d7ca1e6509fb9ebdeca98f5b8f8a9fed9e9d74e23",
-        "packages/adapters/amplitude/README.md": "60b7bf40285b41af70e192e3e7f79c955377b563b1b1dc8ce0b25bcb514121a4",
-        "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "18f38b3add104e7956d0bee79566cb13bac0f41d265851c2ce26648755761882",
-        "packages/adapters/amplitude/src/amplitude.ts": "394049b56bbf1dbbe0afebb3729c0d734e5745e11abda5009e66016e569f20de",
+        "docs/adapters/amplitude.md": "6f96294a51fb511d8ecc6ed9cfe4ede7764fda268d22b1e0f3826ceb2788c4c3",
+        "packages/adapters/amplitude/README.md": "9ac9a2a140f154b4a161d92bedb94494ab23a9443200e79d8e9531fcadec3ae8",
+        "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "ba84fc7f887e572c7b44fa76ba45fa5c48ad4cb9d634c1ddc3a2d20aa941974e",
+        "packages/adapters/amplitude/src/amplitude.ts": "67f2f4d9c97291c044a02b2d9e379a0a9aad35c690448d52e101584f672918f0",
         "packages/adapters/amplitude/src/identityPlugin.ts": "3fff3c2ce32621b095327c3e2b8eb0da069f2576f9e2ff376bac01f5f6d8a392"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "Names heldUser beside the one reset an application makes itself.",
       "evidence": [
-        "Changed: packages/adapters/amplitude/README.md, packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md, packages/adapters/amplitude/src/amplitude.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: docs/adapters/amplitude.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/adapters/amplitude/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/adapters/amplitude/src/amplitude.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "skill:packages/adapters/google-analytics/skills/google-analytics-adapter/SKILL.md": {
-      "fingerprint": "5b846c766181ab3985a6ac94c8635f55cd79d606a8e99427df051bd98c5cdbb6",
+      "fingerprint": "515643f935719cd42196a3e14c920270197b9999cffc02a97fcdc4ab87d91ff7",
       "snapshot": {
-        "docs/adapters/google-analytics.md": "37a1273e73ff3cf7a6d270b39d1208f9c429fdb9ae2841ba53e82ecf709b1c6f",
-        "packages/adapters/google-analytics/README.md": "02afb82c33865b04366e805dca09235405e874b294cd1275f8dd88229f2bcb86",
+        "docs/adapters/google-analytics.md": "b6d843999fce5679e43549464df63d62e0f614b1d11f15b732f35c3f7063f095",
+        "packages/adapters/google-analytics/README.md": "bd54fd5f58b649c7f9bde915b0685fb955cfbb845df11dcf296ab27515dd5d5e",
         "packages/adapters/google-analytics/skills/google-analytics-adapter/SKILL.md": "99b9e214797137c8c1aa0ee3ba85529c0fd3680d18aeb1bf50bf7a9c7a40e483",
         "packages/adapters/google-analytics/src/ga4.ts": "76d0f2741bc0a93291c60e6aae8745a18579259c223d78efcc5adea8de44c3c5",
         "packages/adapters/google-analytics/src/googleAnalytics.ts": "33f6e39b1f75d142061adba860d96f57c514023151d304cb6295522d76ff1dae",
         "packages/adapters/google-analytics/src/types/Ga4Event.ts": "8f7d7f3ba35ce35fe166bb3195d45553fac955d7d280bbcc8580dfd5a657fc60",
         "packages/adapters/google-analytics/src/types/Ga4Item.ts": "4813c3283b3a25f5bf69d41dc54c3f138547cc85c7ce549d892ae97a01b0fc35"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "reason": "The web package has no heldUser and no new option. userProperties is an option of the React Native package, which the skill only points to.",
       "evidence": [
-        "Changed: packages/adapters/google-analytics/src/ga4.ts, packages/adapters/google-analytics/src/googleAnalytics.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: docs/adapters/google-analytics.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/adapters/google-analytics/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
@@ -54,25 +58,28 @@
       ]
     },
     "skill:packages/adapters/posthog/skills/posthog-adapter/SKILL.md": {
-      "fingerprint": "dea13afe65a43d98807641d365b66c107e28b07b74746fb16c2467ed526d9cb2",
+      "fingerprint": "5f3fd5c479f04ef25374d8426edeed273da81318c7ea9be9485db852996b5865",
       "snapshot": {
-        "docs/adapters/posthog.md": "362a5ea0856932b8fe67dfe6b5fb72169562de3c96af41627c4bfc302b3d16da",
+        "docs/adapters/posthog.md": "45b69d2ad77dfd59e4d67cd58068e401f68ff977276f7d90041fbadfd8971b70",
         "docs/consent.md": "d2638ba096c16b1e46c9cfaf148e5f29417b39557e15d41cbb8188611842c2d9",
-        "packages/adapters/posthog/README.md": "489cbfff566e1282a89dd36df1123e9240fd7a8c7e2626058b05a3c18538ca52",
-        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "ba19ec70abfc33556c0f3ec1524fc699c491563c09ac287a4a5a486b94388903",
-        "packages/adapters/posthog/src/posthog.ts": "045c8498d8f985c944a568e426aae6ec260303ebeab79790ebf7277a49fa6627"
+        "packages/adapters/posthog/README.md": "492b07c5fa5599c20c40216cdb88310bd1e66cb31d7f4d1d37645f6bd846390d",
+        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "3aef6fc002546b60efa4a0e2bd6a7709d3d771a4b6a3b483e2d03ec424776cd3",
+        "packages/adapters/posthog/src/posthog.ts": "d8cc8b1a980fa9c9355d2c2633419ad62b1855732c14613e7ea83937389ae987"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "Names heldUser beside the one reset an application makes itself.",
       "evidence": [
-        "Changed: packages/adapters/posthog/README.md, packages/adapters/posthog/src/posthog.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: docs/adapters/posthog.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/adapters/posthog/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/adapters/posthog/skills/posthog-adapter/SKILL.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/adapters/posthog/src/posthog.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "skill:packages/core/skills/declare-events/SKILL.md": {
-      "fingerprint": "6783849ff15efa43b292e0631b27b6cb883919adbfe4ed10cd3c172837eca834",
+      "fingerprint": "3154d9ee73de1269ea9432455b49e6da5378777765aa9d9692f1fe3489015ac8",
       "snapshot": {
-        "docs/configuration.md": "5f9d364d031c39760cef1004524eeec6ed5e37871454c1e249ef5f99c810529f",
+        "docs/configuration.md": "b1b9c25259b76c93ca3c7e87f20a799494477b0def5f590ef8423fcfb56b71a9",
         "docs/events.md": "704788f7078315c9e9bae1bb08bb51b088719e6e1bb33161451e6be11c1bafef",
         "docs/privacy.md": "f1b45ba47dc85d968728f2a36e8b2c919d0764d25c4e3cfd946db1d58c65e99c",
         "packages/core/skills/declare-events/SKILL.md": "3637792fd3c208d5dd9c0580986621447613f06a8869dd8d7112b97a13ce92ac",
@@ -82,116 +89,123 @@
         "packages/core/src/utils/event.ts": "0982e7531910ac69d1f420374d1efac001bc5c4b920a833defc70ae38adb3666",
         "packages/core/src/utils/internal/schema/validateWithSchema.ts": "9107abc72950e4aa4f5f795cf0398c89b20be756379d6f9b7af003d081c64ab9"
       },
-      "head": "36e48e9f04ec13adf8cc29ec667a6ee0d54c05c4",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Declaring events did not change; the configuration page has one more option.",
       "evidence": [
-        "Changed: packages/core/skills/declare-events/SKILL.md at 4fd3fcc48fd10679a4f19d1e488d77ba19482442"
+        "Changed: docs/configuration.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "skill:packages/core/skills/gate-consent/SKILL.md": {
-      "fingerprint": "16c6bbd68d67417c5498cbd9a659d3b7929cb043152578303bf4dc5c147e0998",
+      "fingerprint": "bbf9e4f4d677338b44296c2c4f5c1fa9a74aa172bd22801e9af7f97930c22e7f",
       "snapshot": {
         "docs/consent.md": "d2638ba096c16b1e46c9cfaf148e5f29417b39557e15d41cbb8188611842c2d9",
         "docs/servers.md": "634cfacbb5af8c3c5d17ead4d24a4de49f8eaee12be4a15a9c5c67db152e97e6",
         "packages/core/skills/gate-consent/SKILL.md": "489f49e257998a0cf4cde76bd534b1edde216415de32f7313d3069d76f970bec",
         "packages/core/src/types/TraceConsent.ts": "0b916639fd3edc28f5758824898fc1226ea819cacabb400e6f8adc3b45972eee",
-        "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740",
+        "packages/core/src/utils/Trace.ts": "8fc67b627696853b96b6cecc2cc1c49fd1539755dcb296f1df5a0550b5ed1ff6",
         "packages/core/src/utils/internal/consent/ConsentState.ts": "de75c4d8a6a6120341a27843f1e420fa20a8fa06d05cc9d68c0480b2eb40d6c4"
       },
-      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "no-change",
-      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "reason": "An SDK is asked whom it holds only while its consent is open, so what the skill says stays true.",
       "evidence": [
-        "Changed: packages/core/src/utils/Trace.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+        "Changed: packages/core/src/utils/Trace.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "skill:packages/core/skills/identify-users/SKILL.md": {
-      "fingerprint": "436dd3426f829474a887f0518b4b53157d32c4924a2c7c094882dabef141b0ee",
+      "fingerprint": "c499c2f8db3ee7308284adfa5ab1e8a7a93652f91c89a59da7694118e2538494",
       "snapshot": {
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
         "docs/groups.md": "6f61a93321eb85493ca1f83eadd16cdb8de8b48e3324b04afe7a614383496aa0",
         "docs/privacy.md": "f1b45ba47dc85d968728f2a36e8b2c919d0764d25c4e3cfd946db1d58c65e99c",
-        "docs/users.md": "847d7edc9c944852185ec90e1963a03c0fa91eb12292c5b60aa2eb10abb4d8a3",
-        "packages/core/skills/identify-users/SKILL.md": "4f9226b7e0884fa8eda18c0261e4a951b3f3303fe6e6b34e8a29eef9840138e6",
-        "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740",
+        "docs/users.md": "88cb7c2dbb852128c8b929fd9c218e6f4d1a6988c682a0af4c1e2fa9835a2426",
+        "packages/core/skills/identify-users/SKILL.md": "777851c8c0f72a0d70d92025bfe88b4a8ff5aa43dfa34e6f63d02fb4358bab76",
+        "packages/core/src/utils/Trace.ts": "8fc67b627696853b96b6cecc2cc1c49fd1539755dcb296f1df5a0550b5ed1ff6",
         "packages/core/src/utils/internal/identity/planIdentity.ts": "66440b45f8ae4091658983197d43e9179395f9f9e0776f8569ee4385d29450ff"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "Says when to set heldUser, whom it asks, and that the startup reset stays for nobody signed in.",
       "evidence": [
-        "Changed: docs/users.md, packages/core/skills/identify-users/SKILL.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: docs/users.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/core/skills/identify-users/SKILL.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/core/src/utils/Trace.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "skill:packages/core/skills/migrate-to-trace/SKILL.md": {
-      "fingerprint": "ddc02b7c8c2d7f8a23499b76eb3864e10b8d9cf7459e2efe3cdf60a3c16ecf42",
+      "fingerprint": "fa188fd06fd13b2165cec02023c62e4379a34e0d5cb0d0c1137232070b44aa6f",
       "snapshot": {
         "docs/consent.md": "d2638ba096c16b1e46c9cfaf148e5f29417b39557e15d41cbb8188611842c2d9",
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
         "docs/native-access.md": "bfb3bd99cd81d2fc86692c7f150d4b95e6fa5d71a1a25d17f02dd02896e6a683",
         "docs/recipes.md": "2db46e4f5ff4056fad73825598a67aa8f14a76ed7639ee582bae9f45d04ec3da",
-        "docs/users.md": "847d7edc9c944852185ec90e1963a03c0fa91eb12292c5b60aa2eb10abb4d8a3",
-        "packages/core/skills/migrate-to-trace/SKILL.md": "6355fa480223705131896c161a5f395bb07622383d412e92a9df9185c0fedd75"
+        "docs/users.md": "88cb7c2dbb852128c8b929fd9c218e6f4d1a6988c682a0af4c1e2fa9835a2426",
+        "packages/core/skills/migrate-to-trace/SKILL.md": "bf4aee0e459d589eb470fdd84619b0fb38bd54f8a45b975b5ed2fb52f3847894"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "Names heldUser in place of code that compared two users.",
       "evidence": [
-        "Changed: docs/users.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: docs/users.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/core/skills/migrate-to-trace/SKILL.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "skill:packages/core/skills/test-tracking/SKILL.md": {
-      "fingerprint": "709cbcb96a6c5489b09da381e7a00b99035d6e6d3814c001b131f99268cc7e50",
+      "fingerprint": "76d06b57bd92aee2530adf021941c0b61e6373c30d19fbbc59816a22f910ccc1",
       "snapshot": {
         "docs/privacy.md": "f1b45ba47dc85d968728f2a36e8b2c919d0764d25c4e3cfd946db1d58c65e99c",
-        "docs/testing.md": "73d171f8a4ecd78216bcc6093329fefb012a1225c7e0facb91a72ea341892784",
+        "docs/testing.md": "3991861c1d58e27323dcc4e3d6cd8217ad40cd5abe9e77ecb4dc8066135ba41e",
         "packages/core/skills/test-tracking/SKILL.md": "c165547feff84d8e89c186a7676c4b51de4528c975061da1229a81b42f43cbb0",
         "packages/core/src/mock/createMockAdapter.ts": "fd386f4f38427bdbca2b635c63fec0d5f5c3502de31e19fd9accf6353e8cf212",
         "packages/core/src/mock/types/MockAdapterOptions.ts": "54716e4c9ba2271a88fd6a52c65292970b4f8855446c21546c3fb9bf4046bf03",
         "packages/core/src/mock/types/MockSession.ts": "7ce672d7c7d81fd1bb837ebfe3e40bc6918e0e0e0764f8ebaa86297f6acebc9f",
         "packages/core/src/mock/types/MockTrack.ts": "aa94e2140d6adb54b38bf94c338c4e4af9a0dd014b810cb7c05292f75cf5df25"
       },
-      "head": "36e48e9f04ec13adf8cc29ec667a6ee0d54c05c4",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "createMockAdapter did not change. The conformance suite is a matter of write-adapter.",
       "evidence": [
-        "Changed: packages/core/skills/test-tracking/SKILL.md at 4fd3fcc48fd10679a4f19d1e488d77ba19482442"
+        "Changed: docs/testing.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "skill:packages/core/skills/trace-runtime/SKILL.md": {
-      "fingerprint": "ecda10dfeafa79eab569b59d6e082fa606c421961401f35d37a42ebaa7fd10ad",
+      "fingerprint": "a32629843b54c1ba456139e9f0e9578ec5e164c42184fb1e627148e9720813b1",
       "snapshot": {
-        "docs/configuration.md": "5f9d364d031c39760cef1004524eeec6ed5e37871454c1e249ef5f99c810529f",
+        "docs/configuration.md": "b1b9c25259b76c93ca3c7e87f20a799494477b0def5f590ef8423fcfb56b71a9",
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
         "docs/devtools.md": "0c73b4f84c17db42b4167ffc72378b568bb4cbf7b69e577442faf7faa2267bb8",
         "docs/flush.md": "2409bcbb98d27d01c7abb33e0b82743d495d1edcde368dc5184abffd3155948e",
-        "docs/mental-model.md": "e1fcb42c91a9a517cb2bf90fd36a463971040cc6d33a6a93879f73bc84021128",
+        "docs/mental-model.md": "fb8ce885f040a2c999ef94555d2057c0eb686b249eb2fc2b6144c9df9cfb559d",
         "docs/native-access.md": "bfb3bd99cd81d2fc86692c7f150d4b95e6fa5d71a1a25d17f02dd02896e6a683",
         "docs/receipts.md": "8dc526374f01f0d2509b53c4bc376afeae342e42264c2d991ecff8b9aedef399",
         "docs/routing.md": "2d576c55e9981c42c7901f0670467b80db330d3bbbf45b1d427479ccc33e5542",
         "docs/tracking.md": "927e94f67a168f54b30c0472d1367d1c9d7f0d2e51faacaa28bac2009dbac4dd",
         "packages/core/skills/trace-runtime/SKILL.md": "32c7c822909080d95cbd5eaff1cada03f151a1924808af44ab59c8d293e4a4e3",
         "packages/core/skills/trace-runtime/references/native.md": "b3ca017d885bc2e71682e62af2b3e92566d4f963710daaab490fc0bebf5260b9",
-        "packages/core/skills/trace-runtime/references/options.md": "ca5e09c69e1fbdb1cdb95d763846d28394ae21745422b4e9ae14d15b44a62c72",
+        "packages/core/skills/trace-runtime/references/options.md": "eeccc55a6392f647985820b46032462b9beb24138f6cc40a9c87c87b9f14813c",
         "packages/core/skills/trace-runtime/references/receipts.md": "251e33b0b1ba587c674e93b26376f608e803da964ac1835dab50fcd62618594a",
         "packages/core/skills/trace-runtime/references/routing-and-context.md": "825bc32f4085c2903386a419000a4b459a4aaa30928c151eaec6d2267b14b66a",
         "packages/core/src/types/DestinationOutcome.ts": "240a391706c5e5f91b2293a9a451fc1dd1e07328152c4d072afe549be844a718",
         "packages/core/src/types/ObservableValue.ts": "08e4d7f2e02774d50b1faaded69e4c72333b8016c334fb4e0db9c3fbf9748a56",
         "packages/core/src/types/Receipt.ts": "f2b473406c457dec9508ab29652514dc5ec06ac22da189b64884b5565832084f",
         "packages/core/src/types/ReceiptStatus.ts": "4ebf0c1f42f13cf09320f0067ebcca4ff1638313cb538aa594d26fab77943e34",
-        "packages/core/src/types/TraceOptions.ts": "214dba807f85098d28f2cc279795e1d32408e4b061da5bf596032ad28e65e77c",
-        "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740"
+        "packages/core/src/types/TraceOptions.ts": "706f9e587aec2a36f0cbf595549597686ae864e2d0af72ae2075f75745e6c099",
+        "packages/core/src/utils/Trace.ts": "8fc67b627696853b96b6cecc2cc1c49fd1539755dcb296f1df5a0550b5ed1ff6"
       },
-      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
-      "outcome": "no-change",
-      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "The options reference has heldUser.",
       "evidence": [
-        "Changed: docs/devtools.md at dcc1522539086683f4e048c4dfedea342f7c9f69"
+        "Changed: docs/configuration.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: docs/mental-model.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/core/skills/trace-runtime/references/options.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/core/src/types/TraceOptions.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/core/src/utils/Trace.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "skill:packages/core/skills/track-on-server/SKILL.md": {
-      "fingerprint": "2eec51480ca199a280735fbc6da8edaf04748e188eaae87c238f1ff7f34f69a6",
+      "fingerprint": "020c9ecd4fb6852db0bf0c3cd522f13ea3e3ac8e483a9ef301e27a94dde74aac",
       "snapshot": {
         "docs/flush.md": "2409bcbb98d27d01c7abb33e0b82743d495d1edcde368dc5184abffd3155948e",
         "docs/server-rendering.md": "280daf96e5abc8c0853091004be84d5828c651b790a29f768ff78f91373f3ca9",
@@ -200,40 +214,44 @@
         "packages/adapters/mixpanel-node/README.md": "72a860c3cc8b406f58e7f479e147873aada2941bda1b7e0a10ea7180bc9c464d",
         "packages/adapters/posthog-node/src/types/PostHogAdapterOptions.ts": "562b1a17d8d5d299d93dc228ce355886517c9b949479906ac6011596bbbc7afb",
         "packages/core/skills/track-on-server/SKILL.md": "90379a280a7e96b1a25b4ad2bf6687949ae9071b812f70333de2f48a0d296b71",
-        "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740"
+        "packages/core/src/utils/Trace.ts": "8fc67b627696853b96b6cecc2cc1c49fd1539755dcb296f1df5a0550b5ed1ff6"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
-      "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "no-change",
+      "reason": "Server sessions hold nobody and have no heldUser.",
       "evidence": [
-        "Changed: docs/flush.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/core/src/utils/Trace.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "2bb05cec39202f2f71240019f600c06956c6cc505e377ea495eb24616f14487f",
+      "fingerprint": "3b823464618c91e5117fa285f079a4d82f696fcec15c82da8af5eade11d1888f",
       "snapshot": {
-        "docs/writing-an-adapter.md": "ef3247a3f2ed6ed0e3ff52be9c9f9a8dc23fc323d58829c1e5f3bfb26b6106b4",
+        "docs/writing-an-adapter.md": "703a08c52a5505f7142b9f1a78369d357c8db8b28cbb093ef73861fb86b319bb",
         "packages/adapters/console/src/console.ts": "ae83d491891c3e00f65c20557dec78aa2aee03ee30008b7afd99609c2bb56397",
-        "packages/core/skills/write-adapter/SKILL.md": "a0c1c03eab71215ff25f4702f2f4c9772d135353c9d7d7306145d94d3edaaf95",
-        "packages/core/skills/write-adapter/references/identity-methods.md": "826155f034104589169daa78037b44a8dc65d829bc36d93a968c3cc05d1a4b0b",
-        "packages/core/src/testing/testAnalyticsAdapter.ts": "07473abf2635d07fc90967ee99bc9d70a40bf8977802e6103dbe62220758ad26",
+        "packages/core/skills/write-adapter/SKILL.md": "e5a65fe895514d100a749a9ba992d2ea58d9b56f472120092733196837b06eb5",
+        "packages/core/skills/write-adapter/references/identity-methods.md": "598917da91d7627bc9e46c9ec00dfa13b44d3e44ddb9be7339879e46e65cffbc",
+        "packages/core/src/testing/testAnalyticsAdapter.ts": "e7844fef15a83808bd6fe605d006c0af486c9a7e0edd49ab9c56430fee79af49",
         "packages/core/src/types/AnalyticsAdapter.ts": "5385195eb6db315f244e85228fa6b9d9d51bf6452a91a3cf663563f5357d4e3e",
-        "packages/core/src/types/AnalyticsSession.ts": "e787dd9c1fd744c6ad88501a4fc345e4c262f5de7e765374aa12576f207e5669",
+        "packages/core/src/types/AnalyticsSession.ts": "03cc5806fe330a6847d7166c550d0b81a525ce7cb4b7876f6952f2ae6a16f796",
         "packages/core/src/types/TrackContext.ts": "7dbbab5234b4dbab964694be5af4f2d2c5a59eb79ebe48ddadbe653abd92948b",
         "packages/core/src/types/TrackResult.ts": "8985be80b0f5e8e9eb005b8ea6da1abf6dbf57031a0e12f51d402b922588dd77"
       },
-      "head": "2f1dd21c65aa091f809f340bead60e6dab261f12",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "write-adapter says what to do after a reset that forgets consent and once the signal aborted",
+      "reason": "The identity methods and the conformance list have heldUser.",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/types/TrackResult.ts at 2f1dd21c65aa091f809f340bead60e6dab261f12"
+        "Changed: docs/writing-an-adapter.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/core/skills/write-adapter/SKILL.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/core/skills/write-adapter/references/identity-methods.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/core/src/testing/testAnalyticsAdapter.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+        "Changed: packages/core/src/types/AnalyticsSession.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "skill:packages/devtools/skills/trace-devtools/SKILL.md": {
-      "fingerprint": "1b732808febfa3d723b19e5b1dbc7e969bee3bcb3db17f699c7d5490631c17c3",
+      "fingerprint": "fb179b7b0c1b78dfeea522f05cdd09941e6deca036f20a2d2716023b1c8c10d3",
       "snapshot": {
         "docs/devtools.md": "0c73b4f84c17db42b4167ffc72378b568bb4cbf7b69e577442faf7faa2267bb8",
-        "docs/troubleshooting.md": "720841333f1bbf90850096b28cf26e7478928c9cfdba9df7cb7aa58cb2b3050d",
+        "docs/troubleshooting.md": "7c6ff87b79eb3dfefb52883131b577b0ea7ce8881af9957d9de77d3fc67cbcd5",
         "packages/devtools/skills/trace-devtools/SKILL.md": "39cdf3d42692887d58c5eb50c2df2bcebbeba569550086a4af8d16909ce92b04",
         "packages/devtools/src/TraceDevtools.ts": "601f3b3629b8419d92c4d459c988e6d808337e9e847cd0bde1e938cdf73f6a5c",
         "packages/devtools/src/TraceDevtoolsPanel.ts": "8adbfe8d7ad7540d340ead764b01584418790bc26e98270201c24c944ef2acbb",
@@ -243,11 +261,11 @@
         "packages/devtools/src/traceDevtoolsPlugin.ts": "021d29d001c7c6df8297c7d8acf859551b72ac1dd96ff202dfbff10b956b25c6",
         "packages/devtools/src/vue.ts": "6ffa27d72774039a594c3a13a4c0c9df3d49dd4995465a284475410bde40010d"
       },
-      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "no-change",
-      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "reason": "The devtools show the same diagnostic types. The troubleshooting page names one more step.",
       "evidence": [
-        "Changed: docs/devtools.md, packages/devtools/src/solid.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
+        "Changed: docs/troubleshooting.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "skill:packages/react/skills/react-tracking/SKILL.md": {
@@ -331,15 +349,15 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "dc7de1346974607d53b777cd480389e11ca8110d2e7daf2e0bbdde4baa95c271",
+      "fingerprint": "dae064e40959182e668c3fd24f9edf3d81f50760ad5bf96fda4f18ffd161c085",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "aa6572e0c43016948a583b498d56564b847364162fe4d96cd11f9f0a8e98b880",
+        "_artifacts/domain_map.yaml": "f0afaaaa4bc3e4420500115497047be4ff3af0ff53c1d12cec71dd60b10dc288",
         "_artifacts/skill_spec.md": "7f0506234e162640a6141716cb7d72474bc4f1cea9765a57d9b48f3aaa5768a5",
         "_artifacts/skill_tree.yaml": "db6b1a40f2e4babeb44db3c169914431b1458dd8265bcd965349ea511e0fd8c6",
-        "docs/adapters/amplitude.md": "08f3f5deec5bdac1164da88d7ca1e6509fb9ebdeca98f5b8f8a9fed9e9d74e23",
-        "docs/adapters/google-analytics.md": "37a1273e73ff3cf7a6d270b39d1208f9c429fdb9ae2841ba53e82ecf709b1c6f",
-        "docs/adapters/posthog.md": "362a5ea0856932b8fe67dfe6b5fb72169562de3c96af41627c4bfc302b3d16da",
-        "docs/configuration.md": "5f9d364d031c39760cef1004524eeec6ed5e37871454c1e249ef5f99c810529f",
+        "docs/adapters/amplitude.md": "6f96294a51fb511d8ecc6ed9cfe4ede7764fda268d22b1e0f3826ceb2788c4c3",
+        "docs/adapters/google-analytics.md": "b6d843999fce5679e43549464df63d62e0f614b1d11f15b732f35c3f7063f095",
+        "docs/adapters/posthog.md": "45b69d2ad77dfd59e4d67cd58068e401f68ff977276f7d90041fbadfd8971b70",
+        "docs/configuration.md": "b1b9c25259b76c93ca3c7e87f20a799494477b0def5f590ef8423fcfb56b71a9",
         "docs/consent.md": "d2638ba096c16b1e46c9cfaf148e5f29417b39557e15d41cbb8188611842c2d9",
         "docs/context-and-scopes.md": "0110ee669d9e33c76b0125c42f9037135e80142800618c78ac198da679bb8cba",
         "docs/devtools.md": "0c73b4f84c17db42b4167ffc72378b568bb4cbf7b69e577442faf7faa2267bb8",
@@ -347,7 +365,7 @@
         "docs/flush.md": "2409bcbb98d27d01c7abb33e0b82743d495d1edcde368dc5184abffd3155948e",
         "docs/groups.md": "6f61a93321eb85493ca1f83eadd16cdb8de8b48e3324b04afe7a614383496aa0",
         "docs/http-backend.md": "ec7a63b60957c0697900e5901ef7f84e6a0475096eb708928acb928fa4a830f3",
-        "docs/mental-model.md": "e1fcb42c91a9a517cb2bf90fd36a463971040cc6d33a6a93879f73bc84021128",
+        "docs/mental-model.md": "fb8ce885f040a2c999ef94555d2057c0eb686b249eb2fc2b6144c9df9cfb559d",
         "docs/native-access.md": "bfb3bd99cd81d2fc86692c7f150d4b95e6fa5d71a1a25d17f02dd02896e6a683",
         "docs/privacy.md": "f1b45ba47dc85d968728f2a36e8b2c919d0764d25c4e3cfd946db1d58c65e99c",
         "docs/react-native.md": "4ac1a98ec538d192599b79feb072d51a92794304a90585d6ce306720ddf6a686",
@@ -359,19 +377,19 @@
         "docs/servers.md": "634cfacbb5af8c3c5d17ead4d24a4de49f8eaee12be4a15a9c5c67db152e97e6",
         "docs/solid.md": "c24c240d731ca92b0cf9661f43d1913c1fd32832c788f68e3fbac938c7cbc9f4",
         "docs/svelte.md": "7d4754470fd1862af2170708cda8cc206f909a691a9b09a90e97a08bf011d7fb",
-        "docs/testing.md": "73d171f8a4ecd78216bcc6093329fefb012a1225c7e0facb91a72ea341892784",
+        "docs/testing.md": "3991861c1d58e27323dcc4e3d6cd8217ad40cd5abe9e77ecb4dc8066135ba41e",
         "docs/tracking.md": "927e94f67a168f54b30c0472d1367d1c9d7f0d2e51faacaa28bac2009dbac4dd",
-        "docs/troubleshooting.md": "720841333f1bbf90850096b28cf26e7478928c9cfdba9df7cb7aa58cb2b3050d",
-        "docs/users.md": "847d7edc9c944852185ec90e1963a03c0fa91eb12292c5b60aa2eb10abb4d8a3",
+        "docs/troubleshooting.md": "7c6ff87b79eb3dfefb52883131b577b0ea7ce8881af9957d9de77d3fc67cbcd5",
+        "docs/users.md": "88cb7c2dbb852128c8b929fd9c218e6f4d1a6988c682a0af4c1e2fa9835a2426",
         "docs/vue.md": "90e78c6960b60b816a6e2444284d5151adc2bc057b1e5b02b1ffb78f3e5e5a80",
-        "docs/writing-an-adapter.md": "ef3247a3f2ed6ed0e3ff52be9c9f9a8dc23fc323d58829c1e5f3bfb26b6106b4",
+        "docs/writing-an-adapter.md": "703a08c52a5505f7142b9f1a78369d357c8db8b28cbb093ef73861fb86b319bb",
         "packages/adapters/amplitude-node/README.md": "f6e27dbb04fbee3807f9578ba81e87164d9828b7215df500bab0b2c8e4494871",
-        "packages/adapters/amplitude/README.md": "60b7bf40285b41af70e192e3e7f79c955377b563b1b1dc8ce0b25bcb514121a4",
-        "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "18f38b3add104e7956d0bee79566cb13bac0f41d265851c2ce26648755761882",
-        "packages/adapters/amplitude/src/amplitude.ts": "394049b56bbf1dbbe0afebb3729c0d734e5745e11abda5009e66016e569f20de",
+        "packages/adapters/amplitude/README.md": "9ac9a2a140f154b4a161d92bedb94494ab23a9443200e79d8e9531fcadec3ae8",
+        "packages/adapters/amplitude/skills/amplitude-adapter/SKILL.md": "ba84fc7f887e572c7b44fa76ba45fa5c48ad4cb9d634c1ddc3a2d20aa941974e",
+        "packages/adapters/amplitude/src/amplitude.ts": "67f2f4d9c97291c044a02b2d9e379a0a9aad35c690448d52e101584f672918f0",
         "packages/adapters/amplitude/src/identityPlugin.ts": "3fff3c2ce32621b095327c3e2b8eb0da069f2576f9e2ff376bac01f5f6d8a392",
         "packages/adapters/console/src/console.ts": "ae83d491891c3e00f65c20557dec78aa2aee03ee30008b7afd99609c2bb56397",
-        "packages/adapters/google-analytics/README.md": "02afb82c33865b04366e805dca09235405e874b294cd1275f8dd88229f2bcb86",
+        "packages/adapters/google-analytics/README.md": "bd54fd5f58b649c7f9bde915b0685fb955cfbb845df11dcf296ab27515dd5d5e",
         "packages/adapters/google-analytics/skills/google-analytics-adapter/SKILL.md": "99b9e214797137c8c1aa0ee3ba85529c0fd3680d18aeb1bf50bf7a9c7a40e483",
         "packages/adapters/google-analytics/src/ga4.ts": "76d0f2741bc0a93291c60e6aae8745a18579259c223d78efcc5adea8de44c3c5",
         "packages/adapters/google-analytics/src/googleAnalytics.ts": "33f6e39b1f75d142061adba860d96f57c514023151d304cb6295522d76ff1dae",
@@ -384,41 +402,41 @@
         "packages/adapters/http/src/types/HttpRequest.ts": "00e5f078913dc6f34a8633b0a1b06d4f64bba2996b92ab94dbc9688b7a70def9",
         "packages/adapters/mixpanel-node/README.md": "72a860c3cc8b406f58e7f479e147873aada2941bda1b7e0a10ea7180bc9c464d",
         "packages/adapters/posthog-node/src/types/PostHogAdapterOptions.ts": "562b1a17d8d5d299d93dc228ce355886517c9b949479906ac6011596bbbc7afb",
-        "packages/adapters/posthog/README.md": "489cbfff566e1282a89dd36df1123e9240fd7a8c7e2626058b05a3c18538ca52",
-        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "ba19ec70abfc33556c0f3ec1524fc699c491563c09ac287a4a5a486b94388903",
-        "packages/adapters/posthog/src/posthog.ts": "045c8498d8f985c944a568e426aae6ec260303ebeab79790ebf7277a49fa6627",
+        "packages/adapters/posthog/README.md": "492b07c5fa5599c20c40216cdb88310bd1e66cb31d7f4d1d37645f6bd846390d",
+        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "3aef6fc002546b60efa4a0e2bd6a7709d3d771a4b6a3b483e2d03ec424776cd3",
+        "packages/adapters/posthog/src/posthog.ts": "d8cc8b1a980fa9c9355d2c2633419ad62b1855732c14613e7ea83937389ae987",
         "packages/core/skills/declare-events/SKILL.md": "3637792fd3c208d5dd9c0580986621447613f06a8869dd8d7112b97a13ce92ac",
         "packages/core/skills/gate-consent/SKILL.md": "489f49e257998a0cf4cde76bd534b1edde216415de32f7313d3069d76f970bec",
-        "packages/core/skills/identify-users/SKILL.md": "4f9226b7e0884fa8eda18c0261e4a951b3f3303fe6e6b34e8a29eef9840138e6",
-        "packages/core/skills/migrate-to-trace/SKILL.md": "6355fa480223705131896c161a5f395bb07622383d412e92a9df9185c0fedd75",
+        "packages/core/skills/identify-users/SKILL.md": "777851c8c0f72a0d70d92025bfe88b4a8ff5aa43dfa34e6f63d02fb4358bab76",
+        "packages/core/skills/migrate-to-trace/SKILL.md": "bf4aee0e459d589eb470fdd84619b0fb38bd54f8a45b975b5ed2fb52f3847894",
         "packages/core/skills/test-tracking/SKILL.md": "c165547feff84d8e89c186a7676c4b51de4528c975061da1229a81b42f43cbb0",
         "packages/core/skills/trace-runtime/SKILL.md": "32c7c822909080d95cbd5eaff1cada03f151a1924808af44ab59c8d293e4a4e3",
         "packages/core/skills/trace-runtime/references/native.md": "b3ca017d885bc2e71682e62af2b3e92566d4f963710daaab490fc0bebf5260b9",
-        "packages/core/skills/trace-runtime/references/options.md": "ca5e09c69e1fbdb1cdb95d763846d28394ae21745422b4e9ae14d15b44a62c72",
+        "packages/core/skills/trace-runtime/references/options.md": "eeccc55a6392f647985820b46032462b9beb24138f6cc40a9c87c87b9f14813c",
         "packages/core/skills/trace-runtime/references/receipts.md": "251e33b0b1ba587c674e93b26376f608e803da964ac1835dab50fcd62618594a",
         "packages/core/skills/trace-runtime/references/routing-and-context.md": "825bc32f4085c2903386a419000a4b459a4aaa30928c151eaec6d2267b14b66a",
         "packages/core/skills/track-on-server/SKILL.md": "90379a280a7e96b1a25b4ad2bf6687949ae9071b812f70333de2f48a0d296b71",
-        "packages/core/skills/write-adapter/SKILL.md": "a0c1c03eab71215ff25f4702f2f4c9772d135353c9d7d7306145d94d3edaaf95",
-        "packages/core/skills/write-adapter/references/identity-methods.md": "826155f034104589169daa78037b44a8dc65d829bc36d93a968c3cc05d1a4b0b",
+        "packages/core/skills/write-adapter/SKILL.md": "e5a65fe895514d100a749a9ba992d2ea58d9b56f472120092733196837b06eb5",
+        "packages/core/skills/write-adapter/references/identity-methods.md": "598917da91d7627bc9e46c9ec00dfa13b44d3e44ddb9be7339879e46e65cffbc",
         "packages/core/src/mock/createMockAdapter.ts": "fd386f4f38427bdbca2b635c63fec0d5f5c3502de31e19fd9accf6353e8cf212",
         "packages/core/src/mock/types/MockAdapterOptions.ts": "54716e4c9ba2271a88fd6a52c65292970b4f8855446c21546c3fb9bf4046bf03",
         "packages/core/src/mock/types/MockSession.ts": "7ce672d7c7d81fd1bb837ebfe3e40bc6918e0e0e0764f8ebaa86297f6acebc9f",
         "packages/core/src/mock/types/MockTrack.ts": "aa94e2140d6adb54b38bf94c338c4e4af9a0dd014b810cb7c05292f75cf5df25",
-        "packages/core/src/testing/testAnalyticsAdapter.ts": "07473abf2635d07fc90967ee99bc9d70a40bf8977802e6103dbe62220758ad26",
+        "packages/core/src/testing/testAnalyticsAdapter.ts": "e7844fef15a83808bd6fe605d006c0af486c9a7e0edd49ab9c56430fee79af49",
         "packages/core/src/types/AnalyticsAdapter.ts": "5385195eb6db315f244e85228fa6b9d9d51bf6452a91a3cf663563f5357d4e3e",
-        "packages/core/src/types/AnalyticsSession.ts": "e787dd9c1fd744c6ad88501a4fc345e4c262f5de7e765374aa12576f207e5669",
+        "packages/core/src/types/AnalyticsSession.ts": "03cc5806fe330a6847d7166c550d0b81a525ce7cb4b7876f6952f2ae6a16f796",
         "packages/core/src/types/DestinationOutcome.ts": "240a391706c5e5f91b2293a9a451fc1dd1e07328152c4d072afe549be844a718",
         "packages/core/src/types/EventName.ts": "571c06876173741de3d154df26f1c04b56f3da564d7f6dbcfdaa52e6007c281d",
         "packages/core/src/types/ObservableValue.ts": "08e4d7f2e02774d50b1faaded69e4c72333b8016c334fb4e0db9c3fbf9748a56",
         "packages/core/src/types/Receipt.ts": "f2b473406c457dec9508ab29652514dc5ec06ac22da189b64884b5565832084f",
         "packages/core/src/types/ReceiptStatus.ts": "4ebf0c1f42f13cf09320f0067ebcca4ff1638313cb538aa594d26fab77943e34",
         "packages/core/src/types/TraceConsent.ts": "0b916639fd3edc28f5758824898fc1226ea819cacabb400e6f8adc3b45972eee",
-        "packages/core/src/types/TraceOptions.ts": "214dba807f85098d28f2cc279795e1d32408e4b061da5bf596032ad28e65e77c",
+        "packages/core/src/types/TraceOptions.ts": "706f9e587aec2a36f0cbf595549597686ae864e2d0af72ae2075f75745e6c099",
         "packages/core/src/types/TraceSchema.ts": "68ebb6f9af444c842dbb05d30c5373ea3e9e567c45d507b0c1f388145242449b",
         "packages/core/src/types/TrackContext.ts": "7dbbab5234b4dbab964694be5af4f2d2c5a59eb79ebe48ddadbe653abd92948b",
         "packages/core/src/types/TrackResult.ts": "8985be80b0f5e8e9eb005b8ea6da1abf6dbf57031a0e12f51d402b922588dd77",
         "packages/core/src/types/TrackedEventOf.ts": "1d540e054ac552b90488496f7b58b290ce2bfcc8a3094b8e1a6abd4afb6bdaa9",
-        "packages/core/src/utils/Trace.ts": "0c6f9d4a834eceadda6a42ea638a7cbc191bb418fac2ca2da3166d55bcb9b740",
+        "packages/core/src/utils/Trace.ts": "8fc67b627696853b96b6cecc2cc1c49fd1539755dcb296f1df5a0550b5ed1ff6",
         "packages/core/src/utils/event.ts": "0982e7531910ac69d1f420374d1efac001bc5c4b920a833defc70ae38adb3666",
         "packages/core/src/utils/internal/consent/ConsentState.ts": "de75c4d8a6a6120341a27843f1e420fa20a8fa06d05cc9d68c0480b2eb40d6c4",
         "packages/core/src/utils/internal/identity/planIdentity.ts": "66440b45f8ae4091658983197d43e9179395f9f9e0776f8569ee4385d29450ff",
@@ -459,35 +477,35 @@
         "packages/vue/src/context/TraceProvider.ts": "fcf954c5797835ff369944d08749ac6aeb1e73896028ae760fa8abf835f3336a",
         "packages/vue/src/index.ts": "70dc6c48ab22602afb3a13f2f27b45cb759847c20cda1c89cdd4690fdd24ad27"
       },
-      "head": "2f1dd21c65aa091f809f340bead60e6dab261f12",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "write-adapter says what to do after a reset that forgets consent and once the signal aborted",
+      "reason": "identify-users has the task to reset an SDK that still holds somebody else.",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/types/TrackResult.ts at 2f1dd21c65aa091f809f340bead60e6dab261f12"
+        "Changed: _artifacts/domain_map.yaml at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:docs/api.md": {
-      "fingerprint": "3f60d0b16629fbd000a82f87735e60af2ad0984ffaf8d17804e02bb2df388e3e",
+      "fingerprint": "6a9e73459ec98b13058f37a17a24e380dce612c1e7e72dadab83b4b4f2a84bb3",
       "snapshot": {
-        "docs/api.md": "2394fb0adf1e9da1a8a33a5eea2966b6fe4d946fd7375fb6203b493591ecf9ef"
+        "docs/api.md": "1477f48fb0b552e227c876e787b0a3b790daab4676b25d66f15f65bd522bc83a"
       },
-      "head": "0e7c12f516d57ed2399c326c4e16dfb37f3ad9f9",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: docs/api.md at 0e7c12f516d57ed2399c326c4e16dfb37f3ad9f9"
+        "Changed: docs/api.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "090e87d5b638f6a5df4d64a73052f5652bc0e6c1d09f69df6871623f9bd9fa0f",
+      "fingerprint": "9fba694fb7ff2e373aec9189814f79695c6837e30548be0b76570388aa1fff50",
       "snapshot": {
-        "CONTRIBUTING.md": "ce41c8a99059222df7f3b02385b91072ac469e8475e41544c78350c69aade9f1"
+        "CONTRIBUTING.md": "5d238191a7334dabcdd208f1dc123c60adddc4e313ae12096e5ec9258674c625"
       },
-      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
-      "outcome": "no-change",
-      "reason": "Tests and their tools.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 371cd1177e37da55868490da08fc7a2b5f135f73"
+        "Changed: CONTRIBUTING.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
@@ -611,15 +629,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "81fbfb40f666c100ddc944fe464dd0935ba40af5fe1d1e5d372627d5490f3b07",
+      "fingerprint": "99349396fbc1eb58d840f861649dfcf7856ea0816da1ba8cb7a5cbb45549819a",
       "snapshot": {
-        "CHANGELOG.md": "d34738377591e6cd872b0e396f748cf18ab0559aa0b35e60a9f834d0c3fb41ce"
+        "CHANGELOG.md": "456418220f496114e89d4d0a4195d8599c1a792a4ca6ab0c8e6ff98df4097fab"
       },
-      "head": "8b4eb971670128c4c0fefd57ee74099ca7b4d73c",
-      "outcome": "no-change",
-      "reason": "Release preparation: versions and changelog only",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: CHANGELOG.md at 6815b710c4f2f0353f21535fa6ab5775c3c02d18"
+        "Changed: CHANGELOG.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -671,15 +689,15 @@
       ]
     },
     "source:packages/core/README.md": {
-      "fingerprint": "e272dac965260d36442edf330349574cb9961afb7acdb4da41eb133e0b5a8cf5",
+      "fingerprint": "99d7ebe758fdaa1553ddc383e5b05b2e6c960252b14613a18cdaaca944706642",
       "snapshot": {
-        "packages/core/README.md": "93080c21fe0ccf80d3d9caf1ac8eb0466b9650e9250e86a36616994bc0ed0dc2"
+        "packages/core/README.md": "674d5d971ce150598296fc59ebfe2674f03abac30108946f0399c463e99a6ba9"
       },
-      "head": "66ff83ef07ce99e4e9f63788dd6b836e06dd4787",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: each package states its own version, and npm serves no next channel. No skill states the version or the dist-tag.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/core/README.md at 66ff83ef07ce99e4e9f63788dd6b836e06dd4787"
+        "Changed: packages/core/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/devtools/README.md": {
@@ -1235,15 +1253,15 @@
       ]
     },
     "source:packages/adapters/mixpanel/src/fakeMixpanel.fixture.ts": {
-      "fingerprint": "8860ae430e8e8c6f28144495bf151698398f870c44fd06afd0a60f76e54cc7f4",
+      "fingerprint": "56228364a0ad83b2f16824bd77a8a0a9b465c090a175a8d5beda671d1c13bfb4",
       "snapshot": {
-        "packages/adapters/mixpanel/src/fakeMixpanel.fixture.ts": "cd617911c0fb5afd6d1029d89965a3d698b7d7c94b8fa02abe01dc35600b5c93"
+        "packages/adapters/mixpanel/src/fakeMixpanel.fixture.ts": "eee3a51b2f4308f17d6a952cf60896d2380c991d95e5f032a8793a7d50820e6f"
       },
-      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
-      "outcome": "no-change",
-      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/mixpanel/src/fakeMixpanel.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+        "Changed: packages/adapters/mixpanel/src/fakeMixpanel.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/mixpanel/src/trackedEvent.fixture.ts": {
@@ -1367,15 +1385,15 @@
       ]
     },
     "source:packages/adapters/rudderstack/src/fakeRudderStack.fixture.ts": {
-      "fingerprint": "adb7f693887d70a2b989dbae546b7da2e04d78ba802aa2faf58e2b14f24e81cd",
+      "fingerprint": "762ab4054cf996a2c1d6a4a055d14eff351a8b523980d2ab118aab48c8d870e6",
       "snapshot": {
-        "packages/adapters/rudderstack/src/fakeRudderStack.fixture.ts": "a5076427f367e692ba8eff9b8b7592881159ce18787d41971a5b35b747aaf55a"
+        "packages/adapters/rudderstack/src/fakeRudderStack.fixture.ts": "4d71788b473cb44c6f7df8f5425d0e503bc50776f424c976a683d0e01083fee8"
       },
-      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
-      "outcome": "no-change",
-      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/rudderstack/src/fakeRudderStack.fixture.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+        "Changed: packages/adapters/rudderstack/src/fakeRudderStack.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/rudderstack/src/trackedEvent.fixture.ts": {
@@ -1679,15 +1697,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "0ce0a4279cfb0dac5774eb6b6418eedbab4c386e00deab4382901b82738d450c",
+      "fingerprint": "c7388d0ee5b98bac906e4a2c9f689be19be44e3d196901b9e272af407965339c",
       "snapshot": {
-        "scripts/mutants.mjs": "c1b120ca14da8e07c6164f8e7fd215a2719dbdd620ac4a8e8e7a0b26bc4880a0"
+        "scripts/mutants.mjs": "2fe1302070070cc7c653475e2c8e1418cf69a28b80f77e0790676c48aeed51f0"
       },
-      "head": "2f1dd21c65aa091f809f340bead60e6dab261f12",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "write-adapter says what to do after a reset that forgets consent and once the signal aborted",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 2f1dd21c65aa091f809f340bead60e6dab261f12"
+        "Changed: scripts/mutants.mjs at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1751,15 +1769,15 @@
       ]
     },
     "source:tests/types/public-api.ts": {
-      "fingerprint": "5b5b69d0462d77fc69ad55bafaadb942321923ba083857f37c2c927c0201dd32",
+      "fingerprint": "98d886765f6378ad90342067419db2a201148da13bf38f305c4cdb53e04bd545",
       "snapshot": {
-        "tests/types/public-api.ts": "571b39ba345e9c305db2e56fcd909c0065f979927809170680c5d1a50a2ed504"
+        "tests/types/public-api.ts": "3b5e5ca2bd261bebc9167aaa56affd442c8cd5344acf8242c98d3b6387a8dc28"
       },
-      "head": "e75cdaf4a3bd5695bfb1439ab483e73d0f440d18",
-      "outcome": "no-change",
-      "reason": "Tools and types only: newer compilers and test tools, checks that run side by side, and one helper in Trace that names the type of an empty layer. No public name, type or behavior changed, and every example still compiles.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: tests/types/public-api.ts at e75cdaf4a3bd5695bfb1439ab483e73d0f440d18"
+        "Changed: tests/types/public-api.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:tsconfig.json": {
@@ -2987,39 +3005,39 @@
       ]
     },
     "source:packages/adapters/ampli/src/ampli.sdk.test.ts": {
-      "fingerprint": "f9d0c287c7a79497a97a95519aabeb4ae26bd46f1be6fe227d035be0882ae6c1",
+      "fingerprint": "207d7016f684e4c91eddac151be807a06c85c88135fa5ab318e3939189e9f7b2",
       "snapshot": {
-        "packages/adapters/ampli/src/ampli.sdk.test.ts": "8901a1e094b0620d558e54a0e46b62e84b62ae4aad0a2cb42cd2d217c7ae4104"
+        "packages/adapters/ampli/src/ampli.sdk.test.ts": "3aad2fa97e3f000243bb83178044b2a30ea171bc50c04c3ddb60cf4449155f9d"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/ampli/src/ampli.sdk.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/ampli/src/ampli.sdk.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/ampli/src/ampli.test.ts": {
-      "fingerprint": "dd8795da1be6b2a97bf72590f0601e96780430473acad1045eebb36686d38bf2",
+      "fingerprint": "82bacb3b711d6842d267ee5b88962ccaf9528518fe32152ae37bc88cd9f53e69",
       "snapshot": {
-        "packages/adapters/ampli/src/ampli.test.ts": "a98eadf8130979f825e00cdf22bec4ae8363c0a8c61dd43c2ef0d4966cb1349d"
+        "packages/adapters/ampli/src/ampli.test.ts": "048dad0fbf50e1bc63a27f28a01356427e803f4faeff732d524b5f980103e6ad"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/ampli/src/ampli.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/ampli/src/ampli.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/ampli/src/ampli.ts": {
-      "fingerprint": "170ee0c7d86f97ff89ec90bf77e973a41267afaf50bc22cf2c5b2d0031922795",
+      "fingerprint": "6aa4e08cd0ce23ef25a77e04d3ce22a9cde85c3a6ba8dd0a9753871e4cde975d",
       "snapshot": {
-        "packages/adapters/ampli/src/ampli.ts": "83e1ce1983b38849d3475b285c83763e0ef437c19bbb72fae567e8387590b4d5"
+        "packages/adapters/ampli/src/ampli.ts": "e2b42cc2307f757fb70d7374bc83183d45396758df55d8808ab901a158ecc3d5"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/ampli/src/ampli.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/ampli/src/ampli.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/ampli/src/conformance.test.ts": {
@@ -3035,15 +3053,15 @@
       ]
     },
     "source:packages/adapters/ampli/src/fakeAmpli.fixture.ts": {
-      "fingerprint": "720bb7ac6a24068e23307156cae28650291d1aa229752a9a99d53d6bdb2b0e7a",
+      "fingerprint": "e7b0fa13bb4938521a31ae28d626ff17361e8665162671bab5f09f98dbf40fb3",
       "snapshot": {
-        "packages/adapters/ampli/src/fakeAmpli.fixture.ts": "bf78a1f762f1ff9a818078fb7e2d004380dc1e7c387db667af27c429ce08f04d"
+        "packages/adapters/ampli/src/fakeAmpli.fixture.ts": "af41c4b0dbe11dbe73155e315d73627c0db14c8e76d63525ac96271277366191"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/ampli/src/fakeAmpli.fixture.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/ampli/src/fakeAmpli.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/ampli/src/fromAmpli.test.ts": {
@@ -3347,27 +3365,27 @@
       ]
     },
     "source:packages/adapters/amplitude/src/amplitude.sdk.test.ts": {
-      "fingerprint": "619e3b1896cdf6079f666872830b6cf9b0cfc9a9cd518491effa060f1ebe034f",
+      "fingerprint": "adbd9725a4ab3ce65a65d3bb3de5a0de867beb5549f732c3314493a2e2c332fa",
       "snapshot": {
-        "packages/adapters/amplitude/src/amplitude.sdk.test.ts": "4fbb6f420a66ac445c6c820bbfc6cf2146cb543e28d2784ddfcbae363c2a8ede"
+        "packages/adapters/amplitude/src/amplitude.sdk.test.ts": "807b68a348f214c76603ba40c0ed7f4f80b8103a0a273ee2447cb5700d520f51"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/amplitude/src/amplitude.sdk.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/amplitude/src/amplitude.sdk.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/amplitude/src/amplitude.test.ts": {
-      "fingerprint": "1fc82ba8c10608349c948f67f6bec2a3091194be794147aebf038909cbda80dc",
+      "fingerprint": "d4d2ca138c304bd22dd0176714219221514b7861d17e79551a4716fe7c1826c2",
       "snapshot": {
-        "packages/adapters/amplitude/src/amplitude.test.ts": "e341dfc914bb9cc2662a5cf16e7ab0305f47b4f8c3439a64cf559e8ded7f41d8"
+        "packages/adapters/amplitude/src/amplitude.test.ts": "058bf91451b6c3e5ce63a5794b92e382fddaa8ed593fe291aef8e0d952918bcd"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/amplitude/src/amplitude.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/amplitude/src/amplitude.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/amplitude/src/conformance.test.ts": {
@@ -3383,15 +3401,15 @@
       ]
     },
     "source:packages/adapters/amplitude/src/fakeAmplitude.fixture.ts": {
-      "fingerprint": "d9a6040ba176aa4f37b9653b68f5b17eb82fbc6b098e77f29b643ddde92257d7",
+      "fingerprint": "7073f96ed3c5b8179bbeebe29fc547c1df527d60f87ef51e2e1ec1bbc1649ed1",
       "snapshot": {
-        "packages/adapters/amplitude/src/fakeAmplitude.fixture.ts": "97db32226bf3c792a9404530cd9b17ada9fe5dd4ae8596c94d487ddac19f1ba2"
+        "packages/adapters/amplitude/src/fakeAmplitude.fixture.ts": "5258de0e9ddbc764719cb93c5d5610159cc13ea26014b54395d2ccc9a56aaf3a"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/amplitude/src/fakeAmplitude.fixture.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/amplitude/src/fakeAmplitude.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/amplitude/src/identityPlugin.test.ts": {
@@ -3851,39 +3869,39 @@
       ]
     },
     "source:packages/adapters/firebase-react-native/src/fakeFirebase.fixture.ts": {
-      "fingerprint": "06dd72caeed943a7d7f594d11cc64234499dc2d967358042ebb740bf0f23cc99",
+      "fingerprint": "f29a5c4ecb37ceb42174799edb7b55e52b9634351b574c636b58c6e732987834",
       "snapshot": {
-        "packages/adapters/firebase-react-native/src/fakeFirebase.fixture.ts": "7338d751f229fe4cf6111e7fcd3d31f1a4e965e6af45411b9b7b220c21afbfd8"
+        "packages/adapters/firebase-react-native/src/fakeFirebase.fixture.ts": "5f0b1430b0a8496f54bb28670c6463679e971cbe0a0999f8433a763d5103251f"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/src/fakeFirebase.fixture.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/firebase-react-native/src/fakeFirebase.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/firebase-react-native/src/firebase.test.ts": {
-      "fingerprint": "1f2ea46fc826e52c321dcbb592bda3ef8a726e109fff8c5dd60c35d9a98d849f",
+      "fingerprint": "4ddf57c09d1ffa0232040d4369fcaae3afea8c9150f4f163c7896702a0d40383",
       "snapshot": {
-        "packages/adapters/firebase-react-native/src/firebase.test.ts": "76541fd023a374e5ad56abecd4de2fff15888ddc68fe42418f8467bdd3d01fb1"
+        "packages/adapters/firebase-react-native/src/firebase.test.ts": "6135d7884765a183d9966efd71d7c7793feb6df9ac4e82ec92a4c7de1c31ee2b"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/src/firebase.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/firebase-react-native/src/firebase.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/firebase-react-native/src/firebase.ts": {
-      "fingerprint": "edb8a515c3a2e88ef7713da86e721f809d21fcf69965006ce1c261f7e5fa5767",
+      "fingerprint": "d12af9daceae47133e2b006218b943d3ad25a41b7191f5fc0e1cd44839409f16",
       "snapshot": {
-        "packages/adapters/firebase-react-native/src/firebase.ts": "6a8cec66bba22e6dac2fc8ca0bb96e3065a32e089d208937d3b2f49e82b24a1f"
+        "packages/adapters/firebase-react-native/src/firebase.ts": "de0ace6d3aaf796e04483b08f1062cc2c6701e04eda013c62a0fc3b22daec385"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/src/firebase.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/firebase-react-native/src/firebase.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/firebase-react-native/src/ga4.test.ts": {
@@ -3995,15 +4013,15 @@
       ]
     },
     "source:packages/adapters/firebase-react-native/src/utils/getUserProperties.ts": {
-      "fingerprint": "b1341a5e83985e18ea2d8583d8d62700853aed38285800cc63c9a4e2f8ace4a1",
+      "fingerprint": "fff46f99dcba6753134bb593c6ec92621c1f4e4e7a132b0827dc9c07c6f5a113",
       "snapshot": {
-        "packages/adapters/firebase-react-native/src/utils/getUserProperties.ts": "b019ed386b98230d8c3ef68a1a4447a5597d1e832e4f49a189174c45300dd710"
+        "packages/adapters/firebase-react-native/src/utils/getUserProperties.ts": "2e6e808d2e899c50a1c766083ac1bc18d428467838109ec11a72f4b1e6f23cb8"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/src/utils/getUserProperties.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/firebase-react-native/src/utils/getUserProperties.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/firebase-react-native/src/utils/isWholeNumber.test.ts": {
@@ -4847,39 +4865,39 @@
       ]
     },
     "source:packages/adapters/mixpanel/src/mixpanel.sdk.test.ts": {
-      "fingerprint": "abc255bc982ce7f4d578dc292ef050278127ebbae67590437b36bcf39d6b8499",
+      "fingerprint": "23b7ab944bd26e3a12c902b60ed98ef35cab7881e75fc34705e822cf9bd5c5fb",
       "snapshot": {
-        "packages/adapters/mixpanel/src/mixpanel.sdk.test.ts": "fe87c6584e03b7e0218272773ca2241da2546855465f9daa4ff1170a66382522"
+        "packages/adapters/mixpanel/src/mixpanel.sdk.test.ts": "a9d64452612451b796796e756da0178d7920982fde5e6e68a073718d94d7ea22"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/mixpanel/src/mixpanel.sdk.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/mixpanel/src/mixpanel.sdk.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/mixpanel/src/mixpanel.test.ts": {
-      "fingerprint": "a9274b3083ad74cf00b796b5112abd77caba49b56fa5ff61a3ca106a0683d7c0",
+      "fingerprint": "2530b44148ba2ae6a9f1f4813f829e19d5e1d5df47b0eec137cbdc341ec1391d",
       "snapshot": {
-        "packages/adapters/mixpanel/src/mixpanel.test.ts": "b135821e3d362cd1dce5f85e17c4230e1055237e948f2ebb4694f3b33412e610"
+        "packages/adapters/mixpanel/src/mixpanel.test.ts": "a61232afdcc82cc86189f7d7037629d8312de74cd9fddd64bab102268560ce4b"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/mixpanel/src/mixpanel.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/mixpanel/src/mixpanel.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/mixpanel/src/mixpanel.ts": {
-      "fingerprint": "0ab2d9609d5b7e91e6287aa259514720de09fe93b3e5492fe775d3d512505a97",
+      "fingerprint": "8bf1bb30ad6e707340073be5ef4cc8068d4ee64ce0f8500a6633946c680e2013",
       "snapshot": {
-        "packages/adapters/mixpanel/src/mixpanel.ts": "32da08a5572532fc3837031b043b3fe0b6729a49af57d64d626d670abb3d96f8"
+        "packages/adapters/mixpanel/src/mixpanel.ts": "2284bcda94ceb225996340abcdbd60fb715e662aaf8bed0badc7b264c59f9120"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/mixpanel/src/mixpanel.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/mixpanel/src/mixpanel.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/mixpanel/src/utils/applyIdentify.test.ts": {
@@ -5219,15 +5237,15 @@
       ]
     },
     "source:packages/adapters/posthog-react-native/src/fakePostHog.fixture.ts": {
-      "fingerprint": "7ccfee4bc9a12620aac1f81e948ce92c1e25f31ad291d66f1ec113b86901f29f",
+      "fingerprint": "42826ab963b4a49be61a7c76987040930b72a35f0398833c5a5bf4dadc4be62e",
       "snapshot": {
-        "packages/adapters/posthog-react-native/src/fakePostHog.fixture.ts": "9e1edb0510ac66f8c8aca2d15626489dca78b2353d10641ee724760471cbe2ba"
+        "packages/adapters/posthog-react-native/src/fakePostHog.fixture.ts": "7d29efbc4830318155b8b3670e55224ab0b1d60994eb5f3d8f48285a71b56b95"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/posthog-react-native/src/fakePostHog.fixture.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/posthog-react-native/src/fakePostHog.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/posthog-react-native/src/index.test.ts": {
@@ -5243,27 +5261,27 @@
       ]
     },
     "source:packages/adapters/posthog-react-native/src/posthog.test.ts": {
-      "fingerprint": "51568afec1f38d37c1452733aff39f9276f1ee0f864ba03b6761ddb3092d7a14",
+      "fingerprint": "81179b178def84d5b8a477a863756e1eac761693b5c5619467f582d3ff15d4eb",
       "snapshot": {
-        "packages/adapters/posthog-react-native/src/posthog.test.ts": "adbcf8be5ed2f7c74e6b7676ec7c10459dc169bc216cda12719013ae0611f868"
+        "packages/adapters/posthog-react-native/src/posthog.test.ts": "2e4fcd2c959c5f4c0c658a8108220a683ea47465612f04dbf6681bf0b40f5935"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/posthog-react-native/src/posthog.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/posthog-react-native/src/posthog.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/posthog-react-native/src/posthog.ts": {
-      "fingerprint": "99427f4dae9b8c85af4a34906c376a7aa4a5b9225caf50805e8f74b2864f4228",
+      "fingerprint": "51d37cf49ad24d02ca0fa8587b618907aaeba4f442b9998d9ea65a9218e063c8",
       "snapshot": {
-        "packages/adapters/posthog-react-native/src/posthog.ts": "394e921f82ad14f0200aeb29078c0712930300228d6373777983bfecd932c36b"
+        "packages/adapters/posthog-react-native/src/posthog.ts": "6028fcff360ca253a941029b7a9ed30364752c33b1442aecd096c4a01f242faf"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/posthog-react-native/src/posthog.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/posthog-react-native/src/posthog.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/posthog-react-native/src/utils/applyCollection.test.ts": {
@@ -5387,27 +5405,27 @@
       ]
     },
     "source:packages/adapters/posthog/src/posthog.sdk.test.ts": {
-      "fingerprint": "0b4222da8a9ea74f730cfe06fe49a464f759d9d80aec3710f5bce80595ac8b72",
+      "fingerprint": "3871d054f584edc247f199c4fb5e7f1a1311eecfdc8e3287af5f470a8898b741",
       "snapshot": {
-        "packages/adapters/posthog/src/posthog.sdk.test.ts": "832dba32085bcf88e31493745f4ea7beb0568851184eee5042897b037469fc73"
+        "packages/adapters/posthog/src/posthog.sdk.test.ts": "0053efb0fdcc7ab5a6b4d2a3143b50dd945a51ae67133359d97162e6a3925429"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/posthog/src/posthog.sdk.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/posthog/src/posthog.sdk.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/posthog/src/posthog.test.ts": {
-      "fingerprint": "b56544fdd254a703c209daddf859d6084a8081f5180de87b56961dc6131665d9",
+      "fingerprint": "06cb8bed931e8b1411625bfd2860cb1a72286923629af914cf15a88400ba71e2",
       "snapshot": {
-        "packages/adapters/posthog/src/posthog.test.ts": "757f6816e53424fedb690c4bbb29e21139d6e642346b4b6daeeba812f1bc40d5"
+        "packages/adapters/posthog/src/posthog.test.ts": "645b9a96e43f343572ee8fa6f8e6bf1713c2391d9c806ea24638a480436b5ea3"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/posthog/src/posthog.test.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/posthog/src/posthog.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/posthog/src/utils/applyCollection.test.ts": {
@@ -5603,39 +5621,39 @@
       ]
     },
     "source:packages/adapters/rudderstack/src/rudderstack.sdk.test.ts": {
-      "fingerprint": "c2eb35309291dfdba35e3b84063b81d0c0513b12394016be3cfb42ddae0a39e4",
+      "fingerprint": "afa3a7b117430bb414ea2b0c1495a661985fb3a62b3de417c8068074deaadd96",
       "snapshot": {
-        "packages/adapters/rudderstack/src/rudderstack.sdk.test.ts": "1edddbe3b385b0ca5ccf20a85e0e02098359c32060f6457722e000ceacf1d789"
+        "packages/adapters/rudderstack/src/rudderstack.sdk.test.ts": "ac7aea8879ce9dbf2a3c6b6fea4720603a04095439e5e78a0dc013c7558d30e1"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/rudderstack/src/rudderstack.sdk.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/rudderstack/src/rudderstack.sdk.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/rudderstack/src/rudderstack.test.ts": {
-      "fingerprint": "60a1b6adcc56e0bfd38a90532d583a53a22fdc5d05990e53b389cc7ef1ad9575",
+      "fingerprint": "51c32cd9a0ee60c0992076857b6a3edd240061fcff16f30c898ec5e0a017152c",
       "snapshot": {
-        "packages/adapters/rudderstack/src/rudderstack.test.ts": "630f042a46039f170765c3eaa8be22bc5be1c106b0224e90b4ad142f46b102ac"
+        "packages/adapters/rudderstack/src/rudderstack.test.ts": "5360b147d4e220ef5d1c240affbe15e0dc9be437fae70ba729eb675e8737bd5a"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/rudderstack/src/rudderstack.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/rudderstack/src/rudderstack.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/rudderstack/src/rudderstack.ts": {
-      "fingerprint": "e6cb353689bf566b72d84511b9de7b396499d6e85b1e9e0582f8a4be6547be5d",
+      "fingerprint": "4b1f256a91c3d85533965663d1d037fd5b25dafe94717bd2094c562aafa1bdc1",
       "snapshot": {
-        "packages/adapters/rudderstack/src/rudderstack.ts": "4ed04a273e54512d1ae56fe855fa4bdbef80ee005516a20d515c173414a85c6e"
+        "packages/adapters/rudderstack/src/rudderstack.ts": "4eafa19419bd932cd0f4e376f6996a8aeb69d986b653542a8ece3c4e40b703f9"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/rudderstack/src/rudderstack.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/rudderstack/src/rudderstack.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/rudderstack/src/utils/getNullPaths.test.ts": {
@@ -5807,15 +5825,15 @@
       ]
     },
     "source:packages/adapters/segment-react-native/src/fakeSegment.fixture.ts": {
-      "fingerprint": "d351f6806b956f044b4a85f1dc948395b742ce8b5a4070e49a16040f4a6c3e4f",
+      "fingerprint": "95729d9b94a345cd2bed76f0e7b6dbe2cfb90d4d8f88d71789043f6f1558eb21",
       "snapshot": {
-        "packages/adapters/segment-react-native/src/fakeSegment.fixture.ts": "e449c1479f92f90ee36cfa7d712c76bba9bd132eff0fb07e12f0d81cfaf54819"
+        "packages/adapters/segment-react-native/src/fakeSegment.fixture.ts": "b663d52ffb9f076adc9f7db942fa77c730cda46f8839d7ff69f2e8a2be9d6718"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/segment-react-native/src/fakeSegment.fixture.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/segment-react-native/src/fakeSegment.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/segment-react-native/src/index.test.ts": {
@@ -5831,27 +5849,27 @@
       ]
     },
     "source:packages/adapters/segment-react-native/src/segment.test.ts": {
-      "fingerprint": "78d4274b6e70bc8b2a1872f7a7166cc4314fd127490ae0ad44ef5cc21eaaaa84",
+      "fingerprint": "33d33f06e5cdc220ecb54401fb35912ced91b17594731a9ba0fab3537012b8df",
       "snapshot": {
-        "packages/adapters/segment-react-native/src/segment.test.ts": "98738e4590af66cd328d6b659e339d94f186d26613b1d47938eab813aa4c44c5"
+        "packages/adapters/segment-react-native/src/segment.test.ts": "1f1aceda26661ee278e7f38821631f237670703e09bb704fbde1a09b52774a1a"
       },
-      "head": "2f1dd21c65aa091f809f340bead60e6dab261f12",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "write-adapter says what to do after a reset that forgets consent and once the signal aborted",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/segment-react-native/src/segment.test.ts at 2f1dd21c65aa091f809f340bead60e6dab261f12"
+        "Changed: packages/adapters/segment-react-native/src/segment.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/segment-react-native/src/segment.ts": {
-      "fingerprint": "e27ef7160af2d173c262101b77a09dc1107ef6773e33464938e505d3a900a542",
+      "fingerprint": "8ddbbc6c7a269b24c75610c7f498ec810091ba911a21f023688e454a49387dad",
       "snapshot": {
-        "packages/adapters/segment-react-native/src/segment.ts": "791c22a8066ae6516511b055d47add0e48f9abfe500c4bf062975fd62a8e3a6b"
+        "packages/adapters/segment-react-native/src/segment.ts": "6aed5a4d612704a7c5a7446c46528f313f150a8e42696f5d62833a05114ab3bb"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/segment-react-native/src/segment.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/segment-react-native/src/segment.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/segment-react-native/src/utils/getSegmentProperties.test.ts": {
@@ -5891,39 +5909,39 @@
       ]
     },
     "source:packages/adapters/segment/src/segment.sdk.test.ts": {
-      "fingerprint": "160b59eab57d77eb36ef171b6654cfd9ee3f95898ccad572d70b954b6790a6b7",
+      "fingerprint": "566dfb98d858ece52b6917ed2ffa8f0cc1653aa9d6211d153a89fa7784277fa6",
       "snapshot": {
-        "packages/adapters/segment/src/segment.sdk.test.ts": "30a7aa25f1f5a785ab40fd9506e64a9bc2fd253b91024b643499cd044070891c"
+        "packages/adapters/segment/src/segment.sdk.test.ts": "80a168799da6fdd3fb8c7508da07e0be6e82f0b5f25bcf665645336847878664"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/segment/src/segment.sdk.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/segment/src/segment.sdk.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/segment/src/segment.test.ts": {
-      "fingerprint": "1635025a1a81cc51434a4663879a9901e0a251b997524dbe1ae83318b7b416a9",
+      "fingerprint": "a012bd6f0de37cc8bcd0b9a12d840abe17a1e10d219c0e1118e894877576cabe",
       "snapshot": {
-        "packages/adapters/segment/src/segment.test.ts": "c92f77c5eb8584b7a05f22e777139522a90552dc433c81ed425c6828834b99fb"
+        "packages/adapters/segment/src/segment.test.ts": "c0b682e99c3827ce119e9ccb7a190492fbcb58a6989d5827759799f9220eb30f"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/segment/src/segment.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/segment/src/segment.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/segment/src/segment.ts": {
-      "fingerprint": "864b4566bcf2aaf1293861f41c16ce9a5cdfc7909e89f50e396d4752fae5234b",
+      "fingerprint": "9180fc114e3839344ec818abb7adf8ec7aaff60adc370b13585f70ad4a0b0e5f",
       "snapshot": {
-        "packages/adapters/segment/src/segment.ts": "0bfe2dfe9d378e5a53037fda3167a6a0e5e6d2116fa92c0aae14e5610ae8885a"
+        "packages/adapters/segment/src/segment.ts": "d83808eaaab16d2c3d14876a266da4b36c5887f637bc2b1cdc2491dcbcae82af"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/segment/src/segment.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/adapters/segment/src/segment.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/segment/src/utils/getSegmentProperties.test.ts": {
@@ -6155,15 +6173,15 @@
       ]
     },
     "source:packages/core/src/utils/Trace.test.ts": {
-      "fingerprint": "863e4a7741c5bfa4c1ff438fbe6513273568cb455db9cfd7473e707e104702a0",
+      "fingerprint": "4a30aa4428353fb3b2a3852c90ef06a851b4b71c241e0ba7e977f34f9ac6fa62",
       "snapshot": {
-        "packages/core/src/utils/Trace.test.ts": "d223698de9f6c09e46f51a76f61c0c107d438d6cf5e5164b1b143693007eb3b0"
+        "packages/core/src/utils/Trace.test.ts": "f30b914196d033ddc45316f18fb5235d9c6be1017f3f8443a1b556029eddb251"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/core/src/utils/Trace.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/Trace.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/core/src/utils/TraceError.test.ts": {
@@ -6347,15 +6365,15 @@
       ]
     },
     "source:packages/core/src/utils/identity.test.ts": {
-      "fingerprint": "d748b8d1581035d07e7505dbfdda6d0b92488afd62acc19eaa907a4ae280bfbc",
+      "fingerprint": "825aab52e510e737b14c50fd5411cb26d2adc58f01db6e8d23aff912a309b502",
       "snapshot": {
-        "packages/core/src/utils/identity.test.ts": "d21e873c5424a43325eaeae7819043090acc1282b7ef9639213f43e71e38241a"
+        "packages/core/src/utils/identity.test.ts": "da7d3f23201e624fa882d153a189a29578b74a4c70c4115c24bf633b7829ab8e"
       },
-      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
-      "outcome": "no-change",
-      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/core/src/utils/identity.test.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+        "Changed: packages/core/src/utils/identity.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/core/src/utils/internal/consent/ConsentState.test.ts": {
@@ -6803,15 +6821,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/options/readOptions.test.ts": {
-      "fingerprint": "94153863571554fa034e59390074ce69824feca64d05c4d784076f227349e19c",
+      "fingerprint": "181c0bfdce22a51a578659ccfb7ed7b5c7f094c28b67e38233ee1a38a58855c5",
       "snapshot": {
-        "packages/core/src/utils/internal/options/readOptions.test.ts": "2969a85ceee743a61a8b810160d8f10549d6d44da8c79917d794d890e27374bc"
+        "packages/core/src/utils/internal/options/readOptions.test.ts": "bf69d4c60742aa3519fee17e1ffdf9a14d86e21e8e32ca08fa9414265d3a1835"
       },
-      "head": "2e5952b5ba18c8be5920c07a3a8ea2122d821022",
-      "outcome": "no-change",
-      "reason": "The order of imports and the notation of arrays, by Canon, and one ?? in place of a comparison with undefined and null. No name, type or behavior changed.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/options/readOptions.test.ts at 2e5952b5ba18c8be5920c07a3a8ea2122d821022"
+        "Changed: packages/core/src/utils/internal/options/readOptions.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/core/src/utils/internal/options/resolveCount.test.ts": {
@@ -8135,15 +8153,15 @@
       ]
     },
     "source:docs/internals/architecture.md": {
-      "fingerprint": "2792c2edee4c65232fd31483dee360857fbd827d5e1773127494be75e6c2669b",
+      "fingerprint": "7f69574495fc6fecf45574858af6a8031c3c78329616d73e1158a73d3b2f7576",
       "snapshot": {
-        "docs/internals/architecture.md": "87e56df2e61dcb82570c8432febd85eb514c3a683ab37c0ff92a6abc39e8bf75"
+        "docs/internals/architecture.md": "3f4df99ccf0ce144e561bf6b14fb965e73a47ea00ad6e3922ca56cfc68a218e3"
       },
-      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
-      "outcome": "no-change",
-      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: docs/internals/architecture.md at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+        "Changed: docs/internals/architecture.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/core/src/utils/acceptance.test.ts": {
@@ -8183,15 +8201,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/destinations/DestinationLane.ts": {
-      "fingerprint": "c02dc299470a5dbb295c0c46715b1ec2596e8c2746aed76a9f17ab1dea0daec1",
+      "fingerprint": "a9b63ad06581532ba459feba1aa1a13991c8cb16b6b9ca93d727d28b36a17ae7",
       "snapshot": {
-        "packages/core/src/utils/internal/destinations/DestinationLane.ts": "28baa30a2ab71aed8660a9c8a0b4fec1df14c570b53329878be8a0e2e71f29d7"
+        "packages/core/src/utils/internal/destinations/DestinationLane.ts": "1cd00cea7e2a5cffdf74456f6fd7fa570ab412cfbf08425ab810f051130c4865"
       },
-      "head": "8ce94017d6e74315a72e2cf14fd749040507e9fd",
-      "outcome": "no-change",
-      "reason": "Bug fixes in the core behind the same names, types and answers. What the skills say about start, consent, identity, flush and privacy already described the fixed behavior, and every example still compiles.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/destinations/DestinationLane.ts at 8ce94017d6e74315a72e2cf14fd749040507e9fd"
+        "Changed: packages/core/src/utils/internal/destinations/DestinationLane.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/core/src/utils/internal/destinations/LaneBuffer.ts": {
@@ -8267,15 +8285,15 @@
       ]
     },
     "source:docs/provider-limitations.md": {
-      "fingerprint": "ea8814d3829419513a5603250e1f325ed04ad04bb3f166c561b087d31ff022ff",
+      "fingerprint": "6d0eabe35a39da4ff3181d10d1bccb5400bd79cf82175e1694110882d738b757",
       "snapshot": {
-        "docs/provider-limitations.md": "193ed271783393c89d616911513807c59baaf0b31a5fefbba2d17a864df1d621"
+        "docs/provider-limitations.md": "2fa93434bd18be5809b2e54d2d8aa0a474c1595d6827722eb30601427a862edd"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: docs/provider-limitations.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: docs/provider-limitations.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:docs/verification.md": {
@@ -8327,39 +8345,39 @@
       ]
     },
     "source:packages/adapters/firebase-react-native/README.md": {
-      "fingerprint": "171678c19500116fbd00b5c388f9041392ba131b35b926c0afc96c00af913977",
+      "fingerprint": "a5bc3b13f528c97c9de2d16042fdbf6ded65e09e994ba6064c8860771b1e6ce0",
       "snapshot": {
-        "packages/adapters/firebase-react-native/README.md": "f23cc7a2831e2933856dd8bd387155886e122786d296ee09a2241b2e792d9a82"
+        "packages/adapters/firebase-react-native/README.md": "923362915a5ab980d594722041a3fa08ce9ab66d732fc38bf01c18f5b1b83d98"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/README.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/firebase-react-native/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/posthog-react-native/README.md": {
-      "fingerprint": "c4e2a833289afc8f4f96c8201159d4818978e18a051ca14ed3d2768e7283d282",
+      "fingerprint": "7394c12d6f26b422f25483f02983ac19076149ee3bae132ef49e97077722accd",
       "snapshot": {
-        "packages/adapters/posthog-react-native/README.md": "fe326420dbf0a319f3df782978a2883efc744f2beade6e7c0a5785625fe72fb6"
+        "packages/adapters/posthog-react-native/README.md": "de35fa917b5181a0e7aab95bd0e6506741c56e405cb900d432b78dcd126def74"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/posthog-react-native/README.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/posthog-react-native/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/posthog-react-native/src/posthog.sdk.test.ts": {
-      "fingerprint": "c4e6abc0c34d6d9ff5a57bd5164b18c5c50151fdbcc3debdfd916a3a424fe5c0",
+      "fingerprint": "55f22da7e7caf09b744f4693bdf5f90d1792903f7d4622b1aeea626f635371a6",
       "snapshot": {
-        "packages/adapters/posthog-react-native/src/posthog.sdk.test.ts": "d62c528b836a47a22a4f46a0ab87e0cc535f2965ae340fd3bd7cd160a1a8579e"
+        "packages/adapters/posthog-react-native/src/posthog.sdk.test.ts": "f99c751959ba84769a042002dab2dfff2c8674019f48103b6f2c21e8aa98fd04"
       },
-      "head": "dcc1522539086683f4e048c4dfedea342f7c9f69",
-      "outcome": "no-change",
-      "reason": "Fixes inside of the bindings, the devtools and one flush. What the skills say about them holds.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/posthog-react-native/src/posthog.sdk.test.ts at dcc1522539086683f4e048c4dfedea342f7c9f69"
+        "Changed: packages/adapters/posthog-react-native/src/posthog.sdk.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/posthog-react-native/src/realPostHog.fixture.ts": {
@@ -8411,15 +8429,15 @@
       ]
     },
     "source:packages/adapters/posthog/src/fakePostHog.fixture.ts": {
-      "fingerprint": "3bc2ad521ff01426bfe2eaa919b982a94ffcf20b74229f91a60e7c128f5bc7e9",
+      "fingerprint": "0254ca893fff252c1ba59b79fa1f096739d80b2afc18777fe176aa0a83703396",
       "snapshot": {
-        "packages/adapters/posthog/src/fakePostHog.fixture.ts": "9efd46635b5cf2b325af8c1a9568a7cdb0c1446057bef06d2594a2f23aa06d66"
+        "packages/adapters/posthog/src/fakePostHog.fixture.ts": "279f8f1907f24e3e3b9f299b38f114224f2120c7c833fa1a9c720f17f6ade720"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/posthog/src/fakePostHog.fixture.ts at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/posthog/src/fakePostHog.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/posthog/src/utils/isOptedOut.ts": {
@@ -8471,15 +8489,15 @@
       ]
     },
     "source:packages/adapters/segment-react-native/README.md": {
-      "fingerprint": "3b2c93a66955d4e0e0164482f0f16dd2ad801d9a67ed57962b880aa7f09ae3f5",
+      "fingerprint": "e2942d678c4d87f032b68b2553fa505d97ebb56f15f3636ac5ad3a9ec9568e4b",
       "snapshot": {
-        "packages/adapters/segment-react-native/README.md": "1071b8fa0a82c525416f30e0a3c42c98f2b7760cddb0667b7821d0fa037581bf"
+        "packages/adapters/segment-react-native/README.md": "b2324252373de38daf427c875dcaedee9e150fa51a12c9e9ef98471cd0d57ee3"
       },
-      "head": "2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "identify-users names a user who changed while the application was closed and several tabs, and amplitude-adapter says that a flush also waits for traits and groups",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/adapters/segment-react-native/README.md at 2ce03c09ff4f7f7388eaa8f6c996b9bd396cd24d"
+        "Changed: packages/adapters/segment-react-native/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/adapters/segment-react-native/src/utils/getCallSize.test.ts": {
@@ -8543,39 +8561,39 @@
       ]
     },
     "source:packages/core/src/laws/World.fixture.ts": {
-      "fingerprint": "0daef8f0c6562289e3af809ce8e112c26c6cedc9d2e12d1e9183d64a4d933c0d",
+      "fingerprint": "a2d5938a34a32fba5dbd6dc58aad42d234e9804099a0acc91169c696951a651b",
       "snapshot": {
-        "packages/core/src/laws/World.fixture.ts": "4061370c8a6a54da129bb7a111c456f8aa70fe157c8edaf3869436a89d96576c"
+        "packages/core/src/laws/World.fixture.ts": "27bbe913b585c14768b7c5e6f772c9c26ac1ec8ddaf44206c056f83a146bc870"
       },
-      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
-      "outcome": "no-change",
-      "reason": "Tests and their tools.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/core/src/laws/World.fixture.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
+        "Changed: packages/core/src/laws/World.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/core/src/laws/delivery.oracle.property.test.ts": {
-      "fingerprint": "b0f5bae082e24cb5691cb2d50c94576a11af818df36f1445dfdf9b125ddd74c4",
+      "fingerprint": "cbc0059a32b0ccc973033321036b4bba0401f4d136a345eea05ad71ed0279dcd",
       "snapshot": {
-        "packages/core/src/laws/delivery.oracle.property.test.ts": "ed8071d2200a8431ad2bb425f492060cbde1487a77d77c561a42cf93a64afb3b"
+        "packages/core/src/laws/delivery.oracle.property.test.ts": "27754d17611494ac99cf37bb992ab1ee7eb30bde2b3110a6e455a50913153a2f"
       },
-      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
-      "outcome": "no-change",
-      "reason": "Tests and their tools.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/core/src/laws/delivery.oracle.property.test.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
+        "Changed: packages/core/src/laws/delivery.oracle.property.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/core/src/laws/foldStory.fixture.ts": {
-      "fingerprint": "fe5a8f1fe06a1cfff5102baa3a8afc7466a4bce02ab1468cc371092285f6f41a",
+      "fingerprint": "5dfcc20561f24d8c0dca3e86542c8946f891cd402e98cafb0b4652dc35fd39e3",
       "snapshot": {
-        "packages/core/src/laws/foldStory.fixture.ts": "4724a8882dd0b79a055900267b17458a58fb6f3553b918e4966e1befc886b5e9"
+        "packages/core/src/laws/foldStory.fixture.ts": "908e992d1d5e7dbaaf0aaad0435e4bfe08ba5a2cb7566d6dbfedaf111178651a"
       },
-      "head": "2f1dd21c65aa091f809f340bead60e6dab261f12",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
       "outcome": "updated",
-      "reason": "write-adapter says what to do after a reset that forgets consent and once the signal aborted",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/core/src/laws/foldStory.fixture.ts at 2f1dd21c65aa091f809f340bead60e6dab261f12"
+        "Changed: packages/core/src/laws/foldStory.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/core/src/laws/identity.test.ts": {
@@ -8591,27 +8609,27 @@
       ]
     },
     "source:packages/core/src/laws/orders.test.ts": {
-      "fingerprint": "eb911ad244c7a4f9724d521fc16fbc0f066bbd9fbc4cc89c1bb56909f01b1550",
+      "fingerprint": "3322f4483ab8b3d7f8cd7dc536b98b20507252fe916b7c181e3a66dd18759852",
       "snapshot": {
-        "packages/core/src/laws/orders.test.ts": "1bf19a6a450266d8efbf1aebd5a7870ad907b4fd75a95512636d43342aa60d29"
+        "packages/core/src/laws/orders.test.ts": "0ae16c19074d269f0fc8ba50a3fba447498b8233e418aa2e76b0b97b4b152ebd"
       },
-      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
-      "outcome": "no-change",
-      "reason": "Tests and their tools.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.test.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
+        "Changed: packages/core/src/laws/orders.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/core/src/laws/races.tear.ts": {
-      "fingerprint": "4be6889bd2905f172b941fdfc5c41d942fc6394e495551f78774e3a1129b442c",
+      "fingerprint": "52e8ab60c1eb5f90fa0d48593f81000c97525a3181a82acc45e79cc12522798c",
       "snapshot": {
-        "packages/core/src/laws/races.tear.ts": "af19e000f292dc8d9075bd57a730cf36cf563c9aed34e1fdaaaa33afd670b497"
+        "packages/core/src/laws/races.tear.ts": "8dec0c38fa70ce323c4c51242637a61f4efd690613b5904203b93a8c336ac4b7"
       },
-      "head": "f536eb66d9684ddd9d4f9796182b6070f0b4571f",
-      "outcome": "no-change",
-      "reason": "Tests, their tools and a workflow. No package changes, so no skill does.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/core/src/laws/races.tear.ts at f536eb66d9684ddd9d4f9796182b6070f0b4571f"
+        "Changed: packages/core/src/laws/races.tear.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     },
     "source:packages/core/src/laws/secrets.oracle.property.test.ts": {
@@ -8927,15 +8945,447 @@
       ]
     },
     "source:packages/core/src/utils/internal/destinations/createLane.fixture.ts": {
-      "fingerprint": "502c63812c89489562f3902932ee91834d3a3c537ed3cc2ee34d2015d1e4aa9d",
+      "fingerprint": "ce1493f394885eef58810f82b334c1775f2f5b73bf2f4b015e505a09d2242a51",
       "snapshot": {
-        "packages/core/src/utils/internal/destinations/createLane.fixture.ts": "e6764df6d479d3f9d4ff313541aa74abb9d57845d4fde0a5c9ae1221aefc69c8"
+        "packages/core/src/utils/internal/destinations/createLane.fixture.ts": "6984fc47a5c91728abdcfeb27aad0712ecd9f69f4295e4820b84d81062fed0d6"
       },
-      "head": "371cd1177e37da55868490da08fc7a2b5f135f73",
-      "outcome": "no-change",
-      "reason": "Tests and their tools.",
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/destinations/createLane.fixture.ts at 371cd1177e37da55868490da08fc7a2b5f135f73"
+        "Changed: packages/core/src/utils/internal/destinations/createLane.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:docs/adapters/mixpanel.md": {
+      "fingerprint": "80b348c5c3ba3d0cfa661382f922993d141038325f65b36ebec169eea59ad9b0",
+      "snapshot": {
+        "docs/adapters/mixpanel.md": "12c3d8559f08da1f2b1d83cbdf79b1cdc747491bfa1ce38f85cdf3c730ecc5fb"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: docs/adapters/mixpanel.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:docs/adapters/segment.md": {
+      "fingerprint": "ebbde88e2b6407dbb22d4ec347013376a8ebee020e1b444ca71bc84a1fff5e08",
+      "snapshot": {
+        "docs/adapters/segment.md": "6fb1bda45454f6d38a5a9f7562f4f5c5d06b74e14ed8afa42868eb00df4d49b0"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: docs/adapters/segment.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/ampli/README.md": {
+      "fingerprint": "6806a20caab30972d94c25fd59d58b3144fadce48b7be4ff45569da5fd9ac32c",
+      "snapshot": {
+        "packages/adapters/ampli/README.md": "0dd9ea2523993117eb23835eaa8e06446bed862c9695fb677b3477b0158f5abe"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/ampli/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/ampli/src/ampli.contracts.ts": {
+      "fingerprint": "589295386d81fc86c7e943af694c1a52aa9e0dc19c4159fc883e057b68afc5c8",
+      "snapshot": {
+        "packages/adapters/ampli/src/ampli.contracts.ts": "1ee447595fd50165d7c8135243c6820d8b37383a2667ecce3def5fdb3cfe5f7d"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/ampli/src/ampli.contracts.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/ampli/src/types/AmpliLike.ts": {
+      "fingerprint": "ccce5098ce170d654df2b7939dd742ad966118da968952827f5fd8dc63501bc9",
+      "snapshot": {
+        "packages/adapters/ampli/src/types/AmpliLike.ts": "af40f48f0e4b4bfb17f9f10a259f62c96187d93d31f4865bd562277d357cbc24"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/ampli/src/types/AmpliLike.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/amplitude/src/amplitude.contracts.ts": {
+      "fingerprint": "981405eeab6411e72eaa1ef11637c88b99eca7bae79b587758c0739a78f27b87",
+      "snapshot": {
+        "packages/adapters/amplitude/src/amplitude.contracts.ts": "2a7ab58223524f9e801af560d0ac054acc6bec6a49b6adfb54b5e2ed669da3c1"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/amplitude/src/amplitude.contracts.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/amplitude/src/types/AmplitudeLike.ts": {
+      "fingerprint": "d0d22426a239a870a91a9e287a0b1367341ff176fa179ca4bcd4169980b1a08d",
+      "snapshot": {
+        "packages/adapters/amplitude/src/types/AmplitudeLike.ts": "ab042b05ce88739a84d00c50b5127948c42799a403f8348aeb7ca2754f09657d"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/amplitude/src/types/AmplitudeLike.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/firebase-react-native/src/firebase.contracts.ts": {
+      "fingerprint": "55ce4d943acbf6a566b39a900269a0fe4f832e3240e902e00ab1f919da528cc6",
+      "snapshot": {
+        "packages/adapters/firebase-react-native/src/firebase.contracts.ts": "66a3a897e682adb160f70c0388f4e0bfb14f97e00ce4b20012624d7ea3d33941"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-react-native/src/firebase.contracts.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/firebase-react-native/src/types/FirebaseAdapterOptions.ts": {
+      "fingerprint": "5719456167d86a9efc7bbe6fd6f7ff593981715a7d9e2b204d9920e9e7ee2f69",
+      "snapshot": {
+        "packages/adapters/firebase-react-native/src/types/FirebaseAdapterOptions.ts": "49ce34c83e7d7c2d69e45a355a8e6580dc399a6e17ae20e0fff8a51f3eb7c891"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-react-native/src/types/FirebaseAdapterOptions.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/firebase-react-native/src/utils/isUserPropertyName.ts": {
+      "fingerprint": "6842cbe6932edcae2b07279eb11041df173b47a8db754fa0e02a7eced347657f",
+      "snapshot": {
+        "packages/adapters/firebase-react-native/src/utils/isUserPropertyName.ts": "6c3c2e427338518381cdc564e14562548b8f97285f466321718e047c59c9693e"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-react-native/src/utils/isUserPropertyName.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/firebase-react-native/src/utils/readUserProperties.ts": {
+      "fingerprint": "eb06293c93a19825809c5f32b29c98be187fbf015b397a17e76fb27edb6bef79",
+      "snapshot": {
+        "packages/adapters/firebase-react-native/src/utils/readUserProperties.ts": "3c0800268471ff9cf0360e5fb2840a223bb472501a28f0887aed467bf0536e8b"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-react-native/src/utils/readUserProperties.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/firebase/README.md": {
+      "fingerprint": "c357e8e915947554443fb6720fcd3228964f3813aae47e0fbeaf2d56a57830df",
+      "snapshot": {
+        "packages/adapters/firebase/README.md": "c02e0e324840944b1c4e93a06cb579f2e6928529cd8a242a4c4de91410b60db2"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/firebase/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/heap/README.md": {
+      "fingerprint": "88d6661dd284e7fcabc497463c14b96e12bc8a2fa8f8791195ff41c5fdb7b4d6",
+      "snapshot": {
+        "packages/adapters/heap/README.md": "f1e7478b320f8984da43edaa2611210e0690a6a2d0ed3301bc69b12141b2555c"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/heap/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/mixpanel-react-native/README.md": {
+      "fingerprint": "9e6d25d96585070089b5c7d2bb5f5afebcf958f03de48f7eaeec77f256c869e2",
+      "snapshot": {
+        "packages/adapters/mixpanel-react-native/README.md": "dbe6f35fe102d5db06fbe49d99ad95225185d7dd7a7db7d1e7b0283794096f29"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/mixpanel-react-native/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/mixpanel/README.md": {
+      "fingerprint": "1c6c8fd89d60a584ec47dc63164fef1c6c293aa8b67014285b46846c4bdcba24",
+      "snapshot": {
+        "packages/adapters/mixpanel/README.md": "1d43403987b5d3fdec47633b8990aaff9b4bdc2f20a644517dd5aea1bf225931"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/mixpanel/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/mixpanel/src/mixpanel.contracts.ts": {
+      "fingerprint": "483d646b8a1566aead9da3d2dac149fa265dc7261f6d9d986469a651c80968df",
+      "snapshot": {
+        "packages/adapters/mixpanel/src/mixpanel.contracts.ts": "e52a80b26705855ee5abc51c648c23ea6f3b9f2c2e718e5e4ce56a447235510b"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/mixpanel/src/mixpanel.contracts.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/mixpanel/src/types/MixpanelLike.ts": {
+      "fingerprint": "ed3051c9efefd93271d5175cc2bb610835ffd63568160876ab85cc99caa9ce86",
+      "snapshot": {
+        "packages/adapters/mixpanel/src/types/MixpanelLike.ts": "52f54542d785acc07ecb9eaeb2a8b840f534cc83b68e73821538267f0de3c699"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/mixpanel/src/types/MixpanelLike.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/mixpanel/src/utils/getHeldUser.ts": {
+      "fingerprint": "3bfd8b696a7859abe40a9be2193de17ae24eb78d93e0df34815822eebc024d34",
+      "snapshot": {
+        "packages/adapters/mixpanel/src/utils/getHeldUser.ts": "bac35515776d1df54093d89c58f0917b2263332630b44494784bc4ec89fbe95b"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/mixpanel/src/utils/getHeldUser.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/posthog-react-native/src/posthog.contracts.ts": {
+      "fingerprint": "1986e11549d59576d38496cdc6be1b746a0ec47b503d03e4dcf8540ecd642638",
+      "snapshot": {
+        "packages/adapters/posthog-react-native/src/posthog.contracts.ts": "28c08fce833124dd8d2f50c9f0dfdf7590211a84ce3f01e8bf3aac21aaea0492"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/posthog-react-native/src/posthog.contracts.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/posthog-react-native/src/types/PostHogLike.ts": {
+      "fingerprint": "7ccade09525151d170612b2a60587773ae56d335c93899ee5658978fbeee71c4",
+      "snapshot": {
+        "packages/adapters/posthog-react-native/src/types/PostHogLike.ts": "93d5f58fea3b1cb3bab30b082e3f36f4b6a260ac718332785b7575202e803038"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/posthog-react-native/src/types/PostHogLike.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/posthog/src/posthog.contracts.ts": {
+      "fingerprint": "a435f8f0e13597176aca887d07b0cfac345b325d9123669b45545cffbea1ca1d",
+      "snapshot": {
+        "packages/adapters/posthog/src/posthog.contracts.ts": "319061e6242d6a3d39a7df227652b307d4773cb772e771fc584a44029212f5dc"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/posthog/src/posthog.contracts.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/posthog/src/types/PostHogLike.ts": {
+      "fingerprint": "ae9d730d031f3c4c247b2fff197a9d5b454e97711a67408b76e2a34ffdc136b7",
+      "snapshot": {
+        "packages/adapters/posthog/src/types/PostHogLike.ts": "27c25ef64226510ea788f8d3f9db6a1025b5ca2eb24c5e0a589115418fd68221"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/posthog/src/types/PostHogLike.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/rudderstack/README.md": {
+      "fingerprint": "daea8c2c92006b62b53884dff5c6f8fbfbe362400e86834e6170d0f466d16362",
+      "snapshot": {
+        "packages/adapters/rudderstack/README.md": "98318ffb87a827b373c4c88e80ea3524727ad35b0a858409f2a6f433b7d81815"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/rudderstack/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/rudderstack/src/rudderstack.contracts.ts": {
+      "fingerprint": "f36b8365d21ef95c835679904c69d99629d0c3d6e7300fd51a7f37f105dc64be",
+      "snapshot": {
+        "packages/adapters/rudderstack/src/rudderstack.contracts.ts": "3b9fbc1f6b60e517123d240f47da0264d8d89273bc86f50f84eacc02981e4c70"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/rudderstack/src/rudderstack.contracts.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/rudderstack/src/types/RudderStackLike.ts": {
+      "fingerprint": "071725babf80925ebe8b3d32bbab71d73b43716b36dc3164580d60e2ea0854a6",
+      "snapshot": {
+        "packages/adapters/rudderstack/src/types/RudderStackLike.ts": "0eace9e283a3c0cf30c2a48ef4ce7c9c387bfb6b788c1b9606a2657a72d51542"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/rudderstack/src/types/RudderStackLike.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/segment-react-native/src/segment.contracts.ts": {
+      "fingerprint": "0b894e0be4a931cff75561c91f24bb9bbf7ff935f7c7b4ae62fd2063461737f0",
+      "snapshot": {
+        "packages/adapters/segment-react-native/src/segment.contracts.ts": "7e1ea7a18d31dd43aa06da782ec12879cc1d4825fdf6e01ae2ecccf6b3c283d1"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/segment-react-native/src/segment.contracts.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/segment-react-native/src/types/SegmentLike.ts": {
+      "fingerprint": "3f818fd34335bcc7f3e997701b6e4fe6de2d470ab0f70646fc70f47f2df6b846",
+      "snapshot": {
+        "packages/adapters/segment-react-native/src/types/SegmentLike.ts": "3d0c92eb7d8a1142540e7895afab37b76ceccc6f90245dd8d65d9de36cb26a13"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/segment-react-native/src/types/SegmentLike.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/segment/README.md": {
+      "fingerprint": "841b413eeeb0ed7b366db6ea70796e03574a8b08d2a2f75d22150bd171199fc7",
+      "snapshot": {
+        "packages/adapters/segment/README.md": "7396c6173140a630d3e7a185475bb2a8c76c70285666548f16bc565eb081b8fd"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/segment/README.md at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/segment/src/fakeSegment.fixture.ts": {
+      "fingerprint": "8976429bb160b678af22f3ce08111d53053640eb3d19d1de9e15a19b7c26fdf5",
+      "snapshot": {
+        "packages/adapters/segment/src/fakeSegment.fixture.ts": "f991fde79605006ebaed8723642b4d0045b26e1efe828aa0638b0a992c4e3b7c"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/segment/src/fakeSegment.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/segment/src/segment.contracts.ts": {
+      "fingerprint": "8e2602565f81e4c8bb8e19df43e0627c75abf0eff44b6a312ffe4c0dfbf9f636",
+      "snapshot": {
+        "packages/adapters/segment/src/segment.contracts.ts": "776a13213070e542c0a934a5e623f8ff37b103cffabc28d1ab09c67f3ad1c11c"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/segment/src/segment.contracts.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/adapters/segment/src/types/SegmentLike.ts": {
+      "fingerprint": "7e9e7f776a737b794108eb017f9216de1e61c9a45d45c60e9ef3979d24c74e1a",
+      "snapshot": {
+        "packages/adapters/segment/src/types/SegmentLike.ts": "e9b0978544e137de6e03046c8b2e449eb4ee24ec290a89e6beca1690801c1119"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/adapters/segment/src/types/SegmentLike.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/core/src/laws/launches.fixture.ts": {
+      "fingerprint": "19a051653a5684f96932c9536668d4419227040ff5eec372f04b18f6144446f4",
+      "snapshot": {
+        "packages/core/src/laws/launches.fixture.ts": "4e2517d20d83c8182b09aec3b4952fd5e59b5d44c30289fb5955971acf5e33be"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/core/src/laws/launches.fixture.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/core/src/testing/conformance.test.ts": {
+      "fingerprint": "c96c8023b88db39b9368060461b1d7b9bc13df263d9fb67694af5c1906d81dc4",
+      "snapshot": {
+        "packages/core/src/testing/conformance.test.ts": "f0188ac29f6fc5d2cb4ff9a43b60b4b3af00b27e432fcbdaae03987f6d9731b9"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/core/src/testing/conformance.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/core/src/utils/internal/destinations/DestinationLane.heldUser.test.ts": {
+      "fingerprint": "9dda049b1e9fdcbfe22485ec1b522087457bd039411027d8e7bdaaa93489a338",
+      "snapshot": {
+        "packages/core/src/utils/internal/destinations/DestinationLane.heldUser.test.ts": "608ea811e93084cbac6a34ff2871489eea355fd60911c1720047ad1d1e212660"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/destinations/DestinationLane.heldUser.test.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/core/src/utils/internal/options/readOptions.ts": {
+      "fingerprint": "f904f27afe6a382fe43a16442bf4436c716000a4c04270e73e03e9ea2ba14ca6",
+      "snapshot": {
+        "packages/core/src/utils/internal/options/readOptions.ts": "b1ea9861afeadb8a09312c76a9fddde8d87040b2bff34d0d565fd990ea23260c"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/options/readOptions.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
+      ]
+    },
+    "source:packages/core/src/utils/releaseGates.contracts.ts": {
+      "fingerprint": "0cc8c03d5242f14785c8036664cb5469211d94bf253abef94114de9bcd89e147",
+      "snapshot": {
+        "packages/core/src/utils/releaseGates.contracts.ts": "fae76271b15d64bdc9932a115d80a956fa0ddc6a5eddfb00212b7c7588ad4c29"
+      },
+      "head": "a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42",
+      "outcome": "updated",
+      "reason": "What it says about heldUser and userProperties is in the skills that need it, or belongs to a package without a skill.",
+      "evidence": [
+        "Changed: packages/core/src/utils/releaseGates.contracts.ts at a89aa1c11cd32770128d9e2bb4b3ccfffe2e1c42"
       ]
     }
   }

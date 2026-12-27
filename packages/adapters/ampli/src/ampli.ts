@@ -103,6 +103,7 @@ export const ampli = <TSdk extends AmpliLike>({
       reset: () => {
         sdk.client.reset();
       },
+      heldUser: () => sdk.client.getUserId?.() ?? null,
       collection: (enabled) => {
         sdk.client.setOptOut(!enabled);
       },

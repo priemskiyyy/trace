@@ -45,6 +45,10 @@ export type PostHogLike = {
    * traits, which are plain JSON by construction but typed `unknown`.
    */
   group(type: string, key: string, properties?: Record<string, unknown>): void;
+  /** The person the client holds, an anonymous one too, and an empty text until it has loaded its storage. */
+  getDistinctId?: () => string;
+  /** The anonymous id, which is also the distinct id until somebody is identified. */
+  getAnonymousId?: () => string;
   /**
    * Reads what the client keeps in its storage; under `"props"`, its super
    * properties, whose `$groups` holds every membership, those it restored

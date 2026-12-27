@@ -17,6 +17,7 @@ type ModelledMember =
   | "remove"
   | "track"
   | "getDeviceId"
+  | "getUserId"
   | "setUserId"
   | "identify"
   | "setGroup"
@@ -34,12 +35,29 @@ export const browserInstance: AmplitudeLike = AmplitudeBrowser.createInstance();
 export const reactNativeSdk: AmplitudeLike = AmplitudeReactNative;
 export const reactNativeInstance: AmplitudeLike =
   AmplitudeReactNative.createInstance();
+export const withoutGetter: AmplitudeLike = {
+  track: AmplitudeBrowser.track,
+  getDeviceId: AmplitudeBrowser.getDeviceId,
+  setUserId: AmplitudeBrowser.setUserId,
+  identify: AmplitudeBrowser.identify,
+  setGroup: AmplitudeBrowser.setGroup,
+  groupIdentify: AmplitudeBrowser.groupIdentify,
+  reset: AmplitudeBrowser.reset,
+  setOptOut: AmplitudeBrowser.setOptOut,
+  flush: AmplitudeBrowser.flush,
+};
 export const identify: AmplitudeIdentifyLike = new AmplitudeBrowser.Identify();
 export const browserPlugin = AmplitudeBrowser.add(plugin);
 export const browserInstancePlugin =
   AmplitudeBrowser.createInstance().add(plugin);
 export const reactNativePlugin = AmplitudeReactNative.add(plugin);
 
+expectTypeOf<NonNullable<AmplitudeLike["getUserId"]>>().toEqualTypeOf<
+  typeof AmplitudeBrowser.getUserId
+>();
+expectTypeOf<NonNullable<AmplitudeLike["getUserId"]>>().toEqualTypeOf<
+  typeof AmplitudeReactNative.getUserId
+>();
 expectTypeOf<IdentityPlugin>().toExtend<AmplitudeBrowser.Types.EnrichmentPlugin>();
 expectTypeOf<IdentityPlugin>().toExtend<
   Parameters<typeof AmplitudeBrowser.add>[0]

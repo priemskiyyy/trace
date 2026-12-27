@@ -46,6 +46,12 @@ expectTypeOf<FakeTrack>().toExtend<RealTrack>();
 expectTypeOf<FakeSdk["isReady"]["value"]>().toEqualTypeOf<
   SegmentClient["isReady"]["value"]
 >();
+expectTypeOf<SegmentClient["userInfo"]>().toExtend<
+  NonNullable<SegmentLike["userInfo"]>
+>();
+expectTypeOf(client.userInfo.get().userId).toEqualTypeOf<
+  ReturnType<FakeSdk["userInfo"]["get"]>["userId"]
+>();
 expectTypeOf<FakeSdk["enabled"]["set"]>().toExtend<
   SegmentClient["enabled"]["set"]
 >();

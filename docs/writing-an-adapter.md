@@ -31,7 +31,7 @@ export const beacon = ({ sdk }: { sdk: Beacon }): AnalyticsAdapter<Beacon> => ({
 });
 ```
 
-An adapter is a name and an `open` function. `open` runs when the Trace starts and returns the session: the provider handle as `native`, `track`, and when the provider needs them, `identify`, `traits`, `group`, `reset`, `collection`, `flush` and `dispose`. Trace owns the lifecycle around the session: it opens each destination once, calls `dispose` once when there is one, and calls nothing on a session after that.
+An adapter is a name and an `open` function. `open` runs when the Trace starts and returns the session: the provider handle as `native`, `track`, and when the provider needs them, `identify`, `traits`, `group`, `reset`, `heldUser`, `collection`, `flush` and `dispose`. Trace owns the lifecycle around the session: it opens each destination once, calls `dispose` once when there is one, and calls nothing on a session after that.
 
 ## The rules
 
@@ -72,6 +72,37 @@ export const example = ({ sdk }: { sdk: Sdk }): AnalyticsAdapter<Sdk> => ({
 The check sits inside `open`, which runs at `trace.start()`, never in the factory: creating the adapter must stay cold even when the SDK is not ready yet. Throw `TraceError` `NOT_INITIALIZED` when the SDK is not set up, or `UNSUPPORTED` when it was configured in a way the adapter cannot honor; the events tracked meanwhile wait in the destination's buffer, and `trace.start()` tries again.
 
 **A session implements an identity method only for something its provider can do with it.** A browser or mobile SDK switches its own identity, so it gets `identify`, `traits`, `group` and `reset`; a server SDK that holds no one between calls updates the profile of the `user` each update names instead, and has no `identify` or `reset` at all, because there is no session identity to switch or to reset. On a per-call provider, an event's identity is read from `event.identity` in `track`, never from a session method. A session without `reset` is never reset, which is right for an SDK that holds nobody between calls.
+
+**`heldUser` only where the SDK tells a user from an anonymous id for certain.** It answers the id of the user the SDK still holds, one it restored from an earlier launch included, and `null` when it holds nobody or cannot tell. With `heldUser: "reset"` on the Trace, an answer that names somebody else than the user signed in resets the SDK, so an anonymous id answered as a user would cost every returning visitor their history. Read it with a public getter, declared optional on `<Name>Like` so that an SDK object without it still fits, and answer `null` where the getter is missing. It may answer a promise when the SDK loads its storage first; Trace asks once, before it identifies the first user, and holds that destination's events until it answers. An adapter whose SDK cannot say it leaves the member out, and its README says so:
+
+```ts
+import type { AnalyticsAdapter } from "@priemskiyyy/trace";
+
+type Sdk = {
+  send: (body: string) => void;
+  setUserId: (id: string | null) => void;
+  getUserId?: () => string | null;
+};
+
+export const example = ({ sdk }: { sdk: Sdk }): AnalyticsAdapter<Sdk> => ({
+  name: "example",
+  open: () => ({
+    native: sdk,
+    track: (event) => {
+      sdk.send(JSON.stringify(event));
+
+      return { status: "submitted", evidence: "sdk-call-returned" };
+    },
+    identify: ({ user }) => {
+      sdk.setUserId(user.id);
+    },
+    reset: () => {
+      sdk.setUserId(null);
+    },
+    heldUser: () => sdk.getUserId?.() ?? null,
+  }),
+});
+```
 
 **Never write an event to provider globals.** No super property, no global tag, registered from `track`. If the SDK can carry data on the one call, use that; if it cannot, list it as a loss.
 

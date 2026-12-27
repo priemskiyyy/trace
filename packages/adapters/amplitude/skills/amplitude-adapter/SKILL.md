@@ -317,7 +317,7 @@ Without `optOut: true`, Amplitude's autocapture, sessions and attribution run be
 
 ### MEDIUM: Calling `setUserId`, `reset` or `identify` on the SDK
 
-These move Amplitude's user behind Trace's back. Use `trace.user` and `trace.traits`, and reset the SDK yourself only before `trace.start()` when nobody is signed in. Source: priemskiyyy/trace:docs/users.md#after-a-reload.
+These move Amplitude's user behind Trace's back. Use `trace.user` and `trace.traits`, and reset the SDK yourself only before `trace.start()` when nobody is signed in. When somebody else is, `heldUser: "reset"` on the Trace does it. Source: priemskiyyy/trace:docs/users.md#after-a-reload.
 
 ## Completion
 

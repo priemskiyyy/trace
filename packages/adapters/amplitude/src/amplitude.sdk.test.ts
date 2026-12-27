@@ -69,10 +69,12 @@ const createAmplitude = async ({
   code = 200,
   slowPlugin = null,
   isPluginAdded = true,
+  identityStorage = "none",
 }: {
   code?: number;
   slowPlugin?: "before" | "enrichment" | null;
   isPluginAdded?: boolean;
+  identityStorage?: "none" | "localStorage";
 } = {}) => {
   const uploaded: Types.Event[] = [];
   const requests: unknown[] = [];
@@ -112,7 +114,7 @@ const createAmplitude = async ({
     });
   }
 
-  await sdk.init("trace-test-api-key", OPTIONS).promise;
+  await sdk.init("trace-test-api-key", { ...OPTIONS, identityStorage }).promise;
 
   const plugin = identityPlugin();
 
@@ -136,6 +138,20 @@ const getUploadedTypes = (requests: unknown[]) =>
 
     return events.map(({ event_type: type }) => type);
   });
+
+const createStorage = () => {
+  const stored = new Map<string, string>();
+
+  return {
+    getItem: (key: string) => stored.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      stored.set(key, value);
+    },
+    removeItem: (key: string) => {
+      stored.delete(key);
+    },
+  };
+};
 
 const flush = { timeout: 5_000, signal: new AbortController().signal };
 
@@ -808,3 +824,31 @@ test.each([
     expect(second.destinations.product).toEqual({ status: "flushed" });
   },
 );
+
+test("the real SDK names the user it stored in an earlier page load, and forgets them and their device at a reset", async () => {
+  vi.stubGlobal("localStorage", createStorage());
+
+  const load = async () => {
+    const { sdk, plugin } = await createAmplitude({
+      identityStorage: "localStorage",
+    });
+
+    return { sdk, session: amplitude({ sdk, Identify, plugin }).open() };
+  };
+
+  const before = await load();
+
+  expect(before.session.heldUser?.()).toBe(null);
+
+  before.session.identify?.({ user: { id: "zoe" } });
+
+  const { sdk, session } = await load();
+
+  expect(session.heldUser?.()).toBe("zoe");
+  expect(sdk.getDeviceId()).toBe(before.sdk.getDeviceId());
+
+  session.reset?.();
+
+  expect(session.heldUser?.()).toBe(null);
+  expect(sdk.getDeviceId()).not.toBe(before.sdk.getDeviceId());
+});

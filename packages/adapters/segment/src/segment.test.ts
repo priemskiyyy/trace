@@ -27,11 +27,15 @@ const open = (
 
 const createTrace = (
   fake: FakeSegment,
-  options: { group?: { type: string } } = {},
+  {
+    heldUser = "keep",
+    ...options
+  }: { group?: { type: string }; heldUser?: "keep" | "reset" } = {},
 ) =>
   new Trace({
     events: { "App Opened": event() },
     destinations: { segment: segment({ sdk: fake.sdk, ...options }) },
+    heldUser,
   });
 
 const getThrown = (run: () => unknown) => {
@@ -352,6 +356,35 @@ test("reset forgets analytics-next's user, anonymous id, traits and group", () =
   });
 });
 
+test("heldUser names the user analytics-next restored or was given, and nobody after a reset or for a new visitor", () => {
+  const fake = fakeSegment();
+  const session = open(fake);
+
+  expect(session.heldUser?.()).toBe(null);
+
+  fake.state.userId = "zoe";
+
+  expect(session.heldUser?.()).toBe("zoe");
+
+  session.identify?.({ user: { id: "ada" } });
+
+  expect(session.heldUser?.()).toBe("ada");
+
+  session.reset?.();
+
+  expect(session.heldUser?.()).toBe(null);
+});
+
+test("heldUser names nobody over an SDK object without user", () => {
+  const fake = fakeSegment();
+  const session = open(fake);
+
+  fake.state.userId = "zoe";
+  Reflect.deleteProperty(fake.sdk, "user");
+
+  expect(session.heldUser?.()).toBe(null);
+});
+
 test("the session has no collection, no flush and no dispose, because analytics-next offers no switch or queue to drive", () => {
   const session = open();
 
@@ -464,6 +497,32 @@ test("through a Trace, a user switch resets analytics-next before the next user,
     { type: "identify", userId: "bob", traits: {} },
     { type: "track", userId: "bob", anonymousId: "anonymous-2" },
   ]);
+});
+
+test('through a Trace, with heldUser: "reset", a user analytics-next restored is reset before somebody else is identified, so none of their traits or groups follow', async () => {
+  const fake = fakeSegment();
+
+  Object.assign(fake.state, {
+    userId: "zoe",
+    anonymousId: "anonymous-zoe",
+    groupId: "w_zoe",
+  });
+
+  const trace = createTrace(fake, { heldUser: "reset" });
+
+  trace.start();
+  trace.user({ id: "ada" });
+  await trace.track("App Opened").settled;
+  fake.send();
+
+  expect(getMethods(fake)).toStrictEqual(["reset", "identify", "track"]);
+  expect(fake.events.at(-1)).toMatchObject({
+    type: "track",
+    userId: "ada",
+    anonymousId: "anonymous-1",
+  });
+  expect(fake.state.groupId).toBe(null);
+  trace.dispose();
 });
 
 test("through a Trace, a sign-out resets analytics-next, so the next event is anonymous under a new anonymous id", async () => {

@@ -14,6 +14,7 @@ import {
   RESERVED_GROUP_PROPERTIES,
   RESERVED_PROFILE_PROPERTIES,
 } from "src/utils/constants/properties";
+import { getHeldUser } from "src/utils/getHeldUser";
 import { getMixpanelProperties } from "src/utils/getMixpanelProperties";
 import { getProfileUpdate } from "src/utils/getProfileUpdate";
 import { getSentSize } from "src/utils/getSentSize";
@@ -201,6 +202,7 @@ export const mixpanel = <TSdk extends MixpanelLike>({
         }
       },
       reset: () => sdk.reset(),
+      heldUser: () => getHeldUser(sdk),
       collection: (enabled) => {
         if (enabled) {
           sdk.opt_in_tracking(OPT_IN_OPTIONS);

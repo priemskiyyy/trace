@@ -48,7 +48,10 @@ const open = (fake = fakePostHog()) => ({
 
 const createTrace = (
   fake = fakePostHog(),
-  options: { consent?: { product: ["analytics"] } } = {},
+  options: {
+    consent?: { product: ["analytics"] };
+    heldUser?: "keep" | "reset";
+  } = {},
 ) => {
   const trace = new Trace({
     events,
@@ -317,6 +320,51 @@ test("a user, traits and groups go through PostHog's own calls", () => {
   expect(fake.state.groups).toStrictEqual({ team: "t_1" });
 });
 
+test("heldUser names the user PostHog restored or was given, and nobody after a reset, on a fresh install or from an SDK object that cannot say", () => {
+  const { fake, session } = open();
+
+  expect(session.heldUser?.()).toBe(null);
+
+  fake.state.userId = "zoe";
+
+  expect(session.heldUser?.()).toBe("zoe");
+
+  session.identify?.({ user: { id: "ada" } });
+
+  expect(session.heldUser?.()).toBe("ada");
+
+  session.reset?.();
+
+  expect(session.heldUser?.()).toBe(null);
+
+  fake.state.userId = "zoe";
+  Reflect.deleteProperty(fake.sdk, "get_property");
+
+  expect(session.heldUser?.()).toBe(null);
+});
+
+test('through Trace, with heldUser: "reset", a person PostHog kept from an earlier launch is reset before somebody else is identified', async () => {
+  const kept = fakePostHog();
+
+  kept.state.userId = "zoe";
+  kept.state.distinctId = "zoe";
+  kept.state.groups = { company: "zoe's" };
+
+  const { fake, trace } = createTrace(kept, { heldUser: "reset" });
+
+  trace.start();
+  trace.user({ id: "ada" });
+  await trace.track("Note Added", { note: "hello" }).settled;
+
+  expect(fake.calls.reset).toBe(1);
+  expect(fake.captured).toMatchObject([
+    {
+      event: "Note Added",
+      properties: { distinct_id: "ada", $groups: {} },
+    },
+  ]);
+});
+
 test("reset is PostHog's reset, after which the last collection state is applied again", () => {
   const { fake, session } = open(
     fakePostHog({ config: { opt_out_capturing_by_default: true } }),
@@ -335,6 +383,7 @@ test("reset is PostHog's reset, after which the last collection state is applied
   ]);
   expect(fake.state).toStrictEqual({
     distinctId: "anonymous-2",
+    userId: undefined,
     groups: {},
     groupProperties: {},
     optedOut: false,

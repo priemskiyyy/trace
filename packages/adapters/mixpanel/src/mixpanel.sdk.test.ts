@@ -358,6 +358,40 @@ test("reset through the real SDK forgets the user, so the next event is anonymou
   expect(requests[0]?.data).not.toHaveProperty(["properties", "$user_id"]);
 });
 
+test("the real SDK names the user it restored from storage in a new page load, never a new visitor, and nobody after a reset", () => {
+  expect(openSession().heldUser?.()).toBe(null);
+
+  openSession().identify?.({ user: { id: "zoe" } });
+
+  const reloaded = mixpanel({
+    sdk: mixpanelBrowser.init(TOKEN, CONFIG, "held"),
+  }).open();
+
+  expect(reloaded.heldUser?.()).toBe("zoe");
+
+  reloaded.reset?.();
+
+  expect(reloaded.heldUser?.()).toBe(null);
+});
+
+test("heldUser names nobody over a real SDK whose before_identify hook hands it another id", () => {
+  const hashing = mixpanelBrowser.init(
+    "test-token-hashing",
+    {
+      ...CONFIG,
+      hooks: { before_identify: (id: string) => `hashed-${id}` },
+    },
+    "hashing",
+  );
+
+  const session = mixpanel({ sdk: hashing }).open();
+
+  session.identify?.({ user: { id: "zoe" } });
+
+  expect(hashing.get_property("$user_id")).toBe("hashed-zoe");
+  expect(session.heldUser?.()).toBe(null);
+});
+
 test("collection off and on through the real SDK deletes no profile, sends no $opt_in and keeps the user", () => {
   const session = openSession();
 

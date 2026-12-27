@@ -36,6 +36,7 @@ type ModelledAmpli = Pick<Ampli, "isLoaded" | "load" | "identify" | "track"> & {
     | "init"
     | "identify"
     | "getDeviceId"
+    | "getUserId"
     | "add"
     | "reset"
     | "setOptOut"
@@ -53,6 +54,9 @@ export const identify: AmplitudeIdentifyLike = new Amplitude.Identify();
 export const added = generated.client.add(plugin);
 
 expectTypeOf(fakeAmpli().sdk).toExtend<ModelledAmpli>();
+expectTypeOf<NonNullable<AmpliLike["client"]["getUserId"]>>().toEqualTypeOf<
+  BrowserClient["getUserId"]
+>();
 expectTypeOf<IdentityPlugin>().toExtend<Amplitude.Types.EnrichmentPlugin>();
 expectTypeOf<IdentityPlugin>().toExtend<Parameters<BrowserClient["add"]>[0]>();
 expectTypeOf<

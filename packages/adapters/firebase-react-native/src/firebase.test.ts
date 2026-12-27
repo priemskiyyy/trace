@@ -1,4 +1,4 @@
-import { event, Trace } from "@priemskiyyy/trace";
+import { event, Trace, TraceError } from "@priemskiyyy/trace";
 import type {
   MappingLoss,
   TraceDiagnosticEvent,
@@ -78,6 +78,7 @@ const createTrace = (
   fake: FakeFirebase,
   options: { consent?: { product: ["analytics"] } } = {},
   eventMap: Ga4EventMap = map,
+  userProperties: string[] = [],
 ) => {
   const trace = new Trace({
     events,
@@ -86,6 +87,7 @@ const createTrace = (
         sdk: fake.sdk,
         analytics: fake.analytics,
         map: eventMap,
+        userProperties,
       }),
     },
     now: () => TIMESTAMP,
@@ -590,6 +592,113 @@ test("a reset whose nulling call the native SDK refuses after it cleared the use
   ]);
 });
 
+test("every reset nulls the userProperties too, each once, whether the adapter ever sent them or not", async () => {
+  const fake = fakeFirebase();
+
+  const session = firebase({
+    sdk: fake.sdk,
+    analytics: fake.analytics,
+    map: byName,
+    userProperties: ["plan", "seats", "plan"],
+  }).open();
+
+  await session.traits?.({
+    user: null,
+    set: { seats: 4, role: "admin" },
+    remove: [],
+  });
+  await session.reset?.();
+  await session.reset?.();
+
+  expect(fake.calls.slice(1)).toEqual([
+    { method: "setUserId", args: [fake.analytics, null] },
+    {
+      method: "setUserProperties",
+      args: [fake.analytics, { plan: null, seats: null, role: null }],
+    },
+    { method: "setUserId", args: [fake.analytics, null] },
+    {
+      method: "setUserProperties",
+      args: [fake.analytics, { plan: null, seats: null }],
+    },
+  ]);
+});
+
+test("a name added to the list after the adapter took it is not nulled, because its names were checked once", async () => {
+  const fake = fakeFirebase();
+  const userProperties = ["plan"];
+
+  const session = firebase({
+    sdk: fake.sdk,
+    analytics: fake.analytics,
+    map: byName,
+    userProperties,
+  }).open();
+
+  userProperties.push("not a name");
+  await session.reset?.();
+
+  expect(fake.calls).toEqual([
+    { method: "setUserId", args: [fake.analytics, null] },
+    { method: "setUserProperties", args: [fake.analytics, { plan: null }] },
+  ]);
+});
+
+test.each([
+  "",
+  "2plan",
+  "plan-tier",
+  "plan tier",
+  "p".repeat(25),
+  "firebase_plan",
+  "google_plan",
+  "ga_plan",
+  "user_id",
+])(
+  "userProperties with %j, a name Firebase would never keep, is refused with INVALID_CONFIGURATION before the SDK is touched",
+  (name) => {
+    const fake = fakeFirebase();
+
+    expect(
+      getThrown(() =>
+        firebase({
+          sdk: fake.sdk,
+          analytics: fake.analytics,
+          map: byName,
+          userProperties: ["plan", name],
+        }),
+      ),
+    ).toStrictEqual(
+      new TraceError({
+        code: "INVALID_CONFIGURATION",
+        message: `userProperties names ${JSON.stringify(name)}, which Firebase cannot keep as a user property.`,
+      }),
+    );
+    expect(fake.calls).toEqual([]);
+  },
+);
+
+test.each(["p".repeat(24), "größe", "Plan_2"])(
+  "userProperties takes %j, a name Firebase keeps",
+  async (name) => {
+    const fake = fakeFirebase();
+
+    await firebase({
+      sdk: fake.sdk,
+      analytics: fake.analytics,
+      map: byName,
+      userProperties: [name],
+    })
+      .open()
+      .reset?.();
+
+    expect(fake.calls.at(-1)).toEqual({
+      method: "setUserProperties",
+      args: [fake.analytics, { [name]: null }],
+    });
+  },
+);
+
 test("a traits update made while a reset still waits for the native SDK is nulled by the next reset", async () => {
   const fake = fakeFirebase({ hold: ["setUserId"] });
   const session = open(fake);
@@ -677,6 +786,31 @@ test("through Trace, a user switch resets Firebase between the users, and each e
     { method: "setUserId", args: [fake.analytics, "bob"] },
     { method: "analytics.logEvent", args: ["note_added", { note: "bob" }] },
   ]);
+});
+
+test("through Trace, a user property set in an earlier launch is gone after a sign-out in this one once userProperties names it, and stays without it", async () => {
+  const fake = fakeFirebase();
+  const before = createTrace(fake);
+
+  before.start();
+  before.user({ id: "ada", traits: { plan: "pro", seats: 4 } });
+  await before.track("Note Added", { note: "ada" }).settled;
+  before.dispose();
+
+  expect([...fake.state.userProperties]).toEqual([
+    ["plan", "pro"],
+    ["seats", "4"],
+  ]);
+
+  const after = createTrace(fake, {}, map, ["plan"]);
+
+  after.start();
+  after.user({ id: "ada" });
+  await after.track("Note Added", { note: "ada again" }).settled;
+  after.user({ id: "bob" });
+  await after.track("Note Added", { note: "bob" }).settled;
+
+  expect([...fake.state.userProperties]).toEqual([["seats", "4"]]);
 });
 
 test("through Trace, an event reaches the native SDK before a user switch in the same tick resets it, because track calls logEvent before it awaits anything", async () => {

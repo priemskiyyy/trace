@@ -38,7 +38,7 @@ An event is complete and frozen when `track` returns, the user it belongs to inc
 
 Trace does not replay your calls to each provider. Each destination remembers what it last applied to its provider, and before every hand-off Trace works out the steps that provider needs to hold the event's identity, using only the identity methods its adapter has:
 
-1. `reset`, when the provider may hold someone else: another user, the same user after a sign-out or a switch the provider missed, or an anonymous state two or more generations behind.
+1. `reset`, when the provider may hold someone else: another user, the same user after a sign-out or a switch the provider missed, an anonymous state two or more generations behind, or, with [`heldUser: "reset"`](#when-somebody-else-is-signed-in), a user it kept from an earlier launch.
 2. `identify`, when the event has a user the provider does not hold.
 3. `traits`, with the traits that changed and the ones removed.
 4. `group`, for each membership that changed and each group left.
@@ -51,14 +51,44 @@ Each step is awaited before the next one and before the event, and each is bound
 
 Two timing rules follow from this:
 
-- A sign-out or a switch made before a destination opens resets that provider once, when it opens. A plain page load, or a sign-in your application restores at startup, never does.
+- A sign-out or a switch made before a destination opens resets that provider once, when it opens. A plain page load, or a sign-in your application restores at startup, never does, unless `heldUser: "reset"` finds that the provider still holds somebody else.
 - A consent revocation that lands while a provider still has identity steps to run leaves its identity unknown, so the next grant resets the provider before identifying again. For an anonymous user, that reset starts a new device id.
 
 How each provider takes these steps, and which ones it cannot, is on its page. See [choose an adapter](adapters.md).
 
 ## After a reload
 
-A stateful SDK such as posthog-js, Amplitude, Mixpanel or analytics-next keeps its user in its own storage, so after a reload it can still hold whoever was signed in last time. Trace starts each page load from what your application sets, and it never resets a provider at startup on its own. When your application finds nobody signed in at startup, reset the SDK yourself, before `trace.start()`:
+A stateful SDK such as posthog-js, Amplitude, Mixpanel or analytics-next keeps its user in its own storage, so after a reload, or when an app is launched again, it can still hold whoever was signed in last time. Trace starts each launch from what your application sets, and resets a provider then only where you ask for it.
+
+### When somebody else is signed in
+
+The account can change while your application is closed, on a shared device or after a session that ended on a server. Trace knows only the new user, so a provider that still holds the previous one can merge the two, or file the first events under the previous user's groups. Let Trace compare:
+
+```ts
+import { Trace } from "@priemskiyyy/trace";
+import { posthog } from "@priemskiyyy/trace-posthog";
+import posthogJs from "posthog-js";
+
+export const trace = new Trace({
+  events,
+  destinations: { research: posthog({ sdk: posthogJs }) },
+  heldUser: "reset",
+});
+```
+
+Once somebody is signed in, and before Trace identifies them, it asks each SDK whom it still holds, and resets that SDK first when it is somebody else. An SDK that holds the same user, or nobody, gets the steps it gets without the option, so nobody starts a new anonymous id by coming back. Each destination is asked once, and a gated one only while its consent is granted. An SDK that throws, or does not answer within `timeout`, counts as holding nobody, and the diagnostic `identity step failed` names the step `heldUser`.
+
+Only an SDK that tells a user from an anonymous id for certain is asked:
+
+| Provider                                                                                                          | With `heldUser: "reset"`                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Amplitude, Ampli, PostHog and Segment in the browser and on React Native; Mixpanel and RudderStack in the browser | Asked, and reset when it holds somebody else. RudderStack answers once it has loaded, Mixpanel unless `init` has a `before_identify` hook. |
+| Mixpanel and Firebase on React Native                                                                             | Not asked, because nothing public answers it. Reset the SDK yourself before `trace.start()` when your application knows of the change.     |
+| Heap, Google Analytics and Firebase on the web                                                                    | Not asked, and nothing to reset: Heap starts a new user itself, and gtag.js holds its user for the page only.                              |
+
+### When nobody is signed in
+
+With nobody signed in, Trace resets nothing, with or without `heldUser`: it cannot tell a session that ended from a visitor who never signed in, and a reset starts a new anonymous id. Until somebody signs in, an anonymous event therefore goes out under whoever the SDK still holds. When your application finds nobody signed in at startup, reset the SDK yourself, before `trace.start()`:
 
 ```ts
 import posthogJs from "posthog-js";
@@ -77,9 +107,7 @@ const startAnalytics = (session: { user: { id: string } } | null) => {
 startAnalytics(await restoreSession());
 ```
 
-The same holds when somebody else is signed in than last time, for example because the account changed while the application was closed. Trace knows only the new user, so a provider that still holds the previous one can merge the two, or file the first events under the previous user's groups. When your application can tell that the user changed, reset the SDK before `trace.start()` in that case too.
-
-Resetting before `start()` lets Trace apply consent after the reset, which matters for PostHog, whose reset returns consent to its configured default. A reset also starts a new anonymous id, so an application that can tell an ended session from a visitor who never signed in resets only for the first.
+Resetting before `start()` lets Trace apply consent after the reset, which matters for PostHog, whose reset returns consent to its configured default. An application that can tell an ended session from a visitor who never signed in resets only for the first.
 
 ## Several tabs
 

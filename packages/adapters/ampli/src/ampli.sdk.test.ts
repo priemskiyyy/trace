@@ -340,6 +340,29 @@ test("through Trace, an identity change right after events is applied at once, w
   await trace.flush({ timeout: 2_000 });
 });
 
+test("the real wrapper names the user it held before the Trace, and forgets them and their device at a reset", async () => {
+  const { wrapper, plugin } = await load(async () => answer(200));
+
+  const session = ampli({
+    sdk: wrapper,
+    Identify: amplitude.Identify,
+    plugin,
+  }).open();
+
+  expect(session.heldUser?.()).toBe(null);
+
+  wrapper.client.setUserId("zoe_1");
+
+  const device = wrapper.client.getDeviceId();
+
+  expect(session.heldUser?.()).toBe("zoe_1");
+
+  session.reset?.();
+
+  expect(session.heldUser?.()).toBe(null);
+  expect(wrapper.client.getDeviceId()).not.toBe(device);
+});
+
 test("a Trace event keeps the user and device it was tracked with, while an event the application sends itself passes through untouched", async () => {
   const { wrapper, plugin, captured, capturedAt } = await load(async () =>
     answer(200),

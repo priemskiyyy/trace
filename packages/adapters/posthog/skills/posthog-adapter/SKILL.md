@@ -209,7 +209,7 @@ export const handleSignedOut = () => {
 };
 ```
 
-A direct `identify` or `reset` moves PostHog's person behind Trace's back, so a later plan can skip the reset this provider needs. A direct `capture` of a migrated event doubles it, so track it with `trace.track`. Reset the SDK yourself only before `trace.start()`, when nobody is signed in. Source: priemskiyyy/trace:docs/users.md#after-a-reload.
+A direct `identify` or `reset` moves PostHog's person behind Trace's back, so a later plan can skip the reset this provider needs. A direct `capture` of a migrated event doubles it, so track it with `trace.track`. Reset the SDK yourself only before `trace.start()`, when nobody is signed in. When somebody else is, `heldUser: "reset"` on the Trace does it. Source: priemskiyyy/trace:docs/users.md#after-a-reload.
 
 ### HIGH: Sending `$`-prefixed properties through Trace
 

@@ -50,9 +50,11 @@ const createTrace = (
   {
     group,
     consent,
+    heldUser = "keep",
   }: {
     group?: { type: string };
     consent?: { segment: ["analytics"] };
+    heldUser?: "keep" | "reset";
   } = {},
 ) => {
   const trace = new Trace({
@@ -64,6 +66,7 @@ const createTrace = (
       }),
     },
     now: () => TIMESTAMP,
+    heldUser,
     ...(consent === undefined ? {} : { consent }),
   });
 
@@ -565,6 +568,35 @@ test("reset answers the client's promise, which settles once the client has forg
   expect(settled).toBe(true);
 });
 
+test("heldUser names the user the client restored or was given, and nobody after a reset or on a fresh install", async () => {
+  const fake = fakeSegment();
+  const session = open(fake);
+
+  expect(session.heldUser?.()).toBe(null);
+
+  fake.state.userId = "zoe";
+
+  expect(session.heldUser?.()).toBe("zoe");
+
+  await session.identify?.({ user: { id: "ada" } });
+
+  expect(session.heldUser?.()).toBe("ada");
+
+  await session.reset?.();
+
+  expect(session.heldUser?.()).toBe(null);
+});
+
+test("heldUser names nobody over a client without userInfo", () => {
+  const fake = fakeSegment();
+  const session = open(fake);
+
+  fake.state.userId = "zoe";
+  Reflect.deleteProperty(fake.sdk, "userInfo");
+
+  expect(session.heldUser?.()).toBe(null);
+});
+
 test("collection switches the client's enabled setting and answers nothing once the client has taken it", async () => {
   const fake = fakeSegment({ hold: ["enabled.set"] });
   const session = open(fake);
@@ -748,6 +780,25 @@ test("through Trace, an event in flight when the user switches keeps its user, a
     { note: "first", userId: "ada", anonymousId: "anonymous-1" },
     { note: "in flight", userId: "ada", anonymousId: "anonymous-1" },
     { note: "from bob", userId: "bob", anonymousId: "anonymous-2" },
+  ]);
+});
+
+test('through Trace, with heldUser: "reset", a user the client restored is reset before somebody else is identified, so the next event starts from a new anonymous id', async () => {
+  const fake = fakeSegment();
+
+  fake.state.userId = "zoe";
+  fake.state.traits = { plan: "pro" };
+
+  const trace = createTrace(fake, { heldUser: "reset" });
+
+  trace.start();
+  trace.user({ id: "ada" });
+  await trace.track("Note Added", { note: "hello" }).settled;
+
+  expect(getMethods(fake)).toStrictEqual(["reset", "identify", "track"]);
+  expect(fake.queue).toMatchObject([
+    { type: "identify", userId: "ada", traits: {} },
+    { type: "track", userId: "ada", anonymousId: "anonymous-2" },
   ]);
 });
 

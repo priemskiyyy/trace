@@ -49,6 +49,7 @@ A destination whose SDK is not ready yet fails to start with a `TraceError` whos
 - **The `$` and `mp_` prefixes, `time`, `distinct_id`, `token`, `ip`, `alias` and `bucket` are reserved**, `omitted`, so an event can neither move to another person nor change its own time.
 - **A user id, group type or group id over 255 characters is never sent**: `identify` fails outright, and a group step throws `UNSUPPORTED`, because Mixpanel would cut it and merge two profiles that share the kept prefix.
 - **The React Native package needs `TextEncoder`** (Hermes, React Native 0.74 or later) and should run in native mode, not JavaScript mode, where accounts switch on one device.
+- **The React Native package cannot say whom Mixpanel still holds from an earlier launch**, so `heldUser: "reset"` resets nobody there; `init` with a `before_identify` hook has the same effect in the browser.
 - **The server package has no `identify` and no `reset`.** Every call and every update names its own `$user_id`.
 
 ## Segment and RudderStack
@@ -65,7 +66,7 @@ A destination whose SDK is not ready yet fails to start with a `TraceError` whos
 - **25 parameters per event, 100 characters per value (300 to 1000 for a few Google-recognized ones), 200 items, 27 custom item parameters.** Past each, the adapter cuts or drops and reports it.
 - **A field gtag.js reads as its own instead of an event parameter is `omitted`**, including every field that would move, redirect or reconfigure the event, such as `client_id`, `transport_url` and `user_id`.
 - **A nested value is always `unsupported`.** GA4 parameters are flat; keep context meant for GA4 flat too, such as `app_version` rather than `app: { version }`.
-- **On React Native, a user property set in an earlier launch outlives a sign-out**, unless it was set again since the application was launched. The native SDK keeps user properties across launches, and only the adapter's own calls tell it which ones to clear. Set every trait again at each launch, together with `trace.user()`.
+- **On React Native, a user property set in an earlier launch outlives a sign-out**, unless it was set again since the application was launched or `userProperties` names it. The native SDK keeps user properties across launches, and the adapter cannot ask which ones. Name every user property your application ever sets in [`userProperties`](adapters/google-analytics.md#identity).
 - **A user id over 256 characters, or a user property GA4 would ignore (a reserved name, over 36 characters, nested), is reported as an unsupported step and never sent**, because GA4 ignores such a change rather than keeping part of it.
 - **There are no groups.** GA4 has no group analytics.
 - **React Native Firebase coerces seven parameter names to whole numbers and `success` to `1` or `0`**, `coerced`; text or `null` under `extend_session` is left out, `invalid`, because the native bridge would fail the event.

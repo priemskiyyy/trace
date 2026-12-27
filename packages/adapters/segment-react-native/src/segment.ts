@@ -82,6 +82,7 @@ export const segment = <TSdk extends SegmentLike>({
         return sdk.identify(undefined, traits);
       },
       reset: () => sdk.reset(),
+      heldUser: () => sdk.userInfo?.get().userId ?? null,
       collection: async (enabled) => {
         await sdk.enabled.set(enabled);
       },

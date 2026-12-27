@@ -454,6 +454,7 @@ expectTypeOf<
   privacy?: TracePrivacy;
   buffer?: { capacity?: number; maxAge?: number };
   timeout?: number;
+  heldUser?: "keep" | "reset";
   now?: () => number;
 }>();
 expectTypeOf<keyof TraceScope<Events, Destination>>().toEqualTypeOf<"track">();
@@ -517,9 +518,13 @@ expectTypeOf<keyof AnalyticsSession>().toEqualTypeOf<
   | "traits"
   | "group"
   | "reset"
+  | "heldUser"
   | "collection"
   | "flush"
   | "dispose"
+>();
+expectTypeOf(session.heldUser).toEqualTypeOf<
+  (() => string | null | Promise<string | null>) | undefined
 >();
 expectTypeOf(session.track).toEqualTypeOf<
   (
@@ -668,6 +673,13 @@ export const withStartTimeout = new Trace({
   destinations: { product },
   // @ts-expect-error Opening is synchronous, so there is no start timeout.
   startTimeoutMs: 5_000,
+});
+
+export const withHeldUserFlag = new Trace({
+  events,
+  destinations: { product },
+  // @ts-expect-error heldUser is one of two words, never a flag.
+  heldUser: true,
 });
 
 export const withMaxEvents = new Trace({

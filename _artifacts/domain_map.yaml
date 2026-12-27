@@ -140,6 +140,7 @@ skills:
       - Sign users in and out and switch accounts
       - Set traits and group memberships
       - Reset a provider SDK after a reload with nobody signed in
+      - Reset a provider SDK that still holds somebody else than the user signed in
     covers: []
     failure_modes:
       - mistake: Calling the provider's identify or reset yourself

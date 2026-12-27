@@ -22,6 +22,10 @@ expectTypeOf<keyof FakeSdk>().toExtend<keyof Analytics>();
 expectTypeOf<FakeSdk["initialized"]>().toEqualTypeOf<
   Analytics["initialized"]
 >();
+expectTypeOf<Analytics["user"]>().toExtend<NonNullable<SegmentLike["user"]>>();
+expectTypeOf<ReturnType<FakeSdk["user"]>["id"]>().toExtend<
+  ReturnType<Analytics["user"]>["id"]
+>();
 expectTypeOf<FakeSdk["reset"]>().toExtend<Analytics["reset"]>();
 expectTypeOf<Parameters<FakeSdk["track"]>>().toExtend<
   Parameters<Analytics["track"]>

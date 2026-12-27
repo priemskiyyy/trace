@@ -98,6 +98,21 @@ expectTypeOf(
   trace.destination("product").native,
 ).toEqualTypeOf<Analytics | null>();
 
+firebase({
+  sdk: FirebaseAnalytics,
+  analytics,
+  map,
+  userProperties: ["plan", "seats"],
+});
+
+firebase({
+  sdk: FirebaseAnalytics,
+  analytics,
+  map,
+  // @ts-expect-error the names are a list, not the traits themselves.
+  userProperties: { plan: "pro" },
+});
+
 export const getAppInstanceId =
   trace.destination("product").native?.getAppInstanceId;
 

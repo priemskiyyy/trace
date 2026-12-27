@@ -103,7 +103,8 @@ const mergeDeepRight = (held: unknown, next: unknown): unknown => {
  * clears the traits it holds when `identify` names a user without traits,
  * resets on its own when `identify` names another user, keeps the anonymous id
  * through a reset unless told otherwise, and sends every event with each null
- * object member left out. `calls` records every call in order with its
+ * object member left out. `getUserId` answers nothing before `load` and an
+ * empty text while it holds nobody. `calls` records every call in order with its
  * arguments, and `events` what RudderStack would send. It proves what the
  * adapter hands RudderStack and what reaches the wire; it does not model
  * sessions, plugins, consent or delivery, and `rudderstack.sdk.test.ts` runs
@@ -175,6 +176,7 @@ export const fakeRudderStack = ({
         call();
       }
     },
+    getUserId: () => (state.loaded ? state.userId : undefined),
     track: (
       event: string,
       properties: ApiObject | null | undefined,

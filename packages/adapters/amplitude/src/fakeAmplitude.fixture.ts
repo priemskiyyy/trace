@@ -196,6 +196,7 @@ export const fakeAmplitude = ({
 
       return state.deviceId;
     },
+    getUserId: () => state.userId,
     setUserId: (userId: string | undefined) => {
       calls.setUserId.push(userId);
       state.userId = userId;

@@ -33,7 +33,8 @@ type FakeSegmentEvent =
  * attempt, it gives an event without a user the user it holds by then.
  * `identify` and `group` apply at once: traits merge under the same id, and a
  * new user replaces them and starts a new anonymous id, as a new group
- * replaces its traits. `reset` forgets all of it. Every call answers a
+ * replaces its traits. `user().id()` answers the user it holds, and `reset`
+ * forgets all of it. Every call answers a
  * promise, rejected while `state.failure` is set, as analytics-next rejects a
  * call it refuses, and nothing else observes that promise. `calls` records
  * every call in order with its arguments. It proves what the adapter hands
@@ -102,6 +103,7 @@ export const fakeSegment = ({
 
   const sdk = {
     initialized,
+    user: () => ({ id: () => state.userId }),
     track: (
       name: string,
       properties: Traits,

@@ -30,6 +30,11 @@ export const sdk: RudderStackLike = rudderanalytics;
 expectTypeOf<FakeSdk>().toExtend<RudderStackLike>();
 expectTypeOf<keyof FakeSdk>().toExtend<keyof RudderAnalytics>();
 
+expectTypeOf<NonNullable<RudderStackLike["getUserId"]>>().toEqualTypeOf<
+  RudderAnalytics["getUserId"]
+>();
+expectTypeOf<FakeSdk["getUserId"]>().toExtend<RudderAnalytics["getUserId"]>();
+
 // Every call form the fake models is one RudderStack's overloads take.
 rudderanalytics.track(...track);
 rudderanalytics.identify(userId, userTraits);

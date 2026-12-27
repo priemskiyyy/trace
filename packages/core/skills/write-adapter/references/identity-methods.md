@@ -12,6 +12,7 @@ Implement an identity method only for what the provider does. Trace plans each i
 
 - An identity method that cannot do one particular update throws `TraceError` `UNSUPPORTED`, which counts as done.
 - A session whose SDK cannot reset at all omits `reset`, because a reset that throws leaves the applied state unknown.
+- `heldUser` answers the id of the user the SDK still holds from an earlier launch, or `null`. Add it only where a public getter tells a signed-in user from an anonymous id for certain, because with `heldUser: "reset"` a wrong answer resets a returning visitor. Declare the getter optional on `<Name>Like`. Where the SDK cannot say it, leave the member out and say so in the README.
 - When sending an identity the provider refuses would file events under someone else's history, throw `DELIVERY_FAILED` instead. Trace then skips that user's events as `identity-failed`.
 
 ## Common Mistakes

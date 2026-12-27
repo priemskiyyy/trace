@@ -719,4 +719,147 @@ export const mutants = [
     replace: "",
     describes: "devtools: a panel that keeps following a cancelled drag",
   },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: 'heldUser === "keep" ||',
+    replace: "false ||",
+    describes: 'an SDK asked whom it holds without heldUser: "reset"',
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "      this.#isHeldUserAsked ||\n",
+    replace: "",
+    describes: "an SDK asked again whom it holds before every event",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: '      typeof session.reset !== "function" ||\n',
+    replace: "",
+    describes: "an SDK asked whom it holds though it could not be reset",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "      currentIdentity().user === null ||\n",
+    replace: "",
+    describes: "an SDK asked whom it holds while nobody is signed in",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "      currentIdentity().user === null ||\n      !isOpen()\n",
+    replace: "      currentIdentity().user === null\n",
+    describes: "an SDK asked whom it holds before consent",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "held !== null && user !== null && held !== user.id",
+    replace: "held !== null && user !== null",
+    describes: "the user the SDK already holds reset at every launch",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "      // Unknown, so the next plan starts with a reset.\n      this.#applied = null;\n",
+    replace: "",
+    describes: "another user identified over the one the SDK still holds",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: '      this.#record("identity", DIAGNOSTIC_TYPES.IDENTITY_STEP_FAILED, event, {\n        step: "heldUser",',
+    replace:
+      '      this.#record("identity", DIAGNOSTIC_TYPES.IDENTITY_STEP_FAILED, event, {\n        step: "identify",',
+    describes:
+      "a question the SDK could not answer reported as a failed identify",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "          if (this.#current !== pending) {\n            continue;\n          }\n        }\n\n        if (!this.#options.isOpen()) {",
+    replace: "        }\n\n        if (!this.#options.isOpen()) {",
+    describes:
+      "a reset nobody needed once an event is dropped while the SDK is asked whom it holds",
+  },
+  {
+    file: "packages/core/src/utils/internal/options/readOptions.ts",
+    find: 'if (heldUser === undefined || heldUser === "keep") {\n    return "keep";',
+    replace:
+      'if (heldUser === undefined || heldUser === "keep") {\n    return heldUser ?? "reset";',
+    describes:
+      "an application that never chose heldUser losing the user its SDK holds",
+  },
+  {
+    file: "packages/core/src/utils/internal/options/readOptions.ts",
+    find: '  throw createInvalid(\'heldUser must be "keep" or "reset".\');',
+    replace: '  return "keep";',
+    describes: "a misspelled heldUser taken for the default",
+  },
+  {
+    file: "packages/adapters/amplitude/src/amplitude.ts",
+    find: "heldUser: () => sdk.getUserId?.() ?? null,",
+    replace: "heldUser: () => sdk.getDeviceId() ?? null,",
+    describes: "amplitude: the device id answered as the user it holds",
+  },
+  {
+    file: "packages/adapters/ampli/src/ampli.ts",
+    find: "heldUser: () => sdk.client.getUserId?.() ?? null,",
+    replace: "heldUser: () => null,",
+    describes: "ampli: the user Amplitude restored kept to itself",
+  },
+  {
+    file: "packages/adapters/posthog/src/posthog.ts",
+    find: 'sdk.get_property?.("$user_id")',
+    replace: 'sdk.get_property?.("distinct_id")',
+    describes: "posthog: an anonymous person answered as the user it holds",
+  },
+  {
+    file: "packages/adapters/posthog-react-native/src/posthog.ts",
+    find: "return held === anonymous ? null : held;",
+    replace: "return held;",
+    describes:
+      "posthog-react-native: an anonymous person answered as the user it holds",
+  },
+  {
+    file: "packages/adapters/posthog-react-native/src/posthog.ts",
+    find: "      heldUser: async () => {\n        await sdk.ready();\n",
+    replace: "      heldUser: async () => {\n",
+    describes:
+      "posthog-react-native: the held user read before the client has loaded its storage",
+  },
+  {
+    file: "packages/adapters/mixpanel/src/utils/getHeldUser.ts",
+    find: 'return "before_identify" in hooks ? null : held;',
+    replace: "return held;",
+    describes:
+      "mixpanel: an id a before_identify hook rewrote answered as the user, so every launch resets",
+  },
+  {
+    file: "packages/adapters/segment/src/segment.ts",
+    find: "heldUser: () => sdk.user?.().id() ?? null,",
+    replace: "heldUser: () => null,",
+    describes: "segment: the user analytics-next restored kept to itself",
+  },
+  {
+    file: "packages/adapters/segment-react-native/src/segment.ts",
+    find: "heldUser: () => sdk.userInfo?.get().userId ?? null,",
+    replace: "heldUser: () => null,",
+    describes:
+      "segment-react-native: the user the client restored kept to itself",
+  },
+  {
+    file: "packages/adapters/rudderstack/src/rudderstack.ts",
+    find: "heldUser: () => sdk.getUserId?.() || null,",
+    replace: "heldUser: () => sdk.getUserId?.() ?? null,",
+    describes: "rudderstack: an empty id answered as the user it holds",
+  },
+  {
+    file: "packages/adapters/firebase-react-native/src/firebase.ts",
+    find: "const names = [...declared, ...written];",
+    replace: "const names = [...written];",
+    describes:
+      "firebase-react-native: a user property of an earlier launch left for the next user",
+  },
+  {
+    file: "packages/adapters/firebase-react-native/src/utils/readUserProperties.ts",
+    find: "if (!isUserPropertyName(name)) {",
+    replace: "if (false) {",
+    describes:
+      "firebase-react-native: a misspelled user property silently never cleared",
+  },
 ];

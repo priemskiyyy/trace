@@ -6,6 +6,7 @@ import { MAX_USER_ID_LENGTH } from "src/utils/constants/limits";
 import { EVENT_NAME, RESERVED_EVENT_NAMES } from "src/utils/constants/names";
 import { getEventParameters } from "src/utils/getEventParameters";
 import { getUserProperties } from "src/utils/getUserProperties";
+import { readUserProperties } from "src/utils/readUserProperties";
 
 /**
  * Sends each event to Google Analytics as the GA4 event its mapping answers,
@@ -33,7 +34,9 @@ export const firebase = <TAnalytics extends AnalyticsLike>({
   sdk,
   analytics,
   map,
+  userProperties = [],
 }: FirebaseAdapterOptions<TAnalytics>): AnalyticsAdapter<TAnalytics> => {
+  const declared = readUserProperties(userProperties);
   const written = new Set<string>();
 
   return {
@@ -102,7 +105,7 @@ export const firebase = <TAnalytics extends AnalyticsLike>({
         }
       },
       reset: async () => {
-        const names = [...written];
+        const names = [...declared, ...written];
 
         written.clear();
 

@@ -218,6 +218,53 @@ test("identify, traits with a removal and a group reach the real SDK as Segment'
   ]);
 });
 
+test("the real SDK names the user it holds, never an anonymous one, and nobody after a reset", async () => {
+  analytics.reset();
+
+  const session = segment({ sdk: analytics }).open();
+
+  await analytics.track("App Opened");
+
+  expect(session.heldUser?.()).toBe(null);
+
+  session.identify?.({ user: { id: "zoe" } });
+
+  expect(segment({ sdk: analytics }).open().heldUser?.()).toBe("zoe");
+
+  session.reset?.();
+
+  expect(session.heldUser?.()).toBe(null);
+});
+
+test("the real SDK names the user it restored from storage in a new page load", async () => {
+  const load = async () => {
+    const [loaded] = await AnalyticsBrowser.load({
+      writeKey: "trace-test-write-key-persisted",
+      cdnSettings: {
+        integrations: {
+          "Segment.io": { apiKey: "trace-test-write-key-persisted" },
+        },
+      },
+    });
+
+    return segment({ sdk: loaded }).open();
+  };
+
+  const before = await load();
+
+  before.identify?.({ user: { id: "zoe" } });
+
+  const after = await load();
+
+  expect(after.heldUser?.()).toBe("zoe");
+
+  after.reset?.();
+
+  const last = await load();
+
+  expect(last.heldUser?.()).toBe(null);
+});
+
 test("through a Trace, a user switch resets the real SDK before the next user, so each event keeps its user and a new anonymous id", async () => {
   analytics.reset();
 

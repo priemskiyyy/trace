@@ -152,6 +152,8 @@ Each event is one `track(name, properties, { time, insert_id, ... })` call: `eve
 
 Amplitude's browser and React Native SDKs fill in the user and device of a call when their timeline processes it, a tick after the call, which could give an event whichever user the SDK holds by then. The `identityPlugin()` enrichment plugin removes that ambiguity: every call Trace makes carries the user it was made for and its device at the call, so an event tracked for one user keeps that user however long Amplitude takes to process it, and an anonymous event is never filed under whoever signs in meanwhile. Groups are `setGroup` plus `groupIdentify`, and leaving a group is best effort (`setGroup(type, [])`), because Amplitude documents no leave call. Amplitude's Node SDK needs no plugin: every call already carries its own ids.
 
+Both SDKs, and Ampli over the browser one, also say whom they still hold from an earlier page load or launch, so with [`heldUser: "reset"`](../users.md#when-somebody-else-is-signed-in) that user is reset before somebody else is identified.
+
 ## Consent
 
 Initialize opted out (`optOut: true` in `init`, or load Ampli with `client.configuration.optOut: true`) when consent gates the destination, because Amplitude can collect before Trace starts. Trace calls `setOptOut(false)` once every purpose is granted and `setOptOut(true)` while one is not; Amplitude keeps the setting across page loads. The Node SDK has no switch of its own: each per-request Trace gates its own destination through `consent.set(...)`.

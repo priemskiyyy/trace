@@ -44,6 +44,14 @@ export type Filed = {
   team: string | null;
 };
 
+/** What both providers still hold from an earlier launch, and what Trace was told to do about it. */
+export type Launch = {
+  left: Omit<Filed, "number"> | null;
+  heldUser: "keep" | "reset";
+};
+
+const FRESH: Launch = { left: null, heldUser: "keep" };
+
 const EVENTS = { Tapped: event<{ number: number }>() };
 
 const CAPACITY = 2;
@@ -56,6 +64,11 @@ export class World {
   problems: string[] = [];
   filed: Record<Place, Filed[]> = { free: [], gated: [] };
   receipts: Receipt<Place>[] = [];
+  /** Every identity step of a provider, and every time it was asked whom it holds. */
+  heard: Record<Place, string[]> = { free: [], gated: [] };
+  asked: Record<Place, number> = { free: 0, gated: 0 };
+  #launch: Launch;
+  #isReset: Record<Place, boolean> = { free: false, gated: false };
   #owners: Omit<Filed, "number">[] = [];
   #held: Record<Place, Omit<Filed, "number">> = {
     free: { user: null, plan: undefined, team: null },
@@ -72,8 +85,17 @@ export class World {
   #inside: Story["inside"];
   #trace;
 
-  constructor({ inside }: Pick<Story, "inside">) {
+  constructor({
+    inside,
+    launch = FRESH,
+  }: Pick<Story, "inside"> & { launch?: Launch }) {
     this.#inside = inside;
+    this.#launch = launch;
+
+    if (launch.left !== null) {
+      this.#held = { free: { ...launch.left }, gated: { ...launch.left } };
+    }
+
     this.#trace = new Trace({
       events: EVENTS,
       destinations: {
@@ -82,6 +104,7 @@ export class World {
       },
       consent: { gated: ["analytics"] },
       buffer: { capacity: CAPACITY },
+      heldUser: launch.heldUser,
       now: () => 0,
     });
     this.#listen();
@@ -235,7 +258,8 @@ export class World {
   #createProvider(place: Place): AnalyticsAdapter<null> {
     const held = this.#held[place];
 
-    const hear = () => {
+    const hear = (step: string) => {
+      this.heard[place].push(step);
       this.#checkAllowed(place);
       this.#react("provider identity");
     };
@@ -253,25 +277,44 @@ export class World {
         },
         identify: ({ user }) => {
           held.user = user.id;
-          hear();
+          hear(`identify ${user.id}`);
         },
         traits: ({ set, remove }) => {
           held.plan = remove.includes("plan") ? undefined : set["plan"];
-          hear();
+          hear(`plan ${String(held.plan)}`);
         },
         group: ({ group }) => {
           held.team = group.id;
-          hear();
+          hear(`team ${group.id}`);
         },
         reset: () => {
           held.user = null;
           held.plan = undefined;
           held.team = null;
-          hear();
+          this.#isReset[place] = true;
+          hear("reset");
+        },
+        heldUser: () => {
+          this.asked[place] += 1;
+          this.#checkAllowed(place);
+          this.#react("provider identity");
+
+          return held.user;
         },
         collection: () => this.#react("provider collection"),
       }),
     };
+  }
+
+  /** Whether what an earlier launch left may still be there. Nobody can know it as long as nobody signs in. */
+  #isLeftWith(place: Place, user: string | null) {
+    const { left, heldUser } = this.#launch;
+
+    if (left === null || this.#isReset[place]) {
+      return false;
+    }
+
+    return heldUser === "keep" || user === null || user === left.user;
   }
 
   #file(place: Place, { properties, identity }: TrackedEvent) {
@@ -285,16 +328,20 @@ export class World {
       this.#blame("an event carries the person who was there");
     }
 
+    if (owner?.team !== (identity.groups["team"]?.id ?? null)) {
+      this.#blame("an event carries the group of its moment");
+    }
+
+    if (this.#isLeftWith(place, owner?.user ?? null)) {
+      return;
+    }
+
     if (user !== owner?.user) {
       this.#blame("an event is filed under the person who was there");
     }
 
     if (plan !== owner?.plan) {
       this.#blame("an event is filed with the traits of its moment");
-    }
-
-    if (owner?.team !== (identity.groups["team"]?.id ?? null)) {
-      this.#blame("an event carries the group of its moment");
     }
 
     if (team !== owner?.team) {
@@ -351,6 +398,10 @@ export class World {
 
     for (const place of places) {
       const { user, plan, team } = this.#held[place];
+
+      if (this.#isLeftWith(place, this.#user)) {
+        continue;
+      }
 
       if (user !== this.#user || plan !== this.#plan || team !== this.#team) {
         this.#blame("a provider holds the current person when nothing waits");

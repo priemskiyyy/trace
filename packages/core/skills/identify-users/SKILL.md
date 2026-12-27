@@ -29,6 +29,7 @@ Read trace-runtime first. Identity is three calls on the Trace: `user`, `traits`
 - Sign out with `trace.user(null)`, never with a shared fallback id (mistake "A shared fallback id for signed-out visitors").
 - Put account data in traits, and keep `trace.context()` for the application (mistake "Account data in `trace.context()`").
 - Reset a stateful SDK before `trace.start()` when a reload finds nobody signed in (pattern "Reset a stateful SDK after a reload with nobody signed in").
+- Set `heldUser: "reset"` where another person can be signed in at the next launch (pattern "Reset an SDK that still holds somebody else").
 
 ## Setup
 
@@ -165,12 +166,34 @@ export const startAnalytics = (session: { user: { id: string } } | null) => {
 };
 ```
 
-- Trace starts each page load from what your application sets, and never resets a provider at startup on its own. A plain page load, or a sign-in restored at startup, never resets.
-- Reset there too when somebody else is signed in than at the last launch, if the application can tell. Trace knows only the new user, and a provider that still holds the previous one can merge the two.
+- Trace starts each page load from what your application sets. With nobody signed in it never resets a provider at startup, because it cannot tell an ended session from a visitor who never signed in.
 - A browser SDK shares its user between all tabs, and each tab has its own Trace. Tell the others about a sign-in or sign-out, for example with a `BroadcastChannel` that calls `trace.user(...)`.
 - Reset before `trace.start()`, so Trace applies consent after the reset. PostHog's reset returns consent to its configured default.
 - A reset starts a new anonymous id. When your application can tell an ended session from a visitor who never signed in, reset only for the ended session.
 - A sign-out or switch made before a destination opens resets that provider once, when it opens.
+
+### Reset an SDK that still holds somebody else
+
+Use this on shared devices, or wherever the account can change while the application is closed. Trace knows only the new user, and a provider that still holds the previous one can merge the two.
+
+```ts
+// src/trace.ts
+import { Trace } from "@priemskiyyy/trace";
+import { posthog } from "@priemskiyyy/trace-posthog";
+import posthogJs from "posthog-js";
+import { events } from "src/events";
+
+export const trace = new Trace({
+  events,
+  destinations: { research: posthog({ sdk: posthogJs }) },
+  heldUser: "reset",
+});
+```
+
+- Before Trace identifies the first user, it asks each SDK whom it still holds, and resets that SDK when it is somebody else. The same user keeps the anonymous id.
+- Amplitude, Ampli, PostHog, Mixpanel, Segment and RudderStack in the browser can say it, and so can Amplitude, PostHog and Segment on React Native.
+- Mixpanel and Firebase on React Native cannot. Call the SDK's own reset before `trace.start()` when the application knows that the user changed.
+- It does nothing while nobody is signed in. Keep the startup reset above for that.
 
 ### Read identity failures
 
@@ -344,5 +367,5 @@ Source: docs/groups.md#what-each-provider-receives.
 - After a sign-in, the devtools header or `trace.diagnostics.get().identity` shows the user id and a new identity generation. After a sign-out, the user is `null`. If not, find the handler or auth listener that should call `trace.user` and make sure it runs.
 - `grep -rn "trace.user" src` finds no call inside a component effect. Move any you find to the sign-in or sign-out handler, or to the auth library's listener at the app entry.
 - `grep -rnE "\.(identify|alias|reset)\(" src` finds no provider SDK call apart from one reset before `trace.start()` when no session exists. Replace any other with `trace.user`.
-- `identity step failed` diagnostics are absent in normal use. If they appear, check that the SDK loads and answers within `timeout`.
+- `identity step failed` diagnostics are absent in normal use. If they appear, check that the SDK loads and answers within `timeout`. The step `heldUser` means the SDK could not say whom it holds, so Trace identified the new user without a reset.
 - Every `identity step unsupported` diagnostic matches what the provider's adapter page says it cannot carry. If one does not, compare the call with that page.

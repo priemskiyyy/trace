@@ -77,7 +77,10 @@ const open = (fake = fakeAmplitude()) => ({
 
 const createTrace = (
   fake = fakeAmplitude(),
-  options: { consent?: { product: ["analytics"] } } = {},
+  options: {
+    consent?: { product: ["analytics"] };
+    heldUser?: "keep" | "reset";
+  } = {},
 ) => {
   const trace = new Trace({
     events,
@@ -370,6 +373,33 @@ test("traits and groups go through Identify, each call naming the user and devic
   ]);
 });
 
+test("heldUser names the user Amplitude restored or was given, and nobody after a reset or on a fresh install", () => {
+  const { fake, session } = open();
+
+  expect(session.heldUser?.()).toBe(null);
+
+  fake.state.userId = "zoe";
+
+  expect(session.heldUser?.()).toBe("zoe");
+
+  session.identify?.({ user: { id: "ada" } });
+
+  expect(session.heldUser?.()).toBe("ada");
+
+  session.reset?.();
+
+  expect(session.heldUser?.()).toBe(null);
+});
+
+test("heldUser names nobody over an SDK object without getUserId", () => {
+  const { fake, session } = open();
+
+  fake.state.userId = "zoe";
+  Reflect.deleteProperty(fake.sdk, "getUserId");
+
+  expect(session.heldUser?.()).toBe(null);
+});
+
 test("reset is Amplitude's reset, which leaves no user and starts a new device", () => {
   const { fake, session } = open();
 
@@ -634,6 +664,23 @@ test("through Trace, a sign-out resets Amplitude, so the next event carries the 
   expect(getIdentities(fake)).toStrictEqual([
     { event_type: "Note Added", user_id: "ada", device_id: "device-1" },
     { event_type: "Note Added", user_id: undefined, device_id: "device-2" },
+  ]);
+});
+
+test('through Trace, with heldUser: "reset", a user Amplitude kept from an earlier launch gets a new device before somebody else is identified', async () => {
+  const kept = fakeAmplitude();
+
+  kept.state.userId = "zoe";
+
+  const { fake, trace } = createTrace(kept, { heldUser: "reset" });
+
+  trace.start();
+  trace.user({ id: "ada" });
+  trace.track("Note Added", { note: "hello" });
+  await fake.process();
+
+  expect(getIdentities(fake)).toStrictEqual([
+    { event_type: "Note Added", user_id: "ada", device_id: "device-2" },
   ]);
 });
 

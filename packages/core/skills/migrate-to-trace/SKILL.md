@@ -120,6 +120,7 @@ export const startAnalytics = (session: { user: { id: string } } | null) => {
 - The old code relied on the SDK's storage to remember the user across reloads.
 - Trace starts each page load from what your code sets.
 - Reset a stateful SDK before `trace.start()` when nobody is signed in. Stateful SDKs include posthog-js, Amplitude, Mixpanel and analytics-next.
+- Where somebody else can be signed in at the next launch, replace the code that compared the two users with `heldUser: "reset"` on the Trace (identify-users).
 - Put this function in the app entry, `src/main.ts` here, the one other file the ESLint rule below allows to import the SDK.
 
 ### Track page views from the router

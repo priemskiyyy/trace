@@ -38,6 +38,8 @@ export type PostHogLike = {
   ) => unknown;
   /** The memberships posthog-js holds, those it restored from its storage included. */
   getGroups: () => Record<string, unknown>;
+  /** Under `$user_id`, the id of the last `identify`, one from an earlier page load included, and nothing for an anonymous person. */
+  get_property?: (name: string) => unknown;
   /** Replaces the `$groups` super property whole. */
   register: (properties: { $groups: Record<string, unknown> }) => unknown;
   /** Starts a new anonymous person, clears the super properties and returns consent to the configured default. */

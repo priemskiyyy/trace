@@ -107,6 +107,11 @@ export const posthog = <TSdk extends PostHogLike>({
           applyCollection(sdk, !wasOptedOut);
         }
       },
+      heldUser: () => {
+        const held = sdk.get_property?.("$user_id");
+
+        return typeof held === "string" ? held : null;
+      },
       collection: (enabled) => {
         collection = enabled;
         applyCollection(sdk, enabled);

@@ -799,8 +799,8 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
-    find: "          if (this.#current !== pending) {\n            continue;\n          }\n        }\n\n        if (!this.#options.isOpen()) {",
-    replace: "        }\n\n        if (!this.#options.isOpen()) {",
+    find: "          if (this.#current !== pending) {\n            continue;\n          }\n\n          // An event that came meanwhile",
+    replace: "          // An event that came meanwhile",
     describes:
       "a reset nobody needed once an event is dropped while the SDK is asked whom it holds",
   },

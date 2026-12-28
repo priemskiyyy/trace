@@ -47,5 +47,6 @@ README describes.
 ## Tests
 
 None: Expo is typechecked and bundled for web in `check:release`
-(`pnpm --filter example-expo build`), never run on a device or in `pnpm check`.
+(`pnpm --filter example-expo build`), and not run in `pnpm check`. On 2026-12-28 it
+ran by hand on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15).
 `build:native` bundles iOS and Android too, for `check:release` alone.

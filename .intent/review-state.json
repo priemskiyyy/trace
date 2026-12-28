@@ -1681,13 +1681,13 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "d8664d3c162570cd303100d4d6274af148d0aa71d23f298301061727d3349a3e",
+      "fingerprint": "4fb78a4b6ba79dd84434a1395ae6d0310132f92214345fa6065796db08f1b99e",
       "snapshot": {
-        "scripts/mutants.mjs": "5e32586820db38b8e4562ef221cd0db0439e4f2a6f530342bcabca2d5d0ae01c"
+        "scripts/mutants.mjs": "086b72c8f227b3b4587b2bac5705f833cab5d01765848e8887a393310645c58e"
       },
-      "head": "153d61ca408ee83626fab9b56eaaeda1b435ce78",
+      "head": "19467195f1ef4a7b91138b940a7ce9367981f16d",
       "outcome": "no-change",
-      "reason": "A flush from a listener, an event during the question whom an SDK holds and the change callback of Vue now keep what the skills already promise of them. No guidance changes.",
+      "reason": "A planted mistake that fits its place again. No behavior that a skill describes changed.",
       "evidence": ["Changed: scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {

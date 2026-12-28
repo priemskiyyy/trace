@@ -624,6 +624,14 @@ export class DestinationLane {
           if (this.#current !== pending) {
             continue;
           }
+
+          // An event that came meanwhile goes first, with the identity of its moment.
+          if (pending === null && this.#buffer.size() > 0) {
+            this.#covering = null;
+            this.#isPassRequested = true;
+
+            continue;
+          }
         }
 
         if (!this.#options.isOpen()) {

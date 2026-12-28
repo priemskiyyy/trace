@@ -157,6 +157,8 @@ export const foldStory = (
     } else if (step === "deny") {
       isGranted = false;
       dropWaiting(["gated"], "consent");
+    } else if (step === "flush") {
+      continue;
     } else {
       assertUnreachable(step);
     }

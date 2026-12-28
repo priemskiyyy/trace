@@ -27,6 +27,13 @@ export const mutants = [
     describes: "the previous user's buffered events surviving a switch",
   },
   {
+    file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
+    find: "if (pending === null && this.#buffer.size() > 0) {",
+    replace: "if (false) {",
+    describes:
+      "traits that overtake an event while the SDK is asked whom it holds",
+  },
+  {
     file: "packages/core/src/utils/internal/destinations/getStepFailure.ts",
     find: 'return step.kind === "reset" ? "unsupported" : null;',
     replace: "return null;",
@@ -135,6 +142,20 @@ export const mutants = [
     find: "lane.dropBefore(generation),",
     replace: "lane.dropBefore(0),",
     describes: "what the previous user left waiting, kept at a switch",
+  },
+  {
+    file: "packages/core/src/utils/Trace.ts",
+    find: "      this.#accepting === 0\n",
+    replace: "      this.#accepting >= 0\n",
+    describes: "a flush that forgets the event its caller was told of",
+  },
+  {
+    file: "packages/core/src/utils/Trace.ts",
+    find: "    this.#syncIdentity(before);\n\n    for (const land of drops) {\n      land();\n    }\n",
+    replace:
+      "    for (const land of drops) {\n      land();\n    }\n\n    this.#syncIdentity(before);\n",
+    describes:
+      "a dropped event told before any destination hears who came next",
   },
   {
     file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
@@ -669,6 +690,13 @@ export const mutants = [
     describes: "vue: a value the server never rendered while the page hydrates",
   },
   {
+    file: "packages/vue/src/composables/internal/useObservableValue.ts",
+    find: "if (observable() !== current) {",
+    replace: "if (false) {",
+    describes:
+      "vue: an onChange that listens to the source a watcher has just left",
+  },
+  {
     file: "packages/solid/src/primitives/internal/useObservableValue.ts",
     find: "current.subscribe(() => untrack(() => onChange(current.get()))),",
     replace: "current.subscribe(() => onChange(current.get())),",
@@ -771,8 +799,8 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/destinations/DestinationLane.ts",
-    find: "          if (this.#current !== pending) {\n            continue;\n          }\n        }\n\n        if (!this.#options.isOpen()) {",
-    replace: "        }\n\n        if (!this.#options.isOpen()) {",
+    find: "          if (this.#current !== pending) {\n            continue;\n          }\n\n          // An event that came meanwhile",
+    replace: "          // An event that came meanwhile",
     describes:
       "a reset nobody needed once an event is dropped while the SDK is asked whom it holds",
   },

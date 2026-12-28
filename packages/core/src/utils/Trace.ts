@@ -194,6 +194,7 @@ export class Trace<
   #depth = 0;
   #pendingReceipts = 0;
   #accepting = 0;
+  #accepted: (() => void)[] = [];
   #starting: "NO" | "RUNNING" | "WAITING" = "NO";
   #startAgain = false;
 
@@ -609,12 +610,23 @@ export class Trace<
       timeout,
     });
 
-    const answers = await Promise.all(
-      Array.from(this.#lanes, async ([name, { lane }]) => ({
-        name,
-        result: await lane.flush({ timeout }),
-      })),
-    );
+    const flushLanes = () =>
+      Promise.all(
+        Array.from(this.#lanes, async ([name, { lane }]) => ({
+          name,
+          result: await lane.flush({ timeout }),
+        })),
+      );
+
+    // Whoever hears of an event before its destinations have it means that event too.
+    const answers =
+      this.#accepting === 0
+        ? await flushLanes()
+        : await new Promise<Awaited<ReturnType<typeof flushLanes>>>(
+            (resolve) => {
+              this.#accepted.push(() => resolve(flushLanes()));
+            },
+          );
 
     // A null prototype, so a destination named __proto__ stays an own key.
     const destinations: TraceFlushResult<
@@ -876,6 +888,14 @@ export class Trace<
         lane.accepted();
       }
     }
+
+    const flushes = this.#accepted;
+
+    this.#accepted = [];
+
+    for (const flush of flushes) {
+      flush();
+    }
   }
 
   #accept({
@@ -1067,18 +1087,18 @@ export class Trace<
       this.#applyTraits(user.traits.layer);
     }
 
-    if (ended) {
-      // Every floor rises before any drop lands, so no listener can start a lane that still holds them.
-      const drops = Array.from(this.#lanes.values(), ({ lane }) =>
-        lane.dropBefore(generation),
-      );
-
-      for (const land of drops) {
-        land();
-      }
-    }
+    // Every floor rises and every lane hears of the user before any drop lands, so a listener finds the whole change made.
+    const drops = ended
+      ? Array.from(this.#lanes.values(), ({ lane }) =>
+          lane.dropBefore(generation),
+        )
+      : [];
 
     this.#syncIdentity(before);
+
+    for (const land of drops) {
+      land();
+    }
 
     if (change.kind === "CHANGED") {
       this.#record("identity", DIAGNOSTIC_TYPES.USER_CHANGED, null, {

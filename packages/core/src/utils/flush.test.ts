@@ -416,3 +416,87 @@ test("a flush still waits for the traits set before it when the events behind th
   ]);
   expect(answers).toHaveLength(1);
 });
+
+test.each(["events listener", "diagnostics listener"])(
+  "a flush from an %s waits for the event it was told of, and for none after it",
+  async (place) => {
+    const mock = createMockAdapter({ hold: true });
+
+    const trace = new Trace({
+      events,
+      destinations: { product: mock.adapter },
+    });
+
+    onTestFinished(trace.dispose);
+
+    const answers: unknown[] = [];
+
+    const flushOnce = () => {
+      stop();
+      trace.flush().then((answer) => answers.push(answer));
+    };
+
+    const stop =
+      place === "events listener"
+        ? trace.events.subscribe(flushOnce)
+        : trace.diagnostics.events.subscribe(({ type }) => {
+            if (type === "event accepted") {
+              flushOnce();
+            }
+          });
+
+    trace.start();
+    trace.track("App Opened");
+    trace.track("App Opened");
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(answers).toEqual([]);
+
+    mock.tracks[0]?.settle();
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(answers).toEqual([
+      { drained: true, destinations: { product: { status: "flushed" } } },
+    ]);
+  },
+);
+
+test("a flush from whoever hears that a user's event was dropped waits for the next user to be identified", async () => {
+  const held: (() => void)[] = [];
+
+  const mock = createMockAdapter({
+    onIdentity: () => new Promise<void>((resolve) => held.push(resolve)),
+  });
+
+  const trace = new Trace({ events, destinations: { product: mock.adapter } });
+
+  onTestFinished(trace.dispose);
+
+  const answers: unknown[] = [];
+
+  const finishStep = async () => {
+    held.shift()?.();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  };
+
+  trace.start();
+  trace.user({ id: "ada" });
+  await finishStep();
+  trace.traits({ seats: 1 });
+  trace.track("App Opened").status.subscribe(() => {
+    trace.flush().then((answer) => answers.push(answer));
+  });
+  trace.user({ id: "bob" });
+
+  // The traits of ada end, and then bob's reset has to.
+  await finishStep();
+  await finishStep();
+
+  expect(answers).toEqual([]);
+
+  await finishStep();
+
+  expect(answers).toHaveLength(1);
+});

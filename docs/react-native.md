@@ -94,4 +94,4 @@ The Trace packages are plain JavaScript and need no config plugin. Your provider
 
 ## What has been verified
 
-Every React Native adapter is tested against a fake that is typechecked against the real SDK's declarations, and a real-SDK test where the SDK can run in Node or jsdom. None has been run on a device or a simulator in this repository. See the [verification matrix](verification.md).
+Every React Native adapter is tested against a fake that is typechecked against the real SDK's declarations, and a real-SDK test where the SDK can run in Node or jsdom. No SDK has been run on a device or a simulator in this repository. The Expo example ran on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15) with simulated SDKs. See the [verification matrix](verification.md).

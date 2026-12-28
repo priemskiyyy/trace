@@ -96,9 +96,9 @@ Every package is ESM only, side-effect free and typed. The core has no dependenc
 
 ## Status
 
-Nothing is published yet, and the API may still change before the first release.
+The packages are previews, and the API may still change before 1.0.
 
-The adapters are tested against fakes that are typechecked against the real provider SDKs. None has been run against a provider's real backend or on a device from this repository. The [verification matrix](docs/verification.md) says exactly what has been exercised and what has not.
+The adapters are tested against fakes that are typechecked against the real provider SDKs. No SDK has been run against a provider's real backend or on a device from this repository. The [verification matrix](docs/verification.md) says exactly what has been exercised and what has not.
 
 ## Development
 

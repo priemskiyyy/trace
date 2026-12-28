@@ -79,7 +79,7 @@ Every binding's status readers read `idle` on the server and until the component
 ## What none of this proves
 
 - No adapter has been run against its provider's real backend from this repository. What a provider's servers keep, merge, deduplicate or refuse past a documented limit is outside what any test here can observe.
-- Nothing has run on an iOS or Android device, in a simulator, in Hermes or in Expo. The JavaScript of posthog-react-native has run in Node, over a stub of its host. Every other React Native claim rests on a fake typechecked against the real SDK's declarations, or on reading that SDK's source.
+- No provider's SDK has run on an iOS or Android device, in a simulator, in Hermes or in Expo. The Expo example has, as Release builds on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15) on 2026-12-28, with its simulated SDKs: accepted events got their receipts on both, with the card token redacted, and on Android an event was dropped while consent was declined. The JavaScript of posthog-react-native has run in Node, over a stub of its host. Every other React Native claim rests on a fake typechecked against the real SDK's declarations, or on reading that SDK's source.
 - Only the example application has run in a real browser, in Chromium, over simulated provider SDKs; the devtools' resizing and pointer dragging have not been exercised in a browser at all.
 - No binding has run inside its meta-framework: Next.js, Nuxt, SolidStart or SvelteKit.
 - Heap and Umami publish no npm package for the browser, so neither has a real-SDK test or a typecheck contract against Heap's; the fakes are modeled on their CDN bundles read on the date each README states.

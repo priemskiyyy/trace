@@ -16,7 +16,14 @@ import type {
 } from "src/types/Register";
 import { afterEach, expect, test, vi } from "vitest";
 import type { Component } from "vue";
-import { defineComponent, h, nextTick, onMounted, shallowRef } from "vue";
+import {
+  defineComponent,
+  h,
+  nextTick,
+  onMounted,
+  shallowRef,
+  watch,
+} from "vue";
 
 const views = new Set<{ unmount: () => void }>();
 
@@ -552,6 +559,67 @@ test("useDestinationStatus follows a name given as a ref or a getter, moving its
 
   expect(view.text()).toBe("failed/failed");
   expect(spy.live).toEqual({ "product.status": 0, "research.status": 2 });
+});
+
+test("a watcher that goes to another destination as soon as one has failed hears no more of that one", async () => {
+  let isRepaired = false;
+
+  const primary = createMockAdapter({
+    onOpen: () => {
+      if (!isRepaired) {
+        throw new Error("not here");
+      }
+    },
+  });
+
+  const trace = new Trace<
+    RegisteredEvents,
+    Destinations,
+    TraceSchema,
+    RegisteredPurpose
+  >({
+    events,
+    destinations: {
+      primary: primary.adapter,
+      backup: createMockAdapter().adapter,
+    },
+  });
+
+  trace.start();
+  await vi.waitFor(() => {
+    expect(trace.destination("primary").status.get().state).toBe("failed");
+  });
+
+  const name = shallowRef("primary");
+  const changes: string[] = [];
+
+  const Named = defineComponent(() => {
+    const status = useDestinationStatus(name, ({ state }) => {
+      changes.push(`${name.value} ${state}`);
+    });
+
+    watch(
+      status,
+      ({ state }) => {
+        if (state === "failed") {
+          name.value = "backup";
+        }
+      },
+      { flush: "sync" },
+    );
+
+    return () => h("span", status.value.state);
+  });
+
+  render(trace, Named);
+  isRepaired = true;
+  trace.start();
+  await vi.waitFor(() => {
+    expect(trace.destination("primary").status.get().state).toBe("ready");
+  });
+
+  expect(name.value).toBe("backup");
+  expect(changes).toEqual([]);
 });
 
 test("the destination status and consent callbacks are told about later changes only", () => {

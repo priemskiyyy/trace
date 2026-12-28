@@ -31,6 +31,11 @@ export const useObservableValue = <TValue>(
           return;
         }
 
+        // The same watcher can have asked for another source, and this one is left then.
+        if (observable() !== current) {
+          return;
+        }
+
         // A listener of its own, so a callback that throws cannot disturb the snapshot.
         onWatcherCleanup(
           current.subscribe(() => runUntracked(() => onChange(current.get()))),

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-segment-react-native",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Segment destination for Trace on React Native: each event is one track call with its timestamp and message id, over the analytics-react-native client you inject.",
   "type": "module",
   "license": "MIT",

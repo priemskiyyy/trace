@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-fathom",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Fathom destination for Trace: each event is one Fathom event with an optional value in cents, over the Fathom client you inject.",
   "type": "module",
   "license": "MIT",

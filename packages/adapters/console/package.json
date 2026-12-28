@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-console",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Console destination for Trace: each event and identity call is one [trace] line with the frozen value it describes, over the global console or a writer you inject.",
   "type": "module",
   "license": "MIT",

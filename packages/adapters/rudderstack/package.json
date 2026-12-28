@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-rudderstack",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "RudderStack destination for Trace in the browser: each event is one track call with its original timestamp, over the RudderStack JavaScript SDK you inject.",
   "type": "module",
   "license": "MIT",

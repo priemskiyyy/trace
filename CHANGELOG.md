@@ -1,11 +1,39 @@
 # Changelog
 
-## @priemskiyyy/trace Unreleased
+## @priemskiyyy/trace 0.1.2 - 2026-12-29
 
 - New option `heldUser`, `"keep"` by default. With `"reset"`, before the first user is identified, Trace asks each destination's SDK whom it still holds from an earlier page load or launch, and resets that SDK first when it is somebody else. The same user, nobody, and every Trace without the option get the steps they always got. With nobody signed in nothing is reset. See [users](docs/users.md#when-somebody-else-is-signed-in).
 - An adapter's session may have `heldUser()`, which answers the id of the user its SDK holds, or `null`. Adapters without it stay valid, and `testAnalyticsAdapter` checks it where it is present.
 - `flush()` called by a listener of `trace.events` or of the `event accepted` diagnostic waits for the event that the listener was told of. It answered `drained: true` while that event was still on its way.
 - `flush()` called by a listener that hears an event of the previous user dropped waits until the next user is identified.
+- A diagnostics or status listener that calls `start()` at every failure no longer loops when several destinations fail.
+- A user or a trait that a listener sets while an event is accepted is what the provider holds afterwards. The provider was signed out again until the next event.
+- A `flush()` does not wait for the identity steps of what was tracked after it.
+- A property given as `undefined` takes no room from the real ones, and traits with numeric names are bounded like all others.
+- An event past `buffer.maxAge` is dropped also when its timer is late, as after a suspended device.
+- A trait whose list or object is equal to the one the provider holds is not sent again.
+
+## @priemskiyyy/trace-segment-node 0.1.2 - 2026-12-29
+
+- Traits or a group over 32 KB are left out, and no longer cost the whole batch.
+
+## @priemskiyyy/trace-mixpanel-node 0.1.2 - 2026-12-29
+
+- A user id over 255 characters is refused for groups too, because the membership would land on a profile that others share.
+
+## @priemskiyyy/trace-solid 0.1.2 - 2026-12-29
+
+- What an `onChange` callback reads is no dependency of the effect that made the change.
+
+## @priemskiyyy/trace-svelte 0.1.2 - 2026-12-29
+
+- What an `onChange` callback reads is no dependency of the effect that made the change.
+
+## @priemskiyyy/trace-devtools 0.1.2 - 2026-12-29
+
+- The launcher stays red until somebody looks at the error, also when more events push its row away.
+- The Solid wrapper appears in a page that hydrates.
+- A plugin made again takes its new `maxEvents`, and a cancelled drag lets go of the panel.
 
 ## @priemskiyyy/trace 0.1.1 - 2026-12-14
 
@@ -33,9 +61,11 @@
 - The provider owns no lifetime: it never starts, disposes or tracks anything. The status hooks observe only, and read `idle` on the server, with every purpose `unknown`.
 - Requires `@priemskiyyy/trace` 0.1 and React 19.2.
 
-## @priemskiyyy/trace-vue Unreleased
+## @priemskiyyy/trace-vue 0.1.2 - 2026-12-29
 
 - When a watcher with `flush: "sync"` answers a status with another destination name, the status callback no longer hears the destination that was left.
+- What an `onChange` callback reads is no dependency of the effect that made the change.
+- The consent ref follows a decision that is made while the component mounts.
 
 ## @priemskiyyy/trace-vue 0.1.1 - 2026-12-14
 
@@ -81,9 +111,10 @@
 - Wrappers under `./react`, `./vue`, `./solid` and `./svelte` that read the Trace from their provider.
 - Requires `@priemskiyyy/trace` 0.1 and Svelte 5.29 where the Svelte wrapper is used.
 
-## @priemskiyyy/trace-ampli Unreleased
+## @priemskiyyy/trace-ampli 0.1.2 - 2026-12-29
 
 - Says whom Amplitude still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in).
+- A refused upload of a sign-in, a trait or a group makes the flush answer `failed`.
 
 ## @priemskiyyy/trace-ampli 0.1.0 - 2026-10-30
 
@@ -91,9 +122,10 @@
 - You pass in the `ampli` object your application loaded; the package imports no SDK.
 - Requires `@priemskiyyy/trace` 0.1.
 
-## @priemskiyyy/trace-amplitude Unreleased
+## @priemskiyyy/trace-amplitude 0.1.2 - 2026-12-29
 
 - Says whom Amplitude still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in), in the browser and on React Native.
+- A refused upload of a trait or a group makes the flush answer `failed`.
 
 ## @priemskiyyy/trace-amplitude 0.1.1 - 2026-12-14
 
@@ -109,9 +141,10 @@
 - First release, for `@amplitude/analytics-node`. A server builds one Trace per request or job over the shared SDK; each event is one `track` call for its user and the visitor's device, with its time and its id as `insert_id`, and traits and groups become `identify`, `setGroup` and `groupIdentify` calls for the same ids.
 - Requires `@priemskiyyy/trace` 0.1.
 
-## @priemskiyyy/trace-posthog Unreleased
+## @priemskiyyy/trace-posthog 0.1.2 - 2026-12-29
 
 - Says whom posthog-js still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in). An anonymous person is nobody.
+- A visitor whom the application opted out stays opted out after a sign-out, and one who was opted in stays opted in. PostHog forgets that choice in its reset.
 
 ## @priemskiyyy/trace-posthog 0.1.1 - 2026-12-14
 
@@ -127,16 +160,18 @@
 - First release, for posthog-node. A server builds one Trace per request or job over the shared client; each event is one `capture` for its user or the visitor's anonymous id, with its memberships as groups, its time and its id as `uuid`, and a sign-in merges the visitor into the user.
 - Requires `@priemskiyyy/trace` 0.1.
 
-## @priemskiyyy/trace-posthog-react-native Unreleased
+## @priemskiyyy/trace-posthog-react-native 0.1.2 - 2026-12-29
 
 - Says whom the client still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in), once its storage is loaded. An anonymous person is nobody.
+- A visitor whom the application opted out stays opted out after a sign-out, and one who was opted in stays opted in. PostHog forgets that choice in its reset.
+- A flush answers `failed` when PostHog refused an upload that the client had begun itself, and `flushed` when the network cut one and every event arrived all the same.
 
 ## @priemskiyyy/trace-posthog-react-native 0.1.0 - 2026-10-30
 
 - First release, for posthog-react-native. Maps each event as `@priemskiyyy/trace-posthog` does, waiting until the client has loaded its storage before it captures.
 - Requires `@priemskiyyy/trace` 0.1.
 
-## @priemskiyyy/trace-mixpanel Unreleased
+## @priemskiyyy/trace-mixpanel 0.1.2 - 2026-12-29
 
 - Says whom Mixpanel still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in). Answers nobody while `init` has a `before_identify` hook, which hands Mixpanel another id than yours.
 
@@ -155,7 +190,7 @@
 - First release, for mixpanel-react-native. Each event is one `track` call carrying its time and its id, and the user, their traits and their group memberships become Mixpanel's own identify, profile and group calls.
 - Requires `@priemskiyyy/trace` 0.1.
 
-## @priemskiyyy/trace-segment Unreleased
+## @priemskiyyy/trace-segment 0.1.2 - 2026-12-29
 
 - Says whom analytics-next still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in).
 
@@ -169,16 +204,17 @@
 - First release, for `@segment/analytics-node`. A server builds one Trace per request or job over the shared client; each event is one `track` call for its user and the visitor's anonymous id, carrying its time and its id as the message id.
 - Requires `@priemskiyyy/trace` 0.1.
 
-## @priemskiyyy/trace-segment-react-native Unreleased
+## @priemskiyyy/trace-segment-react-native 0.1.2 - 2026-12-29
 
 - Says whom the client still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in).
+- Traits or a group over 32 KB are left out, and no longer cost the whole batch.
 
 ## @priemskiyyy/trace-segment-react-native 0.1.0 - 2026-10-30
 
 - First release, for analytics-react-native. Each event is one `track` call whose enrichment sets its time and its id as the message id, and the user, their traits and one group type become Segment's own `identify` and `group` calls.
 - Requires `@priemskiyyy/trace` 0.1.
 
-## @priemskiyyy/trace-rudderstack Unreleased
+## @priemskiyyy/trace-rudderstack 0.1.2 - 2026-12-29
 
 - Says whom RudderStack still holds, for [`heldUser: "reset"`](docs/users.md#when-somebody-else-is-signed-in), once it has loaded.
 
@@ -201,9 +237,61 @@
 - First release, for Firebase Analytics on the web. Maps each event to a GA4 event as `@priemskiyyy/trace-google-analytics` does, and holds every user change until Firebase has processed the events tracked before it.
 - Requires `@priemskiyyy/trace` 0.1.
 
-## @priemskiyyy/trace-firebase-react-native Unreleased
+## @priemskiyyy/trace-firebase-react-native 0.1.2 - 2026-12-29
 
 - New option `userProperties`, the names of the user properties your application sets. A reset clears them too, because the native SDK keeps user properties across launches and the adapter knows only those it set in this one. A name Firebase could not have kept throws a `TraceError` with the code `INVALID_CONFIGURATION`.
+
+## @priemskiyyy/trace-amplitude-node 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/trace-console 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/trace-fathom 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/trace-firebase 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/trace-google-analytics 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/trace-heap 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/trace-http 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/trace-mixpanel-react-native 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/trace-plausible 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/trace-posthog-node 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/trace-umami 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/trace-vercel 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/trace-react 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
 
 ## @priemskiyyy/trace-firebase-react-native 0.1.0 - 2026-10-30
 

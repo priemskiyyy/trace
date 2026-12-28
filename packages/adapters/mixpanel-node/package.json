@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-mixpanel-node",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Mixpanel destination for Trace on the server: each event is one acknowledged request with its user, device, time and insert id, over the mixpanel Node client you inject.",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-posthog-node",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "PostHog destination for Trace on the server: each event is one capture for its user or anonymous id, with its groups, timestamp and uuid, over the posthog-node client you inject.",
   "type": "module",
   "license": "MIT",

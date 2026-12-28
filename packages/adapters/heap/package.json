@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-heap",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Heap destination for Trace: each event is one track call with its flat properties, over the heap.js global you inject.",
   "type": "module",
   "license": "MIT",

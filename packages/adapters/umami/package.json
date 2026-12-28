@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-umami",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Umami destination for Trace: each event is one Umami event carrying its data and user id, over the Umami tracker you inject.",
   "type": "module",
   "license": "MIT",

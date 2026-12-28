@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-segment",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Segment destination for Trace in the browser: each event is one track call with its timestamp and message id, over the analytics-next instance you inject.",
   "type": "module",
   "license": "MIT",

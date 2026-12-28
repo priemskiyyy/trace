@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-ampli",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Ampli destination for Trace: each event is one Ampli track call with its time and insert id, typed by your generated classes, over the Ampli wrapper you inject.",
   "type": "module",
   "license": "MIT",

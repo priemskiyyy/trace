@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-amplitude-node",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Amplitude destination for Trace on the server: each event is one track call for its user and the visitor's device, with its time and insert id, over the Amplitude Node SDK you inject.",
   "type": "module",
   "license": "MIT",

@@ -244,3 +244,61 @@ test.each(LAUNCHES)(
     expect(count).toBe(PEOPLE.length ** (3 + DEPTH) * MOMENTS.length * 4);
   },
 );
+
+test.each(
+  [{ about: "nobody", launch: undefined }, ...LAUNCHES].flatMap(
+    ({ about, launch }) => [
+      { about, launch, actions: PEOPLE, others: "traits" },
+      { about, launch, actions: GROUPS, others: "groups" },
+    ],
+  ),
+)(
+  "over slow providers each law holds, and a flush from inside of any callback has drained only when all of before is done, with $others, when an earlier launch left $about",
+  PATIENCE,
+  async ({ launch, actions }) => {
+    let count = 0;
+    let drained = 0;
+
+    for (const start of [[], ["start", "grant", "ada"]] satisfies Action[][]) {
+      for (const steps of listSteps(actions, 2 + DEPTH)) {
+        for (const moment of MOMENTS) {
+          for (const isPatient of [false, true]) {
+            const story: Story = {
+              steps: [...start, ...steps],
+              inside: { moment, action: "flush" },
+            };
+
+            const world = new World({
+              inside: story.inside,
+              isSlow: true,
+              ...(launch === undefined ? {} : { launch }),
+            });
+
+            for (const step of story.steps) {
+              world.act(step);
+
+              if (isPatient) {
+                await world.settle();
+              }
+            }
+
+            await world.settle();
+            world.end();
+            world.close();
+            count += 1;
+            drained += world.drained;
+
+            const [problem] = world.problems;
+
+            if (problem !== undefined) {
+              blame(story, problem);
+            }
+          }
+        }
+      }
+    }
+
+    expect(count).toBe(2 * actions.length ** (2 + DEPTH) * MOMENTS.length * 2);
+    expect(drained).toBeGreaterThan(count / 4);
+  },
+);

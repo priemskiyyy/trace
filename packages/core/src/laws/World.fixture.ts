@@ -16,7 +16,8 @@ export type Action =
   | "join"
   | "leave"
   | "grant"
-  | "deny";
+  | "deny"
+  | "flush";
 
 /** Where an application can do something while Trace is still at work. */
 export type Moment =
@@ -67,6 +68,11 @@ export class World {
   /** Every identity step of a provider, and every time it was asked whom it holds. */
   heard: Record<Place, string[]> = { free: [], gated: [] };
   asked: Record<Place, number> = { free: 0, gated: 0 };
+  /** How many flushes said that they had drained. */
+  drained = 0;
+  #isSlow: boolean;
+  #answers: (() => void)[] = [];
+  #changes = 0;
   #launch: Launch;
   #isReset: Record<Place, boolean> = { free: false, gated: false };
   #owners: Omit<Filed, "number">[] = [];
@@ -88,8 +94,10 @@ export class World {
   constructor({
     inside,
     launch = FRESH,
-  }: Pick<Story, "inside"> & { launch?: Launch }) {
+    isSlow = false,
+  }: Pick<Story, "inside"> & { launch?: Launch; isSlow?: boolean }) {
     this.#inside = inside;
+    this.#isSlow = isSlow;
     this.#launch = launch;
 
     if (launch.left !== null) {
@@ -150,6 +158,8 @@ export class World {
     } else if (action === "deny") {
       this.#isGranted = false;
       this.#trace.consent.set({ analytics: "denied" });
+    } else if (action === "flush") {
+      this.#flush();
     } else {
       assertUnreachable(action);
     }
@@ -158,6 +168,17 @@ export class World {
   step = (action: Action) => {
     this.act(action);
     this.#checkKept();
+  };
+
+  /** Lets the slow providers answer one after the other, until nothing waits for them. */
+  settle = async () => {
+    await this.#rest();
+
+    for (let answer = this.#answers.shift(); answer !== undefined;) {
+      answer();
+      await this.#rest();
+      answer = this.#answers.shift();
+    }
   };
 
   end = () => {
@@ -193,6 +214,52 @@ export class World {
         .join(" ");
     });
 
+  // Long enough for every promise between an answer and a flush.
+  async #rest() {
+    for (let turn = 0; turn < 30; turn += 1) {
+      await null;
+    }
+  }
+
+  #answer<TAnswer>(answer: () => TAnswer) {
+    if (!this.#isSlow) {
+      return answer();
+    }
+
+    return new Promise<TAnswer>((resolve) => {
+      this.#answers.push(() => resolve(answer()));
+    });
+  }
+
+  async #flush() {
+    const count = this.#owners.length;
+    const user = this.#user;
+    const changes = this.#changes;
+    const { drained } = await this.#trace.flush();
+
+    if (!drained) {
+      return;
+    }
+
+    this.drained += 1;
+
+    const waiting = this.receipts
+      .slice(0, count)
+      .filter(({ status }) => status.get().state === "pending");
+
+    if (waiting.length > 0) {
+      this.#blame("a flush that drained leaves no event of before waiting");
+    }
+
+    if (changes !== this.#changes || this.#isLeftWith("free", user)) {
+      return;
+    }
+
+    if (this.#held.free.user !== user) {
+      this.#blame("a flush that drained has told who was signed in");
+    }
+  }
+
   // Signing in keeps what an anonymous visitor said about themselves. Any other change forgets it.
   #signIn(user: string | null) {
     if (this.#user !== null && this.#user !== user) {
@@ -201,6 +268,7 @@ export class World {
     }
 
     this.#user = user;
+    this.#changes += 1;
   }
 
   #react(moment: Moment) {
@@ -273,11 +341,19 @@ export class World {
           this.#file(place, tracked);
           this.#react("provider track");
 
-          return { status: "submitted", evidence: "sdk-call-returned" };
+          return this.#answer(() => ({
+            status: "submitted",
+            evidence: "sdk-call-returned",
+          }));
         },
         identify: ({ user }) => {
-          held.user = user.id;
+          const answer = this.#answer(() => {
+            held.user = user.id;
+          });
+
           hear(`identify ${user.id}`);
+
+          return answer;
         },
         traits: ({ set, remove }) => {
           held.plan = remove.includes("plan") ? undefined : set["plan"];
@@ -299,7 +375,7 @@ export class World {
           this.#checkAllowed(place);
           this.#react("provider identity");
 
-          return held.user;
+          return this.#answer(() => held.user);
         },
         collection: () => this.#react("provider collection"),
       }),

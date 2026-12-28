@@ -377,6 +377,32 @@ test("a slow answer holds the events back, and they go out after the reset it le
   ]);
 });
 
+test("traits that change while the SDK is asked come after the event that was tracked before them", async () => {
+  const answer = createDeferred<string | null>();
+
+  const { lane, log, enqueue, setIdentity, landed } = createLane({
+    adapter: hold(() => answer.promise),
+    heldUser: "reset",
+    identity: ADA,
+  });
+
+  lane.start();
+  enqueue("before");
+  setIdentity({ ...ADA, traits: { plan: "pro" } });
+  lane.identityChanged();
+  answer.resolve(null);
+  await landed("before");
+  await nextMacrotask();
+
+  expect(log).toEqual([
+    "open",
+    "heldUser",
+    "identify ada",
+    "track before",
+    "traits",
+  ]);
+});
+
 test("a user who signs out while the SDK is asked is never identified, and the event that waited is dropped", async () => {
   const answer = createDeferred<string | null>();
 

@@ -4,6 +4,8 @@
 
 - New option `heldUser`, `"keep"` by default. With `"reset"`, before the first user is identified, Trace asks each destination's SDK whom it still holds from an earlier page load or launch, and resets that SDK first when it is somebody else. The same user, nobody, and every Trace without the option get the steps they always got. With nobody signed in nothing is reset. See [users](docs/users.md#when-somebody-else-is-signed-in).
 - An adapter's session may have `heldUser()`, which answers the id of the user its SDK holds, or `null`. Adapters without it stay valid, and `testAnalyticsAdapter` checks it where it is present.
+- `flush()` called by a listener of `trace.events` or of the `event accepted` diagnostic waits for the event that the listener was told of. It answered `drained: true` while that event was still on its way.
+- `flush()` called by a listener that hears an event of the previous user dropped waits until the next user is identified.
 
 ## @priemskiyyy/trace 0.1.1 - 2026-12-14
 
@@ -30,6 +32,10 @@
 - First release. `TraceProvider`, `useTrace`, `useTraceStatus`, `useDestinationStatus` and `useConsent`.
 - The provider owns no lifetime: it never starts, disposes or tracks anything. The status hooks observe only, and read `idle` on the server, with every purpose `unknown`.
 - Requires `@priemskiyyy/trace` 0.1 and React 19.2.
+
+## @priemskiyyy/trace-vue Unreleased
+
+- When a watcher with `flush: "sync"` answers a status with another destination name, the status callback no longer hears the destination that was left.
 
 ## @priemskiyyy/trace-vue 0.1.1 - 2026-12-14
 

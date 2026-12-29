@@ -9,6 +9,7 @@ import type { TraceLimits } from "src/types/TraceLimits";
 import type { TracePrivacy } from "src/types/TracePrivacy";
 import type { TraceSchema } from "src/types/TraceSchema";
 import { isPlainObject } from "src/utils/common/isPlainObject";
+import { observeRejection } from "src/utils/common/observeRejection";
 import { DEFAULT_BUFFER, DEFAULT_TIMEOUT } from "src/utils/constants/defaults";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
 import { createEventId } from "src/utils/internal/event/createEventId";
@@ -258,6 +259,8 @@ const getClock = (now: unknown) => () => {
   try {
     const time: unknown = now();
 
+    observeRejection(time);
+
     return typeof time === "number" && Number.isFinite(time)
       ? time
       : Date.now();
@@ -320,7 +323,13 @@ const readAll = <TDestinations extends Destinations>(
   }
 
   const policy: PrivacyPolicy = Object.freeze({
-    redact,
+    redact: (key: string, path: string) => {
+      const answer = redact(key, path);
+
+      observeRejection(answer);
+
+      return answer;
+    },
     limits: Object.freeze({
       depth: resolveCount(
         "privacy.limits.depth",

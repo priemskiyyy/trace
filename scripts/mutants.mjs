@@ -7,6 +7,12 @@ export const mutants = [
     describes: "an id that is no UUID sent on, and PostHog makes another one",
   },
   {
+    file: "packages/core/src/utils/common/observeRejection.ts",
+    find: "new Promise((resolve) => resolve(answer)).catch(() => {",
+    replace: "new Promise((resolve) => resolve(answer)).finally(() => {",
+    describes: "an async createId that ends the process",
+  },
+  {
     file: "packages/core/src/utils/Trace.ts",
     find: "      ...lost,\n",
     replace: "",

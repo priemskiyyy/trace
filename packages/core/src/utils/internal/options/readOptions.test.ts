@@ -3,7 +3,6 @@ import type { AnalyticsSession } from "src/types/AnalyticsSession";
 import type { StandardSchema } from "src/types/StandardSchema";
 import { event } from "src/utils/event";
 import { readOptions } from "src/utils/internal/options/readOptions";
-import { isSensitiveKey } from "src/utils/isSensitiveKey";
 import { afterEach, expect, test, vi } from "vitest";
 
 const product = createMockAdapter({ name: "amplitude" }).adapter;
@@ -23,9 +22,13 @@ test("every option left out takes its default", () => {
   expect(read.buffer).toEqual({ capacity: 100, maxAge: 30_000 });
   expect(read.timeout).toBe(5_000);
   expect(read.heldUser).toBe("keep");
-  expect(read.policy).toEqual({
-    redact: isSensitiveKey,
-    limits: { depth: 6, breadth: 50, stringLength: 2_000, totalSize: 200_000 },
+  expect(read.policy.redact("token", "token")).toBe(true);
+  expect(read.policy.redact("plan", "plan")).toBe(false);
+  expect(read.policy.limits).toEqual({
+    depth: 6,
+    breadth: 50,
+    stringLength: 2_000,
+    totalSize: 200_000,
   });
   expect(read.to).toBeUndefined();
   expect([...read.context]).toEqual([]);
@@ -66,9 +69,13 @@ test("an option given as undefined keeps its default, however deeply it sits", (
   expect(read.buffer).toEqual({ capacity: 100, maxAge: 30_000 });
   expect(read.timeout).toBe(5_000);
   expect(read.heldUser).toBe("keep");
-  expect(read.policy).toEqual({
-    redact: isSensitiveKey,
-    limits: { depth: 6, breadth: 50, stringLength: 2_000, totalSize: 200_000 },
+  expect(read.policy.redact("token", "token")).toBe(true);
+  expect(read.policy.redact("plan", "plan")).toBe(false);
+  expect(read.policy.limits).toEqual({
+    depth: 6,
+    breadth: 50,
+    stringLength: 2_000,
+    totalSize: 200_000,
   });
   expect(read.to).toBeUndefined();
   expect([...read.context]).toEqual([]);
@@ -76,7 +83,7 @@ test("an option given as undefined keeps its default, however deeply it sits", (
 });
 
 test("options that are given are kept", () => {
-  const redact = (key: string) => key === "iban";
+  const redact = vi.fn((key: string) => key === "iban");
   const now = () => 42;
 
   const read = readOptions({
@@ -89,9 +96,14 @@ test("options that are given are kept", () => {
     now,
   });
 
-  expect(read.policy).toEqual({
-    redact,
-    limits: { depth: 2, breadth: 50, stringLength: 2_000, totalSize: 10 },
+  expect(read.policy.redact("iban", "user.iban")).toBe(true);
+  expect(read.policy.redact("token", "user.token")).toBe(false);
+  expect(redact.mock.calls[0]).toEqual(["iban", "user.iban"]);
+  expect(read.policy.limits).toEqual({
+    depth: 2,
+    breadth: 50,
+    stringLength: 2_000,
+    totalSize: 10,
   });
   expect(read.buffer).toEqual({ capacity: 0, maxAge: 1 });
   expect(read.timeout).toBe(0);

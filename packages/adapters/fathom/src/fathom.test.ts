@@ -3,7 +3,7 @@ import type { TrackContext, TrackedEvent } from "@priemskiyyy/trace";
 import { fakeFathom } from "src/fakeFathom.fixture";
 import { fathom } from "src/fathom";
 import { createTrackedEvent } from "src/trackedEvent.fixture";
-import { expect, onTestFinished, test } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 const TIMESTAMP = 1_767_225_600_000;
 
@@ -201,6 +201,34 @@ test("a value that throws fails its event, and nothing reaches Fathom", async ()
     outcomes: { site: { status: "failed", error } },
   });
   expect(fake.calls.trackEvent).toStrictEqual([]);
+});
+
+test("an async value that rejects is left out as invalid, and never surfaces in the host", async () => {
+  const fake = fakeFathom();
+  const surfaced = vi.fn();
+
+  process.on("unhandledRejection", surfaced);
+
+  const answer = fathom({
+    sdk: fake.sdk,
+    // What a JavaScript application can pass.
+    value: () => JSON.parse("null") ?? Promise.reject(new Error("too late")),
+  })
+    .open()
+    .track(createTrackedEvent({ name: "Signup Completed" }), context);
+
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  process.off("unhandledRejection", surfaced);
+
+  expect(fake.calls.trackEvent).toStrictEqual([
+    ["Signup Completed", undefined],
+  ]);
+  expect(answer).toStrictEqual({
+    status: "submitted",
+    evidence: "sdk-call-returned",
+    losses: [TIMESTAMP_LOSS, { path: "value", reason: "invalid" }],
+  });
+  expect(surfaced).not.toHaveBeenCalled();
 });
 
 test("an event tracked before Fathom's script loaded waits in the client's queue and is sent once it has, submitted at the call", async () => {

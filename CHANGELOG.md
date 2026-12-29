@@ -9,6 +9,10 @@
 
 - The timeline shows the end of an event id and no longer its beginning, because ids that sort by time all begin alike.
 
+## @priemskiyyy/trace-fathom 0.1.3 - 2026-12-30
+
+- An async `value` that rejects no longer ends a Node process. It has to answer at once, so the event goes out without a value and with an `invalid` loss at `value`, as before.
+
 ## @priemskiyyy/trace 0.1.2 - 2026-12-29
 
 - New option `heldUser`, `"keep"` by default. With `"reset"`, before the first user is identified, Trace asks each destination's SDK whom it still holds from an earlier page load or launch, and resets that SDK first when it is somebody else. The same user, nobody, and every Trace without the option get the steps they always got. With nobody signed in nothing is reset. See [users](docs/users.md#when-somebody-else-is-signed-in).

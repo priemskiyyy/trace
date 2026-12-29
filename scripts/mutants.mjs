@@ -13,6 +13,12 @@ export const mutants = [
     describes: "an async createId that ends the process",
   },
   {
+    file: "packages/adapters/fathom/src/fathom.ts",
+    find: "      observeRejection(cents);\n",
+    replace: "",
+    describes: "an async value for Fathom that ends the process",
+  },
+  {
     file: "packages/core/src/utils/Trace.ts",
     find: "      ...lost,\n",
     replace: "",

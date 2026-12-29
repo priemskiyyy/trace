@@ -2,6 +2,7 @@ import type { AnalyticsAdapter } from "@priemskiyyy/trace";
 import type { FathomAdapterOptions } from "src/types/FathomAdapterOptions";
 import type { FathomLike } from "src/types/FathomLike";
 import { getFathomEvent } from "src/utils/getFathomEvent";
+import { observeRejection } from "src/utils/observeRejection";
 
 /**
  * Sends each event to Fathom as one event by its name, with the value in
@@ -25,7 +26,11 @@ export const fathom = <TSdk extends FathomLike>({
   open: () => ({
     native: sdk,
     track: (event) => {
-      const { options, losses } = getFathomEvent(event, value?.(event) ?? null);
+      const cents = value?.(event) ?? null;
+
+      observeRejection(cents);
+
+      const { options, losses } = getFathomEvent(event, cents);
 
       sdk.trackEvent(event.name, options);
 

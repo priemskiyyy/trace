@@ -16,7 +16,7 @@ export type TrackedEvent<
   TName extends string = string,
   TProperties = Record<string, unknown>,
 > = {
-  /** A UUID v4, the event's idempotency key everywhere. */
+  /** A UUID, the receipt's `id` and the event's idempotency key everywhere. */
   id: string;
   name: TName;
   properties: TProperties;

@@ -369,6 +369,63 @@ test("the event carries its id, name, sanitized properties and context, its iden
   });
 });
 
+test("an application's own ids are the receipts' and every destination's", () => {
+  const product = createMockAdapter();
+  const research = createMockAdapter();
+  let count = 0;
+
+  const createId = () => {
+    count += 1;
+
+    return `0190163d-8694-739b-aea5-00000000000${count}`;
+  };
+
+  const trace = new Trace({
+    events,
+    destinations: { product: product.adapter, research: research.adapter },
+    createId,
+  });
+
+  trace.start();
+
+  const ids = [trace.track("App Opened"), trace.track("App Opened")].map(
+    ({ id }) => id,
+  );
+
+  expect(ids).toEqual([
+    "0190163d-8694-739b-aea5-000000000001",
+    "0190163d-8694-739b-aea5-000000000002",
+  ]);
+
+  for (const { tracks } of [product, research]) {
+    expect(tracks.map(({ event: tracked }) => tracked.id)).toEqual(ids);
+  }
+});
+
+test("an id that is no UUID gives way to Trace's own and is reported as an invalid loss", async () => {
+  const mock = createMockAdapter();
+
+  const trace = new Trace({
+    events,
+    destinations: { product: mock.adapter },
+    createId: () => "evt_01h2xcejqtf2nbrexx3vqjhp41",
+  });
+
+  trace.start();
+
+  const receipt = trace.track("App Opened");
+
+  expect(mock.tracks[0]?.event.id).toBe(receipt.id);
+  await expect(receipt.settled).resolves.toMatchObject({
+    outcomes: {
+      product: {
+        status: "submitted",
+        losses: [{ path: "id", reason: "invalid" }],
+      },
+    },
+  });
+});
+
 test("options.timestamp overrides the clock, and a timestamp left null gives way to it without a loss", async () => {
   const mock = createMockAdapter();
 

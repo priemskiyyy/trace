@@ -46,6 +46,17 @@ export type TraceOptions<
   timeout?: number;
   /** What becomes of a user an SDK still holds from an earlier launch when somebody else signs in: `reset` resets the SDK first, and `keep`, the default, identifies over them. */
   heldUser?: "keep" | "reset";
+  /**
+   * Makes the id of each event, a new one every time: the receipt's `id`, which every destination
+   * gets too. It has to be a UUID, because PostHog and Mixpanel take no other id. For anything else,
+   * or when it throws, the event gets Trace's own id and an `invalid` loss at `id`. A random UUID by default.
+   *
+   * @example
+   * ```ts
+   * createId: ids.event.create, // with Mint, where `event` is a `uuid()`
+   * ```
+   */
+  createId?: () => string;
   /** The clock in epoch milliseconds, for tests; `Date.now` by default. */
   now?: () => number;
 };

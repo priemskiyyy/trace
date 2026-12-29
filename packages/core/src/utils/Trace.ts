@@ -47,7 +47,7 @@ import { DestinationLane } from "src/utils/internal/destinations/DestinationLane
 import { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
 import { createDroppedReceipt } from "src/utils/internal/dispatch/createDroppedReceipt";
 import { createReceipt } from "src/utils/internal/dispatch/createReceipt";
-import { createEventId } from "src/utils/internal/event/createEventId";
+import { getEventId } from "src/utils/internal/event/getEventId";
 import { getUsableId } from "src/utils/internal/identity/getUsableId";
 import { IdentityState } from "src/utils/internal/identity/IdentityState";
 import { readId } from "src/utils/internal/identity/readId";
@@ -167,6 +167,7 @@ export class Trace<
     groups: Map<string, Validators> | null;
   };
   #defaultTo: unknown;
+  #createId: () => unknown;
   #now: () => number;
   #names: DestinationName<TDestinations>[];
   #lanes = new Map<
@@ -207,6 +208,7 @@ export class Trace<
     this.#policy = read.policy;
     this.#schema = read.schema;
     this.#defaultTo = read.to;
+    this.#createId = read.createId;
     this.#now = read.now;
     this.#context = read.context;
     this.#consent = new ConsentState({ required: read.consent });
@@ -787,7 +789,7 @@ export class Trace<
     args: unknown[],
     scope: PreparedLayer | null,
   ): Receipt<DestinationName<TDestinations>> {
-    const id = createEventId();
+    const { id, losses } = getEventId(this.#createId);
 
     if (this.#isDisposed()) {
       return this.#drop(id, name, "disposed");
@@ -862,6 +864,7 @@ export class Trace<
     try {
       return this.#accept({
         id,
+        lost: losses,
         name,
         prepared,
         timestamp: call.timestamp,
@@ -900,6 +903,7 @@ export class Trace<
 
   #accept({
     id,
+    lost,
     name,
     prepared,
     timestamp,
@@ -907,6 +911,7 @@ export class Trace<
     candidates,
   }: {
     id: string;
+    lost: MappingLoss[];
     name: string;
     prepared: Extract<ReturnType<typeof prepareEvent>, { kind: "PREPARED" }>;
     timestamp: unknown;
@@ -928,6 +933,7 @@ export class Trace<
     const losses = [
       ...prepared.losses,
       ...time.losses,
+      ...lost,
       ...this.#getIdentityLosses(),
     ];
 

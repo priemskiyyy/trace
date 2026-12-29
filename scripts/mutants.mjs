@@ -1,6 +1,18 @@
 // Each one is a mistake that a test has to notice. `find` has to fit exactly one place in its file.
 export const mutants = [
   {
+    file: "packages/core/src/utils/internal/event/getEventId.ts",
+    find: 'typeof id === "string" && UUID.test(id)',
+    replace: 'typeof id === "string"',
+    describes: "an id that is no UUID sent on, and PostHog makes another one",
+  },
+  {
+    file: "packages/core/src/utils/Trace.ts",
+    find: "      ...lost,\n",
+    replace: "",
+    describes: "an id of the application replaced without a word",
+  },
+  {
     file: "packages/devtools/src/formatting/formatEventId.ts",
     find: "event.id.slice(-VISIBLE_LENGTH)",
     replace: "event.id.slice(0, VISIBLE_LENGTH)",

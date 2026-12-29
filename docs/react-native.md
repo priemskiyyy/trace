@@ -55,7 +55,7 @@ const subscription = AppState.addEventListener("change", (state) => {
 
 ## Hermes
 
-Hermes has no `crypto.randomUUID`, so an event's id falls back to `Math.random`; see [installation](installation.md). It also has no `TextEncoder` on older engines, which `@priemskiyyy/trace-mixpanel-react-native` and `@priemskiyyy/trace-segment-react-native` need: use React Native 0.74 or later, where Hermes provides one.
+Hermes has no `crypto.randomUUID`, so an event's id falls back to `Math.random`; see [installation](installation.md). An application with random numbers of the system, such as `expo-crypto`, can [make the ids itself](receipts.md#an-id-of-your-own). It also has no `TextEncoder` on older engines, which `@priemskiyyy/trace-mixpanel-react-native` and `@priemskiyyy/trace-segment-react-native` need: use React Native 0.74 or later, where Hermes provides one.
 
 ## Screen views
 

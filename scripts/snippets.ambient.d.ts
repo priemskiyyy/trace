@@ -41,6 +41,8 @@ declare global {
   >;
   /** The application's own client call that sends one event to its backend. */
   const sendEvent: HttpAdapterOptions["request"];
+  /** The application's own ids, as Mint declares them. */
+  const ids: { event: { create: () => string } };
   const restoreSession: () => Promise<{ user: { id: string } } | null>;
   const showOfflineBanner: () => void;
   const Application: () => ReactNode;

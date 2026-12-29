@@ -71,6 +71,31 @@ typed.track("Checkout Started", {
 // @ts-expect-error App Opened takes no properties.
 typed.track("App Opened", { screen: "home" });
 
+// An id with a brand of its own, as Mint makes them, is a text like any other.
+declare const createEventId: () => string & { brand: "event" };
+
+const destinations = { product: productAdapter };
+
+export const branded = new Trace({
+  events,
+  destinations,
+  createId: createEventId,
+});
+
+export const numbered = new Trace({
+  events,
+  destinations,
+  // @ts-expect-error An id is a text.
+  createId: () => 7,
+});
+
+export const late = new Trace({
+  events,
+  destinations,
+  // @ts-expect-error An id cannot be waited for, because track() answers at once.
+  createId: async () => "0190163d-8694-739b-aea5-966c26f8ad90",
+});
+
 expectTypeOf(typed.track<"App Opened">).parameters.toEqualTypeOf<
   [
     name: "App Opened",

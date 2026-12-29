@@ -1,6 +1,12 @@
 // Each one is a mistake that a test has to notice. `find` has to fit exactly one place in its file.
 export const mutants = [
   {
+    file: "packages/devtools/src/formatting/formatEventId.ts",
+    find: "event.id.slice(-VISIBLE_LENGTH)",
+    replace: "event.id.slice(0, VISIBLE_LENGTH)",
+    describes: "ids that sort by time looking all the same",
+  },
+  {
     file: "packages/core/src/utils/internal/consent/ConsentState.ts",
     find: 'const applied = isConsentDecision(decision) ? decision : "denied";',
     replace:

@@ -1,10 +1,10 @@
 # Changelog
 
-## @priemskiyyy/trace Unreleased
+## @priemskiyyy/trace 0.1.3 - 2026-12-30
 
 - New option `createId`, which makes the id of each event: `receipt.id`, and the one that every destination gets. `ids.event.create` of [Mint](https://github.com/priemskiyyy/mint) fits as it is, where `event` is a `uuid()`. It has to be a UUID, because PostHog and Mixpanel take no other id. For anything else, and for a `createId` that throws, the event goes out with a UUID of Trace's as before and an `invalid` loss at `id`. See [an id of your own](docs/receipts.md#an-id-of-your-own).
 
-## @priemskiyyy/trace-devtools Unreleased
+## @priemskiyyy/trace-devtools 0.1.3 - 2026-12-30
 
 - The timeline shows the end of an event id and no longer its beginning, because ids that sort by time all begin alike.
 

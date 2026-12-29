@@ -3,22 +3,14 @@ import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
 import { waitFor } from "@testing-library/dom";
 import { createTrace } from "src/createTrace.fixture";
 import { getDevtoolsHost } from "src/getDevtoolsHost.fixture";
+import { prepareShell } from "src/prepareShell.fixture";
 import { setShellTheme } from "src/setShellTheme.fixture";
 import { spyOnTrace } from "src/spyOnTrace.fixture";
 import { traceDevtoolsPlugin } from "src/traceDevtoolsPlugin";
 import { waitForPluginPane } from "src/waitForPluginPane.fixture";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-beforeEach(() => {
-  vi.stubGlobal(
-    "ResizeObserver",
-    class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-    },
-  );
-});
+beforeEach(prepareShell);
 
 afterEach(() => {
   vi.unstubAllGlobals();

@@ -7,6 +7,7 @@ import { act, cleanup, render } from "@testing-library/react";
 import { StrictMode, createElement } from "react";
 import { createTrace } from "src/createTrace.fixture";
 import { getDevtoolsHost } from "src/getDevtoolsHost.fixture";
+import { prepareShell } from "src/prepareShell.fixture";
 import {
   TraceDevtools,
   TraceDevtoolsPanel,
@@ -19,16 +20,7 @@ import type { TraceDevtoolsProps } from "src/types/TraceDevtoolsProps";
 import { waitForPluginPane } from "src/waitForPluginPane.fixture";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-beforeEach(() => {
-  vi.stubGlobal(
-    "ResizeObserver",
-    class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-    },
-  );
-});
+beforeEach(prepareShell);
 
 afterEach(() => {
   cleanup();

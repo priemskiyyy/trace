@@ -1,4 +1,5 @@
 import type { TrackedEvent } from "src/types/TrackedEvent";
+import { observeRejection } from "src/utils/common/observeRejection";
 
 export const resolveRoute = <TName extends string>({
   configured,
@@ -15,6 +16,8 @@ export const resolveRoute = <TName extends string>({
 
   try {
     const names: unknown = typeof to === "function" ? to(event) : to;
+
+    observeRejection(names);
 
     if (!Array.isArray(names)) {
       return null;

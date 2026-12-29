@@ -1,4 +1,5 @@
 import type { MappingLoss } from "src/types/MappingLoss";
+import { observeRejection } from "src/utils/common/observeRejection";
 import { createEventId } from "src/utils/internal/event/createEventId";
 
 // PostHog's SDKs replace an id that is no UUID, and Mixpanel takes 36 letters, digits and dashes at most.
@@ -11,7 +12,11 @@ const INVALID_ID: MappingLoss = Object.freeze({
 
 const askApplication = (createId: () => unknown) => {
   try {
-    return createId();
+    const answer = createId();
+
+    observeRejection(answer);
+
+    return answer;
   } catch {
     return null;
   }

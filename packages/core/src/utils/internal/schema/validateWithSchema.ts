@@ -1,5 +1,6 @@
 import type { ParseResult } from "src/types/ParseResult";
 import type { StandardSchema } from "src/types/StandardSchema";
+import { observeRejection } from "src/utils/common/observeRejection";
 import { getRefusal } from "src/utils/internal/schema/getRefusal";
 
 const OUTSIDE_CONTRACT = "The schema answered outside its contract.";
@@ -37,7 +38,7 @@ export const validateWithSchema = <TOutput>(
     }
 
     // The one other answer the contract allows is a promise, observed so its rejection is handled.
-    new Promise((resolve) => resolve(result)).catch(() => {});
+    observeRejection(result);
 
     return getRefusal(
       "The schema validated asynchronously; event schemas must validate synchronously.",

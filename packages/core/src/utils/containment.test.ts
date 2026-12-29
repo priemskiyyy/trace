@@ -26,6 +26,10 @@ const collectMicrotasks = () => {
   return tasks;
 };
 
+// What a JavaScript application can pass: an async function where the answer is needed at once.
+const fromJavaScript = () =>
+  JSON.parse("null") ?? Promise.reject(new Error("too late"));
+
 const failEverywhere = (
   fail: () => never | Promise<never>,
 ): AnalyticsAdapter => {
@@ -392,3 +396,33 @@ test("the schema is read once at construction, so a schema changed afterwards ch
     groups: { workspace: { id: "w_1", traits: { plan: "team" } } },
   });
 });
+
+test.each([
+  ["createId", { createId: fromJavaScript }],
+  ["now", { now: fromJavaScript }],
+  ["privacy.redact", { privacy: { redact: fromJavaScript } }],
+  ["defaults.to", { defaults: { to: fromJavaScript } }],
+])(
+  "an async %s that rejects leaves no unhandled rejection in the host",
+  async (_, option) => {
+    const surfaced = vi.fn();
+
+    process.on("unhandledRejection", surfaced);
+
+    const trace = new Trace({
+      events,
+      destinations: { mock: createMockAdapter().adapter },
+      ...option,
+    });
+
+    trace.start();
+
+    const { status } = trace.track("Search Performed", { query: "tea" });
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    process.off("unhandledRejection", surfaced);
+
+    expect(status.get().state).not.toBe("pending");
+    expect(surfaced).not.toHaveBeenCalled();
+  },
+);

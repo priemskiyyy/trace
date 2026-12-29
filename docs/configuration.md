@@ -56,6 +56,7 @@ export const trace = new Trace({
 | `buffer.maxAge`    | 30000                                                                | How long an event may wait there before it is dropped as `buffer-expired`.                                                                                                                                                   |
 | `timeout`          | 5000                                                                 | How long one provider call may take. An event past it is `indeterminate`, and an identity step past it has failed.                                                                                                           |
 | `heldUser`         | `"keep"`                                                             | What Trace does when somebody signs in and an SDK still holds another user from an earlier launch: `"reset"` resets that SDK first, `"keep"` identifies them over it. See [users](users.md#when-somebody-else-is-signed-in). |
+| `createId`         | a random UUID                                                        | Makes the id of each event, which has to be a UUID. See [an id of your own](receipts.md#an-id-of-your-own).                                                                                                                  |
 | `now`              | `Date.now`                                                           | The clock, for tests. One that throws or answers no finite number gives way to `Date.now` for that reading.                                                                                                                  |
 
 `trace.flush({ timeout })` waits 2000 ms unless told otherwise. See [flush](flush.md).
@@ -68,7 +69,7 @@ A Trace that cannot work throws a `TraceError` with the code `INVALID_CONFIGURAT
 - `destinations` that is not an object or is a list, or a destination that is not an adapter: an object with a `name` string and an `open` function.
 - `consent` that is not an object, that names a destination you never configured, or whose entry for a destination is not that destination's own list of purpose strings.
 - `defaults.to` that is neither a list nor a function, or a list that names a destination you never configured.
-- A `redact` that is not a function.
+- A `redact` or a `createId` that is not a function.
 - A count that is not a whole number of 0 or more: `buffer.capacity` and every entry of `privacy.limits`.
 - A duration that is not a whole number from 0 to 2147483647 ms, the longest delay a timer can hold: `buffer.maxAge` and `timeout`.
 - A `heldUser` that is neither `"keep"` nor `"reset"`.

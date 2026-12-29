@@ -455,6 +455,7 @@ expectTypeOf<
   buffer?: { capacity?: number; maxAge?: number };
   timeout?: number;
   heldUser?: "keep" | "reset";
+  createId?: () => string;
   now?: () => number;
 }>();
 expectTypeOf<keyof TraceScope<Events, Destination>>().toEqualTypeOf<"track">();

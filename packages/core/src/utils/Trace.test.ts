@@ -289,6 +289,22 @@ test.each(refusals)(
   },
 );
 
+test("a createId that is no function is refused at once, and not at the first event", () => {
+  const destinations = { product: createMockAdapter().adapter };
+  const createId = "0190163d-8694-739b-aea5-966c26f8ad90";
+
+  // As a JavaScript caller, whom no type stops.
+  expect(() =>
+    Reflect.construct(Trace, [{ events, destinations, createId }]),
+  ).toThrow(
+    expect.objectContaining({
+      name: "TraceError",
+      code: "INVALID_CONFIGURATION",
+      message: "createId must be a function.",
+    }),
+  );
+});
+
 test("defaults.context that cannot be sanitized is a configuration error that keeps its cause", () => {
   const failure = new Error("redact exploded");
 
@@ -788,6 +804,7 @@ test("every option, and each adapter's name and open, is read once, so no getter
     "destinations.product",
     "options.buffer",
     "options.consent",
+    "options.createId",
     "options.defaults",
     "options.destinations",
     "options.events",

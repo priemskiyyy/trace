@@ -17,6 +17,29 @@ const status = await receipt.settled; // never rejects
 
 `settled` resolves when the event was dropped, or when every destination it was handed to has an outcome. It never rejects: a provider failure is an outcome, not an exception. `receipt.status.subscribe(listener)` hears each outcome as it lands.
 
+## An id of your own
+
+`receipt.id` is a random UUID, and every adapter gets it with the event. An application that makes its ids itself passes `createId`:
+
+```ts
+import { Trace } from "@priemskiyyy/trace";
+import { http } from "@priemskiyyy/trace-http";
+
+const trace = new Trace({
+  events,
+  destinations: { backend: http({ request: sendEvent }) },
+  createId: ids.event.create,
+});
+
+trace.track("App Opened").id; // "0190163d-8694-739b-aea5-966c26f8ad90"
+```
+
+`ids` are the application's own here, declared with [Mint](https://github.com/priemskiyyy/mint) as `mint({ kinds: { event: uuid() } })`. Any function that answers a new UUID each time fits.
+
+- **It has to be a UUID, of any version.** PostHog's SDKs put an id of their own in place of any other, and Mixpanel takes 36 letters, digits and dashes at most. So an id with a prefix, such as `evt_01h2xcejqtf2nbrexx3vqjhp41`, does not fit.
+- **An event never gets lost over its id.** For anything else, or when `createId` throws, the event goes out with a UUID of Trace's and the loss `{ path: "id", reason: "invalid" }`.
+- **Trace does not notice an id that comes twice.** A provider that deduplicates drops the second event.
+
 ## The three states
 
 | State     | Meaning                                                                                    |

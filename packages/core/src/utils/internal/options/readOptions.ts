@@ -11,6 +11,7 @@ import type { TraceSchema } from "src/types/TraceSchema";
 import { isPlainObject } from "src/utils/common/isPlainObject";
 import { DEFAULT_BUFFER, DEFAULT_TIMEOUT } from "src/utils/constants/defaults";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
+import { createEventId } from "src/utils/internal/event/createEventId";
 import { composeContext } from "src/utils/internal/intake/composeContext";
 import { getLayerLosses } from "src/utils/internal/intake/getLayerLosses";
 import { prepareLayer } from "src/utils/internal/intake/prepareLayer";
@@ -29,6 +30,7 @@ type Options<TDestinations extends Destinations> = {
   buffer?: { capacity?: unknown; maxAge?: unknown } | undefined;
   timeout?: unknown;
   heldUser?: unknown;
+  createId?: unknown;
   now?: unknown;
 };
 
@@ -307,9 +309,14 @@ const readAll = <TDestinations extends Destinations>(
   }
 
   const to = readTo(defaults.to, names);
+  const createId = options.createId ?? createEventId;
 
   if (typeof redact !== "function") {
     throw createInvalid("privacy.redact must be a function.");
+  }
+
+  if (typeof createId !== "function") {
+    throw createInvalid("createId must be a function.");
   }
 
   const policy: PrivacyPolicy = Object.freeze({
@@ -360,6 +367,7 @@ const readAll = <TDestinations extends Destinations>(
     },
     timeout: resolveDuration("timeout", options.timeout, DEFAULT_TIMEOUT),
     heldUser: readHeldUser(options.heldUser),
+    createId: (): unknown => createId(),
     now: getClock(options.now),
   };
 };

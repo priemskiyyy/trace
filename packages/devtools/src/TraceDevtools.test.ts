@@ -183,7 +183,7 @@ test("the panel follows the Trace as it changes and lists accepted events and di
   expect(time?.getAttribute("datetime")).toBe("2026-09-20T09:05:07.042Z");
   expect(time?.getAttribute("title")).toBe("2026-09-20T09:05:07.042Z");
   expect(id?.getAttribute("title")).toBe(mock.tracks[0]?.event.id);
-  expect(id?.textContent).toBe(mock.tracks[0]?.event.id.slice(0, 8));
+  expect(id?.textContent).toBe(mock.tracks[0]?.event.id.slice(-8));
   devtools.unmount();
 });
 

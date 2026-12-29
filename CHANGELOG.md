@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/trace-devtools Unreleased
+
+- The timeline shows the end of an event id and no longer its beginning, because ids that sort by time all begin alike.
+
 ## @priemskiyyy/trace 0.1.2 - 2026-12-29
 
 - New option `heldUser`, `"keep"` by default. With `"reset"`, before the first user is identified, Trace asks each destination's SDK whom it still holds from an earlier page load or launch, and resets that SDK first when it is somebody else. The same user, nobody, and every Trace without the option get the steps they always got. With nobody signed in nothing is reset. See [users](docs/users.md#when-somebody-else-is-signed-in).

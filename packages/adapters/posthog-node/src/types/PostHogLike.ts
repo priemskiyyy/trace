@@ -42,6 +42,15 @@ export type PostHogLike = {
     properties: Record<string, unknown>;
     distinctId: string;
   }) => void;
-  /** Sends what the client holds once any flush in flight has ended, resolves once PostHog answered 2xx for the batches it sent, and rejects with the first error. */
+  /** Sends what the client holds once any flush in flight has ended. Version 5 rejects with the first error, and version 6 resolves in every case and tells its listeners. */
   flush: () => Promise<void>;
+  /**
+   * Listens to the client: `capture` and `identify` name a message it queued,
+   * `flush` the messages it sent, and `error` a failure. Without it, a flush of
+   * version 6 answers `flushed` for lost events too.
+   */
+  on?: (
+    event: "capture" | "identify" | "flush" | "error",
+    listener: (told: unknown) => void,
+  ) => () => void;
 };

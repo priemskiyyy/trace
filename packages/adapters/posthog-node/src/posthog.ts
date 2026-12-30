@@ -8,6 +8,7 @@ import {
   REFUSED_DISTINCT_IDS,
   REFUSED_EXACT_DISTINCT_IDS,
 } from "src/utils/constants/identity";
+import { createFlush } from "src/utils/createFlush";
 import { getDistinctId } from "src/utils/getDistinctId";
 import { getPostHogProperties } from "src/utils/getPostHogProperties";
 
@@ -141,10 +142,6 @@ export const posthog = <TSdk extends PostHogLike>({
         distinctId,
       });
     },
-    flush: async () => {
-      await sdk.flush();
-
-      return { status: "flushed" };
-    },
+    flush: createFlush(sdk),
   }),
 });

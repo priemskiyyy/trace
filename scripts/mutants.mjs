@@ -8,8 +8,8 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/common/observeRejection.ts",
-    find: "new Promise((resolve) => resolve(answer)).catch(() => {",
-    replace: "new Promise((resolve) => resolve(answer)).finally(() => {",
+    find: "}).catch(() => {",
+    replace: "}).finally(() => {",
     describes: "an async createId that ends the process",
   },
   {

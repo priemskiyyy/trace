@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-posthog-react-native",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "PostHog destination for Trace on React Native: each event is one capture with its timestamp and uuid, over the posthog-react-native client you inject.",
   "type": "module",
   "license": "MIT",

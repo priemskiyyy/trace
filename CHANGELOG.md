@@ -1,5 +1,26 @@
 # Changelog
 
+## @priemskiyyy/trace-posthog-node 0.1.3 - 2026-12-30
+
+- It takes version 6 of `posthog-node` too. The `flush()` of that version never rejects, so `trace.flush()` would have answered `flushed` for events that never arrived. It answers `failed` with the client's own error for events that are lost, those that PostHog dropped from a batch it took included, and `failed` with `DELIVERY_FAILED` while the network keeps events in the queue.
+- A flush asks the client a moment after the call, once the client has told what it queued.
+
+## @priemskiyyy/trace-posthog-react-native 0.1.3 - 2026-12-30
+
+- It takes version 5 of `posthog-react-native` too. The `flush()` of that version never rejects either. `trace.flush()` answers `failed` with `DELIVERY_FAILED` when an event that was queued was lost, was dropped by PostHog from a batch it took, or is still in the queue, as it is for a while after a dead network.
+
+## @priemskiyyy/trace-firebase 0.1.3 - 2026-12-30
+
+- It takes version 13 of `firebase` too. With version 12 nothing changes.
+
+## @priemskiyyy/trace-firebase-react-native 0.1.3 - 2026-12-30
+
+- It takes version 27 of `@react-native-firebase/analytics` too. That one asks for more of the application: Android from API 24, Kotlin 2.4.0 or newer, and Firebase from the Swift Package Manager on iOS. With version 26 nothing changes.
+
+## @priemskiyyy/trace-mixpanel-react-native 0.1.3 - 2026-12-30
+
+- It takes version 4 of `mixpanel-react-native` too, which needs iOS 15 or newer. With version 3 nothing changes.
+
 ## @priemskiyyy/trace 0.1.3 - 2026-12-30
 
 - New option `createId`, which makes the id of each event: `receipt.id`, and the one that every destination gets. `ids.event.create` of [Mint](https://github.com/priemskiyyy/mint) fits as it is, where `event` is a `uuid()`. It has to be a UUID, because PostHog and Mixpanel take no other id. For anything else, and for a `createId` that throws, the event goes out with a UUID of Trace's as before and an `invalid` loss at `id`. See [an id of your own](docs/receipts.md#an-id-of-your-own).

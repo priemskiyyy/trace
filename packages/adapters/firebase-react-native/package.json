@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-firebase-react-native",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Firebase Analytics destination for Trace on React Native: each event is the GA4 event your typed map builds, checked against Google's rules, over the React Native Firebase analytics you inject.",
   "type": "module",
   "license": "MIT",

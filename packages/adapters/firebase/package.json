@@ -38,7 +38,7 @@
   },
   "peerDependencies": {
     "@priemskiyyy/trace": ">=0.1.0 <0.2",
-    "firebase": ">=12.19.0 <13"
+    "firebase": ">=12.19.0 <14"
   },
   "peerDependenciesMeta": {
     "firebase": {

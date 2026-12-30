@@ -1,0 +1,45 @@
+name: trace-servers
+
+services:
+  postgres:
+    image: postgres:18.4@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636
+    environment:
+      POSTGRES_PASSWORD: trace
+      POSTGRES_DB: umami
+    healthcheck:
+      # Over TCP, which only the final server listens on.
+      test: pg_isready -h 127.0.0.1 -U postgres
+      interval: 1s
+      retries: 60
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.12-alpine@sha256:cd450891db46cc6ffe313ca2b0fb7dbfb897a6873ca74a724cbe050a2cf62621
+    environment:
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1:8123/ping
+      interval: 1s
+      retries: 60
+
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1@sha256:3a7d6bc4a873db874c0674fd38cddb2507d416dc7beccacd19e2d196d02222a0
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://postgres:trace@postgres:5432/umami
+      APP_SECRET: trace
+    ports: ["127.0.0.1:4500:3000"]
+
+  plausible:
+    image: ghcr.io/plausible/community-edition:v3.2.2@sha256:f92a0d7f608187ae6163fb9a033281d0a0c1d4fcb895205676432eff82c9aec4
+    depends_on:
+      postgres: { condition: service_healthy }
+      clickhouse: { condition: service_healthy }
+    command: sh -c "/entrypoint.sh db createdb && /entrypoint.sh db migrate && /entrypoint.sh run"
+    environment:
+      BASE_URL: http://127.0.0.1:4510
+      HTTP_PORT: "8000"
+      SECRET_KEY_BASE: only-for-tests-only-for-tests-only-for-tests-only-for-tests-only-for-tests
+      DATABASE_URL: postgres://postgres:trace@postgres:5432/plausible
+      CLICKHOUSE_DATABASE_URL: http://clickhouse:8123/plausible_events
+    ports: ["127.0.0.1:4510:8000"]

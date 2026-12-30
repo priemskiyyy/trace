@@ -47,6 +47,12 @@ importers:
       '@priemskiyyy/trace':
         specifier: workspace:*
         version: link:packages/core
+      '@priemskiyyy/trace-plausible':
+        specifier: workspace:*
+        version: link:packages/adapters/plausible
+      '@priemskiyyy/trace-umami':
+        specifier: workspace:*
+        version: link:packages/adapters/umami
       '@react-native-firebase/analytics':
         specifier: 27.2.0
         version: 27.2.0(@react-native-firebase/app@27.2.0(@types/react@19.3.4)(expo@57.0.23)(react-native@0.87.1(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0))(expo@57.0.23)

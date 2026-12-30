@@ -109,7 +109,7 @@ The tracker has no switch Trace could turn both ways. Its only one is the `umami
 - Against an in-process fake modelled on the Umami tracker 3.4.0 (`src/fakeUmami.fixture.ts`): it takes each form of `track`, passes the function form the page's payload with the distinct id `identify` set, sends nothing while tracking is disabled, resolves after a failed request, and can reject. The tests cover coldness, the payload of each event, an anonymous event on an identified page, a long user id, a disabled tracker, a rejection that never escapes, and through a real `Trace` each event keeping its own user across a sign-in and a sign-out, consent, flush, `native`, and that Trace never calls `identify`.
 - Conformance: `src/conformance.test.ts` runs the core's `testAnalyticsAdapter` over the fake.
 - Typecheck only: `src/umami.contracts.ts` assigns the global `umami` of `@types/umami-browser` 2.18.1 to `UmamiLike`, pins the function form's payload and the fake to it, reads `native` as the tracker through a `Trace`, and refuses Vercel's `track`. It records two gaps in those types as negative cases: event data without `null` or mixed arrays, which the tracker sends as given, and no `id` on a payload, which the tracker 3.4.0 sends. Umami's Node client is not installed here, so it is not refused.
-- Never: the tracker itself, which is not on npm, so there is no real-SDK test, and Umami's server. No event is sent to Umami.
+- Against a real server: `pnpm test:servers` starts Umami 3.5.1 in Docker, sends events from Chromium through the tracker it serves and reads back what is stored: the data and its losses, the limits, each event under its own user, and the refused name. Umami Cloud is never sent an event.
 
 ## License
 

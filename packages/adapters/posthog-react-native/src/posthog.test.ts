@@ -333,6 +333,7 @@ test("every call waits for the client's storage, and reaches it in the order it 
     "optIn",
     "getPersistedProperty",
     "flush",
+    "getPersistedProperty",
   ]);
 });
 

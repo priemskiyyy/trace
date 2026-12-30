@@ -5,25 +5,50 @@ import { onTestFinished, vi } from "vitest";
 
 type Sent = {
   event: string;
+  uuid: string;
   distinct_id: string;
   properties: Record<string, unknown>;
 };
 
+/** What PostHog answers to one batch: a status, or that it took the batch and dropped every event in it. */
+type Answer = number | "dropped";
+
+/** Both versions the adapter takes. Each sends to its own address, in its own shape. */
+export const CLIENTS: {
+  version: "4.77.0" | "5.6.4";
+  name: "posthog-react-native" | "posthog-react-native-4";
+}[] = [
+  { version: "4.77.0", name: "posthog-react-native-4" },
+  { version: "5.6.4", name: "posthog-react-native" },
+];
+
 const requireHere = createRequire(import.meta.url);
 
+const getResults = (batch: Sent[], answer: Answer) =>
+  Object.fromEntries(
+    batch.map(({ uuid }) => [
+      uuid,
+      answer === "dropped"
+        ? { result: "drop", details: "quota_limited" }
+        : { result: "ok" },
+    ]),
+  );
+
 /**
- * The real posthog-react-native 4.77.0 in Node. Only its host is a stub: the
+ * The real posthog-react-native in Node, by the name of its package. Only its host is a stub: the
  * `react-native` module it requires, `fetch`, and a storage in memory that a
  * second client can be given, as after a relaunch. `answer` is what PostHog
  * says to each batch, and `changeAppState` tells the client what the operating
  * system would.
  */
 export const createRealPostHog = ({
+  name,
   answer = () => Promise.resolve(200),
   storage = new Map<string, string>(),
   options = {},
 }: {
-  answer?: () => Promise<number>;
+  name: (typeof CLIENTS)[number]["name"];
+  answer?: () => Promise<Answer>;
   storage?: Map<string, string>;
   options?: {
     defaultOptIn?: boolean;
@@ -31,8 +56,8 @@ export const createRealPostHog = ({
     maxBatchSize?: number;
     fetchRetryCount?: number;
   };
-} = {}) => {
-  const entry = requireHere.resolve("posthog-react-native");
+}) => {
+  const entry = requireHere.resolve(name);
   const requireClient = createRequire(entry);
 
   // Each client gets its own copy of the package, or it would keep the host of the one before.
@@ -45,6 +70,8 @@ export const createRealPostHog = ({
   const host = requireClient.resolve("react-native");
   const listeners: ((state: string) => void)[] = [];
   const batches: Sent[][] = [];
+
+  let isOver = false;
 
   Reflect.set(requireClient.cache, host, {
     id: host,
@@ -73,8 +100,8 @@ export const createRealPostHog = ({
     },
   });
 
-  vi.stubGlobal("fetch", async (url: string, init: { body: string }) => {
-    if (!url.includes("/batch/")) {
+  const respond = async (url: string, init: { body: string }) => {
+    if (!url.includes("/batch/") && !url.includes("/i/v1/analytics/events")) {
       return new Response("{}", { status: 200 });
     }
 
@@ -82,12 +109,15 @@ export const createRealPostHog = ({
 
     batches.push(batch);
 
-    return new Response("{}", { status: await answer() });
-  });
-  onTestFinished(() => {
-    vi.unstubAllGlobals();
-    Reflect.deleteProperty(requireClient.cache, host);
-  });
+    const answered = isOver ? 200 : await answer();
+
+    return new Response(
+      JSON.stringify({ results: getResults(batch, answered) }),
+      { status: answered === "dropped" ? 200 : answered },
+    );
+  };
+
+  vi.stubGlobal("fetch", respond);
 
   // The file, because the package's entry loads its React components too.
   const { PostHog }: { PostHog: typeof RealPostHog } =
@@ -107,6 +137,15 @@ export const createRealPostHog = ({
     disableSurveys: true,
     preloadFeatureFlags: false,
     ...options,
+  });
+
+  // What it still holds would otherwise reach the client of the next test.
+  onTestFinished(async () => {
+    isOver = true;
+    vi.stubGlobal("fetch", respond);
+    await sdk.shutdown(1_000);
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(requireClient.cache, host);
   });
 
   const changeAppState = (state: string) => {

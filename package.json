@@ -46,6 +46,7 @@
     "@phosphor-icons/react": "2.1.10",
     "@plausible-analytics/tracker": "0.4.6",
     "@playwright/test": "1.63.0",
+    "@priemskiyyy/mint": "0.1.0",
     "@priemskiyyy/trace": "workspace:*",
     "@react-native-firebase/analytics": "26.4.0",
     "@react-native-firebase/app": "26.4.0",

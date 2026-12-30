@@ -32,7 +32,7 @@ Plausible shows a custom event once a goal with its name exists in the site's se
 
 ## How events are mapped
 
-Each event is one `track(name, { props, callback })` call. Context goes under `props`, a property winning where it shadows a context key. Plausible's props take scalars only: numbers and booleans are sent as text (`coerced`), objects, arrays and `null` are left out (`unsupported`). Plausible keeps the first 30 props, `truncated` for the rest; a prop name over 300 characters is left out whole, `invalid`; a prop value over 2000 characters is cut to fit, `truncated`. Neither an id nor a timestamp is sent: Plausible has no deduplication and stamps the event when its request arrives.
+Each event is one `track(name, { props, callback })` call. Context goes under `props`, a property winning where it shadows a context key. Plausible's props take scalars only: numbers and booleans are sent as text (`coerced`), objects, arrays and `null` are left out (`unsupported`). Plausible keeps the first 30 props, `truncated` for the rest; a prop name over 300 bytes is left out whole, `invalid`; a prop value over 2000 bytes is cut to fit, `truncated`. Neither an id nor a timestamp is sent: Plausible has no deduplication and stamps the event when its request arrives.
 
 ## Identity
 

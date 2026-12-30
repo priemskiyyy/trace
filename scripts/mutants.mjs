@@ -546,6 +546,12 @@ export const mutants = [
     describes: "plausible: left out properties that nobody is told about",
   },
   {
+    file: "packages/adapters/plausible/src/utils/cutToBytes.ts",
+    find: "encoder.encodeInto(text, new Uint8Array(bytes)).read",
+    replace: "bytes",
+    describes: "plausible: a text of too many bytes, which loses the event",
+  },
+  {
     file: "packages/adapters/plausible/src/utils/getTrackResult.ts",
     find: "result.status < 200 || result.status > 299",
     replace: "result.status < 200",

@@ -38,7 +38,7 @@
   },
   "peerDependencies": {
     "@priemskiyyy/trace": ">=0.1.0 <0.2",
-    "posthog-node": ">=5.52.0 <6"
+    "posthog-node": ">=5.52.0 <7"
   },
   "peerDependenciesMeta": {
     "posthog-node": {

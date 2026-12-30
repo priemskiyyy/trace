@@ -3,7 +3,7 @@ import type { TraceDiagnosticEvent, TrackContext } from "@priemskiyyy/trace";
 import { fakePostHog } from "src/fakePostHog.fixture";
 import { posthog } from "src/posthog";
 import { createTrackedEvent, TRACKED_EVENT } from "src/trackedEvent.fixture";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 type FakePostHog = ReturnType<typeof fakePostHog>;
 
@@ -67,6 +67,14 @@ const getCapture = (
     uuid,
   },
 ];
+
+/** Resolves once the client was asked to flush, which the adapter does a moment after the call. */
+const waitForFlush = (fake: FakePostHog, times = 1) =>
+  vi.waitFor(() => {
+    expect(
+      getMethods(fake).filter((method) => method === "flush"),
+    ).toHaveLength(times);
+  });
 
 const nextMacrotask = () =>
   new Promise((resolve) => {
@@ -530,7 +538,7 @@ test("flush answers flushed once posthog-node's flush resolved, which waits for 
   Promise.resolve(session.flush?.(createFlushContext())).then((result) => {
     flushed.result = result;
   });
-  await nextMacrotask();
+  await waitForFlush(fake);
 
   expect(flushed.result).toBe(null);
   expect(getMethods(fake)).toStrictEqual(["capture", "flush"]);
@@ -550,6 +558,7 @@ test("a flush posthog-node rejects rejects with its error", async () => {
 
   const flushing = session.flush?.(createFlushContext());
 
+  await waitForFlush(fake);
   fake.refuse(refused);
 
   await expect(flushing).rejects.toBe(refused);
@@ -594,7 +603,7 @@ test("Trace never constructs, configures or closes posthog-node", async () => {
 
   const flushing = trace.flush();
 
-  await nextMacrotask();
+  await waitForFlush(fake);
   fake.send();
   await flushing;
   trace.dispose();
@@ -1023,7 +1032,7 @@ test("through a Trace, a flush answers flushed once PostHog accepted the queue, 
 
   const accepted = trace.flush({ timeout: 1_000 });
 
-  await nextMacrotask();
+  await waitForFlush(fake);
   fake.send();
 
   expect(await accepted).toEqual({
@@ -1035,7 +1044,7 @@ test("through a Trace, a flush answers flushed once PostHog accepted the queue, 
 
   const refusal = trace.flush({ timeout: 1_000 });
 
-  await nextMacrotask();
+  await waitForFlush(fake, 2);
   fake.refuse(refused);
 
   expect(await refusal).toEqual({

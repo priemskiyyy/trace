@@ -118,3 +118,21 @@ jobs:
 
       - name: Examples in Chromium
         run: pnpm test:examples
+
+  # The adapters whose servers anybody can run, against those servers in Docker.
+  servers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Adapters against real servers
+        run: pnpm test:servers

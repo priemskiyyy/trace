@@ -9,6 +9,7 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `packages/react`, `packages/vue`, `packages/solid`, `packages/svelte`: the bindings, one surface in each framework's own idiom.
 - `packages/devtools`: the in-page inspector, with one thin wrapper per binding.
 - `examples/*`: Boutique, one small shop for every binding, plus Expo and a Node server.
+- `tests/servers`: the adapters against real servers in Docker, with `pnpm test:servers`. It is not part of `pnpm check`, and CI runs it on its own.
 - `docs/`: the VitePress site.
 - `scripts/`: the repository checks. `verify-lint-rules.mjs` lints probes with the real ESLint config and proves every rule in both directions. `verify-no-any.mjs` fails on every name, written type and answer that TypeScript made an `any`.
 - `tools/typescript-7`: the next compiler, which `lint:typescript` runs beside the one of the workspace.

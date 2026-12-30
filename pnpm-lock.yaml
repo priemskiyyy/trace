@@ -41,6 +41,9 @@ importers:
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
+      '@priemskiyyy/mint':
+        specifier: 0.1.0
+        version: 0.1.0
       '@priemskiyyy/trace':
         specifier: workspace:*
         version: link:packages/core
@@ -2487,6 +2490,9 @@ packages:
 
   '@posthog/types@1.412.4':
     resolution: {integrity: sha512-Q7lV9O9TbLngjOYw1ucm3bS3tn48xb1B4ZQdDy8gv7yfKe99hCTeWYG4xZ36nJM80VxpTF9TriiJt5hngDOkBg==}
+
+  '@priemskiyyy/mint@0.1.0':
+    resolution: {integrity: sha512-KaiLK9Ni0w1qRNswTH2vZsPslPb/P6JzY1P/ATF6W4EJc9D97Xmot4BhOdk+rLmQalaccNfLm6kPJbKkgyfQfA==}
 
   '@protobufjs/aspromise@1.1.2':
     resolution: {integrity: sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==}
@@ -9773,6 +9779,8 @@ snapshots:
       '@posthog/types': 1.412.4
 
   '@posthog/types@1.412.4': {}
+
+  '@priemskiyyy/mint@0.1.0': {}
 
   '@protobufjs/aspromise@1.1.2': {}
 

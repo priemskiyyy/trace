@@ -1,3 +1,4 @@
+import { mint, uuid } from "@priemskiyyy/mint";
 import { expectTypeOf } from "vitest";
 import { z } from "zod";
 
@@ -72,14 +73,14 @@ typed.track("Checkout Started", {
 typed.track("App Opened", { screen: "home" });
 
 // An id with a brand of its own, as Mint makes them, is a text like any other.
-declare const createEventId: () => string & { brand: "event" };
+const ids = mint({ kinds: { event: uuid() } });
 
 const destinations = { product: productAdapter };
 
 export const branded = new Trace({
   events,
   destinations,
-  createId: createEventId,
+  createId: ids.event.create,
 });
 
 export const numbered = new Trace({

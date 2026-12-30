@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/trace-plausible 0.1.3 - 2026-12-30
+
+- An event with a long text in Cyrillic, Chinese or emoji arrives. Plausible's documentation gives its limits in characters, but its server counts bytes and refuses the whole event over them, so a Ukrainian comment of more than 1000 letters lost its event. Values are cut to 2000 bytes now, always between two characters, and a name over 300 bytes is left out.
+
 ## @priemskiyyy/trace-posthog-node 0.1.3 - 2026-12-30
 
 - It takes version 6 of `posthog-node` too. The `flush()` of that version never rejects, so `trace.flush()` would have answered `flushed` for events that never arrived. It answers `failed` with the client's own error for events that are lost, those that PostHog dropped from a batch it took included, and `failed` with `DELIVERY_FAILED` while the network keeps events in the queue.

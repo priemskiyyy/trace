@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/trace-plausible",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Plausible destination for Trace: each event is one custom event with string props and no identifiers, over the Plausible tracker you inject.",
   "type": "module",
   "license": "MIT",

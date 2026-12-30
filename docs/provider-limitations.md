@@ -81,7 +81,7 @@ A destination whose SDK is not ready yet fails to start with a `TraceError` whos
 ## Plausible
 
 - **Props take scalars only.** Numbers and booleans become text, `coerced`; objects, arrays and `null` are `unsupported`.
-- **30 props per event, 300-character names, 2000-character values.** Past each, the adapter drops or cuts.
+- **30 props per event, 300-byte names, 2000-byte values.** Past each, the adapter drops or cuts. Plausible documents the last two as characters, but its server counts bytes and refuses the whole event over them.
 - **There is no identity at all.** Plausible forbids identifiers in its own terms.
 
 ## Umami

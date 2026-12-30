@@ -83,41 +83,62 @@ test("at most 30 props are sent, the properties first, and every one past them i
   ]);
 });
 
-test("a name over 300 characters is left out as invalid, and 300 is sent", () => {
-  const long = "k".repeat(301);
-  const longest = "k".repeat(300);
+test.each([
+  { letter: "k", bytes: 1 },
+  { letter: "ї", bytes: 2 },
+])(
+  "a name over 300 bytes is left out as invalid, and 300 is sent: $letter",
+  ({ letter, bytes }) => {
+    const longest = letter.repeat(300 / bytes);
+    const long = `${longest}k`;
 
-  expect(
-    getPlausibleProps(
-      createTrackedEvent({ properties: { [long]: "a", [longest]: "b" } }),
-    ),
-  ).toStrictEqual({
-    props: { [longest]: "b" },
-    losses: [{ path: `properties.${long}`, reason: "invalid" }, TIMESTAMP_LOSS],
-  });
-});
+    expect(
+      getPlausibleProps(
+        createTrackedEvent({ properties: { [long]: "a", [longest]: "b" } }),
+      ),
+    ).toStrictEqual({
+      props: { [longest]: "b" },
+      losses: [
+        { path: `properties.${long}`, reason: "invalid" },
+        TIMESTAMP_LOSS,
+      ],
+    });
+  },
+);
 
-test("a value over 2000 characters is cut to 2000, a truncated loss, and 2000 is sent whole", () => {
+test.each([
+  { letter: "n", bytes: 1 },
+  { letter: "ї", bytes: 2 },
+  { letter: "😀", bytes: 4 },
+])(
+  "a value over 2000 bytes is cut to 2000, a truncated loss, and 2000 is sent whole: $letter",
+  ({ letter, bytes }) => {
+    const longest = letter.repeat(2000 / bytes);
+
+    expect(
+      getPlausibleProps(
+        createTrackedEvent({
+          properties: { note: `${longest}n`, bio: longest },
+        }),
+      ),
+    ).toStrictEqual({
+      props: { note: longest, bio: longest },
+      losses: [
+        { path: "properties.note", reason: "truncated" },
+        TIMESTAMP_LOSS,
+      ],
+    });
+  },
+);
+
+test("a cut never leaves a part of a character", () => {
   expect(
     getPlausibleProps(
       createTrackedEvent({
-        properties: { note: "n".repeat(2001), bio: "b".repeat(2000) },
-      }),
-    ),
-  ).toStrictEqual({
-    props: { note: "n".repeat(2000), bio: "b".repeat(2000) },
-    losses: [{ path: "properties.note", reason: "truncated" }, TIMESTAMP_LOSS],
-  });
-});
-
-test("a cut never leaves half of a character that takes two UTF-16 code units", () => {
-  expect(
-    getPlausibleProps(
-      createTrackedEvent({
-        properties: { note: `${"n".repeat(1999)}😀tail` },
+        properties: { note: `${"n".repeat(1997)}😀tail` },
       }),
     ).props,
-  ).toStrictEqual({ note: "n".repeat(1999) });
+  ).toStrictEqual({ note: "n".repeat(1997) });
 });
 
 test("losses come in order: properties, then context, then the timestamp", () => {

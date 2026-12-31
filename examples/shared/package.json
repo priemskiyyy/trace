@@ -35,6 +35,6 @@
     "@priemskiyyy/trace-segment-react-native": "workspace:*",
     "class-variance-authority": "0.7.1",
     "ts-pattern": "5.9.0",
-    "zod": "4.1.12"
+    "zod": "4.6.7"
   }
 }

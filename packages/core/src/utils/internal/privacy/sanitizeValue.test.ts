@@ -800,3 +800,33 @@ test("an absent root is an empty object, and an array or a primitive root is rep
     Object.isFrozen(sanitizeValue(undefined, policy(), "traits").value),
   ).toBe(true);
 });
+
+test("a cut through an emoji leaves no half of it, because a server that reads strictly refuses the whole event", () => {
+  const { value, losses } = sanitizeValue(
+    { cut: "a😀b", fits: "a😀" },
+    limited({ stringLength: 3 }),
+    "properties",
+  );
+
+  expect(value).toEqual({ cut: "a😀", fits: "a😀" });
+  expect(losses).toEqual([{ path: "properties.cut", reason: "truncated" }]);
+  expect(
+    sanitizeValue({ cut: "a😀b" }, limited({ stringLength: 2 }), "properties")
+      .value,
+  ).toEqual({ cut: "a\uFFFD" });
+});
+
+test("half of an emoji that the application left behind is replaced, in a text and in a key, and the text is a loss", () => {
+  const { value, losses } = sanitizeValue(
+    { "Ada \uD83D": 1, half: "Grace \uD83D", whole: "Ада 👩‍💻" },
+    policy(),
+    "properties",
+  );
+
+  expect(value).toEqual({
+    "Ada \uFFFD": 1,
+    half: "Grace \uFFFD",
+    whole: "Ада 👩‍💻",
+  });
+  expect(losses).toEqual([{ path: "properties.half", reason: "coerced" }]);
+});

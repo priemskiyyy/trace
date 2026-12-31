@@ -106,7 +106,8 @@ Create the client with `defaultOptIn: false` and `captureAppLifecycleEvents: fal
 - Against the real `posthog-react-native` 4.77.0 and 5.6.4 in Node (`src/posthog.sdk.test.ts`), with only its host stubbed, the `react-native` module, `fetch` and a storage in memory: an event reaching PostHog's batch under the user and group Trace holds, a choice the application made itself outliving a sign-out, the person a second client restores from the storage, a flush over an upload the client had begun, refused and accepted, a flush over a dead network and after it, and an event PostHog drops from a batch it took.
 - Beside the helpers in `src/utils/`: the properties and their losses, PostHog's own names, the ids PostHog refuses and the 200-character boundary, groups with and without traits and leaving one, and collection.
 - Typecheck only (`src/posthog.contracts.ts`): the real `PostHog` and a `new PostHog(...)` are assigned to `PostHogLike`, the fake is pinned to the real client's members, a Trace over the adapter keeps the real type on `native`, and a wrong object, posthog-js and the Node client are refused.
-- Never: a React Native runtime, a simulator, a device, or PostHog's servers, so no test proves what they keep, refuse or deduplicate.
+- By hand, not in CI: posthog-react-native 5.6.5 in an Expo SDK 58 app, as Release builds on an iPhone 12 Pro and a Samsung Galaxy A14, against PostHog EU on 2026-12-31. Nothing arrived before consent or after it was withdrawn. A visitor's event and the user's went to one person with the traits and the group, a sign-out started a new visitor, and with `heldUser: "reset"` the person held from an earlier launch was not merged with the next one. An event tracked just before the app was killed arrived at the next launch. Without a network, on the Galaxy, `trace.flush()` answered `failed`, and every event arrived later.
+- Never: no test proves what PostHog's servers refuse or deduplicate.
 
 ## License
 

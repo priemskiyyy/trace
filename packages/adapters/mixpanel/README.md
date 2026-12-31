@@ -141,7 +141,8 @@ While opted out, Mixpanel drops every event, and so does a browser with Do Not T
 - Each limit at its boundary, in the helpers' own tests (`src/utils/*.test.ts`).
 - Against the real SDK: the installed `mixpanel-browser` 2.83.0 runs in jsdom with batch mode off and `XMLHttpRequest` and `fetch` stubbed, and the tests read every request it starts: the `/track` payload with its time, id and cut strings, the `null` and `false` answers, `$identify`, the `/engage` and `/groups` updates, the profile queue of a new page load, an owned group type refused before the SDK sees it, a property named like a group type omitted while the membership reaches `/track`, leaving a group, reset, the user restored in a new page load, opting out and in, a refused id, and, through a real `Trace`, a user id over 255 characters that never reaches the SDK while the next user's events go under their own id. The conformance suite runs over the real SDK as well.
 - Typecheck only (`src/mixpanel.contracts.ts`): the real SDK's default export and a named instance are assigned to `MixpanelLike`, a Trace over the adapter keeps the real SDK's type on `native`, the fake's members are pinned to the real SDK's names and arity, and a wrong object and the React Native SDK are refused.
-- Never: nothing is sent to Mixpanel, so no test proves what its servers keep, refuse or deduplicate. Batch mode, `sendBeacon`, Do Not Track and bot filtering are not exercised.
+- By hand, not in CI: mixpanel-browser 2.88.0 in Chromium and in batch mode against Mixpanel EU on 2026-12-31. Nothing was sent before consent, a visitor's event and the user's went to one profile, and events still unsent when consent was withdrawn were dropped.
+- Never: no test proves what Mixpanel's servers refuse or deduplicate. `sendBeacon`, Do Not Track and bot filtering are not exercised.
 
 ## License
 

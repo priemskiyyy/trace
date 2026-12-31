@@ -39,6 +39,7 @@ A destination whose SDK is not ready yet fails to start with a `TraceError` whos
 - **Every `$`-prefixed name, `distinct_id` and `token` are removed from properties**, `omitted`, because posthog-js merges them over its own state.
 - **String values are cut wherever posthog-js is configured to cut them** (`properties_string_max_length`, 65,535 by default); a person or group property past the limit is left out whole rather than sent cut.
 - **The cookieless web modes cannot be gated** and fail the start with `UNSUPPORTED`, because they ignore opt-out and rotate identity on their own.
+- **A wrong project key looks like success.** PostHog answers 200 to a key that belongs to no project, so the server package's `trace.flush()` answers `flushed` and nothing arrives (seen on 2026-12-31). Look for the first event in the project itself.
 - **The server package keeps `identify` but not `reset`.** posthog-node holds no person between calls, but a sign-in still merges the visitor's history through `$identify`.
 
 ## Mixpanel
@@ -50,6 +51,7 @@ A destination whose SDK is not ready yet fails to start with a `TraceError` whos
 - **A user id, group type or group id over 255 characters is never sent**: `identify` fails outright, and a group step throws `UNSUPPORTED`, because Mixpanel would cut it and merge two profiles that share the kept prefix.
 - **The React Native package needs `TextEncoder`** (Hermes, React Native 0.74 or later) and should run in native mode, not JavaScript mode, where accounts switch on one device.
 - **The React Native package cannot say whom Mixpanel still holds from an earlier launch**, so `heldUser: "reset"` resets nobody there; `init` with a `before_identify` hook has the same effect in the browser.
+- **A wrong project token looks like success.** Mixpanel answers `1` to a token that belongs to no project, so the server package's `trace.flush()` answers `flushed` and nothing arrives (seen on 2026-12-31). Look for the first event in the project itself.
 - **The server package has no `identify` and no `reset`.** Every call and every update names its own `$user_id`.
 
 ## Segment and RudderStack

@@ -107,7 +107,7 @@ The cookieless modes cannot be gated, so `trace.start()` fails the destination w
 - The conformance suite, `testAnalyticsAdapter`, over the same fake, as configured and under `person_profiles: "never"`.
 - Against the real `posthog-js` 1.434.2 in jsdom, with `fetch` stubbed and each event read through `before_send`: the captured event, PostHog's own names, `before_send` filtering, person properties, leaving one group, leaving a group while keeping the memberships restored from an earlier page load in `localStorage`, collection after a reset, the person restored in a new page load, strings and names past the limit, the uuid posthog-js sends in place of one it cut, none of a person property holding a string it would cut, a refused id and one that only resembles the cookieless placeholder, an id PostHog would shorten through a real `Trace`, `person_profiles: "never"`, the refused configurations, and a user switch through a real `Trace` with consent that the reset forgot.
 - Typecheck only: the default export and `new PostHog()` assigned to `PostHogLike`, the fake pinned to the real `PostHog` and its configuration, `native` keeping the real type through a `Trace`, and the React Native and Node clients refused.
-- Never: no event is sent to PostHog.
+- By hand, not in CI: posthog-js 1.468.1 in Chromium against PostHog EU on 2026-12-31. Nothing arrived before consent, a visitor's event and the user's went to one person with the traits, and an event after the sign-out went to a new visitor.
 
 ## License
 

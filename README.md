@@ -98,7 +98,7 @@ Every package is ESM only, side-effect free and typed. The core has no dependenc
 
 The packages are previews, and the API may still change before 1.0.
 
-The adapters are tested against fakes that are typechecked against the real provider SDKs. No SDK has been run against a provider's real backend or on a device from this repository. The [verification matrix](docs/verification.md) says exactly what has been exercised and what has not.
+The adapters are tested against fakes that are typechecked against the real provider SDKs. Only Plausible, Umami, PostHog and Mixpanel have been run against a real backend, and no SDK on a device, from this repository. The [verification matrix](docs/verification.md) says exactly what has been exercised and what has not.
 
 ## Development
 

@@ -117,7 +117,7 @@ posthog-node collects nothing on its own for Trace, so there is nothing to const
 - Quirks:
   - posthog-node merges the properties you registered with `register()`, and those of an enclosing `withContext`, under each event's own. An explicit distinct id wins over `withContext`'s, and the adapter always passes one.
   - posthog-node fills in neither `$session_id` nor `$current_url`, which PostHog uses to link an event to a web session, and Trace leaves out every `$` name. To link a server event to the session, make the request's Trace calls inside `client.withContext({ sessionId, properties: { $current_url } }, ...)`: each capture made inside it carries both.
-  - PostHog answers 2xx for a batch before it has ingested it, so `flushed` says the batch was accepted, not that each event was kept ([capture API][capture]).
+  - PostHog answers 2xx for a batch before it has ingested it, so `flushed` says the batch was accepted, not that each event was kept ([capture API][capture]). It answers 200 to a project key that belongs to no project too, so a wrong key also reads `flushed`.
 - `native` is the `PostHog` client you passed in, fully typed, for everything Trace does not wrap, such as feature flags and `captureException`. Calls made on it bypass Trace's routing, consent, receipts and privacy.
 
 ## Tests
@@ -129,7 +129,8 @@ posthog-node collects nothing on its own for Trace, so there is nothing to const
 - Beside each helper in `src/utils/`: the distinct id of a call, the properties over the context, and PostHog's own names.
 - Against the real SDK: `src/posthog.sdk.test.ts` constructs the installed `posthog-node` 5.52.6 and 6.13.5, each with its `fetch` option in place of the network and reads every batch it sends: the event with its distinct id, uuid, time, properties over its context and `$groups`; what the client does with a `$groups` and a `$set` property the adapter leaves out; an event without a distinct id filed under an enclosing `withContext` id or under no person, which the adapter skips; the merge at sign-in, traits as `$unset` and `$set`, and group traits as `$groupidentify`; nothing sent for an empty update and a blank removal dropped; a web session's fields added by `withContext`; per-request Traces over one client, some calls inside another request's `withContext`, each keeping its own users and visitors; a flush through a Trace that answers `flushed` after a 2xx and `failed` with the client's error after a 500; a flush that answers `flushed` after another Trace's refused flush dropped its events; one that answers `failed` over a dead network and `flushed` after it, and one over an event PostHog drops from a batch it took; an event another request adds during a flush; and a user switch through a Trace. The conformance suite runs over the real SDK as well.
 - Typecheck only (`src/posthog.contracts.ts`): the real `PostHog` client is assigned to `PostHogLike`, the fake's members are pinned to the real client's, a capture cannot leave out its distinct id, a Trace over the adapter keeps the real type on `native`, and a wrong object, posthog-js, the React Native client and an anonymous id that is not a string are refused.
-- Never: nothing reaches PostHog, so no test proves what its servers keep, merge, deduplicate or refuse. Retries, `before_send`, feature flags, `register()` and the edge runtimes are not exercised.
+- By hand, not in CI: posthog-node 6.15.0 against PostHog EU on 2026-12-31. A visitor's event and the user's went to one person with the traits, and nested properties, a date and an emoji arrived whole.
+- Never: no test proves what PostHog's servers deduplicate or refuse. Retries, `before_send`, feature flags, `register()` and the edge runtimes are not exercised.
 
 ## License
 

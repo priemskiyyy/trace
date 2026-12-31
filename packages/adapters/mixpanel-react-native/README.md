@@ -83,7 +83,6 @@ What is not verified:
 - whether the string limit counts characters or bytes, since the [data types][types] page speaks of "a limit of 255 bytes";
 - the event name: Mixpanel documents no length for it and mixpanel-react-native cuts nothing, so the adapter sends it whole and reports nothing;
 - whether the native SDKs cut long strings before sending;
-- that the native SDKs apply calls in the order they arrive, which native mode's identity order below relies on: it is read from their source, not run on a device;
 - that Mixpanel replaces a time in the future "with the current present time at ingestion" ([Track events][track]), judged on its own clock; the adapter sends the time as it is;
 - the soft limits of 5,000 distinct event names and 5,000 distinct properties per project;
 - deduplication.
@@ -133,7 +132,8 @@ Create the instance with `trackAutomaticEvents` set to `false`, the second argum
   - `testAnalyticsAdapter`, the conformance suite.
 - Each limit at its boundary, in the helpers' own tests (`src/utils/*.test.ts`).
 - Typecheck only (`src/mixpanel.contracts.ts`): the real `Mixpanel` is assigned to `MixpanelLike`, a Trace over the adapter keeps the real type on `native` with its `getDistinctId`, the fake's members are pinned to the real SDK's, and a wrong object, an `identify` that answers no promise and the browser SDK are refused.
-- Never: mixpanel-react-native itself, which needs a React Native runtime for its native module and its JavaScript mode alike, a device, or Mixpanel's servers, so no test proves what they keep, refuse or deduplicate. JavaScript mode's reset race is read from the source, not reproduced.
+- By hand, not in CI: mixpanel-react-native 4.1.1 in native mode, in an Expo SDK 58 app, as Release builds on an iPhone 12 Pro and a Samsung Galaxy A14, against Mixpanel EU on 2026-12-31. Nothing arrived before consent, each event went to the person who was signed in when it was tracked, also with a sign-out and a sign-in right after each other, and an event tracked just before the app was killed arrived after the next launch.
+- Never: JavaScript mode, whose reset race is read from the source, not reproduced. No test proves what Mixpanel's servers refuse or deduplicate.
 
 ## License
 

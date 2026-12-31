@@ -12,6 +12,6 @@
     "@priemskiyyy/trace-posthog-node": "workspace:*",
     "@priemskiyyy/trace-segment-node": "workspace:*",
     "example-shared": "workspace:*",
-    "zod": "4.1.12"
+    "zod": "4.6.7"
   }
 }

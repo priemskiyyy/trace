@@ -76,18 +76,19 @@ What a bound cuts is a `truncated` loss at its path, and the event is still deli
 
 Trace copies data without running any of it. It reads each property through its descriptor, so no getter, setter or `toJSON` ever runs.
 
-| Value                                                          | Becomes                       | Loss          |
-| -------------------------------------------------------------- | ----------------------------- | ------------- |
-| a `Date`                                                       | its ISO string                | `coerced`     |
-| an invalid `Date`                                              | removed                       | `invalid`     |
-| a `bigint`                                                     | its decimal string            | `coerced`     |
-| `NaN`, an infinity, a function or a symbol                     | removed                       | `invalid`     |
-| a property defined by a getter                                 | removed                       | `omitted`     |
-| `undefined`                                                    | left out, or `null` in a list | none          |
-| a `Map`, a `Set`, a class instance or another non-plain object | removed                       | `unsupported` |
-| a reference back to an object that contains it                 | cut where it loops            | `truncated`   |
-| a key named `__proto__`, `constructor` or `prototype`          | skipped                       | `omitted`     |
-| an object that cannot be read, such as a revoked proxy         | removed                       | `invalid`     |
+| Value                                                          | Becomes                         | Loss          |
+| -------------------------------------------------------------- | ------------------------------- | ------------- |
+| a `Date`                                                       | its ISO string                  | `coerced`     |
+| an invalid `Date`                                              | removed                         | `invalid`     |
+| a `bigint`                                                     | its decimal string              | `coerced`     |
+| half of an emoji, which `slice` can leave behind               | `�` in its place, also in a key | `coerced`     |
+| `NaN`, an infinity, a function or a symbol                     | removed                         | `invalid`     |
+| a property defined by a getter                                 | removed                         | `omitted`     |
+| `undefined`                                                    | left out, or `null` in a list   | none          |
+| a `Map`, a `Set`, a class instance or another non-plain object | removed                         | `unsupported` |
+| a reference back to an object that contains it                 | cut where it loops              | `truncated`   |
+| a key named `__proto__`, `constructor` or `prototype`          | skipped                         | `omitted`     |
+| an object that cannot be read, such as a revoked proxy         | removed                         | `invalid`     |
 
 Inside a list, a removed item becomes `null`, so the other items keep their places. A key given as `undefined` is absent, as if it were not there, and leaves no loss, and an `undefined` item or a hole in a list becomes `null` with no loss, as in JSON. A key defined by a getter is an `omitted` loss at any depth, the top of a trait, a group trait or a context layer included, where the loss rides on every event the key would have ridden. What is left is deep-frozen, and every destination and listener receives the same frozen object, so no adapter can change what another one sees or recover what redaction removed.
 

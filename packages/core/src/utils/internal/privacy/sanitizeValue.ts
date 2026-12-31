@@ -4,6 +4,7 @@ import type { MappingLoss } from "src/types/MappingLoss";
 import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { isPlainObject } from "src/utils/common/isPlainObject";
 import { UNSAFE_PROPERTY_KEYS } from "src/utils/constants/privacy";
+import { toWholeText } from "src/utils/internal/privacy/toWholeText";
 
 type Walk = {
   policy: PrivacyPolicy;
@@ -282,7 +283,7 @@ const sanitizeObject = (
     );
 
     if (sanitized !== OMIT) {
-      entries.push([key, sanitized]);
+      entries.push([toWholeText(key), sanitized]);
     }
   }
 
@@ -333,16 +334,17 @@ const sanitizeContainer = (
 const sanitizeLeaf = (walk: Walk, value: unknown, path: string) => {
   const { stringLength } = walk.policy.limits;
 
-  if (typeof value === "string" && value.length > stringLength) {
-    return carry(walk, path, value.slice(0, stringLength), "truncated");
+  if (typeof value === "string") {
+    const whole = toWholeText(value.slice(0, stringLength));
+
+    if (value.length > stringLength) {
+      return carry(walk, path, whole, "truncated");
+    }
+
+    return carry(walk, path, whole, whole === value ? null : "coerced");
   }
 
-  if (
-    value === null ||
-    typeof value === "string" ||
-    typeof value === "boolean" ||
-    Number.isFinite(value)
-  ) {
+  if (value === null || typeof value === "boolean" || Number.isFinite(value)) {
     return carry(walk, path, value, null);
   }
 

@@ -339,6 +339,24 @@ export const mutants = [
     describes: "an object that contains itself, copied until the depth ends",
   },
   {
+    file: "packages/core/src/utils/internal/privacy/sanitizeValue.ts",
+    find: "const whole = toWholeText(value.slice(0, stringLength));",
+    replace: "const whole = value.slice(0, stringLength);",
+    describes: "a text with half of an emoji",
+  },
+  {
+    file: "packages/core/src/utils/internal/privacy/sanitizeValue.ts",
+    find: 'whole === value ? null : "coerced"',
+    replace: "null",
+    describes: "a text that was changed and is no loss",
+  },
+  {
+    file: "packages/core/src/utils/internal/privacy/sanitizeValue.ts",
+    find: "      entries.push([toWholeText(key), sanitized]);",
+    replace: "      entries.push([key, sanitized]);",
+    describes: "a key with half of an emoji",
+  },
+  {
     file: "packages/core/src/utils/internal/diagnostics/Diagnostics.ts",
     find: "isDelivering = () => this.#delivering || this.#notifying;",
     replace: "isDelivering = () => this.#delivering;",

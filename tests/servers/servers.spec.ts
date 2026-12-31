@@ -271,6 +271,26 @@ test.describe("plausible", () => {
     expect(readPlausible("Many")).toEqual([{ props: range(30) }]);
   });
 
+  test("stores an event whose text was cut in the middle of an emoji", async ({
+    page,
+  }) => {
+    await send(page, null, [
+      {
+        user: null,
+        name: "Halves",
+        properties: {
+          cut: `x${"😀".repeat(1000)}`,
+          half: "Ada \uD83D",
+          "key \uD83D": "kept",
+        },
+      },
+    ]);
+
+    await expect
+      .poll(() => readPlausible("Halves"), { timeout: 15_000 })
+      .toMatchObject([{ props: { half: "Ada \uFFFD", "key \uFFFD": "kept" } }]);
+  });
+
   test("an event it refuses has failed", async ({ page }) => {
     const properties = {};
 

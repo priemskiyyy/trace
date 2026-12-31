@@ -481,7 +481,7 @@ export default test<Act, undefined, { application: typeof application }>({
     "identity-changed": 3,
     "buffer-overflow": 3,
     '"consent"': 3,
-    timeout: 5,
+    timeout: 3,
     "a stranger was reset": 3,
     "a flush was drained": 3,
     "a flush ran out of time": 3,

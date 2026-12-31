@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/trace 0.1.4 - 2026-12-31
+
+- An event arrives when its text was cut in the middle of an emoji. Trace shortens a text after 2000 characters, and half of an emoji could be left at its end. Plausible's server refused the whole event for that. Half of an emoji becomes `�` now, in every text and key. When your application left it behind, the text is a `coerced` loss.
+
 ## @priemskiyyy/trace-plausible 0.1.3 - 2026-12-30
 
 - An event with a long text in Cyrillic, Chinese or emoji arrives. Plausible's documentation gives its limits in characters, but its server counts bytes and refuses the whole event over them, so a Ukrainian comment of more than 1000 letters lost its event. Values are cut to 2000 bytes now, always between two characters, and a name over 300 bytes is left out.
